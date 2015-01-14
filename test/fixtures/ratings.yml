@@ -1,0 +1,11 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  rateable_id: 
+  rateable_type: Rateable
+  user_id: 
+
+two:
+  rateable_id: 
+  rateable_type: Rateable
+  user_id: 

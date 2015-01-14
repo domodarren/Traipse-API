@@ -1,0 +1,26 @@
+development:
+  adapter: postgresql
+  host: localhost
+  encoding: unicode
+  database: traipse_development
+  pool: 5
+  username: plebrun
+  password:
+
+test:
+  adapter: postgresql
+  host: localhost
+  encoding: unicode
+  database: traipse_test
+  pool: 5
+  username: plebrun
+  password:
+
+production:
+  adapter: postgresql
+  host: localhost
+  encoding: unicode
+  database: traipse_production
+  pool: 5
+  username: plebrun
+  password:
