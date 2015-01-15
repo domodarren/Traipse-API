@@ -6,4 +6,18 @@ ActiveAdmin.register Tour do
       params.permit!
     end
   end
+
+  index do
+    column :name
+    column :duration
+    actions
+  end
+
+  show do |tour|
+    attributes_table do
+      row :name
+      row :description
+      row :duration
+    end
+  end
 end

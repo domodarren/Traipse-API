@@ -12,4 +12,11 @@ ActiveAdmin.register User do
     actions
   end
 
+  show do |user|
+    attributes_table do
+      row :email
+      row :last_sign_in_at
+      row :duration
+    end
+  end
 end
