@@ -4,9 +4,15 @@ class User < ActiveRecord::Base
 
   has_many :user_tours
   has_many :tours, through: :user_tours
+  has_many :answers
 
   before_save :ensure_authentication_token
  
+  # TODO: use caching for this
+  def challenges_completed
+    self.answers.where(correct: true).size
+  end
+
   private
  
   def ensure_authentication_token

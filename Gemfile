@@ -17,6 +17,7 @@ gem 'rails_serve_static_assets'
 gem 'bootstrap-sass', '~> 3.2.0.1'
 gem 'jbuilder', '~> 2.0'
 gem 'versioncake'
+gem 'paperclip', '~> 4.2'
 
 
 group :development do
