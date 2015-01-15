@@ -6,7 +6,7 @@ class ApplicationController < ActionController::Base
   
   def authenticate_admin!
     authenticate_or_request_with_http_basic("Admin") do |name, password|
-      name == "darren" && password == "0nth3r0cks"
+      name == Rails.application.secrets.admin_user_name && password == Rails.application.secrets.admin_user_password
     end
   end
 
