@@ -20,4 +20,13 @@ ActiveAdmin.register Tour do
       row :duration
     end
   end
+
+  form do |f|
+    f.inputs "Details" do
+      f.input :name
+      f.input :description
+      f.input :duration
+    end
+    f.submit
+  end
 end
