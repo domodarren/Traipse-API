@@ -4,6 +4,12 @@ class ApplicationController < ActionController::Base
  
   private
   
+  def authenticate_admin!
+    authenticate_or_request_with_http_basic("Admin") do |name, password|
+      name == "darren" && password == "0nth3r0cks"
+    end
+  end
+
   def authenticate_user_from_token!
     user_email = params[:user_email].presence
     user = user_email && User.find_by_email(user_email)
