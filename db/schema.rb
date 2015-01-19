@@ -41,6 +41,7 @@ ActiveRecord::Schema.define(version: 20150115180638) do
   create_table "hints", force: true do |t|
     t.integer  "challenge_id"
     t.text     "body"
+    t.boolean  "bonus"
     t.datetime "created_at"
     t.datetime "updated_at"
   end
@@ -69,6 +70,7 @@ ActiveRecord::Schema.define(version: 20150115180638) do
     t.integer  "rateable_id"
     t.string   "rateable_type"
     t.integer  "user_id"
+    t.integer  "stars"
     t.datetime "created_at"
     t.datetime "updated_at"
   end
