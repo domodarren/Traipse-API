@@ -26,6 +26,7 @@ ActiveAdmin.register Tour do
       f.input :name
       f.input :description
       f.input :duration
+      f.input :locations, as: :check_boxes
     end
     f.submit
   end

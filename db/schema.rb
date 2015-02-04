@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20150115180638) do
+ActiveRecord::Schema.define(version: 20150204180533) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -47,6 +47,16 @@ ActiveRecord::Schema.define(version: 20150115180638) do
   end
 
   add_index "hints", ["challenge_id"], name: "index_hints_on_challenge_id", using: :btree
+
+  create_table "location_tours", force: true do |t|
+    t.integer  "tour_id"
+    t.integer  "location_id"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+  end
+
+  add_index "location_tours", ["location_id"], name: "index_location_tours_on_location_id", using: :btree
+  add_index "location_tours", ["tour_id"], name: "index_location_tours_on_tour_id", using: :btree
 
   create_table "locations", force: true do |t|
     t.integer  "tour_id"
