@@ -6,7 +6,6 @@
 
 # Ignore developer specific and sensitive info
 /config/database.yml
-/config/secrets.yml
 
 # Ignore bundler config.
 /.bundle
