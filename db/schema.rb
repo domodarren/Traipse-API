@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20150204180533) do
+ActiveRecord::Schema.define(version: 20150219233009) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -28,20 +28,17 @@ ActiveRecord::Schema.define(version: 20150204180533) do
   add_index "answers", ["user_id"], name: "index_answers_on_user_id", using: :btree
 
   create_table "challenges", force: true do |t|
-    t.integer  "challengeable_id"
-    t.string   "challengeable_type"
+    t.integer  "tour_id"
+    t.integer  "location_id"
     t.text     "question"
-    t.string   "solutions",          default: [], array: true
+    t.string   "solutions",   default: [], array: true
     t.datetime "created_at"
     t.datetime "updated_at"
   end
 
-  add_index "challenges", ["challengeable_id", "challengeable_type"], name: "index_challenges_on_challengeable_id_and_challengeable_type", using: :btree
-
   create_table "hints", force: true do |t|
     t.integer  "challenge_id"
     t.text     "body"
-    t.boolean  "bonus"
     t.datetime "created_at"
     t.datetime "updated_at"
   end
@@ -59,13 +56,13 @@ ActiveRecord::Schema.define(version: 20150204180533) do
   add_index "location_tours", ["tour_id"], name: "index_location_tours_on_tour_id", using: :btree
 
   create_table "locations", force: true do |t|
-    t.integer  "tour_id"
     t.float    "lat"
-    t.float    "long"
+    t.float    "lng"
     t.string   "address"
     t.string   "name"
     t.text     "description"
     t.text     "notes"
+    t.integer  "difficulty"
     t.datetime "created_at"
     t.datetime "updated_at"
     t.string   "picture_file_name"
@@ -73,8 +70,6 @@ ActiveRecord::Schema.define(version: 20150204180533) do
     t.integer  "picture_file_size"
     t.datetime "picture_updated_at"
   end
-
-  add_index "locations", ["tour_id"], name: "index_locations_on_tour_id", using: :btree
 
   create_table "ratings", force: true do |t|
     t.integer  "rateable_id"
@@ -94,6 +89,10 @@ ActiveRecord::Schema.define(version: 20150204180533) do
     t.float    "duration"
     t.datetime "created_at"
     t.datetime "updated_at"
+    t.string   "picture_file_name"
+    t.string   "picture_content_type"
+    t.integer  "picture_file_size"
+    t.datetime "picture_updated_at"
   end
 
   create_table "user_tours", force: true do |t|

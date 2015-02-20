@@ -32,7 +32,7 @@ ActiveAdmin.register Location do
     f.inputs "Location" do
       f.input :address, label: "Street Address"
       f.input :lat, label: "Latitude"
-      f.input :long, label: "Longitude"
+      f.input :lng, label: "Longitude"
     end
     f.inputs "Admin" do
       f.input :notes

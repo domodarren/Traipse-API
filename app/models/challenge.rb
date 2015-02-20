@@ -1,7 +1,10 @@
 class Challenge < ActiveRecord::Base
-  belongs_to :challengeable, polymorphic: true
-  has_many :hint
+  belongs_to :tour
+  belongs_to :location
+  has_many :hints
 
   validates :solutions, presence: true
-  validates :challengeable_id, presence: true
+  validates :tour, presence: true
+
+  scope :bonus, -> { where(location_id: nil) }
 end
