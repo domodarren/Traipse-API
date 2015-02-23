@@ -1,5 +1,5 @@
 class Api::UsersController < ApplicationController
-  skip_before_filter :authenticate_user!, only: [:sign_in_user]
+  skip_before_filter :authenticate_user!, only: [:sign_up_user, :sign_in_user]
 
   def sign_up_user
     user = User.create(email: params[:email], password: params[:password], password_confirmation: params[:password])
