@@ -2,5 +2,4 @@
 
 Pierre Todo:
 - Set up S3 for image uploads
-- Implement ratings api
 - Redo Active Admin

@@ -1,5 +1,5 @@
 class Api::UsersController < ApplicationController
-  skip_before_filter :authenticate_user!, only: [:sign_up_user, :sign_in_user]
+  skip_before_filter :authenticate_user!, only: [:register, :log_in]
 
   def register
     user = User.create(name: params[:name], email: params[:email], password: params[:password], password_confirmation: params[:password])
@@ -8,6 +8,16 @@ class Api::UsersController < ApplicationController
       send_auth(user.authentication_token)
     else
       custom_error(user.errors.full_messages)
+    end
+  end
+
+  def log_in
+    user = User.where(email: params[:email]).first
+    if user && user.valid_password?(params[:password])
+      sign_in user
+      send_auth(user.authentication_token)
+    else
+      unauthorized
     end
   end
 
@@ -20,16 +30,6 @@ class Api::UsersController < ApplicationController
       else
         failed_transaction
       end
-    else
-      unauthorized
-    end
-  end
-
-  def log_in
-    user = User.where(email: params[:email]).first
-    if user && user.valid_password?(params[:password])
-      sign_in user
-      send_auth(user.authentication_token)
     else
       unauthorized
     end
