@@ -2,5 +2,5 @@
 
 Pierre Todo:
 - Set up S3 for image uploads
-- Complete player_data controller method
 - Implement ratings api
+- Redo Active Admin

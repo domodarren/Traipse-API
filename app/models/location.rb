@@ -1,5 +1,5 @@
 class Location < ActiveRecord::Base
-  has_one :rating
+  has_many :ratings, as: :rateable
   has_many :challenges
   belongs_to :tour
 

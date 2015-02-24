@@ -16,6 +16,9 @@ Rails.application.routes.draw do
       post 'methods/answers'
       get 'methods/player_data'
 
+      # ratings
+      post 'methods/ratings'
+
       # Authentication
       post 'users/register'
       post 'users/change_password'

@@ -44,4 +44,14 @@ class Api::MethodsController < ApplicationController
       failed_transaction
     end
   end
+
+  def ratings
+    location = Location.find(params[:location_id])
+    location.ratings.build(user: current_user, stars: params[:stars])
+    if location.save
+      ok
+    else
+      failed_transaction
+    end
+  end
 end
