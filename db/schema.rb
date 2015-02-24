@@ -19,6 +19,7 @@ ActiveRecord::Schema.define(version: 20150224014052) do
   create_table "answers", force: true do |t|
     t.integer  "user_id"
     t.integer  "challenge_id"
+    t.text     "body"
     t.boolean  "correct"
     t.datetime "created_at"
     t.datetime "updated_at"
@@ -53,16 +54,6 @@ ActiveRecord::Schema.define(version: 20150224014052) do
   add_index "hints_users", ["hint_id"], name: "index_hints_users_on_hint_id", using: :btree
   add_index "hints_users", ["user_id"], name: "index_hints_users_on_user_id", using: :btree
 
-  create_table "location_tours", force: true do |t|
-    t.integer  "tour_id"
-    t.integer  "location_id"
-    t.datetime "created_at"
-    t.datetime "updated_at"
-  end
-
-  add_index "location_tours", ["location_id"], name: "index_location_tours_on_location_id", using: :btree
-  add_index "location_tours", ["tour_id"], name: "index_location_tours_on_tour_id", using: :btree
-
   create_table "locations", force: true do |t|
     t.float    "lat"
     t.float    "lng"
@@ -71,6 +62,7 @@ ActiveRecord::Schema.define(version: 20150224014052) do
     t.text     "description"
     t.text     "notes"
     t.integer  "difficulty"
+    t.integer  "tour_id"
     t.datetime "created_at"
     t.datetime "updated_at"
     t.string   "picture_file_name"
@@ -78,6 +70,8 @@ ActiveRecord::Schema.define(version: 20150224014052) do
     t.integer  "picture_file_size"
     t.datetime "picture_updated_at"
   end
+
+  add_index "locations", ["tour_id"], name: "index_locations_on_tour_id", using: :btree
 
   create_table "ratings", force: true do |t|
     t.integer  "rateable_id"
@@ -124,6 +118,7 @@ ActiveRecord::Schema.define(version: 20150224014052) do
   create_table "users", force: true do |t|
     t.string   "email",                  default: "", null: false
     t.string   "encrypted_password",     default: "", null: false
+    t.string   "name"
     t.string   "reset_password_token"
     t.datetime "reset_password_sent_at"
     t.datetime "remember_created_at"

@@ -1,7 +1,7 @@
 class Location < ActiveRecord::Base
   has_one :rating
   has_many :challenges
-  has_one :tour
+  belongs_to :tour
 
   # TODO: put missing pngs in place
   has_attached_file :picture, :styles => { :medium => "400x300>" }, :default_url => "/images/:style/missing.png"
