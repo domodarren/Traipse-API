@@ -29,6 +29,10 @@ class ApplicationController < ActionController::Base
     render json: {success: false}
   end
 
+  def custom_error(error_messages)
+    render json: {success: false, errors: error_messages}
+  end
+
   def unauthorized
     render nothing: true, status: 401
   end

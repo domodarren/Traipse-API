@@ -2,12 +2,12 @@ class Api::UsersController < ApplicationController
   skip_before_filter :authenticate_user!, only: [:sign_up_user, :sign_in_user]
 
   def register
-    user = User.create(email: params[:email], password: params[:password], password_confirmation: params[:password])
+    user = User.create(name: params[:name], email: params[:email], password: params[:password], password_confirmation: params[:password])
     if user.valid?
       sign_in user
       send_auth(user.authentication_token)
     else
-      unauthorized
+      custom_error(user.errors.full_messages)
     end
   end
 
