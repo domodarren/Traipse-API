@@ -46,7 +46,7 @@ class Api::UsersController < ApplicationController
 
   private
 
-  ded send_auth(token)
+  def send_auth(token)
     render json: {user_token: token}
   end
 end
