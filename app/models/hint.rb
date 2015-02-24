@@ -5,6 +5,6 @@ class Hint < ActiveRecord::Base
   validates :challenge, presence: true
 
   def bonus?
-    self.challenge.location.blank?
+    self.challenge && self.challenge.location.blank?
   end
 end
