@@ -18,7 +18,6 @@ gem 'bootstrap-sass', '~> 3.2.0.1'
 gem 'jbuilder', '~> 2.0'
 gem 'versioncake'
 gem 'paperclip', '~> 4.2'
-gem 'rails_12factor', group: :production
 
 
 group :development do
