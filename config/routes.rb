@@ -8,13 +8,13 @@ Rails.application.routes.draw do
     scope "(v:api_version)" do
       
       # Pre-load all data
-      get 'api/blob'
+      get 'methods/blob'
 
       # Update user's data
-      post 'api/tours'
-      post 'api/hints'
-      post 'api/answers'
-      get 'api/player_data'
+      post 'methods/tours'
+      post 'methods/hints'
+      post 'methods/answers'
+      get 'methods/player_data'
 
       # Authentication
       post 'users/register'

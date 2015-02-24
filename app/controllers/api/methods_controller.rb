@@ -1,4 +1,4 @@
-class Api::ApiController < ApplicationController
+class Api::MethodsController < ApplicationController
 
   skip_before_filter :authenticate_user!, only: [:blob]
 
@@ -41,6 +41,6 @@ class Api::ApiController < ApplicationController
   end
 
   def player_data
-
+    
   end
 end
