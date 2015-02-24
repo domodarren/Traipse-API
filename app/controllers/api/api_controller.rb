@@ -32,11 +32,7 @@ class Api::ApiController < ApplicationController
   def answers
     challenge = Challenge.find(params[:challenge_id])
     answer = current_user.answers.build(challenge: challenge)
-    if challenge.solutions.map(&:downcase).include?(answer.body.downcase)
-      answer.correct = true
-    else
-      answer.correct = false
-    end
+    answer.correct = challenge.solutions.map(&:downcase).include?(answer.body.downcase)
     if answer.save
       ok
     else
@@ -45,6 +41,6 @@ class Api::ApiController < ApplicationController
   end
 
   def player_data
-    
+
   end
 end
