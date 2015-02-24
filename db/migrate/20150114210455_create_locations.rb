@@ -8,6 +8,7 @@ class CreateLocations < ActiveRecord::Migration
       t.text :description
       t.text :notes
       t.integer :difficulty
+      t.references :tour, index: true
 
       t.timestamps
     end

@@ -1,7 +1,6 @@
 class Tour < ActiveRecord::Base
   has_and_belongs_to_many :users
-  has_many :location_tours
-  has_many :locations, through: :location_tours
+  has_many :locations
   has_many :challenges
 
   # TODO: put missing pngs in place
