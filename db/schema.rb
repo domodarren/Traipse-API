@@ -40,6 +40,7 @@ ActiveRecord::Schema.define(version: 20150224014052) do
   create_table "hints", force: true do |t|
     t.integer  "challenge_id"
     t.text     "body"
+    t.boolean  "bonus",        default: false
     t.datetime "created_at"
     t.datetime "updated_at"
   end
