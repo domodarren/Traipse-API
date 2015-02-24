@@ -45,6 +45,7 @@ class Api::MethodsController < ApplicationController
     end
   end
 
+  # assumed we're only rating locations
   def ratings
     location = Location.find(params[:location_id])
     location.ratings.build(user: current_user, stars: params[:stars])
