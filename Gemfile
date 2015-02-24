@@ -21,6 +21,7 @@ gem 'paperclip', '~> 4.2'
 
 
 group :development do
+  gem 'pry-byebug'
   gem 'letter_opener'
   gem 'quiet_assets'
   gem 'better_errors'
