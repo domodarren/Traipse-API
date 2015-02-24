@@ -2,8 +2,8 @@ class User < ActiveRecord::Base
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :trackable, :validatable
 
-  has_many :user_tours
-  has_many :tours, through: :user_tours
+  has_and_belongs_to_many :tours
+  has_and_belongs_to_many :hints
   has_many :answers
 
   before_save :ensure_authentication_token

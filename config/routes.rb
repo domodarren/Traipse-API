@@ -1,13 +1,26 @@
+# This could be more RESTful
+
 Rails.application.routes.draw do
   ActiveAdmin.routes(self)
   devise_for :user
 
   namespace :api, defaults: {format: :json} do
     scope "(v:api_version)" do
-      get 'global/blob'
-      post 'users/sign_up_user'
-      post 'users/sign_in_user'
-      delete 'users/sign_out_user'
+      
+      # Pre-load all data
+      get 'api/blob'
+
+      # Update user's data
+      post 'api/tours'
+      post 'api/hints'
+      post 'api/answers'
+      get 'api/player_data'
+
+      # Authentication
+      post 'users/register'
+      post 'users/change_password'
+      post 'users/log_in'
+      delete 'users/log_out'
     end
   end
 

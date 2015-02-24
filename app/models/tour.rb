@@ -1,6 +1,5 @@
 class Tour < ActiveRecord::Base
-  has_many :user_tours
-  has_many :users, through: :user_tours
+  has_and_belongs_to_many :users
   has_many :location_tours
   has_many :locations, through: :location_tours
   has_many :challenges

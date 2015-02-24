@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20150219233009) do
+ActiveRecord::Schema.define(version: 20150224014052) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -44,6 +44,14 @@ ActiveRecord::Schema.define(version: 20150219233009) do
   end
 
   add_index "hints", ["challenge_id"], name: "index_hints_on_challenge_id", using: :btree
+
+  create_table "hints_users", force: true do |t|
+    t.integer "hint_id"
+    t.integer "user_id"
+  end
+
+  add_index "hints_users", ["hint_id"], name: "index_hints_users_on_hint_id", using: :btree
+  add_index "hints_users", ["user_id"], name: "index_hints_users_on_user_id", using: :btree
 
   create_table "location_tours", force: true do |t|
     t.integer  "tour_id"
@@ -94,6 +102,14 @@ ActiveRecord::Schema.define(version: 20150219233009) do
     t.integer  "picture_file_size"
     t.datetime "picture_updated_at"
   end
+
+  create_table "tours_users", force: true do |t|
+    t.integer "tour_id"
+    t.integer "user_id"
+  end
+
+  add_index "tours_users", ["tour_id"], name: "index_tours_users_on_tour_id", using: :btree
+  add_index "tours_users", ["user_id"], name: "index_tours_users_on_user_id", using: :btree
 
   create_table "user_tours", force: true do |t|
     t.integer  "user_id"

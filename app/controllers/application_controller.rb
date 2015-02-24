@@ -21,7 +21,16 @@ class ApplicationController < ActionController::Base
 
   private
 
+  def ok
+    render json: {success: true}, status: :ok
+  end
+
+  def failed_transaction
+    render json: {success: false}
+  end
+
   def unauthorized
     render nothing: true, status: 401
   end
+
 end
