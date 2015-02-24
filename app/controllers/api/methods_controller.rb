@@ -1,5 +1,4 @@
 class Api::MethodsController < ApplicationController
-
   skip_before_filter :authenticate_user!, only: [:blob]
 
   def blob
@@ -7,6 +6,12 @@ class Api::MethodsController < ApplicationController
     @locations = Location.all
     @challenges = Challenge.all
     @hints = Hint.all
+  end
+
+  def player_data
+    @tours = current_user.tours
+    @hints = current_user.hints
+    @challenges = current_user.joins([:answers, :challenges]).where('answers.correct = true')
   end
 
   # Methods below could but in their own controllers, but keeping them here since it's pretty simple for now.
@@ -38,9 +43,5 @@ class Api::MethodsController < ApplicationController
     else
       failed_transaction
     end
-  end
-
-  def player_data
-    
   end
 end

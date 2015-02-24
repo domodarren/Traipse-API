@@ -12,5 +12,4 @@ class Location < ActiveRecord::Base
   validates :address, presence: true
   validates :lat, presence: true
   validates :lng, presence: true
-  validates :location, presence: true
 end
