@@ -31,7 +31,7 @@ class Api::ApiController < ApplicationController
 
   def answers
     challenge = Challenge.find(params[:challenge_id])
-    answer = current_user.answers.build(challenge: challenge)
+    answer = current_user.answers.build(body: params[:body], challenge: challenge)
     answer.correct = challenge.solutions.map(&:downcase).include?(answer.body.downcase)
     if answer.save
       ok
