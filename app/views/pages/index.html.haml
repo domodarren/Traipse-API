@@ -1,2 +1,54 @@
-%h1 Pages#index
-%p Find me in app/views/pages/index.html.haml
+#mobile-landing-one
+  .jumbotron
+    .container
+      .row
+        .col-md-6
+          %h1 Unlock the city with Traipse
+          %p Explore streetscapes, historic landmarks, and locally-owned businesses while challenging your brain with fun puzzles and clues.
+          / = link_to "Get Started", '#', class: "btn"
+          .app-store-container
+            = image_tag 'app-store.png'
+            = image_tag 'google-play.png'
+            %span (coming soon)
+        .col-md-6
+
+  .benefit1
+    .container
+      .text-center
+        %h2 traipse /trāps/ verb: to walk around casually without a specific direction, especially for pleasure.
+
+        %hr
+
+      .feature-container
+        .row
+          .col-md-4
+            = image_tag 'map.svg'
+            %h3 Title here
+            %p additional text
+          .col-md-4
+            = image_tag 'sign.svg'
+            %h3 Title here
+            %p additional text
+          .col-md-4
+            = image_tag 'trophy.svg'
+            %h3 Title here
+            %p additional text
+
+  .benefit2
+    .container
+      .row
+        .col-md-6
+        .col-md-6
+          #content
+            %h2.inverse Traipse this spring through Staunton, Virginia!
+            %p Intrepid explorers will be experiencing the unique adventure of Traipse for the first time in Spring 2015 in the historic city of Staunton. Contact us to get Traipse
+
+  .call-to-action.text-center
+    .container
+      = image_tag 'award.svg'
+      %h1 Traipse Staunton Leaderboard <br>(coming soon)
+      %p Traipse scores are calculated by adding points for completed stops and the bonus puzzle, and subtracting for hints taken.
+      .app-store-container
+        = image_tag 'app-store.png'
+        = image_tag 'google-play.png'
+      / = link_to "Get Started", '#', class: "btn"
