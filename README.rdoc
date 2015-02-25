@@ -2,4 +2,6 @@
 
 Pierre Todo:
 - Set up S3 for image uploads
+- Set up cache expiring thingy
+- Set up points system (-2 per challenge hint use, finishing a regular challenge awards you 2 * difficulty, bonus challenge awards you 25)
 - Redo Active Admin
