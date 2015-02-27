@@ -12,6 +12,7 @@ class Api::MethodsController < ApplicationController
     @tours = current_user.tours
     @hints = current_user.hints
     @challenges = current_user.answers.joins(:challenge).where('answers.correct = true')
+    @points = current_user.points
   end
 
   # Methods below could but in their own controllers, but keeping them here since it's pretty simple for now.

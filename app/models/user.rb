@@ -13,6 +13,15 @@ class User < ActiveRecord::Base
     self.answers.where(correct: true).size
   end
 
+  def points
+    hints_unlocked = self.hints.where(bonus: false).size * -2
+    correct_solutions = self.answers.where(correct: true).joins({challenges: :locations}).map{|answer|
+      answer.challenge.location.difficulty * 2
+    }.inject(:+)
+    bonuses_completed = self.answers.where(correct: true).joins({challenges: :tours}).size * 25
+    hints_unlocked + correct_solutions + bonuses_completed
+  end
+
   private
  
   def ensure_authentication_token
