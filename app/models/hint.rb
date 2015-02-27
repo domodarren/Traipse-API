@@ -3,4 +3,5 @@ class Hint < ActiveRecord::Base
   has_and_belongs_to_many :users
 
   validates :challenge, presence: true
+  validates :body, presence: true
 end
