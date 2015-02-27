@@ -1,4 +1,6 @@
 ActiveAdmin.register Location do
+  menu priority: 2
+
   filter :tour
 
   controller do
@@ -15,6 +17,7 @@ ActiveAdmin.register Location do
 
   show do |location|
     attributes_table do
+      row :tour
       row :name
       row :description
       row :address
@@ -25,18 +28,34 @@ ActiveAdmin.register Location do
 
   form do |f|
     f.inputs "Details" do
+      f.input :tour
       f.input :name
       f.input :description
-      f.input :picture, as: :file, hint: image_tag(f.object.picture.url(:medium))
+      f.input :difficulty, label: "Difficulty (1-5)"
+      f.input :picture, as: :file, hint: (image_tag(f.object.picture.url(:medium)) if f.object.picture.present?)
     end
+
     f.inputs "Location" do
       f.input :address, label: "Street Address"
       f.input :lat, label: "Latitude"
       f.input :lng, label: "Longitude"
     end
+
+    # f.inputs "Challenges" do
+    #   f.has_many :challenges do |cf|
+    #     cf.input :question
+    #     cf.input :solutions
+    #     cf.has_many :hints, header: 'HINTS' do |hf|
+    #       hf.input :body
+    #       hf.input :bonus
+    #     end
+    #   end
+    # end
+
     f.inputs "Admin" do
       f.input :notes
     end
+
     f.submit
   end
 end

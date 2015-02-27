@@ -1,4 +1,6 @@
 ActiveAdmin.register Tour do
+  menu priority: 1
+
   config.filters = false
 
   controller do
@@ -22,12 +24,19 @@ ActiveAdmin.register Tour do
   end
 
   form do |f|
+
     f.inputs "Details" do
       f.input :name
       f.input :description
-      f.input :duration
-      f.input :locations, as: :check_boxes
+      f.input :duration, label: "Duration (hours)"
+      f.input :picture, as: :file, hint: (image_tag(f.object.picture.url(:medium)) if f.object.picture.present?)
     end
+
+    f.inputs "Bonus Challenge", for: [:challenge, f.object.challenge || Challenge.new] do |bonus_form|
+      bonus_form.input :question
+      bonus_form.input :solutions
+    end
+    
     f.submit
   end
 end

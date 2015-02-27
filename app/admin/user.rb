@@ -1,4 +1,6 @@
 ActiveAdmin.register User do
+  menu priority: 4
+
   filter :tours
   filter :email
 
