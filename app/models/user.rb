@@ -13,6 +13,7 @@ class User < ActiveRecord::Base
     self.answers.where(correct: true).size
   end
 
+  # TODO: replace with sql
   def points
     hints_unlocked = self.hints.where(bonus: false).size * -2
     correct_solutions = self.answers.where(correct: true).joins({challenges: :locations}).map{|answer|
