@@ -6,7 +6,7 @@ class Api::MethodsController < ApplicationController
     if params[:lat] && params[:lng]
       @locations = Location.near([params[:lat], params[:lng]], 200)
       @tours = if @locations.any?
-        Tour.joins(:locations).where('locations.id IN (?)', @locations.map(&:id))
+        Tour.joins(:locations).where('locations.id IN (?)', @locations.map(&:id)).uniq
       else
         []
       end
