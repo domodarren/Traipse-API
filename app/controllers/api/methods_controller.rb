@@ -3,8 +3,17 @@ class Api::MethodsController < ApplicationController
   before_filter :handle_different_param_encodings, only: [:tours, :hints]
 
   def blob
-    @tours = Tour.all
-    @locations = Location.all
+    if params[:lat] && params[:lng]
+      @locations = Location.near([params[:lat], params[:lng]], 200)
+      @tours = if @locations.any?
+        Tour.joins(:locations).where('locations.id IN (?)', @locations.map(&:id))
+      else
+        []
+      end
+    else
+      @locations = Location.all
+      @tours = Tour.all
+    end
     @challenges = Challenge.all
     @hints = Hint.all
   end
