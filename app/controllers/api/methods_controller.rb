@@ -1,5 +1,6 @@
 class Api::MethodsController < ApplicationController
   skip_before_filter :authenticate_user!, only: [:blob]
+  before_filter :handle_different_param_encodings, only: [:tours, :hints]
 
   def blob
     @tours = Tour.all
@@ -54,6 +55,14 @@ class Api::MethodsController < ApplicationController
       ok
     else
       failed_transaction
+    end
+  end
+
+  private
+
+  def handle_different_param_encodings
+    if params[:ids].is_a?(Hash)
+      params[:ids] = params[:ids].values
     end
   end
 end

@@ -16,11 +16,12 @@ class User < ActiveRecord::Base
   # TODO: replace with sql
   def points
     hints_unlocked = self.hints.where(bonus: false).size * -2
-    # correct_solutions = self.answers.where(correct: true).joins({challenge: :location}).map{|answer|
-    #   (answer.challenge.location.difficulty * 2) || 0
-    # }.inject(:+)
+    correct_solutions = 0
+    self.answers.where(correct: true).joins({challenge: :location}).map{|answer|
+      correct_solutions += (answer.challenge.location.difficulty * 2) || 0
+    }
     bonuses_completed = self.answers.where(correct: true).joins({challenge: :tour}).size * 25
-    hints_unlocked + bonuses_completed
+    hints_unlocked + correct_solutions + bonuses_completed
   end
 
   private

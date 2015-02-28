@@ -12,7 +12,6 @@ class Api::UsersController < ApplicationController
   end
 
   def log_in
-    # binding.pry
     user = User.where(email: params[:email]).first
     if user && user.valid_password?(params[:password])
       sign_in user
