@@ -1,0 +1,4 @@
+TODO
+
+- open/close hours
+- only return locations within a certain distance of lat/lng

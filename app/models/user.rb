@@ -17,9 +17,9 @@ class User < ActiveRecord::Base
   def points
     hints_unlocked = self.hints.where(bonus: false).size * -2
     correct_solutions = 0
-    self.answers.where(correct: true).joins({challenge: :location}).map{|answer|
-      correct_solutions += (answer.challenge.location.difficulty * 2) || 0
-    }
+    self.answers.where(correct: true).joins({challenge: :location}).each do |answer|
+      correct_solutions += (answer.challenge.location.difficulty || 0) * 2
+    end
     bonuses_completed = self.answers.where(correct: true).joins({challenge: :tour}).size * 25
     hints_unlocked + correct_solutions + bonuses_completed
   end
