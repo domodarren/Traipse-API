@@ -7,4 +7,12 @@ class Challenge < ActiveRecord::Base
   validates :solutions, presence: true
 
   scope :bonus, -> { where(location_id: nil) }
+
+  def solutions_text=(val)
+    self.solutions = val.strip.split(',')
+  end
+
+  def solutions_text
+    self.solutions.join(',')
+  end
 end

@@ -28,7 +28,7 @@ ActiveAdmin.register Challenge do
       end
       row :location
       row :question
-      row :solutions
+      row :solutions_text
     end
   end
 
@@ -37,7 +37,7 @@ ActiveAdmin.register Challenge do
     f.inputs "Details" do
       f.input :location
       f.input :question
-      f.input :solutions
+      f.input :solutions_text
     end
 
     f.inputs "Hints" do
@@ -45,9 +45,14 @@ ActiveAdmin.register Challenge do
         "Each challenge must have 1 regular hint and 1 bonus hint"
       end
       f.has_many :hints, header: '' do |hf|
-        hf.input :body
+        hf.input :challenge_id, as: :hidden
+        hf.input :body, as: :string, label: 'Hint'
         hf.input :bonus, label: 'Is a bonus hint'
       end
+    end
+
+    div do
+      f.object.errors.full_messages
     end
 
     f.submit
