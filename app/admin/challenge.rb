@@ -38,6 +38,7 @@ ActiveAdmin.register Challenge do
       f.input :location
       f.input :question
       f.input :solutions_text, label: 'Solutions (format: Bob,Sue,Ann)'
+      f.input :success_text, as: :string
     end
 
     f.inputs "Hints" do
