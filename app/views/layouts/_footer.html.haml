@@ -2,12 +2,13 @@
   .container
     .row
       .col-md-4.col-sm-4
-        %p.text-left © 2014 Traipse, LLC. All rights reserved.
+        %p.text-left © 2015 Traipse, LLC. All rights reserved.
       .col-md-4.col-sm-4
-        %p.text-center Privacy Policy
+        = link_to pages_privacy_policy_path do
+          %p.text-center Privacy Policy
       .col-md-4.col-sm-4
         .text-right
-          = link_to '#' do
+          = link_to 'https://www.facebook.com/go.traipse?_rdr' do
             = image_tag 'facebook-48.png'
-          = link_to '#' do
+          = link_to 'https://twitter.com/traipseapp' do
             = image_tag 'twitter-48.png'
