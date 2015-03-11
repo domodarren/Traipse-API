@@ -18,3 +18,5 @@
 /public/system/*
 /log/*.log
 /tmp
+
+.DS_Store
