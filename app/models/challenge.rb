@@ -2,6 +2,7 @@ class Challenge < ActiveRecord::Base
   belongs_to :tour
   belongs_to :location
   has_many :hints
+  has_many :answers
   accepts_nested_attributes_for :hints, allow_destroy: true
 
   validates :solutions, presence: true
