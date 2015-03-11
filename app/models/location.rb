@@ -1,7 +1,7 @@
 class Location < ActiveRecord::Base
   has_many :ratings, as: :rateable
   belongs_to :tour
-  has_many :challenges
+  has_many :challenges, dependent: :destroy
   accepts_nested_attributes_for :challenges, allow_destroy: true
 
   # TODO: put missing pngs in place
