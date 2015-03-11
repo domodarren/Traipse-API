@@ -21,7 +21,7 @@ class Api::MethodsController < ApplicationController
   def player_data
     @tours = current_user.tours
     @hints = current_user.hints
-    @challenges = current_user.answers.joins(:challenge).where('answers.correct = true').select(:challenge_id).distinct
+    @challenges = Challenge.joins(:answers).where(answers: { user_id: current_user.id, correct: true })
     @points = current_user.points
   end
 
