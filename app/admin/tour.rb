@@ -33,6 +33,7 @@ ActiveAdmin.register Tour do
     end
 
     f.inputs "Bonus Challenge", for: [:challenge, f.object.challenge || Challenge.new] do |bonus_form|
+      bonus_form.input :question
       bonus_form.input :solutions_text
     end
     
