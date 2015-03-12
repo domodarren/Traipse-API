@@ -33,6 +33,7 @@ ActiveAdmin.register Location do
       f.input :description
       f.input :difficulty, label: "Difficulty (1-5)"
       f.input :picture, as: :file, hint: (image_tag(f.object.picture.url(:medium)) if f.object.picture.present?)
+      f.input :start
     end
 
     f.inputs "Location" do
