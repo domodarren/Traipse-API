@@ -37,7 +37,7 @@ ActiveAdmin.register Challenge do
     f.inputs "Details" do
       f.input :location
       f.input :question
-      f.input :solutions_text, label: 'Solutions (format: Bob,Sue,Ann)'
+      f.input :solutions_text, label: 'Solutions in lowercase (format: bob,sue,ann)'
       f.input :success_text, as: :string
     end
 
