@@ -35,6 +35,7 @@ ActiveAdmin.register Tour do
     f.inputs "Bonus Challenge", for: [:challenge, f.object.challenge || Challenge.new] do |bonus_form|
       bonus_form.input :question
       bonus_form.input :solutions_text, label: 'Solutions in lowercase (format: bob,sue,ann)'
+      bonus_form.input :success_text, as: :string
     end
     
     f.submit
