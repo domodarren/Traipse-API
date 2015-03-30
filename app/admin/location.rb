@@ -34,6 +34,8 @@ ActiveAdmin.register Location do
       f.input :difficulty, label: "Difficulty (1-5)"
       f.input :picture, as: :file, hint: (image_tag(f.object.picture.url(:medium)) if f.object.picture.present?)
       f.input :start, as: :boolean
+      f.input :position
+      f.input :twitter, label: "Twitter handle, ex: @TraipseApp"
     end
 
     f.inputs "Location" do

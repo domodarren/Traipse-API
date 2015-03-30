@@ -4,14 +4,14 @@ class Api::MethodsController < ApplicationController
 
   def blob
     if params[:lat] && params[:lng]
-      @locations = Location.near([params[:lat], params[:lng]], 200)
+      @locations = Location.near([params[:lat], params[:lng]], 200).order(position: :asc)
       @tours = if @locations.any?
         Tour.joins(:locations).where('locations.id IN (?)', @locations.map(&:id)).uniq
       else
         []
       end
     else
-      @locations = Location.all
+      @locations = Location.all.order(position: :asc)
       @tours = Tour.all
     end
     @challenges = Challenge.all
