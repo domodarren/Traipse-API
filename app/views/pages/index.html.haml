@@ -5,11 +5,11 @@
         .col-md-6
           %h1 Unlock the city <br> with Traipse
           %p Explore streetscapes, historic landmarks, and locally-owned businesses while challenging your brain with fun puzzles and clues.
-          / = link_to "Get Started", '#', class: "btn"
           .app-store-container
-            = image_tag 'app-store.png'
-            = image_tag 'google-play.png'
-            %span (coming soon)
+            = link_to "https://itunes.apple.com/us/app/traipse/id976039827?mt=8" do
+              = image_tag 'app-store.png'
+            = link_to "https://play.google.com/store/apps/details?id=co.traipse.app&hl=en" do
+              = image_tag 'google-play.png'
         .col-md-6
 
   .benefit1
@@ -53,7 +53,7 @@
       %h1 Traipse Staunton Leaderboard
       %p Traipse scores are calculated by adding points for completed stops and the bonus puzzle, and subtracting for hints taken. Leaderboards will be coming soon!
       .app-store-container
-        = image_tag 'app-store.png'
-        = image_tag 'google-play.png'
-        %span (coming soon)
-      / = link_to "Get Started", '#', class: "btn"
+        = link_to "https://itunes.apple.com/us/app/traipse/id976039827?mt=8" do
+          = image_tag 'app-store.png'
+        = link_to "https://play.google.com/store/apps/details?id=co.traipse.app&hl=en" do
+          = image_tag 'google-play.png'
