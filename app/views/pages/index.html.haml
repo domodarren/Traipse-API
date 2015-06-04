@@ -47,6 +47,11 @@
             %p Intrepid explorers are experiencing the unique adventure of Traipse for the first time in Spring 2015 in the <a href="http://visitstaunton.com/">historic city of Staunton.</a> 
             %p <a href="mailto:go.traipse@gmail.com">Contact us</a> to get Traipse in your city.
 
+  .partners
+    %h3 Traipse Partners
+    = link_to 'http://www.visitstaunton.com/' do
+      = image_tag 'staunton-logo.png', class: "img-responsive"
+
   .call-to-action.text-center
     .container
       = image_tag 'award.svg'
@@ -57,7 +62,3 @@
           = image_tag 'app-store.png'
         = link_to "https://play.google.com/store/apps/details?id=co.traipse.app&hl=en" do
           = image_tag 'google-play.png'
-      %br
-      %br
-      = link_to 'http://www.visitstaunton.com/' do
-        = image_tag 'staunton-logo.png', class: "img-responsive text-center"
