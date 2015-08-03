@@ -37,6 +37,8 @@ ActiveAdmin.register Tour do
       bonus_form.input :solutions_text, label: 'Solutions in lowercase (format: bob,sue,ann)'
       bonus_form.input :success_text, as: :string
     end
+
+    f.input :active, as: :boolean
     
     f.submit
   end
