@@ -1,0 +1,13 @@
+= form_for @challenge do |f|
+  - if @challenge.errors.any?
+    #error_explanation
+      %h2= "#{pluralize(@challenge.errors.count, "error")} prohibited this tag from being saved:"
+      %ul
+        - @challenge.errors.full_messages.each do |msg|
+          %li= msg
+
+  .field
+    = f.label :question
+    = f.text_field :question
+  .actions
+    = f.submit 'Save'

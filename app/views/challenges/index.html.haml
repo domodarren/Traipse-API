@@ -1,0 +1,33 @@
+.container
+  %h2 Listing challenges
+
+  .row
+    .col-md-12
+      %table.table.table-hover
+        %thead
+          %tr
+            %th Question
+            %th Solutions
+            %th Success Text
+            %th Difficulty
+            %th
+            %th
+            %th
+
+        %tbody
+          - @challenges.each do |challenge|
+            %tr
+              %td= challenge.question
+              %td= challenge.solutions
+              %td= challenge.success_text
+              %td= challenge.difficulty
+              %td= link_to 'Show', challenge
+              %td= link_to 'Edit', edit_challenge_path(challenge)
+              %td= link_to 'Destroy', challenge, :method => :delete, :data => { :confirm => 'Are you sure?' }
+
+      %br
+
+      = link_to 'New Challenge', new_challenge_path, class: "btn btn-primary"
+
+      %br
+      %br

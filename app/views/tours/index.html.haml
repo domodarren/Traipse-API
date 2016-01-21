@@ -1,0 +1,33 @@
+.container
+  %h2 Listing tours
+
+  .row
+    .col-md-12
+      %table.table.table-hover
+        %thead
+          %tr
+            %th Name
+            %th Description
+            %th Duration
+            %th Active
+            %th
+            %th
+            %th
+
+        %tbody
+          - @tours.each do |tour|
+            %tr
+              %td= tour.name
+              %td= tour.description
+              %td= tour.duration
+              %td= tour.active
+              %td= link_to 'Show', tour
+              %td= link_to 'Edit', edit_tour_path(tour)
+              %td= link_to 'Destroy', tour, :method => :delete, :data => { :confirm => 'Are you sure?' }
+
+      %br
+
+      = link_to 'New Tour', new_tour_path, class: "btn btn-primary"
+
+      %br
+      %br

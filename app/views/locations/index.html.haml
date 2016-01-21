@@ -1,0 +1,39 @@
+.container
+  %h2 Listing locations
+
+  .row
+    .col-md-12
+      %table.table.table-hover
+        %thead
+          %tr
+            %th Name
+            %th Description
+            %th Latitude
+            %th Longitude
+            %th Address
+            %th Difficulty
+            %th Notes
+            %th
+            %th
+            %th
+
+        %tbody
+          - @locations.each do |location|
+            %tr
+              %td= location.name
+              %td= location.description
+              %td= location.lat
+              %td= location.lng
+              %td= location.address
+              %td= location.difficulty
+              %td= location.notes
+              %td= link_to 'Show', location
+              %td= link_to 'Edit', edit_location_path(location)
+              %td= link_to 'Destroy', location, :method => :delete, :data => { :confirm => 'Are you sure?' }
+
+      %br
+
+      = link_to 'New Location', new_location_path, class: "btn btn-primary"
+
+      %br
+      %br
