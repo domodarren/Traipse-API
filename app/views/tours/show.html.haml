@@ -1,0 +1,17 @@
+.container
+  %h2= @tour.name
+  .row
+    .col-md-4
+      %h4 Description
+      %p= @tour.description
+    .col-md-4
+      %h4 Duration
+      %p= @tour.duration
+    .col-md-4
+      %h4 Active
+      %p= @tour.active
+
+  = link_to 'Edit', edit_tour_path(@tour), class: "btn btn-primary"
+
+  %br
+  %br

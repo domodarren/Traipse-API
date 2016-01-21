@@ -1,0 +1,17 @@
+.container
+  %h2= @challenge.question
+  .row
+    .col-md-4
+      %h4 Solutions
+      %p= @challenge.solutions
+    .col-md-4
+      %h4 Success Text
+      %p= @challenge.success_text
+    .col-md-4
+      %h4 Difficulty
+      %p= @challenge.difficulty
+
+  = link_to 'Edit', edit_challenge_path(@challenge), class: "btn btn-primary"
+
+  %br
+  %br

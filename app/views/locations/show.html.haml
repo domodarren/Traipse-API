@@ -1,0 +1,26 @@
+.container
+  %h2= @location.name
+  .row
+    .col-md-4
+      %h4 Description
+      %p= @location.description
+    .col-md-4
+      %h4 Latitude
+      %p= @location.lat
+    .col-md-4
+      %h4 Longitude
+      %p= @location.lng
+    .col-md-4
+      %h4 Address
+      %p= @location.address
+    .col-md-4
+      %h4 Difficulty
+      %p= @location.difficulty
+    .col-md-4
+      %h4 Notes
+      %p= @location.notes
+
+  = link_to 'Edit', edit_location_path(@location), class: "btn btn-primary"
+
+  %br
+  %br

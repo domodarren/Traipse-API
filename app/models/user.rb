@@ -7,7 +7,7 @@ class User < ActiveRecord::Base
   has_many :answers
 
   before_save :ensure_authentication_token
- 
+
   # TODO: use caching for this
   def challenges_completed
     self.answers.where(correct: true).size
@@ -24,8 +24,9 @@ class User < ActiveRecord::Base
     hints_unlocked + correct_solutions + bonuses_completed
   end
 
+
   private
- 
+
   def ensure_authentication_token
     if authentication_token.blank?
       self.authentication_token = generate_authentication_token

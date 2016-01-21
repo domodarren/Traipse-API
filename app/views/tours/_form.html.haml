@@ -1,0 +1,26 @@
+.container
+  .row
+    .col-md-12
+      = form_for @tour do |f|
+        - if @tour.errors.any?
+          #error_explanation
+            %h2= "#{pluralize(@tour.errors.count, "error")} prohibited this tag from being saved:"
+            %ul
+              - @tour.errors.full_messages.each do |msg|
+                %li= msg
+
+        .form-group
+          = f.label :name
+          = f.text_field :name, class: "form-control"
+        .form-group
+          = f.label :description
+          = f.text_area :description, class: "form-control"
+        .form-group
+          = f.label :duration
+          = f.number_field :duration, class: "form-control"
+        .form-group
+          = f.label :active
+          // TODO: the check box should toggle the boolean value; it currently does not
+          = f.check_box :active, class: "form-control"
+        .actions
+          = f.submit 'Save'

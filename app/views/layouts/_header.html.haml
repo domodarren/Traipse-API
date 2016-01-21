@@ -12,6 +12,15 @@
     / Collect the nav links, forms, and other content for toggling
     #bs-example-navbar-collapse-1.collapse.navbar-collapse
       %ul.nav.navbar-nav.navbar-right
+        - if current_user
+          %li
+            = link_to "Locations", locations_path
+          %li
+            = link_to "Tours", tours_path
+          %li
+            = link_to "Challenges", challenges_path
+          %li
+            = link_to "Sign out", destroy_user_session_path, :method => :delete
         %li#contact
           .btn.btn-go{"data-target" => "#launchModal", "data-toggle" => "modal", :type => "button"}
             Are you a business?
