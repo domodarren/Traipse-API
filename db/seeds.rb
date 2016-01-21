@@ -1,6 +1,6 @@
 # Load up dummy data for development
 # if Rails.env.development?
-  user = User.create(email: 'u@u.com', password: 'password', password_confirmation: 'password')
+  user = User.create(email: 'u@u.com', password: 'password', password_confirmation: 'password', admin: true)
 
   tour = Tour.create(name: 'Something is brewing', description: 'Let\'s get wasted!', duration: 0.5)
   location11 = Location.create(tour: tour, name: 'Tour 1 The Bar 1', description: 'A nondescript place where people drink', address: '2 Drunk Pl', lat: 35.793863, lng: -78.850101, difficulty: 4)
