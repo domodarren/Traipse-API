@@ -6,7 +6,7 @@ Rails.application.routes.draw do
 
   namespace :api, defaults: {format: :json} do
     scope "(v:api_version)" do
-      
+
       # Pre-load all data
       get 'methods/blob'
 
@@ -30,4 +30,10 @@ Rails.application.routes.draw do
   get 'pages/index'
   root to: 'pages#index'
   get 'pages/privacy_policy'
+
+  resources :locations
+
+  resources :tours
+
+  resources :challenges
 end
