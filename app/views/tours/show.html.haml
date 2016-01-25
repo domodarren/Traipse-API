@@ -1,17 +1,61 @@
-.container
-  %h2= @tour.name
-  .row
+.container{style: "padding: 60px 0"}
+  .row.content-header
+    .col-md-8
+      %h3
+        %b Tour:
+        = @tour.name
     .col-md-4
-      %h4 Description
-      %p= @tour.description
-    .col-md-4
-      %h4 Duration
-      %p= @tour.duration
-    .col-md-4
-      %h4 Active
-      %p= @tour.active
+      = link_to 'Edit', edit_tour_path(@tour), class: "btn btn-primary"
 
-  = link_to 'Edit', edit_tour_path(@tour), class: "btn btn-primary"
+  %br
+  .row
+    .col-md-12
+      %table.table.table-hover
+        %thead
+          %tr
+            %th Description
+            %th Duration
+            %th Active
+        %tbody
+          %td= @tour.description
+          %td= @tour.duration
+          %td= @tour.active
+
+  %br
+  %br
+
+  .row.content-header
+    .col-md-12
+      %h3
+        %b Challenge:
+        = @tour.challenge.question
+
+  %br
+  .row
+    .col-md-12
+      %table.table.table-hover
+
+        %thead
+          %tr
+            %th Solutions
+            %th Difficulty
+            %th Success Text
+
+        %tbody
+          - if @tour.challenge.solutions
+            %td= @tour.challenge.solutions
+          - else
+            %td ---
+
+          - if @tour.challenge.difficulty
+            %td= "#{@tour.challenge.difficulty}/5"
+          - else
+            %td ---
+
+          - if @tour.challenge.success_text
+            %td= @tour.challenge.success_text
+          - else
+            %td ---
 
   %br
   %br

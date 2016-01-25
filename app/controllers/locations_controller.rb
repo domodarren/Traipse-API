@@ -55,6 +55,6 @@ class LocationsController < ApplicationController
     end
 
     def location_params
-      params.require(:location).permit(:lat, :lng, :address, :name, :description, :notes, :difficulty, :tour_id, :start, :position, :twitter)
+      params.require(:location).permit(:lat, :lng, :address, :name, :description, :notes, :difficulty, :tour_id, :start, :position, :twitter, challenges_attributes: [ :tour_id, :location_id, :question, :solutions, :success_text, :difficulty])
     end
 end

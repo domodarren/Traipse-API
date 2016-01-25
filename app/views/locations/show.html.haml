@@ -1,26 +1,67 @@
-.container
-  %h2= @location.name
-  .row
+.container{style: "padding: 60px 0"}
+  .row.content-header
+    .col-md-8
+      %h3
+        %b Location:
+        = @location.name
     .col-md-4
-      %h4 Description
-      %p= @location.description
-    .col-md-4
-      %h4 Latitude
-      %p= @location.lat
-    .col-md-4
-      %h4 Longitude
-      %p= @location.lng
-    .col-md-4
-      %h4 Address
-      %p= @location.address
-    .col-md-4
-      %h4 Difficulty
-      %p= @location.difficulty
-    .col-md-4
-      %h4 Notes
-      %p= @location.notes
+      = link_to 'Edit', edit_location_path(@location), class: "btn btn-primary"
 
-  = link_to 'Edit', edit_location_path(@location), class: "btn btn-primary"
+  %br
+  .row
+    .col-md-12
+      %table.table.table-hover
+        %thead
+          %tr
+            %th Description
+            %th Address
+            %th Difficulty
+            %th Latitude
+            %th Longitude
+            %th Notes
+        %tbody
+          %td= @location.description
+          %td= @location.address
+          %td= "#{@location.difficulty}/5"
+          %td= @location.lat
+          %td= @location.lng
+          %td= @location.notes
+
+  %br
+  %br
+
+  .row.content-header
+    .col-md-12
+      %h3
+        %b Challenge:
+        -# = @location.challenge.question
+
+  -# %br
+  -# .row
+  -#   .col-md-12
+  -#     %table.table.table-hover
+  -#
+  -#       %thead
+  -#         %tr
+  -#           %th Solutions
+  -#           %th Difficulty
+  -#           %th Success Text
+  -#
+  -#       %tbody
+  -#         - if @location.challenge.solutions
+  -#           %td= @location.challenge.solutions
+  -#         - else
+  -#           %td ---
+  -#
+  -#         - if @location.challenge.difficulty
+  -#           %td= "#{@location.challenge.difficulty}/5"
+  -#         - else
+  -#           %td ---
+  -#
+  -#         - if @location.challenge.success_text
+  -#           %td= @location.challenge.success_text
+  -#         - else
+  -#           %td ---
 
   %br
   %br

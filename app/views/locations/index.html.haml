@@ -1,6 +1,11 @@
-.container
-  %h2 Listing locations
+.container{style: "padding: 60px 0"}
+  .row.content-header
+    .col-md-8
+      %h2 Listing locations
+    .col-md-4
+      = link_to 'New Location', new_location_path, class: "btn btn-primary"
 
+  %br
   .row
     .col-md-12
       %table.table.table-hover
@@ -8,8 +13,7 @@
           %tr
             %th Name
             %th Description
-            %th Latitude
-            %th Longitude
+            %th Challenge?
             %th Address
             %th Difficulty
             %th Notes
@@ -22,18 +26,18 @@
             %tr
               %td= location.name
               %td= location.description
-              %td= location.lat
-              %td= location.lng
+              - if location.challenges == 0
+                %td No
+              - else
+                %td Yes
               %td= location.address
-              %td= location.difficulty
+              %td= "#{location.difficulty}/5"
               %td= location.notes
               %td= link_to 'Show', location
               %td= link_to 'Edit', edit_location_path(location)
               %td= link_to 'Destroy', location, :method => :delete, :data => { :confirm => 'Are you sure?' }
 
       %br
-
-      = link_to 'New Location', new_location_path, class: "btn btn-primary"
 
       %br
       %br

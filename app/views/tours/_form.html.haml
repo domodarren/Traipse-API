@@ -1,26 +1,41 @@
-.container
-  .row
-    .col-md-12
-      = form_for @tour do |f|
-        - if @tour.errors.any?
-          #error_explanation
-            %h2= "#{pluralize(@tour.errors.count, "error")} prohibited this tag from being saved:"
-            %ul
-              - @tour.errors.full_messages.each do |msg|
-                %li= msg
+.row
+  .col-md-12
+    = form_for @tour do |f|
+      - if @tour.errors.any?
+        #error_explanation
+          %h2= "#{pluralize(@tour.errors.count, "error")} prohibited this tag from being saved:"
+          %ul
+            - @tour.errors.full_messages.each do |msg|
+              %li= msg
 
-        .form-group
-          = f.label :name
-          = f.text_field :name, class: "form-control"
-        .form-group
-          = f.label :description
-          = f.text_area :description, class: "form-control"
-        .form-group
-          = f.label :duration
-          = f.number_field :duration, class: "form-control"
-        .form-group
-          = f.label :active
-          // TODO: the check box should toggle the boolean value; it currently does not
-          = f.check_box :active, class: "form-control"
-        .actions
-          = f.submit 'Save'
+      .form-group
+        = f.label :tour_name
+        = f.text_field :name, class: "form-control"
+      .form-group
+        = f.label :tour_description
+        = f.text_area :description, class: "form-control"
+      .form-group
+        = f.label :tour_duration
+        = f.number_field :duration, class: "form-control"
+      .form-group
+        = f.label :tour_active
+        // TODO: the check box should toggle the boolean value; it currently does not
+        = f.check_box :active, class: "form-control"
+
+      = f.fields_for :challenges do |challenge|
+        .nested-content-group
+          .form-group
+            = challenge.label :challenge_question
+            = challenge.text_area :question, class: "form-control"
+          .form-group
+            = challenge.label :challenge_solutions
+            = challenge.text_field :solutions, class: "form-control"
+          .form-group
+            = challenge.label :challenge_success_text
+            = challenge.text_field :success_text, class: "form-control"
+          .form-group
+            = challenge.label :challenge_difficulty
+            = challenge.text_field :difficulty, class: "form-control"
+
+      .actions
+        = f.submit 'Save'

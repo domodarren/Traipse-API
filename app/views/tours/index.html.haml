@@ -8,6 +8,7 @@
           %tr
             %th Name
             %th Description
+            %th Challenge?
             %th Duration
             %th Active
             %th
@@ -19,6 +20,10 @@
             %tr
               %td= tour.name
               %td= tour.description
+              - if tour.challenge == 0
+                %td No
+              - else
+                %td Yes
               %td= tour.duration
               %td= tour.active
               %td= link_to 'Show', tour

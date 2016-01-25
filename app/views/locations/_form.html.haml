@@ -1,34 +1,51 @@
-.container
-  .row
-    .col-md-12
-      = form_for @location do |f|
-        - if @location.errors.any?
-          #error_explanation
-            %h2= "#{pluralize(@location.errors.count, "error")} prohibited this tag from being saved:"
-            %ul
-              - @location.errors.full_messages.each do |msg|
-                %li= msg
+.row
+  .col-md-12
+    = form_for @location do |f|
+      - if @location.errors.any?
+        #error_explanation
+          %h2= "#{pluralize(@location.errors.count, "error")} prohibited this tag from being saved:"
+          %ul
+            - @location.errors.full_messages.each do |msg|
+              %li= msg
 
-        .form-group
-          = f.label :name
-          = f.text_field :name, class: "form-control"
-        .form-group
-          = f.label :description
-          = f.text_area :description, class: "form-control"
-        .form-group
-          = f.label :lat
-          = f.number_field :lat, class: "form-control"
-        .form-group
-          = f.label :lng
-          = f.number_field :lng, class: "form-control"
-        .form-group
-          = f.label :address
-          = f.text_field :address, class: "form-control"
-        .form-group
-          = f.label :difficulty
-          = f.number_field :difficulty, class: "form-control"
-        .form-group
-          = f.label :notes
-          = f.text_area :notes, class: "form-control"
-        .actions
-          = f.submit 'Save'
+      .form-group
+        = f.label :name
+        = f.text_field :name, class: "form-control"
+      .form-group
+        = f.label :description
+        = f.text_area :description, class: "form-control"
+      .form-group
+        = f.label :lat
+        = f.number_field :lat, class: "form-control"
+      .form-group
+        = f.label :lng
+        = f.number_field :lng, class: "form-control"
+      .form-group
+        = f.label :address
+        = f.text_field :address, class: "form-control"
+      .form-group
+        = f.label :difficulty
+        = f.number_field :difficulty, class: "form-control"
+      .form-group
+        = f.label :notes
+        = f.text_area :notes, class: "form-control"
+
+
+      = f.fields_for :challenges do |challenge|
+        .nested-content-group
+          .form-group
+            = challenge.label :challenge_question
+            = challenge.text_area :question, class: "form-control"
+          .form-group
+            = challenge.label :challenge_solutions
+            = challenge.text_field :solutions, class: "form-control"
+          .form-group
+            = challenge.label :challenge_success_text
+            = challenge.text_field :success_text, class: "form-control"
+          .form-group
+            = challenge.label :challenge_difficulty
+            = challenge.text_field :difficulty, class: "form-control"
+
+
+      .actions
+        = f.submit 'Save'

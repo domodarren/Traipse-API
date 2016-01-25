@@ -1,17 +1,42 @@
-.container
-  %h2= @challenge.question
+.container{style: "padding: 60px 0"}
+  .row.content-header
+    .col-md-8
+      %h3
+        %b Challenge:
+        = @challenge.question
+    .col-md-4
+      = link_to 'Edit', edit_challenge_path(@challenge), class: "btn btn-primary"
+
+  %br
   .row
-    .col-md-4
-      %h4 Solutions
-      %p= @challenge.solutions
-    .col-md-4
-      %h4 Success Text
-      %p= @challenge.success_text
-    .col-md-4
-      %h4 Difficulty
-      %p= @challenge.difficulty
-
-  = link_to 'Edit', edit_challenge_path(@challenge), class: "btn btn-primary"
+    .col-md-12
+      %table.table.table-hover
+        %thead
+          %tr
+            %th Solutions
+            %th Success Text
+            %th Difficulty
+        %tbody
+          %td= @challenge.solutions
+          %td= @challenge.success_text
+          %td= "#{@challenge.difficulty}/5"
 
   %br
   %br
+
+  .row.content-header
+    .col-md-12
+      %h3
+        %b Hints
+
+  %br
+  .row
+    .col-md-12
+      - @challenge.hints.each do |hint|
+        .nested-content-group
+          %p
+            %b Hint Body:
+            = hint.body
+          %p
+            %b Hint Bonus:
+            = hint.bonus
