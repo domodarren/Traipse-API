@@ -30,38 +30,19 @@
   %br
   %br
 
-  .row.content-header
+  .row
     .col-md-12
-      %h3
-        %b Challenge:
-        -# = @location.challenge.question
-
-  -# %br
-  -# .row
-  -#   .col-md-12
-  -#     %table.table.table-hover
-  -#
-  -#       %thead
-  -#         %tr
-  -#           %th Solutions
-  -#           %th Difficulty
-  -#           %th Success Text
-  -#
-  -#       %tbody
-  -#         - if @location.challenge.solutions
-  -#           %td= @location.challenge.solutions
-  -#         - else
-  -#           %td ---
-  -#
-  -#         - if @location.challenge.difficulty
-  -#           %td= "#{@location.challenge.difficulty}/5"
-  -#         - else
-  -#           %td ---
-  -#
-  -#         - if @location.challenge.success_text
-  -#           %td= @location.challenge.success_text
-  -#         - else
-  -#           %td ---
-
-  %br
-  %br
+      - @location.challenges.each do |challenge|
+        %h3
+          %b Challenge:
+          = challenge.question
+        .nested-content-group
+          %p
+            %b Challenge Solutions:
+            = challenge.solutions
+          %p
+            %b Challenge Difficulty:
+            = "#{challenge.difficulty}/5"
+          %p
+            %b Challenge Success Text:
+            = challenge.success_text

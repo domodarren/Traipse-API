@@ -24,19 +24,13 @@
   %br
   %br
 
-  .row.content-header
-    .col-md-12
-      %h3
-        %b Hints
-
-  %br
   .row
     .col-md-12
       - @challenge.hints.each do |hint|
+        %h3
+          %b Hint:
+          = hint.body
         .nested-content-group
-          %p
-            %b Hint Body:
-            = hint.body
           %p
             %b Hint Bonus:
             = hint.bonus

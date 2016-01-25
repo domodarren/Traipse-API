@@ -5,7 +5,7 @@ class Challenge < ActiveRecord::Base
   has_many :answers
   accepts_nested_attributes_for :hints, allow_destroy: true
 
-  validates :solutions, presence: true
+  # validates :solutions, presence: true
 
   scope :bonus, -> { where(location_id: nil) }
 

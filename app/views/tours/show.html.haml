@@ -24,38 +24,21 @@
   %br
   %br
 
-  .row.content-header
+  .row
     .col-md-12
       %h3
         %b Challenge:
         = @tour.challenge.question
-
-  %br
-  .row
-    .col-md-12
-      %table.table.table-hover
-
-        %thead
-          %tr
-            %th Solutions
-            %th Difficulty
-            %th Success Text
-
-        %tbody
-          - if @tour.challenge.solutions
-            %td= @tour.challenge.solutions
-          - else
-            %td ---
-
-          - if @tour.challenge.difficulty
-            %td= "#{@tour.challenge.difficulty}/5"
-          - else
-            %td ---
-
-          - if @tour.challenge.success_text
-            %td= @tour.challenge.success_text
-          - else
-            %td ---
+      .nested-content-group
+        %p
+          %b Challenge Solutions:
+          = @tour.challenge.solutions
+        %p
+          %b Challenge Difficulty:
+          = "#{@tour.challenge.difficulty}/5"
+        %p
+          %b Challenge Success Text:
+          = @tour.challenge.success_text
 
   %br
   %br

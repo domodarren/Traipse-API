@@ -22,7 +22,7 @@
         // TODO: the check box should toggle the boolean value; it currently does not
         = f.check_box :active, class: "form-control"
 
-      = f.fields_for :challenges do |challenge|
+      = f.fields_for :challenge do |challenge|
         .nested-content-group
           .form-group
             = challenge.label :challenge_question
