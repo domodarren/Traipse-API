@@ -10,9 +10,11 @@ class ChallengesController < ApplicationController
 
   def new
     @challenge = Challenge.new
+    @challenge.hints.build
   end
 
   def edit
+    @challenge.hints.build
   end
 
   def create

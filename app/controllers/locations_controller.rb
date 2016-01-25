@@ -10,9 +10,11 @@ class LocationsController < ApplicationController
 
   def new
     @location = Location.new
+    @location.challenges.build
   end
 
   def edit
+    @location.challenges.build
   end
 
   def create

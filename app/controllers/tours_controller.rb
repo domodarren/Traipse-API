@@ -10,9 +10,11 @@ class ToursController < ApplicationController
 
   def new
     @tour = Tour.new
+    @tour.challenges.build
   end
 
   def edit
+    @tour.challenges.build
   end
 
   def create
