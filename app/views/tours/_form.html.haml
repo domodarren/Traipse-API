@@ -22,12 +22,19 @@
         // TODO: the check box should toggle the boolean value; it currently does not
         = f.check_box :active, class: "form-control"
 
-      %h3 Challenges
+      %h3 Challenge
       #tour-challenges
         = f.fields_for :challenge do |challenge|
           = render 'challenge_fields', f: challenge
         .links
           = link_to_add_association 'Add Challenge', f, :challenge
+
+      %h3 Locations
+      #tour-locations
+        = f.fields_for :locations do |location|
+          = render 'location_fields', f: location
+        .links
+          = link_to_add_association 'Add Location', f, :locations
 
       .actions
         = f.submit 'Save'

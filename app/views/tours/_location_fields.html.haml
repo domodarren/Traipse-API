@@ -1,0 +1,23 @@
+.nested-content-group.nested-fields
+  .form-group
+    = f.label :name
+    = f.text_field :name, class: "form-control"
+  .form-group
+    = f.label :description
+    = f.text_area :description, class: "form-control"
+  .form-group
+    = f.label :lat
+    = f.number_field :lat, class: "form-control"
+  .form-group
+    = f.label :lng
+    = f.number_field :lng, class: "form-control"
+  .form-group
+    = f.label :address
+    = f.text_field :address, class: "form-control"
+  .form-group
+    = f.label :difficulty
+    = f.number_field :difficulty, class: "form-control"
+  .form-group
+    = f.label :notes
+    = f.text_area :notes, class: "form-control"
+  = link_to_remove_association "Remove Location", f

@@ -43,3 +43,23 @@
 
   %br
   %br
+
+  .row
+    .col-md-12
+      - @tour.locations.each do |location|
+        %h3
+          %b Location:
+          = location.name
+        .nested-content-group
+          %p
+            %b Address:
+            = location.address
+          %p
+            %b Difficulty:
+            = "#{location.difficulty}/5"
+          %p
+            %b Description:
+            = location.description
+
+  %br
+  %br
