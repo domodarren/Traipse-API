@@ -27,19 +27,20 @@
   .row
     .col-md-12
       - @tour.challenges.each do |challenge|
-        %h3
-          %b Challenge:
-          = challenge.question
-        .nested-content-group
-          %p
-            %b Challenge Solutions:
-            = challenge.solutions
-          %p
-            %b Challenge Difficulty:
-            = "#{challenge.difficulty}/5"
-          %p
-            %b Challenge Success Text:
-            = challenge.success_text
+        = link_to challenge do
+          %h3
+            %b Challenge:
+            = challenge.question
+          .nested-content-group
+            %p
+              %b Challenge Solutions:
+              = challenge.solutions
+            %p
+              %b Challenge Difficulty:
+              = "#{challenge.difficulty}/5"
+            %p
+              %b Challenge Success Text:
+              = challenge.success_text
 
   %br
   %br
@@ -47,19 +48,20 @@
   .row
     .col-md-12
       - @tour.locations.each do |location|
-        %h3
-          %b Location:
-          = location.name
-        .nested-content-group
-          %p
-            %b Address:
-            = location.address
-          %p
-            %b Difficulty:
-            = "#{location.difficulty}/5"
-          %p
-            %b Description:
-            = location.description
+        = link_to location do
+          %h3
+            %b Location:
+            = location.name
+          .nested-content-group
+            %p
+              %b Address:
+              = location.address
+            %p
+              %b Difficulty:
+              = "#{location.difficulty}/5"
+            %p
+              %b Description:
+              = location.description
 
   %br
   %br
