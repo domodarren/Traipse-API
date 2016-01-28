@@ -21,14 +21,12 @@
         = f.label :challenge_difficulty
         = f.number_field :difficulty, class: "form-control"
 
-      = f.fields_for :hints do |hint|
-        .nested-content-group
-          .form-group
-            = hint.label :hint_body
-            = hint.text_area :body, class: "form-control"
-          .form-group
-            = hint.label :hint_bonus
-            = hint.text_area :bonus, class: "form-control"
+      %h3 Hints
+      #challenge-hints
+        = f.fields_for :hints do |hint|
+          = render 'hint_fields', f: hint
+        .links
+          = link_to_add_association 'Add Hint', f, :hints
 
       .actions
         = f.submit 'Save'

@@ -30,22 +30,12 @@
         = f.label :notes
         = f.text_area :notes, class: "form-control"
 
-
-      = f.fields_for :challenges do |challenge|
-        .nested-content-group
-          .form-group
-            = challenge.label :challenge_question
-            = challenge.text_area :question, class: "form-control"
-          .form-group
-            = challenge.label :challenge_solutions
-            = challenge.text_field :solutions, class: "form-control"
-          .form-group
-            = challenge.label :challenge_success_text
-            = challenge.text_field :success_text, class: "form-control"
-          .form-group
-            = challenge.label :challenge_difficulty
-            = challenge.text_field :difficulty, class: "form-control"
-
+      %h3 Challenges
+      #location-challenges
+        = f.fields_for :challenges do |challenge|
+          = render 'challenge_fields', f: challenge
+        .links
+          = link_to_add_association 'Add Challenge', f, :challenges
 
       .actions
         = f.submit 'Save'

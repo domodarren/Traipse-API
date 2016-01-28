@@ -12,7 +12,7 @@ gem 'spring',        group: :development
 gem 'activeadmin', github: 'activeadmin'
 gem 'devise'
 gem 'cancancan', '~> 1.9'
-gem 'rails_12factor'
+gem 'rails_12factor', group: :production
 gem 'rails_serve_static_assets'
 gem 'bootstrap-sass', '~> 3.2.0.1'
 gem 'geocoder'
@@ -21,6 +21,9 @@ gem 'versioncake'
 gem 'paperclip', '~> 4.2'
 gem 'aws-sdk', '< 2.0'
 gem 'acts_as_list'
+
+# Dynamic nested forms
+gem "cocoon"
 
 
 group :development do

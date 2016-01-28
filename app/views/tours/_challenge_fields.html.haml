@@ -1,0 +1,14 @@
+.nested-content-group.nested-fields
+  .form-group
+    = f.label :challenge_question
+    = f.text_area :question, class: "form-control"
+  .form-group
+    = f.label :challenge_solutions
+    = f.text_field :solutions, class: "form-control"
+  .form-group
+    = f.label :challenge_success_text
+    = f.text_field :success_text, class: "form-control"
+  .form-group
+    = f.label :challenge_difficulty
+    = f.text_field :difficulty, class: "form-control"
+  = link_to_remove_association "Remove Challenge", f
