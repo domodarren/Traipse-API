@@ -55,6 +55,8 @@ class ToursController < ApplicationController
     end
 
     def tour_params
-      params.require(:tour).permit(:lat, :lng, :duration, :active, :address, :name, :description, :notes, :difficulty, :tour_id, :start, :position, :twitter, challenges_attributes: [ :id, :tour_id, :location_id, :question, :solutions, :success_text, :difficulty, :_destroy])
+      params.require(:tour).permit(:name, :description, :duration, :active,
+      challenges_attributes: [ :id, :tour_id, :location_id, :question, :solutions, :success_text, :difficulty, :_destroy],
+      locations_attributes: [ :id, :lat, :lng, :address, :name, :description, :notes, :difficulty, :tour_id, :start, :position, :twitter, :_destroy])
     end
 end
