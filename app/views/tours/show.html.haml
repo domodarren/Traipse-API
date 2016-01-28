@@ -26,19 +26,20 @@
 
   .row
     .col-md-12
-      %h3
-        %b Challenge:
-        = @tour.challenge.question
-      .nested-content-group
-        %p
-          %b Challenge Solutions:
-          = @tour.challenge.solutions
-        %p
-          %b Challenge Difficulty:
-          = "#{@tour.challenge.difficulty}/5"
-        %p
-          %b Challenge Success Text:
-          = @tour.challenge.success_text
+      - @tour.challenges.each do |challenge|
+        %h3
+          %b Challenge:
+          = challenge.question
+        .nested-content-group
+          %p
+            %b Challenge Solutions:
+            = challenge.solutions
+          %p
+            %b Challenge Difficulty:
+            = "#{challenge.difficulty}/5"
+          %p
+            %b Challenge Success Text:
+            = challenge.success_text
 
   %br
   %br
