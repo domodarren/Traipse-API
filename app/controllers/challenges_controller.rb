@@ -55,6 +55,7 @@ class ChallengesController < ApplicationController
     end
 
     def challenge_params
-      params.require(:challenge).permit(:tour_id, :location_id, :question, :solutions, :success_text, :difficulty, hints_attributes: [ :id, :challenge_id, :body, :bonus, :_destroy])
+      params.require(:challenge).permit(:tour_id, :location_id, :question, :solutions, :success_text, :difficulty,
+      hints_attributes: [ :id, :challenge_id, :body, :bonus, :_destroy])
     end
 end
