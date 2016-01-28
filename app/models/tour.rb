@@ -3,6 +3,7 @@ class Tour < ActiveRecord::Base
   has_and_belongs_to_many :users
   has_many :locations
   has_one :challenge, dependent: :destroy
+  accepts_nested_attributes_for :locations
   accepts_nested_attributes_for :challenge
 
   # TODO: put missing pngs in place
