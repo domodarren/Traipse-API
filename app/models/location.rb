@@ -5,6 +5,9 @@ class Location < ActiveRecord::Base
   accepts_nested_attributes_for :challenges, allow_destroy: true
   acts_as_list scope: :tour
 
+  ## searching
+  searchkick
+
   # TODO: put missing pngs in place
   has_attached_file :picture, :styles => { :medium => "400x300>" }, :default_url => "/img/:style/missing.png"
   validates_attachment_content_type :picture, :content_type => /\Aimage\/.*\Z/
