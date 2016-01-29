@@ -22,9 +22,12 @@ gem 'paperclip', '~> 4.2'
 gem 'aws-sdk', '< 2.0'
 gem 'acts_as_list'
 
-# Dynamic nested forms
+## Dynamic nested forms
 gem "cocoon"
 
+## Elastic search
+gem 'elasticsearch-model'
+gem 'elasticsearch-rails'
 
 group :development do
   gem 'pry-byebug'
