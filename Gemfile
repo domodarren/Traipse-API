@@ -25,9 +25,10 @@ gem 'acts_as_list'
 ## Dynamic nested forms
 gem "cocoon"
 
-## Elastic search
+## Search
 gem 'elasticsearch-model'
 gem 'elasticsearch-rails'
+gem 'searchkick'
 
 group :development do
   gem 'pry-byebug'
