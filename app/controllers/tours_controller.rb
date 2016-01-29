@@ -5,6 +5,14 @@ class ToursController < ApplicationController
     @tours = Tour.all
   end
 
+  def search
+    if params[:search].present?
+      @tours = Tour.search(params[:search])
+    else
+      @tours = Tour.all
+    end
+  end
+
   def show
   end
 

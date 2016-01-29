@@ -5,6 +5,14 @@ class LocationsController < ApplicationController
     @locations = Location.all
   end
 
+  def search
+    if params[:search].present?
+      @locations = Location.search(params[:search])
+    else
+      @locations = Location.all
+    end
+  end
+
   def show
   end
 

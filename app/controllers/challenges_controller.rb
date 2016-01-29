@@ -5,6 +5,14 @@ class ChallengesController < ApplicationController
     @challenges = Challenge.all
   end
 
+  def search
+    if params[:search].present?
+      @challenges = Challenge.search(params[:search])
+    else
+      @challenges = Challenge.all
+    end
+  end
+
   def show
   end
 
