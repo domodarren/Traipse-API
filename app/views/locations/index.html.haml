@@ -1,8 +1,13 @@
 .container{style: "padding: 60px 0"}
   .row.content-header
-    .col-md-8
+    .col-md-6
       %h2 Listing locations
     .col-md-4
+      = form_tag search_locations_path, method: :get, class: "navbar-form navbar-left" do
+        %p
+          = text_field_tag :search, params[:search], class: "form-control"
+          = submit_tag "Search", name: nil, class:"btn btn-primary"
+    .col-md-2
       = link_to 'New Location', new_location_path, class: "btn btn-primary"
 
   %br
