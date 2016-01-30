@@ -21,6 +21,9 @@
             = link_to "Challenges", challenges_path
           %li
             = link_to "Sign out", destroy_user_session_path, :method => :delete
+        - else
+        %li
+          = link_to "Sign Up", new_user_registration_path, class: "btn btn-go"
         %li#contact
           .btn.btn-go{"data-target" => "#launchModal", "data-toggle" => "modal", :type => "button"}
             Are you a business?
