@@ -1,6 +1,7 @@
 # Load up dummy data for development
 # if Rails.env.development?
   user = User.create(email: 'u@u.com', password: 'password', password_confirmation: 'password', admin: true)
+  user = User.create(email: 'user@user.com', password: 'password', password_confirmation: 'password', admin: false)
 
   ## Tour 1
   tour = Tour.create(name: 'Something is brewing', description: 'Let\'s get wasted!', duration: 0.5)
@@ -31,19 +32,19 @@
 
 
   ## Tour 2
-  tour2 = Tour.create(name: 'Something is brewing 2', description: 'Let\'s get wasted!', duration: 0.5)
-  location2 = Location.create(tour: tour2, name: 'The Bar 2', description: 'A nondescript place where people drink', address: '2 Drunk Pl', lat: 35.793863, lng: -78.850101, difficulty: 5)
-  regular_challenge2 = Challenge.create(location: location2, question: 'What color is beer?', solutions: ['brown', 'yellow'])
-  bonus_challenge2 = Challenge.create(tour: tour2, question: 'What color is the sky?', solutions: ['blue', 'carolina'])
-  regular_hint2 = Hint.create(challenge: regular_challenge2, body: 'Not red')
-  bonus_hint2 = Hint.create(challenge: regular_challenge2, body: 'Foo', bonus: true)
-
-  tour3 = Tour.create(name: 'Something is brewing 3', description: 'Let\'s get wasted!', duration: 0.5)
-  location3 = Location.create(tour: tour3, name: 'The Bar 3', description: 'A nondescript place where people drink', address: '2 Drunk Pl', lat: 35.793863, lng: -78.850101, difficulty: 3)
-  regular_challenge3 = Challenge.create(location: location3, question: 'What color is beer?', solutions: ['brown', 'yellow'])
-  bonus_challenge3 = Challenge.create(tour: tour3, question: 'What color is the sky?', solutions: ['blue', 'carolina'])
-  regular_hint3 = Hint.create(challenge: regular_challenge3, body: 'Not red')
-  bonus_hint3 = Hint.create(challenge: regular_challenge3, body: 'Foo', bonus: true)
+  # tour2 = Tour.create(name: 'Something is brewing 2', description: 'Let\'s get wasted!', duration: 0.5)
+  # location2 = Location.create(tour: tour2, name: 'The Bar 2', description: 'A nondescript place where people drink', address: '2 Drunk Pl', lat: 35.793863, lng: -78.850101, difficulty: 5)
+  # regular_challenge2 = Challenge.create(location: location2, question: 'What color is beer?', solutions: ['brown', 'yellow'])
+  # bonus_challenge2 = Challenge.create(tour: tour2, question: 'What color is the sky?', solutions: ['blue', 'carolina'])
+  # regular_hint2 = Hint.create(challenge: regular_challenge2, body: 'Not red')
+  # bonus_hint2 = Hint.create(challenge: regular_challenge2, body: 'Foo', bonus: true)
+  #
+  # tour3 = Tour.create(name: 'Something is brewing 3', description: 'Let\'s get wasted!', duration: 0.5)
+  # location3 = Location.create(tour: tour3, name: 'The Bar 3', description: 'A nondescript place where people drink', address: '2 Drunk Pl', lat: 35.793863, lng: -78.850101, difficulty: 3)
+  # regular_challenge3 = Challenge.create(location: location3, question: 'What color is beer?', solutions: ['brown', 'yellow'])
+  # bonus_challenge3 = Challenge.create(tour: tour3, question: 'What color is the sky?', solutions: ['blue', 'carolina'])
+  # regular_hint3 = Hint.create(challenge: regular_challenge3, body: 'Not red')
+  # bonus_hint3 = Hint.create(challenge: regular_challenge3, body: 'Foo', bonus: true)
 
   puts "User auth token: #{user.authentication_token}"
 # end
