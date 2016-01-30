@@ -3,6 +3,7 @@ class LocationsController < ApplicationController
 
   def index
     @locations = Location.all
+    @user_locations = Location.where(:user_id => current_user.id).load
   end
 
   def search
@@ -25,6 +26,7 @@ class LocationsController < ApplicationController
 
   def create
     @location = Location.new(location_params)
+    @location.user_id = current_user.id
 
     respond_to do |format|
       if @location.save
