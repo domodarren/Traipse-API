@@ -37,6 +37,10 @@ class LocationsController < ApplicationController
     @location = Location.new(location_params)
     @location.user_id = current_user.id
 
+    if current_user.admin
+      @location.approved = true
+    end
+
     respond_to do |format|
       if @location.save
         format.html { redirect_to @location, notice: 'Location was successfully created.' }
@@ -74,7 +78,7 @@ class LocationsController < ApplicationController
     end
 
     def location_params
-      params.require(:location).permit(:lat, :lng, :address, :name, :description, :notes, :difficulty, :tour_id, :start, :position, :twitter,
+      params.require(:location).permit(:lat, :lng, :address, :approved, :name, :description, :notes, :difficulty, :tour_id, :start, :position, :twitter,
       challenges_attributes: [ :id, :tour_id, :location_id, :question, :solutions, :success_text, :difficulty, :_destroy])
     end
 end
