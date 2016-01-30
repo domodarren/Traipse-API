@@ -12,7 +12,7 @@
     / Collect the nav links, forms, and other content for toggling
     #bs-example-navbar-collapse-1.collapse.navbar-collapse
       %ul.nav.navbar-nav.navbar-right
-        - if current_user
+        - if current_user.admin
           %li
             = link_to "Locations", locations_path
           %li
@@ -21,12 +21,17 @@
             = link_to "Challenges", challenges_path
           %li
             = link_to "Sign out", destroy_user_session_path, :method => :delete
+        - elsif current_user
+          %li
+            = link_to "Submit a Stop", new_location_path
+          %li
+            = link_to "View Your Stops", locations_path
         - else
-        %li
-          = link_to "Sign Up", new_user_registration_path, class: "btn btn-go"
-        %li#contact
-          .btn.btn-go{"data-target" => "#launchModal", "data-toggle" => "modal", :type => "button"}
-            Are you a business?
+          %li
+            = link_to "Sign Up", new_user_registration_path, class: "btn btn-go"
+          %li#contact
+            .btn.btn-go{"data-target" => "#launchModal", "data-toggle" => "modal", :type => "button"}
+              Are you a business?
 
 #launchModal.modal.fade{"aria-hidden" => "true", "aria-labelledby" => "launchModalLabel", :role => "dialog", :tabindex => "-1"}
   .modal-dialog
