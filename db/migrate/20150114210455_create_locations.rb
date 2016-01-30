@@ -10,6 +10,8 @@ class CreateLocations < ActiveRecord::Migration
       t.integer :difficulty
       t.references :tour, index: true
 
+      t.boolean :approved, default: false
+
       t.timestamps
     end
   end

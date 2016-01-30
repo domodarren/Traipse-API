@@ -66,6 +66,7 @@ ActiveRecord::Schema.define(version: 20150803091519) do
     t.text     "notes"
     t.integer  "difficulty"
     t.integer  "tour_id"
+    t.boolean  "approved",             default: false
     t.datetime "created_at"
     t.datetime "updated_at"
     t.string   "picture_file_name"

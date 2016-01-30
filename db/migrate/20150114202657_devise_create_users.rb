@@ -7,7 +7,6 @@ class DeviseCreateUsers < ActiveRecord::Migration
 
       t.string :name
       t.boolean :admin, default: false
-      t.boolean :approved, default: false
 
       ## Recoverable
       t.string   :reset_password_token
