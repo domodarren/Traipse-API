@@ -2,20 +2,35 @@
 # if Rails.env.development?
   user = User.create(email: 'u@u.com', password: 'password', password_confirmation: 'password', admin: true)
 
+  ## Tour 1
   tour = Tour.create(name: 'Something is brewing', description: 'Let\'s get wasted!', duration: 0.5)
-  location11 = Location.create(tour: tour, name: 'Tour 1 The Bar 1', description: 'A nondescript place where people drink', address: '2 Drunk Pl', lat: 35.793863, lng: -78.850101, difficulty: 4)
-  location12 = Location.create(tour: tour, name: 'Tour 1 The Bar 2', description: 'A nondescript place where people drink', address: '4 Drunk Pl', lat: 35.793900, lng: -78.850101, difficulty: 1)
-  regular_challenge11 = Challenge.create(location: location11, question: 'What color is beer?', solutions: ['brown', 'yellow'])
-  regular_challenge12 = Challenge.create(location: location11, question: 'What color is beer?', solutions: ['brown', 'yellow'])
-  regular_challenge13 = Challenge.create(location: location12, question: 'What color is beer?', solutions: ['brown', 'yellow'])
-  regular_hint11 = Hint.create(challenge: regular_challenge11, body: 'Not red')
-  bonus_hint11 = Hint.create(challenge: regular_challenge11, body: 'Foo', bonus: true)
-  regular_hint12 = Hint.create(challenge: regular_challenge12, body: 'Not red')
-  bonus_hint12 = Hint.create(challenge: regular_challenge12, body: 'Foo', bonus: true)
-  regular_hint13 = Hint.create(challenge: regular_challenge13, body: 'Not red')
-  bonus_hint13 = Hint.create(challenge: regular_challenge13, body: 'Foo', bonus: true)
-  bonus_challenge = Challenge.create(tour: tour, solutions: ['blue', 'carolina'])
 
+  ## Location 1 of Tour 1
+  location1 = Location.create(tour: tour, name: 'The Thirsty Pirate', description: 'Where thirsty pirates like to drink and sing', address: '2 Drunk Pl Raleigh, NC', lat: 35.793863, lng: -78.850101, difficulty: 4, approved: false)
+
+  regular_challenge1 = Challenge.create(location: location1, question: 'Under the moon but above the sea, what bird flies ever happily?', solutions: ['seagull', 'gull'], difficulty: 3, success_text: "Argggggh, you did it!")
+  regular_hint1 = Hint.create(challenge: regular_challenge1, body: "Black and white, these birds run when humans come nearby in fright")
+  bonus_hint1 = Hint.create(challenge: regular_challenge1, body: "Give these birds bread and they'll beg for more or scream 'OFF WITH YER HEAD'", bonus: true)
+
+  regular_challenge2 = Challenge.create(location: location1, question: 'I spy, with my sole pirate eye, a mammal perched atop the lookout post up high', solutions: ['monkey', 'chimp'], difficulty: 4, success_text: "Nice job! Poly want a banana?")
+  regular_hint2 = Hint.create(challenge: regular_challenge2, body: "High in the trees, this animal soars through the branches with ease")
+  bonus_hint2 = Hint.create(challenge: regular_challenge2, body: "It's not a bird, nor a bird, but an animal that goes 'OOO OOO EEE EEE'", bonus: true)
+
+  ## Location 2 of Tour 1
+  location2 = Location.create(tour: tour, name: 'The Ship of Plundering', description: 'The pirates plundering hideaway', address: '7 At Sea Rd., Atlantic Ocean', lat: 35.793900, lng: -78.850101, difficulty: 3, approved: true)
+
+  regular_challenge3 = Challenge.create(location2, question: "Yeee plunder meee booty and you'll be sentenced to this piratey-est punishment", solutions: ['walk the plank', 'plank'], difficulty: 5, success_text: "Yee bastard, good job!")
+  regular_hint3 = Hint.create(challenge: regular_challenge3, body: "Standing here will have you crying in fear")
+  bonus_hint3 = Hint.create(challenge: regular_challenge3, body: "Take one step further and you'll fall into the ocean to join the sharks and never see yee mother", bonus: true)
+
+  regular_challenge4 = Challenge.create(location: location2, question: "To the left, and to the right, we try to dodge these large black balls in sea dog fights", solutions: ['cannonball', 'cannon ball', 'ball'], difficulty: 2, success_text: "Blast! Bravo bravo!")
+  regular_hint3 = Hint.create(challenge: regular_challenge4, body: "It's big, black and not whatever you're thinking right now.")
+  bonus_hint3 = Hint.create(challenge: regular_challenge4, body: "Take one of these to your broadside and you'll sink to the bottom to join the sea floor as its bride", bonus: true)
+
+  bonus_challenge = Challenge.create(tour: tour, question: "What's black with a feather that can be lost with the heavy weather?", solutions: ['hat', 'pirate hat'], difficulty: 4, success_text: "Kaaaaboooooom you did it!")
+
+
+  ## Tour 2
   tour2 = Tour.create(name: 'Something is brewing 2', description: 'Let\'s get wasted!', duration: 0.5)
   location2 = Location.create(tour: tour2, name: 'The Bar 2', description: 'A nondescript place where people drink', address: '2 Drunk Pl', lat: 35.793863, lng: -78.850101, difficulty: 5)
   regular_challenge2 = Challenge.create(location: location2, question: 'What color is beer?', solutions: ['brown', 'yellow'])
