@@ -1,0 +1,8 @@
+.nested-content-group.nested-fields
+  .form-group
+    = f.label :hint_body
+    = f.text_area :body, class: "form-control"
+  .form-group
+    = f.label :hint_bonus
+    = f.text_area :bonus, class: "form-control"
+  = link_to_remove_association "Remove Hint", f

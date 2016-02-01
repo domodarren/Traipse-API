@@ -39,7 +39,7 @@ class ToursController < ApplicationController
 
   def update
     respond_to do |format|
-      if @tour.update(tour_params)
+      if @tour.update_attributes(tour_params)
         format.html { redirect_to @tour, notice: 'Tour was successfully updated.' }
         format.json { render :show, status: :ok, tour: @tour }
       else
@@ -63,8 +63,6 @@ class ToursController < ApplicationController
     end
 
     def tour_params
-      params.require(:tour).permit(:name, :description, :duration, :active,
-      challenge_attributes: [ :id, :tour_id, :location_id, :question, :solutions, :success_text, :difficulty, :_destroy],
-      locations_attributes: [ :id, :lat, :lng, :address, :name, :description, :notes, :difficulty, :tour_id, :start, :position, :twitter, :_destroy])
+      params.require(:tour).permit!
     end
 end

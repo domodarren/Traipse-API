@@ -21,3 +21,10 @@
     = f.label :notes
     = f.text_area :notes, class: "form-control"
   = link_to_remove_association "Remove Location", f
+
+  %h3 Challenges
+  #location-challenges
+    = f.fields_for :challenges do |challenge|
+      = render 'challenge_fields', f: challenge
+    .links
+      = link_to_add_association 'Add Challenge', f, :challenges

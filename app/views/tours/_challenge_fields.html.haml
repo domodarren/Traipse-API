@@ -12,3 +12,10 @@
     = f.label :challenge_difficulty
     = f.text_field :difficulty, class: "form-control"
   = link_to_remove_association "Remove Challenge", f
+
+  %h3 Hints
+  #challenge-hints
+    = f.fields_for :hints do |hint|
+      = render 'hint_fields', f: hint
+    .links
+      = link_to_add_association 'Add Hint', f, :hints
