@@ -4,7 +4,9 @@ Rails.application.routes.draw do
   ActiveAdmin.routes(self)
   devise_for :user
 
-  resources :user_admin, controller: 'users'
+  scope '/administrator' do
+    resources :users
+  end
 
   namespace :api, defaults: {format: :json} do
     scope "(v:api_version)" do
