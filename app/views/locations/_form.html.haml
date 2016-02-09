@@ -34,6 +34,9 @@
       .form-group
         = f.label :notes
         = f.text_area :notes, class: "form-control"
+      .form-group
+        = f.label :location_completed_picture
+        = f.file_field :completed_picture
 
       %h3 Challenges
       #location-challenges
