@@ -5,6 +5,14 @@ class AreasController < ApplicationController
     @areas = Area.all
   end
 
+  def search
+    if params[:search].present?
+      @areas = Area.search(params[:search])
+    else
+      @areas = Area.all
+    end
+  end
+
   def show
   end
 
@@ -55,6 +63,6 @@ class AreasController < ApplicationController
     end
 
     def area_params
-      params.require(:tour).permit!
+      params.require(:area).permit!
     end
 end
