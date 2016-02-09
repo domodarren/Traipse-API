@@ -133,6 +133,7 @@ ActiveRecord::Schema.define(version: 20160209193921) do
     t.string   "encrypted_password",     default: "",    null: false
     t.string   "name"
     t.boolean  "admin",                  default: false
+    t.boolean  "traipse_admin",          default: false
     t.string   "reset_password_token"
     t.datetime "reset_password_sent_at"
     t.datetime "remember_created_at"

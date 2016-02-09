@@ -1,9 +1,10 @@
 # Load up dummy data for development
 # if Rails.env.development?
-  admin = User.create(email: 'admin@test.com', password: 'password', password_confirmation: 'password', admin: true)
-  test00 = User.create(email: 'test00@test.com', password: 'password', password_confirmation: 'password', admin: false)
-  test01 = User.create(email: 'test01@test.com', password: 'password', password_confirmation: 'password', admin: false)
-  test02 = User.create(email: 'test02@test.com', password: 'password', password_confirmation: 'password', admin: false)
+  traipse_admin = User.create(email: 'traipse_admin@test.com', password: 'password', password_confirmation: 'password', admin: true, traipse_admin: true)
+  admin = User.create(email: 'admin@test.com', password: 'password', password_confirmation: 'password', admin: true, traipse_admin: false)
+  test00 = User.create(email: 'test00@test.com', password: 'password', password_confirmation: 'password', admin: false, traipse_admin: false)
+  test01 = User.create(email: 'test01@test.com', password: 'password', password_confirmation: 'password', admin: false, traipse_admin: false)
+  test02 = User.create(email: 'test02@test.com', password: 'password', password_confirmation: 'password', admin: false, traipse_admin: false)
 
   ## Tour 1
   tour = Tour.create(name: 'Something is brewing', description: 'Let\'s get wasted!', duration: 0.5)
@@ -38,7 +39,7 @@
 
   regular_challenge4 = Challenge.create(location: location3, question: "Question: yes?", solutions: ['yes'], difficulty: 1, success_text: "YES!")
   regular_hint4 = Hint.create(challenge: regular_challenge4, body: "y-e-s")
-  
+
 
   ## Tour 2
   # tour2 = Tour.create(name: 'Something is brewing 2', description: 'Let\'s get wasted!', duration: 0.5)
