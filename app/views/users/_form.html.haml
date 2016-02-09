@@ -1,0 +1,24 @@
+.row
+  .col-md-12
+    = form_for @user do |f|
+      .form-group
+        = f.label :name
+        = f.email_field :name, autofocus: true, class: "form-control"
+      .form-group
+        = f.label :admin
+        = f.check_box :admin, class: "form-control"
+      .form-group
+        = f.label :email
+        = f.email_field :email, class: "form-control"
+      .field
+        = f.label :password
+        - if @validatable
+          %em
+            (#{@minimum_password_length} characters minimum)
+        = f.password_field :password, autocomplete: "off", class: "form-control"
+      .field
+        = f.label :password_confirmation
+        = f.password_field :password_confirmation, autocomplete: "off", class: "form-control"
+      %br
+      .actions
+        = f.submit "Add User"

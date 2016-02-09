@@ -1,0 +1,32 @@
+.container{style: "padding: 60px 0"}
+  .row.content-header
+    .col-md-8
+      %h2 Listing user
+    .col-md-4
+      = link_to 'New User', new_user_admin_path, class: "btn btn-primary"
+
+  .row
+    .col-md-12
+      %table.table.table-hover
+        %thead
+          %tr
+            %th Name
+            %th Email
+            %th
+            %th
+            %th
+
+        %tbody
+          - @users.each do |user|
+            %tr
+              %td= user.name
+              %td= user.email
+              -# %td= link_to 'Show', user
+              -# %td= link_to 'Edit', edit_user_admin_path(user)
+              -# %td= link_to 'Destroy', user, :method => :delete, :data => { :confirm => 'Are you sure?' }
+
+      %br
+
+
+      %br
+      %br
