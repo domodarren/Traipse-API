@@ -1,0 +1,11 @@
+.container{style: "padding: 60px 0"}
+  .row.content-header
+    .col-md-8
+      %h3
+        %b Area:
+        = @area.name
+    .col-md-4
+      = link_to 'Edit', edit_area_path(@area), class: "btn btn-primary"
+
+  %br
+  %br

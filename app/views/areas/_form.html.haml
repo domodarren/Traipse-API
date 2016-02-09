@@ -1,0 +1,16 @@
+.row
+  .col-md-12
+    = form_for @area do |f|
+      - if @area.errors.any?
+        #error_explanation
+          %h2= "#{pluralize(@area.errors.count, "error")} prohibited this tag from being saved:"
+          %ul
+            - @area.errors.full_messages.each do |msg|
+              %li= msg
+
+      .form-group
+        = f.label :area_name
+        = f.text_field :name, class: "form-control"
+
+      .actions
+        = f.submit 'Save'
