@@ -1,7 +1,7 @@
 # Load up dummy data for development
 # if Rails.env.development?
   traipse_admin = User.create(email: 'traipse_admin@test.com', password: 'password', password_confirmation: 'password', admin: true, traipse_admin: true)
-  admin = User.create(email: 'admin@test.com', password: 'password', password_confirmation: 'password', admin: true, traipse_admin: false)
+  admin = User.create(email: 'admin@test.com', name: 'James Wylie', password: 'password', password_confirmation: 'password', admin: true, traipse_admin: false)
   test00 = User.create(email: 'test00@test.com', password: 'password', password_confirmation: 'password', admin: false, traipse_admin: false)
   test01 = User.create(email: 'test01@test.com', password: 'password', password_confirmation: 'password', admin: false, traipse_admin: false)
   test02 = User.create(email: 'test02@test.com', password: 'password', password_confirmation: 'password', admin: false, traipse_admin: false)
