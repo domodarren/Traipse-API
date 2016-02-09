@@ -4,6 +4,8 @@ Rails.application.routes.draw do
   ActiveAdmin.routes(self)
   devise_for :user
 
+  resources :user_admin, controller: 'users'
+
   namespace :api, defaults: {format: :json} do
     scope "(v:api_version)" do
 
@@ -36,7 +38,7 @@ Rails.application.routes.draw do
       get 'search'
     end
   end
-  
+
   resources :tours do
     collection do
       get 'search'
