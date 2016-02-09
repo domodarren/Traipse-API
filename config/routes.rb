@@ -35,6 +35,8 @@ Rails.application.routes.draw do
   root to: 'pages#index'
   get 'pages/privacy_policy'
 
+  resources :areas
+
   resources :locations do
     collection do
       get 'search'
