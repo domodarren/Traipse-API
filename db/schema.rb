@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20150803091519) do
+ActiveRecord::Schema.define(version: 20160209193921) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -67,16 +67,20 @@ ActiveRecord::Schema.define(version: 20150803091519) do
     t.integer  "difficulty"
     t.integer  "tour_id"
     t.integer  "user_id"
-    t.boolean  "approved",             default: false
+    t.boolean  "approved",                       default: false
     t.datetime "created_at"
     t.datetime "updated_at"
     t.string   "picture_file_name"
     t.string   "picture_content_type"
     t.integer  "picture_file_size"
     t.datetime "picture_updated_at"
-    t.boolean  "start",                default: false
+    t.boolean  "start",                          default: false
     t.integer  "position"
     t.string   "twitter"
+    t.string   "completed_picture_file_name"
+    t.string   "completed_picture_content_type"
+    t.integer  "completed_picture_file_size"
+    t.datetime "completed_picture_updated_at"
   end
 
   add_index "locations", ["tour_id"], name: "index_locations_on_tour_id", using: :btree
