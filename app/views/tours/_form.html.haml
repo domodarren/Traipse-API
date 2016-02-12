@@ -1,40 +1,45 @@
 .row
-  .col-md-12
-    = form_for @tour do |f|
-      - if @tour.errors.any?
-        #error_explanation
-          %h2= "#{pluralize(@tour.errors.count, "error")} prohibited this tag from being saved:"
-          %ul
-            - @tour.errors.full_messages.each do |msg|
-              %li= msg
+  = form_for @tour do |f|
+    - if @tour.errors.any?
+      #error_explanation
+        %h2= "#{pluralize(@tour.errors.count, "error")} prohibited this tag from being saved:"
+        %ul
+          - @tour.errors.full_messages.each do |msg|
+            %li= msg
 
+    .col-md-4
       .form-group
         = f.label :tour_name
         = f.text_field :name, class: "form-control"
+    .col-md-4
       .form-group
         = f.label :tour_description
         = f.text_area :description, class: "form-control"
+    .col-md-2
       .form-group
         = f.label :tour_duration
         = f.number_field :duration, class: "form-control"
+    .col-md-2
       .form-group
         = f.label :tour_active
-        // TODO: the check box should toggle the boolean value; it currently does not
         = f.check_box :active, class: "form-control"
 
+    .col-md-12
       %h3 Challenge
       #tour-challenges
         = f.fields_for :challenge do |challenge|
           = render 'challenge_fields', f: challenge
         .links
-          = link_to_add_association 'Add Challenge', f, :challenge, force_non_association_create: true
+          = link_to_add_association 'Add Challenge', f, :challenge, force_non_association_create: true, class: "btn btn-primary"
 
+    .col-md-12
       %h3 Locations
       #tour-locations
         = f.fields_for :locations do |location|
           = render 'location_fields', f: location
         .links
-          = link_to_add_association 'Add Location', f, :locations
+          = link_to_add_association 'Add Location', f, :locations, class: "btn btn-primary"
 
+    .col-md-12
       .actions
-        = f.submit 'Save'
+        = f.submit 'Save Changes', class: "btn btn-primary"
