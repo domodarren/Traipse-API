@@ -42,6 +42,9 @@
 
 
   ## Tour 2
+  tour2 = Tour.create(name: 'Is this real life?', description: 'Meoooooowww!', duration: 0.5)
+
+  ## Tour 2
   # tour2 = Tour.create(name: 'Something is brewing 2', description: 'Let\'s get wasted!', duration: 0.5)
   # location2 = Location.create(tour: tour2, name: 'The Bar 2', description: 'A nondescript place where people drink', address: '2 Drunk Pl', lat: 35.793863, lng: -78.850101, difficulty: 5)
   # regular_challenge2 = Challenge.create(location: location2, question: 'What color is beer?', solutions: ['brown', 'yellow'])
