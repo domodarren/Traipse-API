@@ -39,6 +39,8 @@
 
   .row
     #tour-locations
+      // Fix undefined error for location selection
+      -# = f.collection_select :tour_locations, Location.all, :id, :name, prompt: "Choose an existing location"
       = f.fields_for :locations do |location|
         = render 'location_fields', f: location
       .links
