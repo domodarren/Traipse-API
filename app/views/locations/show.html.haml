@@ -27,25 +27,29 @@
           %td= @location.lng
           %td= @location.notes
 
-    = image_tag @location.completed_picture.url(:medium)
+    - if @location.completed_picture?
+      = image_tag @location.completed_picture.url(:medium)
 
   %br
   %br
 
   .row
-    .col-md-12
-      - @location.challenges.each do |challenge|
+    - @location.challenges.each do |challenge|
+      .col-md-4
         = link_to challenge do
-          %h3
-            %b Challenge:
-            = challenge.question
-          .nested-content-group
-            %p
-              %b Challenge Solutions:
-              = challenge.solutions
-            %p
-              %b Challenge Difficulty:
-              = "#{challenge.difficulty}/5"
-            %p
-              %b Challenge Success Text:
-              = challenge.success_text
+          .card
+            .card-header.challenge
+              %h4 Challenge
+            .card-body
+              %div
+                %h5 Question
+                %p= challenge.question
+              %div
+                %h5 Solutions
+                %p= challenge.solutions
+              %div
+                %h5 Difficulty
+                %p= "#{challenge.difficulty}/5"
+              %div
+                %h5 Success Text
+                %p= challenge.success_text

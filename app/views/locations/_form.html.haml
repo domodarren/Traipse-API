@@ -1,13 +1,13 @@
-.row
-  = form_for @location do |f|
-    - if @location.errors.any?
-      .col-md-4.col-md-offset-4
-        #error_explanation
-          %h2= "#{pluralize(@location.errors.count, "error")} prohibited this tag from being saved:"
-          %ul
-            - @location.errors.full_messages.each do |msg|
-              %li= msg
+= form_for @location do |f|
+  - if @location.errors.any?
+    .col-md-4.col-md-offset-4
+      #error_explanation
+        %h2= "#{pluralize(@location.errors.count, "error")} prohibited this tag from being saved:"
+        %ul
+          - @location.errors.full_messages.each do |msg|
+            %li= msg
 
+  .row
     .col-md-6
       .form-group
         = f.label :name
@@ -27,7 +27,7 @@
           %br
           = f.check_box :approved
 
-
+  .row
     .col-md-6
       .form-group
         = f.label :address
@@ -41,7 +41,7 @@
         = f.label :location_completed_picture, style: "margin-bottom:10px"
         = f.file_field :completed_picture
 
-
+  .row
     .col-md-6
       .form-group
         = f.label :description
@@ -51,14 +51,16 @@
         = f.label :notes
         = f.text_area :notes, class: "form-control"
 
-    .col-md-12
-      %h3 Challenges
-      #location-challenges
-        = f.fields_for :challenges do |challenge|
-          = render 'challenge_fields', f: challenge
-        .links
-          = link_to_add_association 'Add Challenge', f, :challenges, class: "btn btn-primary"
+  %br
 
+  .row
+    #location-challenges
+      = f.fields_for :challenges do |challenge|
+        = render 'challenge_fields', f: challenge
+      .links
+        = link_to_add_association 'Add Challenge', f, :challenges, class: "btn btn-primary"
+
+  .row
     .col-md-12
       .actions
         = f.submit 'Save Changes', class: "btn btn-primary"
