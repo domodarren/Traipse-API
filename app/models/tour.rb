@@ -3,6 +3,7 @@ class Tour < ActiveRecord::Base
   has_and_belongs_to_many :users
   has_many :tour_locations
   has_many :locations, through: :tour_locations
+  belongs_to :area
   has_one :challenge, dependent: :destroy
   accepts_nested_attributes_for :locations
   accepts_nested_attributes_for :challenge
