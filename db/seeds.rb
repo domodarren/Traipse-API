@@ -6,11 +6,15 @@
   test01 = User.create(email: 'test01@test.com', password: 'password', password_confirmation: 'password', admin: false, traipse_admin: false)
   test02 = User.create(email: 'test02@test.com', password: 'password', password_confirmation: 'password', admin: false, traipse_admin: false)
 
+  ## Area 1
+  area1 = Area.create(name: "Virginia")
+  area2 = Area.create(name: "Texas")
+
   ## Tour 1
-  tour1 = Tour.create(name: 'Something is brewing', description: 'Let\'s get wasted!', duration: 0.5)
+  tour1 = Tour.create(area: area1, name: 'Something is brewing', description: 'Let\'s get wasted!', duration: 0.5)
 
   ## Location 1
-  location1 = Location.create(name: 'The Thirsty Pirate', description: 'Where thirsty pirates like to drink and sing', address: '2 Drunk Pl Raleigh, NC', lat: 38.910823, lng: -77.043703, difficulty: 4, approved: false)
+  location1 = Location.create(area: area1, name: 'The Thirsty Pirate', description: 'Where thirsty pirates like to drink and sing', address: '2 Drunk Pl Raleigh, NC', lat: 38.910823, lng: -77.043703, difficulty: 4, approved: false)
 
   regular_challenge1 = Challenge.create(location: location1, question: 'Under the moon but above the sea, what bird flies ever happily?', solutions: ['seagull', 'gull'], difficulty: 3, success_text: "Argggggh, you did it!")
   regular_hint1 = Hint.create(challenge: regular_challenge1, body: "Black and white, these birds run when humans come nearby in fright")
@@ -21,7 +25,7 @@
   bonus_hint2 = Hint.create(challenge: regular_challenge2, body: "It's not a bird, nor a bird, but an animal that goes 'OOO OOO EEE EEE'", bonus: true)
 
   ## Location 2
-  location2 = Location.create(name: 'The Ship of Plundering', description: 'The pirates plundering hideaway', address: '7 At Sea Rd., Atlantic Ocean', lat: 38.908455, lng: -77.044043, difficulty: 3, approved: true)
+  location2 = Location.create(area: area2, name: 'The Ship of Plundering', description: 'The pirates plundering hideaway', address: '7 At Sea Rd., Atlantic Ocean', lat: 38.908455, lng: -77.044043, difficulty: 3, approved: true)
 
   regular_challenge3 = Challenge.create(location: location2, question: "Yeee plunder meee booty and you'll be sentenced to this piratey-est punishment", solutions: ['walk the plank', 'plank'], difficulty: 5, success_text: "Yee bastard, good job!")
   regular_hint3 = Hint.create(challenge: regular_challenge3, body: "Standing here will have you crying in fear")
@@ -34,20 +38,20 @@
   bonus_challenge = Challenge.create(tour: tour1, question: "What's black with a feather that can be lost with the heavy weather?", solutions: ['hat', 'pirate hat'], difficulty: 4, success_text: "Kaaaaboooooom you did it!")
 
   ## assign loc 1 and 2 to tour 1
-  tour1.tour_locations.create(location_id: location1.id) 
-  tour1.tour_locations.create(location_id: location2.id) 
+  tour1.tour_locations.create(location_id: location1.id)
+  tour1.tour_locations.create(location_id: location2.id)
 
   ## Location 3 of no tour
-  location3 = Location.create(name: 'No tour no problems', description: 'This location has no tour', address: '2121 p st nw, washington dc 20037', lat: 38.909704, lng: -77.047143, difficulty: 2, approved: true)
+  location3 = Location.create(area: area1, name: 'No tour no problems', description: 'This location has no tour', address: '2121 p st nw, washington dc 20037', lat: 38.909704, lng: -77.047143, difficulty: 2, approved: true)
 
   regular_challenge4 = Challenge.create(location: location3, question: "Question: yes?", solutions: ['yes'], difficulty: 1, success_text: "YES!")
   regular_hint4 = Hint.create(challenge: regular_challenge4, body: "y-e-s")
 
 
   ## Tour 2
-  tour2 = Tour.create(name: 'Is this real life?', description: 'Meoooooowww!', duration: 0.5)
+  tour2 = Tour.create(area: area2, name: 'Is this real life?', description: 'Meoooooowww!', duration: 0.5)
 
-  tour2.tour_locations.create(location_id: location1.id) 
+  tour2.tour_locations.create(location_id: location1.id)
   ## Tour 2
   # tour2 = Tour.create(name: 'Something is brewing 2', description: 'Let\'s get wasted!', duration: 0.5)
   # location2 = Location.create(tour: tour2, name: 'The Bar 2', description: 'A nondescript place where people drink', address: '2 Drunk Pl', lat: 35.793863, lng: -78.850101, difficulty: 5)
