@@ -25,42 +25,44 @@
   %br
 
   .row
-    .col-md-12
+    .col-md-4
       = link_to @tour.challenge do
-        %h3
-          %b Challenge:
-          = @tour.challenge.question
-        .nested-content-group
-          %p
-            %b Challenge Solutions:
-            = @tour.challenge.solutions
-          %p
-            %b Challenge Difficulty:
-            = "#{@tour.challenge.difficulty}/5"
-          %p
-            %b Challenge Success Text:
-            = @tour.challenge.success_text
+        .card
+          .card-header.challenge
+            %h4 Challenge
+          .card-body
+            %div
+              %h5 Question
+              %p= @tour.challenge.question
+            %div
+              %h5 Solutions
+              %p= @tour.challenge.solutions
+            %div
+              %h5 Difficulty
+              %p= "#{@tour.challenge.difficulty}/5"
+            %div
+              %h5 Success Text
+              %p= @tour.challenge.success_text
 
-  %br
-  %br
-
-  .row
-    .col-md-12
-      - @tour.locations.each do |location|
+    - @tour.locations.each do |location|
+      .col-md-4
         = link_to location do
-          %h3
-            %b Location:
-            = location.name
-          .nested-content-group
-            %p
-              %b Address:
-              = location.address
-            %p
-              %b Difficulty:
-              = "#{location.difficulty}/5"
-            %p
-              %b Description:
-              = location.description
+          .card
+            .card-header.location
+              %h4 Location
+            .card-body
+              %div
+                %h5 Name
+                %p= location.name
+              %div
+                %h5 Address
+                %p= location.address
+              %div
+                %h5 Difficulty
+                %p= "#{location.difficulty}/5"
+              %div
+                %h5 Description
+                %p= location.description
 
   %br
   %br
