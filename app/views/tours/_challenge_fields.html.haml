@@ -6,28 +6,26 @@
         %i.glyphicon.glyphicon-trash
         Delete
     .card-body
-      .col-md-4
-        .form-group
-          = f.label :challenge_question
-          = f.text_area :question, class: "form-control"
-      .col-md-3
-        .form-group
-          = f.label :challenge_solutions
-          = f.text_field :solutions, class: "form-control"
-      .col-md-3
-        .form-group
-          = f.label :challenge_success_text
-          = f.text_field :success_text, class: "form-control"
-      .col-md-2
-        .form-group
-          = f.label :challenge_difficulty
-          = f.text_field :difficulty, class: "form-control"
-
-      %br
-      %br
-      %br
       .row
-        #challenge-hints
+        .col-md-4
+          .form-group
+            = f.label :challenge_question
+            = f.text_area :question, class: "form-control"
+        .col-md-3
+          .form-group
+            = f.label :challenge_solutions
+            = f.text_field :solutions, class: "form-control"
+        .col-md-3
+          .form-group
+            = f.label :challenge_success_text
+            = f.text_field :success_text, class: "form-control"
+        .col-md-2
+          .form-group
+            = f.label :challenge_difficulty
+            = f.text_field :difficulty, class: "form-control"
+
+      .row
+        #challenge-hints{style: "margin:0 20px"}
           = f.fields_for :hints do |hint|
             = render 'hint_fields', f: hint
           .links
