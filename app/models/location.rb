@@ -1,6 +1,6 @@
 class Location < ActiveRecord::Base
   has_many :ratings, as: :rateable
-  belongs_to :tour
+  has_many :tours, through: :tour_locations
   has_many :challenges, dependent: :destroy
   accepts_nested_attributes_for :challenges, allow_destroy: true
   acts_as_list scope: :tour
