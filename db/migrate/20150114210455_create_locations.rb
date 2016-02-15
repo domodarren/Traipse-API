@@ -9,6 +9,7 @@ class CreateLocations < ActiveRecord::Migration
       t.text :notes
       t.integer :difficulty
       t.references :tour, index: true
+      t.references :area
 
       t.integer :user_id
       t.boolean :approved, default: false

@@ -72,6 +72,7 @@ ActiveRecord::Schema.define(version: 20160215163527) do
     t.text     "notes"
     t.integer  "difficulty"
     t.integer  "tour_id"
+    t.integer  "area_id"
     t.integer  "user_id"
     t.boolean  "approved",                       default: false
     t.datetime "created_at"
@@ -114,6 +115,8 @@ ActiveRecord::Schema.define(version: 20160215163527) do
     t.string   "name"
     t.text     "description"
     t.float    "duration"
+    t.integer  "locations_id"
+    t.integer  "area_id"
     t.datetime "created_at"
     t.datetime "updated_at"
     t.string   "picture_file_name"
@@ -122,6 +125,8 @@ ActiveRecord::Schema.define(version: 20160215163527) do
     t.datetime "picture_updated_at"
     t.boolean  "active",               default: true
   end
+
+  add_index "tours", ["locations_id"], name: "index_tours_on_locations_id", using: :btree
 
   create_table "tours_users", force: true do |t|
     t.integer "tour_id"

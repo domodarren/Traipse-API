@@ -4,6 +4,8 @@ class CreateTours < ActiveRecord::Migration
       t.string :name
       t.text :description
       t.float :duration
+      t.references :locations, index: true
+      t.references :area
 
       t.timestamps
     end
