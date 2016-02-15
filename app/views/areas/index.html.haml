@@ -16,6 +16,8 @@
         %thead
           %tr
             %th Name
+            %th # of Locations
+            %th # of Tours
             %th
             %th
             %th
@@ -24,6 +26,8 @@
           - @areas.each do |area|
             %tr
               %td= area.name
+              %td= area.locations.count
+              %td= area.tours.count
               %td= link_to 'Show', area
               %td= link_to 'Edit', edit_area_path(area)
               %td= link_to 'Destroy', area, :method => :delete, :data => { :confirm => 'Are you sure?' }
