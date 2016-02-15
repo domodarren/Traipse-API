@@ -1,10 +1,10 @@
 .container{style: "padding: 60px 0"}
   .row.content-header
-    .col-md-8
+    .col-md-10
       %h3
         %b Challenge:
         = @challenge.question
-    .col-md-4
+    .col-md-2
       = link_to 'Edit', edit_challenge_path(@challenge), class: "btn btn-primary"
 
   %br
@@ -25,12 +25,15 @@
   %br
 
   .row
-    .col-md-12
-      - @challenge.hints.each do |hint|
-        %h3
-          %b Hint:
-          = hint.body
-        .nested-content-group
-          %p
-            %b Hint Bonus:
-            = hint.bonus
+    - @challenge.hints.each do |hint|
+      .col-md-4
+        .card
+          .card-header.hint
+            %h4 Hint
+          .card-body
+            %div
+              %h5 Description
+              %p= hint.body
+            %div
+              %h5 Bonus?
+              %p= hint.bonus
