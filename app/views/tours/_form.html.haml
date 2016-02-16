@@ -27,6 +27,19 @@
   %br
   %br
 
+  %br
+  %br
+
+  .row
+    #tour-locations
+      %h4 Add existing locations to this tour
+      %hr
+      = collection_check_boxes :tour, :location_ids, Location.all, :id, :name
+      = f.fields_for :locations do |location|
+        = render 'location_fields', f: location
+      .links
+        = link_to_add_association 'Add New Location', f, :locations, class: "btn btn-primary"
+
   .row
     #tour-challenges
       = f.fields_for :challenge do |challenge|
@@ -34,18 +47,7 @@
     .links
       = link_to_add_association 'Add Challenge', f, :challenge, force_non_association_create: true, class: "btn btn-primary"
 
-  %br
-  %br
-
   .row
-    #tour-locations
-      // Fix undefined error for location selection
-      -# = f.collection_select :tour_locations, Location.all, :id, :name, prompt: "Choose an existing location"
-      = f.fields_for :locations do |location|
-        = render 'location_fields', f: location
-      .links
-        = link_to_add_association 'Add Location', f, :locations, class: "btn btn-primary"
-
     .col-md-12
       .actions
         = f.submit 'Save Changes', class: "btn btn-primary"
