@@ -18,6 +18,7 @@
             %th Name
             %th Description
             %th Challenge?
+            %th # Of Locations
             %th Duration
             %th Active
             %th
@@ -33,6 +34,7 @@
                 %td No
               - else
                 %td Yes
+              %td= tour.locations.count
               %td= tour.duration
               %td= tour.active
               %td= link_to 'Show', tour
