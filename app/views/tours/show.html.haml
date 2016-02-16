@@ -24,45 +24,46 @@
   %br
   %br
 
-  .row
-    .col-md-4
-      = link_to @tour.challenge do
-        .card
-          .card-header.challenge
-            %h4 Challenge
-          .card-body
-            %div
-              %h5 Question
-              %p= @tour.challenge.question
-            %div
-              %h5 Solutions
-              %p= @tour.challenge.solutions
-            %div
-              %h5 Difficulty
-              %p= "#{@tour.challenge.difficulty}/5"
-            %div
-              %h5 Success Text
-              %p= @tour.challenge.success_text
-
-    - @tour.locations.each do |location|
+  - if @tour.challenge
+    .row
       .col-md-4
-        = link_to location do
+        = link_to @tour.challenge do
           .card
-            .card-header.location
-              %h4 Location
+            .card-header.challenge
+              %h4 Challenge
             .card-body
               %div
-                %h5 Name
-                %p= location.name
+                %h5 Question
+                %p= @tour.challenge.question
               %div
-                %h5 Address
-                %p= location.address
+                %h5 Solutions
+                %p= @tour.challenge.solutions
               %div
                 %h5 Difficulty
-                %p= "#{location.difficulty}/5"
+                %p= "#{@tour.challenge.difficulty}/5"
               %div
-                %h5 Description
-                %p= location.description
+                %h5 Success Text
+                %p= @tour.challenge.success_text
+
+  - @tour.locations.each do |location|
+    .col-md-4
+      = link_to location do
+        .card
+          .card-header.location
+            %h4 Location
+          .card-body
+            %div
+              %h5 Name
+              %p= location.name
+            %div
+              %h5 Address
+              %p= location.address
+            %div
+              %h5 Difficulty
+              %p= "#{location.difficulty}/5"
+            %div
+              %h5 Description
+              %p= location.description
 
   %br
   %br
