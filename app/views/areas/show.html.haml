@@ -1,83 +1,76 @@
-.container{style: "padding: 60px 0"}
-  .row.content-header
-    .col-md-8
-      %h3
-        %b Area:
-        = @area.name
-    .col-md-4
-      = link_to 'Edit', edit_area_path(@area), class: "btn btn-primary"
+.main-header
+  .container
+    .row
+      .col-md-8.col-md-offset-2
+        %h5 Area
+        %h3= @area.name
+      .col-md-2
+        = link_to edit_area_path(@area) do
+          %i.glyphicon.glyphicon-pencil
 
-  %br
-  .row
-    .col-md-12
-      .card
-        .card-header.tour
-          %h4
-            = @area.name
-            Tours
-        .card-body
-          %table.table.table-hover
-            %thead
-              %tr
-                %th Name
-                %th Description
-                %th Has Challenge?
-                %th Duration
-                %th Active
-                %th
-                %th
+.main-content
+  .container
 
-            %tbody
-              - @area.tours.each do |tour|
+    - if @area.tours.count > 0
+      .row
+        .table-container
+          %h4.table-header Area Tours
+          .table-body
+            %table.table
+              %thead
                 %tr
-                  %td= tour.name
-                  %td= tour.description
-                  - if tour.challenge == 0
-                    %td No
-                  - else
-                    %td Yes
-                  %td= tour.duration
-                  %td= tour.active
-                  %td= link_to 'Show', tour
-                  %td= link_to 'Edit', edit_tour_path
+                  %th Name
+                  %th Description
+                  %th Has Challenge?
+                  %th Duration
+                  %th Active
+                  %th
+                  %th
+              %tbody
+                - @area.tours.each do |tour|
+                  %tr
+                    %td= tour.name
+                    %td= tour.description
+                    - if tour.challenge == 0
+                      %td No
+                    - else
+                      %td Yes
+                    %td= tour.duration
+                    %td= tour.active
+                    %td= link_to 'Show', tour
+                    %td= link_to 'Edit', edit_tour_path
 
-  %br
-  .row
-    .col-md-12
-      .card
-        .card-header.location
-          %h4
-            = @area.name
-            Locations
-        .card-body
-          %table.table.table-hover
-            %thead
-              %tr
-                %th Name
-                %th Description
-                %th Address
-                %th Difficulty
-                %th Approved?
-                %th Notes
-                %th
-                %th
-
-            %tbody
-              - @area.locations.each do |location|
+    - if @area.locations.count > 0
+      %br
+      %br
+      .row
+        .table-container
+          %h4.table-header Area Locations
+          .table-body
+            %table.table
+              %thead
                 %tr
-                  %td= location.name
-                  %td= location.description
-                  %td= location.address
-                  %td= "#{location.difficulty}/5"
-                  - if location.approved
-                    %td
-                      %i.glyphicon.glyphicon-ok
-                  - else
-                    %td
-                      %i.glyphicon.glyphicon-remove
-                  %td= location.notes
-                  %td= link_to 'Show', location
-                  %td= link_to 'Edit', edit_location_path
-
-  %br
-  %br
+                  %th Name
+                  %th Description
+                  %th Address
+                  %th Difficulty
+                  %th Approved?
+                  %th Notes
+                  %th
+                  %th
+              %tbody
+                - @area.locations.each do |location|
+                  %tr
+                    %td= location.name
+                    %td= location.description
+                    %td= location.address
+                    %td= "#{location.difficulty}/5"
+                    - if location.approved
+                      %td
+                        %i.glyphicon.glyphicon-ok
+                    - else
+                      %td
+                        %i.glyphicon.glyphicon-remove
+                    %td= location.notes
+                    %td= link_to 'Show', location
+                    %td= link_to 'Edit', edit_location_path
