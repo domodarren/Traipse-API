@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160215163527) do
+ActiveRecord::Schema.define(version: 20160217015208) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -30,6 +30,14 @@ ActiveRecord::Schema.define(version: 20160215163527) do
 
   create_table "areas", force: true do |t|
     t.string   "name"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+  end
+
+  create_table "availabilities", force: true do |t|
+    t.integer  "start_time"
+    t.integer  "end_time"
+    t.integer  "date"
     t.datetime "created_at"
     t.datetime "updated_at"
   end
