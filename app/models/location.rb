@@ -2,10 +2,11 @@ class Location < ActiveRecord::Base
   has_many :ratings, as: :rateable
   has_many :tour_locations
   has_many :tours, through: :tour_locations
-  has_many :availabilities
   belongs_to :area
+  has_many :availabilities, dependent: :destroy
   has_many :challenges, dependent: :destroy
   accepts_nested_attributes_for :challenges, allow_destroy: true
+  accepts_nested_attributes_for :availabilities, allow_destroy: true
   acts_as_list scope: :tour
 
   ## searching
