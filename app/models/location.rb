@@ -17,7 +17,7 @@ class Location < ActiveRecord::Base
   validates_attachment_content_type :picture, :content_type => /\Aimage\/.*\Z/
 
   # Completed picture file attachment
-  has_attached_file :completed_picture, :styles => { :medium => "400x300>" }, :default_url => "/img/:style/missing.png"
+  has_attached_file :completed_picture, :styles => { :medium => "400x300>", :thumb => "70x94>" }, :default_url => "/img/:style/missing.png"
   validates_attachment_content_type :completed_picture, :content_type => /\Aimage\/.*\Z/
 
   reverse_geocoded_by :lat, :lng
