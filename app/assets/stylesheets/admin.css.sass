@@ -1,14 +1,48 @@
-.content-header
-  border-bottom: 4px solid #fc5356
+@mixin padding
+  padding: 50px 0
+
+// Page header sections
+.main-header
+  background-color: #f7f7f7
+  border-bottom: 1px solid #eee
+  text-align: center
+  padding: 10px 0
+  h5
+    text-transform: uppercase
+    font-weight: 300
+  h3
+    margin-top: 5px
   a
-    margin-top: 16px
     float: right
-  form
-    margin-top: 16px
-    width: 100%
-    text-align: right
-    p
+    font-size: 1.4em
+    line-height: 72px
+
+// Page content sections
+.main-content
+  @include padding
+  .table-container
+    border: 1px solid #eee
+    .table-header, .table-body
+      padding: 10px 20px
+    .table-header
+      background-color: #CCE8FF
       margin: 0
+      border-bottom: 1px solid #eee
+    .table-body
+      table
+        margin: 0
+  form.navbar-form
+    padding: 0
+
+
+#challenge-hints, #location-challenges
+  .nested-fields
+    a.dynamic, a.existing
+      float: right
+      line-height: 72px
+
+
+
 
 .actions
   text-align: center

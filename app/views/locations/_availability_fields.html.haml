@@ -1,17 +1,18 @@
-.col-md-3
-  .card.nested-fields
-    .card-header.challenge
-      %h4 Availability
-      = link_to_remove_association f do
-        %i.glyphicon.glyphicon-trash
-        Delete
-    .card-body
+.row
+  .nested-fields
+    .col-md-3
       .form-group
         = f.label :day_of_the_week
         = f.select :week_day, Availability.week_days.keys, class: "form-control"
+    .col-md-3
       .form-group
         = f.label :open_at
         = f.time_select :start_time, ignore_date: true
+    .col-md-3
       .form-group
         = f.label :close_at
         = f.time_select :end_time, ignore_date: true
+    .col-md-1
+      = link_to_remove_association f do
+        %i.glyphicon.glyphicon-trash
+        Delete
