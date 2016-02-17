@@ -54,6 +54,15 @@
   %br
 
   .row
+    #location-availability
+      = f.fields_for :availabilities do |availability|
+        = render 'availability_fields', f: availability
+      .links
+        = link_to_add_association 'Add Availability', f, :availabilities, class: "btn btn-primary"
+
+  %br
+
+  .row
     #location-challenges
       = f.fields_for :challenges do |challenge|
         = render 'challenge_fields', f: challenge

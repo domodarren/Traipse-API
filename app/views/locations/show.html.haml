@@ -30,6 +30,19 @@
     - if @location.completed_picture?
       = image_tag @location.completed_picture.url(:medium)
 
+  .row
+    - @location.availabilities.each do |availability|
+      .col-md-3
+        .card
+          .card-header.challenge
+            %h4= availability.week_day
+          .card-body
+            %div
+              %h5
+                = format_time(availability.start_time)
+                to
+                = format_time(availability.end_time)
+
   %br
   %br
 
