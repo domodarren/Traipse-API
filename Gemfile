@@ -25,6 +25,9 @@ gem 'acts_as_list'
 ## Dynamic nested forms
 gem "cocoon"
 
+## Required for date+time picker
+gem 'momentjs-rails'
+
 ## Search
 gem 'elasticsearch-model'
 gem 'elasticsearch-rails'
