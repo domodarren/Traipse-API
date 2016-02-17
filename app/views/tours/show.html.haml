@@ -1,69 +1,82 @@
-.container{style: "padding: 60px 0"}
-  .row.content-header
-    .col-md-8
-      %h3
-        %b Tour:
-        = @tour.name
-    .col-md-4
-      = link_to 'Edit', edit_tour_path(@tour), class: "btn btn-primary"
-
-  %br
-  .row
-    .col-md-12
-      %table.table.table-hover
-        %thead
-          %tr
-            %th Description
-            %th Duration
-            %th Active
-        %tbody
-          %td= @tour.description
-          %td= @tour.duration
-          %td= @tour.active
-
-  %br
-  %br
-
-  - if @tour.challenge
+.main-header
+  .container
     .row
-      .col-md-4
-        = link_to @tour.challenge do
-          .card
-            .card-header.challenge
-              %h4 Challenge
-            .card-body
-              %div
-                %h5 Question
-                %p= @tour.challenge.question
-              %div
-                %h5 Solutions
-                %p= @tour.challenge.solutions
-              %div
-                %h5 Difficulty
-                %p= "#{@tour.challenge.difficulty}/5"
-              %div
-                %h5 Success Text
-                %p= @tour.challenge.success_text
+      .col-md-8.col-md-offset-2
+        %h5 Tour
+        %h3= @tour.name
+      .col-md-2
+        = link_to edit_tour_path(@tour) do
+          %i.glyphicon.glyphicon-pencil
 
-  - @tour.locations.each do |location|
-    .col-md-4
-      = link_to location do
-        .card
-          .card-header.location
-            %h4 Location
-          .card-body
-            %div
-              %h5 Name
-              %p= location.name
-            %div
-              %h5 Address
-              %p= location.address
-            %div
-              %h5 Difficulty
-              %p= "#{location.difficulty}/5"
-            %div
-              %h5 Description
-              %p= location.description
+.main-content
+  .container
+    .row
+      .table-container
+        %h4.table-header Tour Details
+        .table-body
+          %table.table
+            %thead
+              %tr
+                %th Description
+                %th Duration
+                %th Active
+            %tbody
+              %tr
+                %td= @tour.description
+                %td= @tour.duration
+                %td= @tour.active
 
-  %br
-  %br
+    - if @tour.challenge
+      %br
+      %br
+      .row
+        .table-container
+          %h4.table-header Tour Challenge
+          .table-body
+            %table.table
+              %thead
+                %tr
+                  %th Question
+                  %th Solutions
+                  %th Difficulty
+                  %th Success Text
+                  %th
+                  %th
+              %tbody
+                %tr
+                  %td= @tour.challenge.question
+                  %td= @tour.challenge.solutions
+                  %td= "#{@tour.challenge.difficulty}/5"
+                  %td= @tour.challenge.success_text
+                  %td= link_to 'Show', @tour.challenge
+                  %td= link_to 'Edit', edit_challenge_path(@tour.challenge)
+
+    - if @tour.locations.count > 0
+      %br
+      %br
+      .row
+        .table-container
+          %h4.table-header Tour Locations
+          .table-body
+            %table.table
+              %thead
+                %tr
+                  %th Description
+                  %th Address
+                  %th Difficulty
+                  %th Latitude
+                  %th Longitude
+                  %th Notes
+                  %th
+                  %th
+              %tbody
+                - @tour.locations.each do |location|
+                  %tr
+                    %td= location.description
+                    %td= location.address
+                    %td= "#{location.difficulty}/5"
+                    %td= location.lat
+                    %td= location.lng
+                    %td= location.notes
+                    %td= link_to 'Show', location
+                    %td= link_to 'Edit', edit_location_path(location)

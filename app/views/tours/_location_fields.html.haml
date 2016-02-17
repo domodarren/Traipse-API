@@ -37,7 +37,7 @@
             = f.label :notes
             = f.text_area :notes, class: "form-control"
 
-      .row{style: "margin:0 20px"}
+      .row{style: "margin:0 10px"}
         #location-challenges
           = f.fields_for :challenges do |challenge|
             = render 'location_challenge_fields', f: challenge

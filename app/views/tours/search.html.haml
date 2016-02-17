@@ -1,46 +1,44 @@
-.container{style: "padding: 60px 0"}
-  .row.content-header
-    .col-md-6
-      %h2 Listing tours
-    .col-md-4
+.main-header
+  .container
+    .row
+      .col-md-8.col-md-offset-2
+        %h5 All
+        %h3 Tours
+      .col-md-2
+        = link_to new_tour_path do
+          %i.glyphicon.glyphicon-plus
+
+.main-content
+  .container
+    .row
       = form_tag search_tours_path, method: :get, class: "navbar-form navbar-left" do
         %p
           = text_field_tag :search, params[:search], class: "form-control"
           = submit_tag "Search", name: nil, class:"btn btn-primary"
-    .col-md-2
-      = link_to 'New Tour', new_tour_path, class: "btn btn-primary"
-
-  .row
-    .col-md-12
-      %table.table.table-hover
+      %table.table
         %thead
           %tr
             %th Name
             %th Description
             %th Challenge?
+            %th # Of Locations
             %th Duration
             %th Active
             %th
             %th
             %th
-
         %tbody
           - @tours.each do |tour|
             %tr
               %td= tour.name
               %td= tour.description
-              -# - if tour.challenges == 0
-              -#   %td No
-              -# - else
-              -#   %td Yes
+              - if tour.challenge == 0
+                %td No
+              - else
+                %td Yes
+              %td= tour.locations.count
               %td= tour.duration
               %td= tour.active
               %td= link_to 'Show', tour
               %td= link_to 'Edit', edit_tour_path(tour)
               %td= link_to 'Destroy', tour, :method => :delete, :data => { :confirm => 'Are you sure?' }
-
-      %br
-
-
-      %br
-      %br

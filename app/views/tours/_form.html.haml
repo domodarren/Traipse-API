@@ -1,53 +1,74 @@
-= form_for @tour do |f|
-  .row
-    - if @tour.errors.any?
-      #error_explanation
-        %h2= "#{pluralize(@tour.errors.count, "error")} prohibited this tag from being saved:"
-        %ul
-          - @tour.errors.full_messages.each do |msg|
-            %li= msg
+.main-content
+  .container
+    = form_for @tour do |f|
+      - if @tour.errors.any?
+        #error_explanation
+          %h2= "#{pluralize(@tour.errors.count, "error")} prohibited this tag from being saved:"
+          %ul
+            - @tour.errors.full_messages.each do |msg|
+              %li= msg
 
-    .col-md-4
-      .form-group
-        = f.label :tour_name
-        = f.text_field :name, class: "form-control"
-    .col-md-4
-      .form-group
-        = f.label :tour_description
-        = f.text_area :description, class: "form-control"
-    .col-md-2
-      .form-group
-        = f.label :tour_duration
-        = f.number_field :duration, class: "form-control"
-    .col-md-2
-      .form-group
-        = f.label :tour_active
-        = f.check_box :active, class: "form-control"
+      .table-container
+        %h4.table-header Tour Details
+        %table.table
+          .table-body
+            .row
+              .col-md-4
+                .form-group
+                  = f.label :tour_name
+                  = f.text_field :name, class: "form-control"
+              .col-md-4
+                .form-group
+                  = f.label :tour_description
+                  = f.text_area :description, class: "form-control"
+              .col-md-2
+                .form-group
+                  = f.label :tour_duration
+                  = f.number_field :duration, class: "form-control"
+              .col-md-2
+                .form-group
+                  = f.label :tour_active
+                  = f.check_box :active, class: "form-control"
 
-  %br
-  %br
+      %br
+      %br
 
-  %br
-  %br
+      .table-container
+        %h4.table-header Tour Locations
+        %table.table
+          .table-body
+            #tour-locations
+              .row
+                .col-md-3
+                  %h4 Add existing locations:
+                .col-md-9{style: "line-height:45px"}
+                  = collection_check_boxes :tour, :location_ids, Location.all, :id, :name
+              %br
+              %br
+              %h4 Add new locations:
+              %br
+              = f.fields_for :locations do |location|
+                = render 'location_fields', f: location
+              .links
+                = link_to_add_association 'Add New Location', f, :locations, class: "btn btn-primary"
 
-  .row
-    #tour-locations
-      %h4 Add existing locations to this tour
-      %hr
-      = collection_check_boxes :tour, :location_ids, Location.all, :id, :name
-      = f.fields_for :locations do |location|
-        = render 'location_fields', f: location
-      .links
-        = link_to_add_association 'Add New Location', f, :locations, class: "btn btn-primary"
+      %br
+      %br
 
-  .row
-    #tour-challenges
-      = f.fields_for :challenge do |challenge|
-        = render 'challenge_fields', f: challenge
-    .links
-      = link_to_add_association 'Add Challenge', f, :challenge, force_non_association_create: true, class: "btn btn-primary"
+      .table-container
+        %h4.table-header Tour Challenges
+        %table.table
+          .table-body
+            #tour-challenges
+              = f.fields_for :challenge do |challenge|
+                = render 'challenge_fields', f: challenge
+            .links
+              = link_to_add_association 'Add Challenge', f, :challenge, force_non_association_create: true, class: "btn btn-primary"
 
-  .row
-    .col-md-12
-      .actions
-        = f.submit 'Save Changes', class: "btn btn-primary"
+      %br
+      %br
+
+      .row
+        .col-md-12
+          .actions
+            = f.submit 'Save Changes', class: "btn btn-primary"
