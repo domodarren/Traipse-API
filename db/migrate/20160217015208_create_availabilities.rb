@@ -1,9 +1,10 @@
 class CreateAvailabilities < ActiveRecord::Migration
   def change
     create_table :availabilities do |t|
-      t.integer :start_time
-      t.integer :end_time
-      t.integer :date
+      t.time :start_time
+      t.time :end_time
+      t.integer :week_day
+      t.integer :location_id
 
       t.timestamps
     end

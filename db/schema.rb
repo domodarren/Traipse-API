@@ -35,9 +35,10 @@ ActiveRecord::Schema.define(version: 20160217015208) do
   end
 
   create_table "availabilities", force: true do |t|
-    t.integer  "start_time"
-    t.integer  "end_time"
-    t.integer  "date"
+    t.time     "start_time"
+    t.time     "end_time"
+    t.integer  "week_day"
+    t.integer  "location_id"
     t.datetime "created_at"
     t.datetime "updated_at"
   end
