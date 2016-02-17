@@ -1,39 +1,46 @@
-.container{style: "padding: 60px 0"}
-  .row.content-header
-    .col-md-10
-      %h3
-        %b Challenge:
-        = @challenge.question
-    .col-md-2
-      = link_to 'Edit', edit_challenge_path(@challenge), class: "btn btn-primary"
+.main-header
+  .container
+    .row
+      .col-md-8.col-md-offset-2
+        %h5 Challenge
+        %h3= truncate(@challenge.question, length: 50, omission: "...", escape: false)
+      .col-md-2
+        = link_to edit_challenge_path(@challenge) do
+          %i.glyphicon.glyphicon-pencil
 
-  %br
-  .row
-    .col-md-12
-      %table.table.table-hover
-        %thead
-          %tr
-            %th Solutions
-            %th Success Text
-            %th Difficulty
-        %tbody
-          %td= @challenge.solutions
-          %td= @challenge.success_text
-          %td= "#{@challenge.difficulty}/5"
+.main-content
+  .container
+    .row
+      .table-container
+        %h4.table-header Challenge Details
+        .table-body
+          %table.table
+            %thead
+              %tr
+                %th Question
+                %th Solutions
+                %th Success Text
+                %th Difficulty
+            %tbody
+              %td= @challenge.question
+              %td= @challenge.solutions
+              %td= @challenge.success_text
+              %td= "#{@challenge.difficulty}/5"
 
-  %br
-  %br
 
-  .row
-    - @challenge.hints.each do |hint|
-      .col-md-4
-        .card
-          .card-header.hint
-            %h4 Hint
-          .card-body
-            %div
-              %h5 Description
-              %p= hint.body
-            %div
-              %h5 Bonus?
-              %p= hint.bonus
+    - if @challenge.hints.count > 0
+      %br
+      %br
+      .row
+        .table-container
+          %h4.table-header Challenge Hints
+          .table-body
+            %table.table
+              %thead
+                %tr
+                  %th Description
+                  %th Bonus?
+              - @challenge.hints.each do |hint|
+                %tbody
+                  %td= hint.body
+                  %td= hint.bonus
