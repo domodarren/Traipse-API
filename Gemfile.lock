@@ -68,6 +68,8 @@ GEM
       debug_inspector (>= 0.0.1)
     bootstrap-sass (3.2.0.2)
       sass (~> 3.2)
+    bootstrap3-datetimepicker-rails (4.17.37)
+      momentjs-rails (>= 2.8.1)
     bourbon (3.2.3)
       sass (~> 3.2)
       thor
@@ -287,6 +289,7 @@ DEPENDENCIES
   better_errors
   binding_of_caller
   bootstrap-sass (~> 3.2.0.1)
+  bootstrap3-datetimepicker-rails (~> 4.17.37)
   cancancan (~> 1.9)
   cocoon
   coffee-rails (~> 4.0.0)

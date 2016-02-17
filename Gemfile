@@ -27,6 +27,7 @@ gem "cocoon"
 
 ## Required for date+time picker
 gem 'momentjs-rails'
+gem 'bootstrap3-datetimepicker-rails', '~> 4.17.37'
 
 ## Search
 gem 'elasticsearch-model'
