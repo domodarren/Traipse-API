@@ -124,7 +124,7 @@ ActiveRecord::Schema.define(version: 20160217015208) do
     t.string   "name"
     t.text     "description"
     t.float    "duration"
-    t.integer  "locations_id"
+    t.integer  "location_id"
     t.integer  "area_id"
     t.datetime "created_at"
     t.datetime "updated_at"
@@ -135,7 +135,7 @@ ActiveRecord::Schema.define(version: 20160217015208) do
     t.boolean  "active",               default: true
   end
 
-  add_index "tours", ["locations_id"], name: "index_tours_on_locations_id", using: :btree
+  add_index "tours", ["location_id"], name: "index_tours_on_location_id", using: :btree
 
   create_table "tours_users", force: true do |t|
     t.integer "tour_id"
