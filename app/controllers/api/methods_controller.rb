@@ -5,10 +5,11 @@ class Api::MethodsController < ApplicationController
   def blob
     if params[:lat] && params[:lng]
       @locations = Location.near([params[:lat], params[:lng]], 200).order(position: :asc)
-      @tours = if @locations.any?
-        Tour.joins(:locations).where('locations.id IN (?)', @locations.map(&:id)).uniq
+
+      if @locations.any?
+        @tours = Tour.joins(:tour_locations).where(tour_locations: {location_id: @locations.map(&:id)}).uniq
       else
-        []
+        @tours = []
       end
     else
       @locations = Location.all.order(position: :asc)
