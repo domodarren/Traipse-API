@@ -1,7 +1,6 @@
 # This could be more RESTful
 
 Rails.application.routes.draw do
-  ActiveAdmin.routes(self)
   devise_for :user
 
   scope '/administrator' do
