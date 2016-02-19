@@ -9,7 +9,7 @@
               %li= msg
 
       .table-container
-        %h4.table-header Challenge Details
+        %h4.table-header Area Details
         %table.table
           .table-body
             .row
@@ -17,6 +17,27 @@
                 .form-group
                   = f.label :area_name
                   = f.text_field :name, class: "form-control"
+
+      %br
+      %br
+      .table-container
+        %h4.table-header Add an existing tour
+        %table.table
+          .table-body
+            #area-tours
+              .col-md-12{style: "line-height:45px"}
+                = collection_check_boxes :area, :tour_ids, Tour.all, :id, :name
+
+
+      %br
+      %br
+      .table-container
+        %h4.table-header Add an existing location
+        %table.table
+          .table-body
+            #area-locations
+              .col-md-12{style: "line-height:45px"}
+                = collection_check_boxes :area, :location_ids, Location.all, :id, :name
 
       %br
       %br
