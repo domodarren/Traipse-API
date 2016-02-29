@@ -6,11 +6,14 @@ class User < ActiveRecord::Base
   has_and_belongs_to_many :hints
   has_many :answers
 
+  has_many :challenges, through: :answers
+
   before_save :ensure_authentication_token
+
 
   # TODO: use caching for this
   def challenges_completed
-    self.answers.where(correct: true).size
+    Challenge.joins(:answers).where(answers: { user_id: self.id, correct: true })
   end
 
   # TODO: replace with sql

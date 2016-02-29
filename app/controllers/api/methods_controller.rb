@@ -22,7 +22,7 @@ class Api::MethodsController < ApplicationController
   def player_data
     @tours = current_user.tours
     @hints = current_user.hints
-    @challenges = Challenge.joins(:answers).where(answers: { user_id: current_user.id, correct: true })
+    @challenges = current_user.challenges_completed
     @points = current_user.points
   end
 
