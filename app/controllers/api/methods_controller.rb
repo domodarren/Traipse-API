@@ -17,6 +17,7 @@ class Api::MethodsController < ApplicationController
     end
     @challenges = Challenge.all
     @hints = Hint.all
+    @areas = Area.all
   end
 
   def player_data

@@ -13,7 +13,12 @@ class User < ActiveRecord::Base
 
   # TODO: use caching for this
   def challenges_completed
-    Challenge.joins(:answers).where(answers: { user_id: self.id, correct: true })
+    Challenge.joins(:answers).where(answers: { user_id: self.id, correct: true }).distinct
+  end
+
+  def challenges_attempted
+    Challenge.joins(:answers).where(answers: { user_id: self.id, correct: false }).distinct
+
   end
 
   # TODO: replace with sql
