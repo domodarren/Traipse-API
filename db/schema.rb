@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160217015208) do
+ActiveRecord::Schema.define(version: 20160303215506) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -133,6 +133,7 @@ ActiveRecord::Schema.define(version: 20160217015208) do
     t.integer  "picture_file_size"
     t.datetime "picture_updated_at"
     t.boolean  "active",               default: true
+    t.integer  "start"
   end
 
   add_index "tours", ["location_id"], name: "index_tours_on_location_id", using: :btree
