@@ -3,6 +3,7 @@ class User < ActiveRecord::Base
          :recoverable, :rememberable, :trackable, :validatable
 
   has_and_belongs_to_many :tours
+  has_and_belongs_to_many :locations
   has_and_belongs_to_many :hints
   has_many :answers
 

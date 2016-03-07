@@ -15,6 +15,7 @@ Rails.application.routes.draw do
 
       # Update user's data
       post 'methods/tours'
+      post 'methods/locations'
       post 'methods/hints'
       post 'methods/answers'
       get 'methods/player_data'

@@ -1,10 +1,10 @@
 class Api::MethodsController < ApplicationController
   skip_before_filter :authenticate_user!, only: [:blob]
-  before_filter :handle_different_param_encodings, only: [:tours, :hints]
+  before_filter :handle_different_param_encodings, only: [:tours, :locations, :hints]
 
   def blob
     if params[:lat] && params[:lng]
-      @locations = Location.near([params[:lat], params[:lng]], 2000).order(position: :asc)
+      @locations = Location.near([params[:lat], params[:lng]], 200).where(approved: true).order(position: :asc)
 
       if @locations.any?
         @tours = Tour.joins(:tour_locations).where(tour_locations: {location_id: @locations.map(&:id)}).uniq
@@ -22,6 +22,7 @@ class Api::MethodsController < ApplicationController
 
   def player_data
     @tours = current_user.tours
+    @locations = current_user.locations
     @hints = current_user.hints
     @challenges = current_user.challenges_completed
     @points = current_user.points
@@ -31,6 +32,15 @@ class Api::MethodsController < ApplicationController
 
   def tours
     current_user.tour_ids = params[:ids]
+    if current_user.save
+      ok
+    else
+      failed_transaction
+    end
+  end
+
+  def locations
+    current_user.location_ids = params[:ids]
     if current_user.save
       ok
     else
