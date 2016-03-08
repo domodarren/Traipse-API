@@ -12,7 +12,7 @@ class Api::MethodsController < ApplicationController
         @tours = []
       end
     else
-      @locations = Location.all.order(position: :asc)
+      @locations = Location.all.where(approved: true).order(position: :asc)
       @tours = Tour.all
     end
     @challenges = Challenge.all

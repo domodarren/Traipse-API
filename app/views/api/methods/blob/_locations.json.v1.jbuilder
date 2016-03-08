@@ -1,7 +1,10 @@
 json.(location, :id, :name, :description, :address, :lat, :lng, :difficulty, :start, :twitter, :position)
 json.image location.picture.url
 json.tours location.tours.pluck(:id)
-json.area location.area.id
+
+if location.area
+  json.area location.area.id
+end
 
 # json.tourId location.tour_id
 #
