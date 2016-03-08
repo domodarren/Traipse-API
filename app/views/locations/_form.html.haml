@@ -21,11 +21,11 @@
               .col-md-2
                 .form-group
                   = f.label :lat
-                  = f.number_field :lat, class: "form-control"
+                  = f.number_field :lat, class: "form-control", step: 'any'
               .col-md-2
                 .form-group
                   = f.label :lng
-                  = f.number_field :lng, class: "form-control"
+                  = f.number_field :lng, class: "form-control", step: 'any'
               - if current_user.admin && current_user.traipse_admin
                 .col-md-2
                   .form-group
