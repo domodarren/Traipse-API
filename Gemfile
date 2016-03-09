@@ -19,7 +19,6 @@ gem 'geocoder'
 gem 'jbuilder', '~> 2.0'
 gem 'versioncake'
 gem 'paperclip', '~> 4.2'
-gem 'aws-sdk', '< 2.0'
 gem 'acts_as_list'
 
 ## Dynamic nested forms
@@ -34,6 +33,10 @@ gem 'elasticsearch-model'
 gem 'elasticsearch-rails'
 gem 'bonsai-elasticsearch-rails'
 gem 'searchkick'
+
+# Used to host profile images; version is set below 2.0 for
+# the following reason: http://ruby.awsblog.com/post/TxFKSK2QJE6RPZ/Upcoming-Stable-Release-of-AWS-SDK-for-Ruby-Version-2
+gem 'aws-sdk', '< 2.0'
 
 group :development do
   gem 'pry-byebug'
