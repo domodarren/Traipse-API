@@ -29,6 +29,10 @@
                 .form-group
                   = f.label :tour_active
                   = f.check_box :active, class: "form-control"
+
+                .form-group
+                  = f.label :picture, style: "margin-bottom:10px"
+                  = f.file_field :picture
             .row
               Starting location
               = collection_select(:tour, :start, @tour.locations, :id, :name)

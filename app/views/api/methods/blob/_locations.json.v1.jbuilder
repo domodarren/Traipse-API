@@ -1,5 +1,6 @@
 json.(location, :id, :name, :description, :address, :lat, :lng, :difficulty, :start, :twitter, :position)
 json.image location.picture.url
+json.completed_image location.completed_picture.url
 json.tours location.tours.pluck(:id)
 
 if location.area

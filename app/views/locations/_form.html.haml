@@ -44,6 +44,9 @@
                   = f.number_field :difficulty, class: "form-control"
               .col-md-3
                 .form-group
+                  = f.label :picture, style: "margin-bottom:10px"
+                  = f.file_field :picture
+                .form-group
                   = f.label :location_completed_picture, style: "margin-bottom:10px"
                   = f.file_field :completed_picture
 
