@@ -23,6 +23,8 @@
                 %th Latitude
                 %th Longitude
                 %th Notes
+                - if @location.picture?
+                  %th Picture
                 - if @location.completed_picture?
                   %th Success Picture
             %tbody
@@ -32,6 +34,8 @@
               %td= @location.lat
               %td= @location.lng
               %td= @location.notes
+              - if @location.picture?
+                %td= image_tag @location.picture.url(:thumb)
               - if @location.completed_picture?
                 %td= image_tag @location.completed_picture.url(:thumb)
 
