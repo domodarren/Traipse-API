@@ -52,20 +52,9 @@
   tour2 = Tour.create(area: area2, name: 'Is this real life?', description: 'Meoooooowww!', duration: 0.5)
 
   tour2.tour_locations.create(location_id: location1.id)
-  ## Tour 2
-  # tour2 = Tour.create(name: 'Something is brewing 2', description: 'Let\'s get wasted!', duration: 0.5)
-  # location2 = Location.create(tour: tour2, name: 'The Bar 2', description: 'A nondescript place where people drink', address: '2 Drunk Pl', lat: 35.793863, lng: -78.850101, difficulty: 5)
-  # regular_challenge2 = Challenge.create(location: location2, question: 'What color is beer?', solutions: ['brown', 'yellow'])
-  # bonus_challenge2 = Challenge.create(tour: tour2, question: 'What color is the sky?', solutions: ['blue', 'carolina'])
-  # regular_hint2 = Hint.create(challenge: regular_challenge2, body: 'Not red')
-  # bonus_hint2 = Hint.create(challenge: regular_challenge2, body: 'Foo', bonus: true)
-  #
-  # tour3 = Tour.create(name: 'Something is brewing 3', description: 'Let\'s get wasted!', duration: 0.5)
-  # location3 = Location.create(tour: tour3, name: 'The Bar 3', description: 'A nondescript place where people drink', address: '2 Drunk Pl', lat: 35.793863, lng: -78.850101, difficulty: 3)
-  # regular_challenge3 = Challenge.create(location: location3, question: 'What color is beer?', solutions: ['brown', 'yellow'])
-  # bonus_challenge3 = Challenge.create(tour: tour3, question: 'What color is the sky?', solutions: ['blue', 'carolina'])
-  # regular_hint3 = Hint.create(challenge: regular_challenge3, body: 'Not red')
-  # bonus_hint3 = Hint.create(challenge: regular_challenge3, body: 'Foo', bonus: true)
 
-  # puts "User auth token: #{user.authentication_token}"
+  ## Stand Alone Locations
+  location4 = Location.create(area: area1, name: 'New Country Organics', description: 'New Country Organics is dedicated to helping growers put as much back into the soil as they take from it; and to causing ever more acreage to be grown organically. They make and sell certified organic, soy free animal feeds and minerals and sell organic and OMRI approved gardening & farming products.', address: '801 2nd St Waynesboro, VA 22980', lat: 38.908104, lng: -77.047143, difficulty: 2, approved: true)
+  regular_challenge5 = Challenge.create(location: location4, question: "This is a puzzle about a murder most fowl. There is a display of suspects here; thankfully none is a flight risk. You are looking for one that is Caucasian and has an unfortunate name that implies he’s being a nerd. What number is he on the list?", solutions: ['yes, no, maybeso'], difficulty: 2, success_text: "Marzipan wafer candy cheesecake lemon drops cake soufflé pie. Liquorice gingerbread lollipop sweet.")
+  regular_hint5 = Hint.create(challenge: regular_challenge5, body: "long, yellow and mellow")
 # end
