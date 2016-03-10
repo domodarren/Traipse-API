@@ -14,7 +14,7 @@ class Location < ActiveRecord::Base
   searchkick
 
   # TODO: put missing pngs in place
-  has_attached_file :picture, :styles => { :medium => "400x300>" }, :default_url => "img/:style/missing.png"
+  has_attached_file :picture, :styles => { :medium => "400x300>", :thumb => "70x94>" }, :default_url => "img/:style/missing.png"
   validates_attachment_content_type :picture, :content_type => /\Aimage\/.*\Z/
 
   # Completed picture file attachment
