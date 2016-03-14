@@ -25,12 +25,63 @@ class User < ActiveRecord::Base
   # TODO: replace with sql
   def points
     hints_unlocked = self.hints.where(bonus: false).size * -2
+    
     correct_solutions = 0
     self.answers.where(correct: true).joins({challenge: :location}).each do |answer|
       correct_solutions += (answer.challenge.location.difficulty || 0) * 2
     end
-    bonuses_completed = self.answers.where(correct: true).joins({challenge: :tour}).size * 25
+
+    bonuses_completed = 0
+    self.answers.where(correct: true).joins({challenge: :tour}).each do |bonus|
+      tour_bonus = Challenge.find(bonus.challenge_id).tour.locations.size * 5
+
+      bonuses_completed += tour_bonus
+    end
+
     hints_unlocked + correct_solutions + bonuses_completed
+  end
+
+  def points_by_area(area_id)
+    area = Area.find(area_id)
+    area_locations = area.locations
+    area_tours = area.tours
+
+    # deduct 2 points for each hint used
+    hints_penalty = 0
+    self.hints.where(bonus: false).each do |hint|
+      hint_challenge = Challenge.find(hint.challenge_id)
+
+      if area_locations.include?(hint_challenge.location)
+        hints_penalty += -2
+      end
+    end
+
+    # add points for each correct answer
+    correct_solutions = 0
+    self.answers.where(correct: true).joins({challenge: :location}).each do |answer|
+      solution_challenge = Challenge.find(answer.challenge_id)
+
+      if area_locations.include?(solution_challenge.location)
+        correct_solutions += (answer.challenge.location.difficulty || 0) * 2
+      end
+    end
+
+    # add tour bonus points for tour answer, bonus points is 5 per location
+    bonus_completed = 0
+    self.answers.where(correct: true).joins({challenge: :tour}).each do |bonus|
+
+      bonus_challenge = Challenge.find(bonus.challenge_id)
+      bonus_tour = bonus_challenge.tour
+
+      if area_tours.include?(bonus_tour)
+        bonus_tour_points = bonus_tour.locations.size * 5
+        bonus_completed += bonus_tour_points
+      end
+    end
+
+    points = hints_penalty + correct_solutions + bonus_completed
+
+    return points
   end
 
 
