@@ -6,8 +6,6 @@ class DeviseCreateUsers < ActiveRecord::Migration
       t.string :encrypted_password, null: false, default: ""
 
       t.string :name
-      t.boolean :admin, default: false
-      t.boolean :traipse_admin, default: false
 
       ## Recoverable
       t.string   :reset_password_token

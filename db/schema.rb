@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160307232321) do
+ActiveRecord::Schema.define(version: 20160318175121) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -81,9 +81,6 @@ ActiveRecord::Schema.define(version: 20160307232321) do
     t.text     "notes"
     t.integer  "difficulty"
     t.integer  "tour_id"
-    t.integer  "area_id"
-    t.integer  "user_id"
-    t.boolean  "approved",                       default: false
     t.datetime "created_at"
     t.datetime "updated_at"
     t.string   "picture_file_name"
@@ -97,6 +94,9 @@ ActiveRecord::Schema.define(version: 20160307232321) do
     t.string   "completed_picture_content_type"
     t.integer  "completed_picture_file_size"
     t.datetime "completed_picture_updated_at"
+    t.integer  "area_id"
+    t.integer  "user_id"
+    t.boolean  "approved",                       default: false
   end
 
   add_index "locations", ["tour_id"], name: "index_locations_on_tour_id", using: :btree
@@ -132,8 +132,6 @@ ActiveRecord::Schema.define(version: 20160307232321) do
     t.string   "name"
     t.text     "description"
     t.float    "duration"
-    t.integer  "location_id"
-    t.integer  "area_id"
     t.datetime "created_at"
     t.datetime "updated_at"
     t.string   "picture_file_name"
@@ -142,6 +140,8 @@ ActiveRecord::Schema.define(version: 20160307232321) do
     t.datetime "picture_updated_at"
     t.boolean  "active",               default: true
     t.integer  "start"
+    t.integer  "location_id"
+    t.integer  "area_id"
   end
 
   add_index "tours", ["location_id"], name: "index_tours_on_location_id", using: :btree
@@ -153,6 +153,17 @@ ActiveRecord::Schema.define(version: 20160307232321) do
 
   add_index "tours_users", ["tour_id"], name: "index_tours_users_on_tour_id", using: :btree
   add_index "tours_users", ["user_id"], name: "index_tours_users_on_user_id", using: :btree
+
+  create_table "user_areas", force: true do |t|
+    t.integer  "user_id"
+    t.integer  "area_id"
+    t.integer  "points"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+  end
+
+  add_index "user_areas", ["area_id"], name: "index_user_areas_on_area_id", using: :btree
+  add_index "user_areas", ["user_id"], name: "index_user_areas_on_user_id", using: :btree
 
   create_table "user_tours", force: true do |t|
     t.integer  "user_id"
@@ -168,8 +179,6 @@ ActiveRecord::Schema.define(version: 20160307232321) do
     t.string   "email",                  default: "",    null: false
     t.string   "encrypted_password",     default: "",    null: false
     t.string   "name"
-    t.boolean  "admin",                  default: false
-    t.boolean  "traipse_admin",          default: false
     t.string   "reset_password_token"
     t.datetime "reset_password_sent_at"
     t.datetime "remember_created_at"
@@ -181,6 +190,8 @@ ActiveRecord::Schema.define(version: 20160307232321) do
     t.string   "authentication_token"
     t.datetime "created_at"
     t.datetime "updated_at"
+    t.boolean  "traipse_admin",          default: false
+    t.boolean  "admin",                  default: false
   end
 
   add_index "users", ["email"], name: "index_users_on_email", unique: true, using: :btree

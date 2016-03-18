@@ -6,6 +6,7 @@ class User < ActiveRecord::Base
   has_and_belongs_to_many :locations
   has_and_belongs_to_many :hints
   has_many :answers
+  has_many :areas, through: :user_area
 
   has_many :challenges, through: :answers
 
@@ -19,13 +20,12 @@ class User < ActiveRecord::Base
 
   def challenges_attempted
     Challenge.joins(:answers).where(answers: { user_id: self.id, correct: false }).distinct
-
   end
 
   # TODO: replace with sql
   def points
     hints_unlocked = self.hints.where(bonus: false).size * -2
-    
+
     correct_solutions = 0
     self.answers.where(correct: true).joins({challenge: :location}).each do |answer|
       correct_solutions += (answer.challenge.location.difficulty || 0) * 2
