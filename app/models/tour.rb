@@ -9,7 +9,7 @@ class Tour < ActiveRecord::Base
   accepts_nested_attributes_for :challenge
 
   ## searching
-  searchkick
+  searchkick word_start: [:name]
 
   after_create :assign_tour_start
 

@@ -7,7 +7,7 @@ class ChallengesController < ApplicationController
 
   def search
     if params[:search].present?
-      @challenges = Challenge.search(params[:search])
+      @challenges = Challenge.search(params[:search], fields: [{question: :word_start}, {solutions: :word_start}])
     else
       @challenges = Challenge.all
     end

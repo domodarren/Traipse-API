@@ -6,7 +6,7 @@ class Challenge < ActiveRecord::Base
   accepts_nested_attributes_for :hints, allow_destroy: true
 
   ## searching
-  searchkick
+  searchkick word_start: [:question, :solutions]
 
   # validates :solutions, presence: true
 

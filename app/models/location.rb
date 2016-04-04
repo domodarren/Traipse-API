@@ -11,7 +11,7 @@ class Location < ActiveRecord::Base
   acts_as_list scope: :tour
 
   ## searching
-  searchkick
+  searchkick word_start: [:name]
 
   # TODO: put missing pngs in place
   has_attached_file :picture, :styles => { :medium => "400x300>", :thumb => "70x94>" }, :default_url => "img/:style/missing.png"

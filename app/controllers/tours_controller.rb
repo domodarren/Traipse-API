@@ -7,7 +7,7 @@ class ToursController < ApplicationController
 
   def search
     if params[:search].present?
-      @tours = Tour.search(params[:search])
+      @tours = Tour.search(params[:search], fields: [{name: :word_start}])
     else
       @tours = Tour.all
     end
