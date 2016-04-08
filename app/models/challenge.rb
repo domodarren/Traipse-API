@@ -1,4 +1,7 @@
 class Challenge < ActiveRecord::Base
+  include Elasticsearch::Model
+  include Elasticsearch::Model::Callbacks
+
   belongs_to :tour
   belongs_to :location
   has_many :hints, dependent: :destroy

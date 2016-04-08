@@ -1,4 +1,8 @@
 class Location < ActiveRecord::Base
+  include Elasticsearch::Model
+  include Elasticsearch::Model::Callbacks
+
+
   has_many :ratings, as: :rateable
   has_many :tour_locations
   has_many :tours, through: :tour_locations
