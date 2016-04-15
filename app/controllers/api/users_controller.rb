@@ -35,6 +35,21 @@ class Api::UsersController < ApplicationController
     end
   end
 
+  def reset_password
+    user = User.find_by(email: params[:email])
+
+    if user
+      user.send_reset_password_instructions
+      respond_to do |format|
+        format.json { render json: { msg: "Password reset sent to #{user.email}" } }
+      end
+    else
+      respond_to do |format|
+        format.json { render json: { msg: "#{params[:email]} not found." } }
+      end
+    end
+  end
+
   def log_out
     if current_user
       sign_out current_user

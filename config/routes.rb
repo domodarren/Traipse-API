@@ -26,6 +26,7 @@ Rails.application.routes.draw do
       # Authentication
       post 'users/register'
       post 'users/change_password'
+      post 'users/reset_password'
       post 'users/log_in'
       delete 'users/log_out'
     end
