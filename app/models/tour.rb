@@ -8,9 +8,6 @@ class Tour < ActiveRecord::Base
   accepts_nested_attributes_for :locations
   accepts_nested_attributes_for :challenge
 
-  ## searching
-  searchkick
-
   after_create :assign_tour_start
 
   # TODO: put missing pngs in place

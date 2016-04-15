@@ -1,4 +1,7 @@
 class Challenge < ActiveRecord::Base
+  include Elasticsearch::Model
+  include Elasticsearch::Model::Callbacks
+
   belongs_to :tour
   belongs_to :location
   has_many :hints, dependent: :destroy
@@ -6,7 +9,7 @@ class Challenge < ActiveRecord::Base
   accepts_nested_attributes_for :hints, allow_destroy: true
 
   ## searching
-  searchkick
+  searchkick word_start: [:question, :solutions]
 
   # validates :solutions, presence: true
 

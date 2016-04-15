@@ -10,7 +10,7 @@ class LocationsController < ApplicationController
 
   def search
     if params[:search].present?
-      @locations = Location.search(params[:search])
+      @locations = Location.search(params[:search], fields: [{name: :word_start}])
     else
       @locations = Location.all
     end

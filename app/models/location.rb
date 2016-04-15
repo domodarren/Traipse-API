@@ -1,4 +1,8 @@
 class Location < ActiveRecord::Base
+  include Elasticsearch::Model
+  include Elasticsearch::Model::Callbacks
+
+
   has_many :ratings, as: :rateable
   has_many :tour_locations
   has_many :tours, through: :tour_locations
@@ -11,7 +15,7 @@ class Location < ActiveRecord::Base
   acts_as_list scope: :tour
 
   ## searching
-  searchkick
+  searchkick word_start: [:name]
 
   # TODO: put missing pngs in place
   has_attached_file :picture, :styles => { :medium => "400x300>", :thumb => "70x94>" }, :default_url => "img/:style/missing.png"
