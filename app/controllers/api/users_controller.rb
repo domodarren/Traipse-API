@@ -1,5 +1,5 @@
 class Api::UsersController < ApplicationController
-  skip_before_filter :authenticate_user!, only: [:register, :log_in]
+  skip_before_filter :authenticate_user!, only: [:register, :log_in, :reset_password]
 
   def register
     user = User.create(name: params[:name], email: params[:email], password: params[:password], password_confirmation: params[:password])
