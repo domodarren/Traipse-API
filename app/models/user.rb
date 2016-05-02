@@ -6,7 +6,8 @@ class User < ActiveRecord::Base
   has_and_belongs_to_many :locations
   has_and_belongs_to_many :hints
   has_many :answers
-  has_many :areas, through: :user_area
+  has_many :user_areas
+  has_many :areas, through: :user_areas
 
   has_many :challenges, through: :answers
 
