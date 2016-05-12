@@ -48,7 +48,7 @@
               .row
                 .col-md-3
                   %h4 Add existing locations:
-                .col-md-9{style: "line-height:45px"}
+                .col-md-9{style:"margin-top:14px"}
                   = collection_check_boxes :tour, :location_ids, Location.all.order(name: :asc), :id, :name
               %br
               %br
