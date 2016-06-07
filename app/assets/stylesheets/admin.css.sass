@@ -38,8 +38,6 @@
 #challenge-hints, #location-challenges
   .nested-fields
     a.dynamic, a.existing
-      float: right
-      line-height: 72px
 
 
 
@@ -94,9 +92,20 @@ input[type='checkbox']
         padding-bottom: 3px
 
 #tour-locations, #area-locations, #area-tours
+  .form-control
+    margin-bottom: -10px
   input
     vertical-align: middle
     margin-right: 3px
   label
     padding-right: 20px
     line-height: 30px
+
+#tour-locations, #area-locations, #area-tours
+  .checkbox-list
+    label
+      width: 255px
+      white-space: nowrap
+      overflow: hidden
+      text-overflow: ellipsis
+      margin-bottom: -5px
