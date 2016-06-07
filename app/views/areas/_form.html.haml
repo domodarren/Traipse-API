@@ -25,8 +25,12 @@
         %table.table
           .table-body
             #area-tours
-              .col-md-12{style: "line-height:45px"}
-                = collection_check_boxes :area, :tour_ids, Tour.all, :id, :name
+              .col-md-12
+                = collection_check_boxes :area, :tour_ids, Tour.all, :id, :name do |b|
+                  .col-md-4
+                    = b.label(class: "check_box") do
+                      = b.check_box(class: "check_box")
+                      = b.object.name
 
 
       %br
@@ -36,8 +40,12 @@
         %table.table
           .table-body
             #area-locations
-              .col-md-12{style: "line-height:45px"}
-                = collection_check_boxes :area, :location_ids, Location.all, :id, :name
+              .col-md-12
+                = collection_check_boxes :area, :location_ids, Location.all, :id, :name do |n|
+                  .col-md-4
+                    = n.label(class: "check_box") do
+                      = n.check_box(class: "check_box")
+                      = n.object.name
 
       %br
       %br
