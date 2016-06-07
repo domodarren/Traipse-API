@@ -14,5 +14,5 @@
 //= require jquery_ujs
 //= require cocoon
 //= require moment
-//= require bootstrap-datetimepicker
 //= require bootstrap-sprockets
+//= require bootstrap-timepicker
