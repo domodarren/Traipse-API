@@ -4,7 +4,8 @@ class UsersController < ApplicationController
   before_action :set_admin_role
 
   def index
-    @users = User.where(admin: true, traipse_admin: false)
+    @users = User.all
+    # @users = User.where(admin: true, traipse_admin: false)
   end
 
   def set_admin_role
