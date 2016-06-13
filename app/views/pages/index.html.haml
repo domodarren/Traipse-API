@@ -30,12 +30,12 @@
             .feature-container
               = image_tag 'sign.svg'
               %h3 Unlock the city
-              %p Traipse stops include local businesses, where if you are able to crack the code you may be rewarded with a discount or free sample! 
+              %p Traipse stops include local businesses, where if you are able to crack the code you may be rewarded with a discount or free sample!
           .col-md-4
             .feature-container
               = image_tag 'trophy.svg'
               %h3 Traipse anytime <br> with anyone
-              %p Use Traipse for a date night, bar crawl, shopping day, foodie adventure, kid-friendly activity, or history-themed team building exercise. Compete with or against friends to earn the highest Traipse scores! 
+              %p Use Traipse for a date night, bar crawl, shopping day, foodie adventure, kid-friendly activity, or history-themed team building exercise. Compete with or against friends to earn the highest Traipse scores!
 
   .benefit2
     .container
@@ -54,11 +54,16 @@
 
   .call-to-action.text-center
     .container
-      = image_tag 'award.svg'
-      %h1 Traipse Staunton Leaderboard
-      %p Traipse scores are calculated by adding points for completed stops and the bonus puzzle, and subtracting for hints taken. Leaderboards will be coming soon!
-      .app-store-container
-        = link_to "https://itunes.apple.com/us/app/traipse/id976039827?mt=8" do
-          = image_tag 'app-store.png'
-        = link_to "https://play.google.com/store/apps/details?id=co.traipse.app&hl=en" do
-          = image_tag 'google-play.png'
+      .row
+        .col-md-7
+          = image_tag 'award.svg'
+          %h1 Traipse Staunton Leaderboard
+          %p Traipse scores are calculated by adding points for completed stops and the bonus puzzle, and subtracting for hints taken. Leaderboards will be coming soon!
+          .app-store-container
+            = link_to "https://itunes.apple.com/us/app/traipse/id976039827?mt=8" do
+              = image_tag 'app-store.png'
+            = link_to "https://play.google.com/store/apps/details?id=co.traipse.app&hl=en" do
+              = image_tag 'google-play.png'
+        .col-md-4.col-md-offset-1
+          %a.twitter-timeline{:href => "https://twitter.com/TraipseApp", "data-tweet-limit" => "3"} Tweets by TraipseApp
+          %script{:async => "", :charset => "utf-8", :src => "//platform.twitter.com/widgets.js"}
