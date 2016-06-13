@@ -1,0 +1,23 @@
+.main-header
+  .container
+    .row
+      .col-md-12
+        %h2 Top 50 Overall
+        %h5 Updated Daily
+
+.main-content
+  .container 
+    %table.table
+      %thead
+        %tr
+          %th Traipser
+          %th Total Points
+
+      %tbody
+        - @users.each do |user|
+          %tr
+            %td
+              = user.name
+            %td
+              = user.total_points
+             

@@ -37,10 +37,14 @@ Rails.application.routes.draw do
   get 'pages/privacy_policy'
 
   resources :areas do
+    get 'leaderboard'
+
     collection do
       get 'search'
     end
   end
+
+  get 'leaderboards' => 'users#leaderboards'
 
   resources :locations do
     collection do

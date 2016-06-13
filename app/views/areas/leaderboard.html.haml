@@ -1,0 +1,25 @@
+.main-header
+  .container
+    .row
+      .col-md-12
+        %h2 
+          Top 50 in
+          = @area.name
+        %h5 Updated Daily
+
+.main-content
+  .container 
+    %table.table
+      %thead
+        %tr
+          %th Traipser
+          %th Points
+
+      %tbody
+        - @user_areas.each do |user_area|
+          %tr
+            %td
+              = user_area.user.name
+            %td
+              = user_area.points
+             

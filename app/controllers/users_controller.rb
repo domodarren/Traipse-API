@@ -3,6 +3,10 @@ class UsersController < ApplicationController
   before_action :set_user, only: [:show, :edit, :update, :destroy]
   before_action :set_admin_role
 
+  def leaderboards
+    @users = User.order(total_points: :desc).limit(50)
+  end
+
   def index
     @users = User.all
     # @users = User.where(admin: true, traipse_admin: false)

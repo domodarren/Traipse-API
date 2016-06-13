@@ -37,6 +37,17 @@
           %li#contact
             .btn.btn-go{"data-target" => "#launchModal", "data-toggle" => "modal", :type => "button"}
               Are you a business?
+        %li.dropdown
+          %a.dropdown-toggle{"aria-expanded" => "false", "aria-haspopup" => "true", "data-toggle" => "dropdown", :href => "#", :role => "button"}
+            Leaderboards
+            %span.caret
+          %ul.dropdown-menu
+            %li
+              = link_to 'Overall', leaderboards_path
+            - Area.all.order(name: :asc).each do |area|
+              %li
+                = link_to area.name, area_leaderboard_path(area_id: area.id)
+            
         - if user_signed_in?
           %li
             = link_to "Sign out", destroy_user_session_path, :method => :delete

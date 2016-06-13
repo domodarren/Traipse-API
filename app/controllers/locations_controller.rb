@@ -2,7 +2,6 @@ class LocationsController < ApplicationController
   before_action :set_location, only: [:show, :edit, :update, :destroy]
   before_action :set_user_role, only: [:show, :edit, :update, :destroy]
 
-
   def index
     @locations = Location.all
     @user_locations = Location.where(:user_id => current_user.id).load
