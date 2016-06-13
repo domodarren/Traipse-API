@@ -6,11 +6,19 @@ class ChallengesController < ApplicationController
   end
 
   def search
+    conditions = []
+
     if params[:search].present?
-      @challenges = Challenge.search(params[:search], fields: [{question: :word_start}, {solutions: :word_start}])
-    else
-      @challenges = Challenge.all
+      conditions << { query_string: {
+        default_field: '_all', query: params[:search].downcase }
+      }
     end
+
+    @challenges = Challenge.search(
+      query: { bool: { must: conditions } }
+    ).records
+
+    render template: 'challenges/index'
   end
 
   def show

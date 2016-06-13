@@ -6,11 +6,19 @@ class ToursController < ApplicationController
   end
 
   def search
+    conditions = []
+
     if params[:search].present?
-      @tours = Tour.search(params[:search], fields: [{name: :word_start}])
-    else
-      @tours = Tour.all
+      conditions << { query_string: {
+        default_field: '_all', query: params[:search].downcase }
+      }
     end
+
+    @tours = Tour.search(
+      query: { bool: { must: conditions } }
+    ).records
+
+    render template: 'tours/index'
   end
 
   def show

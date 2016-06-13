@@ -9,11 +9,19 @@ class LocationsController < ApplicationController
   end
 
   def search
+    conditions = []
+
     if params[:search].present?
-      @locations = Location.search(params[:search], fields: [{name: :word_start}])
-    else
-      @locations = Location.all
+      conditions << { query_string: {
+        default_field: '_all', query: params[:search].downcase }
+      }
     end
+
+    @locations = Location.search(
+      query: { bool: { must: conditions } }
+    ).records
+
+    render template: 'locations/index'
   end
 
   def set_user_role
