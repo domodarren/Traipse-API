@@ -91,6 +91,7 @@ GEM
       activesupport (> 3)
       elasticsearch (> 0.4)
       hashie
+    elasticsearch-rails (0.1.8)
     elasticsearch-transport (1.0.15)
       faraday
       multi_json
@@ -245,6 +246,7 @@ DEPENDENCIES
   coffee-rails (~> 4.0.0)
   devise
   elasticsearch-model
+  elasticsearch-rails
   geocoder
   haml-rails
   jbuilder (~> 2.0)

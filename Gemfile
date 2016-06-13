@@ -30,8 +30,8 @@ gem 'bootstrap3-datetimepicker-rails', '~> 4.17.37'
 gem 'bootstrap-timepicker-rails-addon', '~> 0.5.1'
 
 ## Search
-gem 'elasticsearch-model'
 gem 'elasticsearch-model', require: 'elasticsearch/model'
+gem 'elasticsearch-rails'
 
 # Used to host profile images; version is set below 2.0 for
 # the following reason: http://ruby.awsblog.com/post/TxFKSK2QJE6RPZ/Upcoming-Stable-Release-of-AWS-SDK-for-Ruby-Version-2
