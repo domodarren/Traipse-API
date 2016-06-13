@@ -97,6 +97,4 @@ Rails.application.configure do
     }
   }
 
-  require 'elasticsearch/transport'
-  Elasticsearch::Model.client = Elasticsearch::Client.new host: ENV['SEARCHBOX_URL']
 end
