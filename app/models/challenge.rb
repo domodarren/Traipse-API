@@ -8,11 +8,6 @@ class Challenge < ActiveRecord::Base
   has_many :answers
   accepts_nested_attributes_for :hints, allow_destroy: true
 
-  ## searching
-  searchkick word_start: [:question, :solutions]
-
-  # validates :solutions, presence: true
-
   scope :bonus, -> { where(location_id: nil) }
 
   def solutions_text=(val)
@@ -22,4 +17,12 @@ class Challenge < ActiveRecord::Base
   def solutions_text
     self.solutions.join(',')
   end
+
+  private
+
+    # This is what elasticsearch uses to index the model.
+    # If you want anything to be searchable, put it here.
+    def as_indexed_json(options = {})
+      as_json(only: [:question, :solutions])
+    end
 end

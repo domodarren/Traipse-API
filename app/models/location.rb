@@ -2,7 +2,6 @@ class Location < ActiveRecord::Base
   include Elasticsearch::Model
   include Elasticsearch::Model::Callbacks
 
-
   has_many :ratings, as: :rateable
   has_many :tour_locations
   has_many :tours, through: :tour_locations
@@ -13,9 +12,6 @@ class Location < ActiveRecord::Base
   accepts_nested_attributes_for :availabilities, allow_destroy: true
   has_and_belongs_to_many :users
   acts_as_list scope: :tour
-
-  ## searching
-  searchkick word_start: [:name]
 
   # TODO: put missing pngs in place
   has_attached_file :picture, :styles => { :medium => "400x300>", :thumb => "70x94>" }, :default_url => "img/:style/missing.png"
@@ -32,4 +28,12 @@ class Location < ActiveRecord::Base
   validates :address, presence: true
   validates :lat, presence: true
   validates :lng, presence: true
+
+  private
+
+    # This is what elasticsearch uses to index the model.
+    # If you want anything to be searchable, put it here.
+    def as_indexed_json(options = {})
+      as_json(only: [:name])
+    end
 end

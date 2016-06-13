@@ -1,4 +1,7 @@
 class Tour < ActiveRecord::Base
+  include Elasticsearch::Model
+  include Elasticsearch::Model::Callbacks
+
   has_many :ratings, as: :rateable
   has_and_belongs_to_many :users
   has_many :tour_locations
@@ -26,5 +29,11 @@ class Tour < ActiveRecord::Base
           self.save
         end
       end
+    end
+
+    # This is what elasticsearch uses to index the model.
+    # If you want anything to be searchable, put it here.
+    def as_indexed_json(options = {})
+      as_json(only: [:name])
     end
 end
