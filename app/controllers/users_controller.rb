@@ -16,7 +16,6 @@ class UsersController < ApplicationController
     if !current_user.admin && !current_user.traipse_admin
       redirect_to root_path
     end
-    else
   end
 
   def show
