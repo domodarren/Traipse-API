@@ -1,6 +1,8 @@
 class AreasController < ApplicationController
   before_action :set_area, only: [:show, :edit, :update, :destroy]
 
+  skip_before_filter :authenticate_user!, only: [:leaderboard]
+
   def leaderboard
     @area = Area.find(params[:area_id])
     @user_areas = @area.user_areas.order(points: :desc).limit(50)

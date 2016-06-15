@@ -1,7 +1,9 @@
 class UsersController < ApplicationController
 
   before_action :set_user, only: [:show, :edit, :update, :destroy]
-  before_action :set_admin_role
+  before_action :set_admin_role, except: [:leaderboards]
+
+  skip_before_filter :authenticate_user!, only: [:leaderboards]
 
   def leaderboards
     @users = User.order(total_points: :desc).limit(50)
