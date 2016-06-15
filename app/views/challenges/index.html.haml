@@ -30,13 +30,13 @@
         %tbody
           - @challenges.each do |challenge|
             %tr
-              %td= challenge.question
+              %td= raw(challenge.question)
               %td= challenge.solutions
               - if challenge.hints == 0
                 %td No
               - else
                 %td Yes
-              %td= challenge.success_text
+              %td= raw(challenge.success_text)
               %td= "#{challenge.difficulty}/5"
               %td= link_to 'Show', challenge
               %td= link_to 'Edit', edit_challenge_path(challenge)

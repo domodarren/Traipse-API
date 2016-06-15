@@ -26,7 +26,7 @@
             - @user_locations.each do |location|
               %tr
                 %td= location.name
-                %td= location.description
+                %td= raw(location.description)
                 - if location.challenges == 0
                   %td No
                 - else
@@ -39,7 +39,7 @@
                 - else
                   %td
                     %i.glyphicon.glyphicon-remove
-                %td= location.notes
+                %td= raw(location.notes)
 
 
 

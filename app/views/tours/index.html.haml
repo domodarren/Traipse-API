@@ -31,7 +31,7 @@
           - @tours.each do |tour|
             %tr
               %td= tour.name
-              %td= tour.description
+              %td= raw(tour.description)
               - if tour.challenge == 0
                 %td No
               - else
