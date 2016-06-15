@@ -50,6 +50,8 @@ GEM
       sass (~> 3.2)
     bootstrap-timepicker-rails-addon (0.5.1)
       railties (>= 3.1, < 5.0)
+    bootstrap-wysihtml5-rails (0.3.3.7)
+      railties (>= 3.0)
     bootstrap3-datetimepicker-rails (4.17.37)
       momentjs-rails (>= 2.8.1)
     builder (3.2.2)
@@ -240,6 +242,7 @@ DEPENDENCIES
   binding_of_caller
   bootstrap-sass (~> 3.2.0.1)
   bootstrap-timepicker-rails-addon (~> 0.5.1)
+  bootstrap-wysihtml5-rails
   bootstrap3-datetimepicker-rails (~> 4.17.37)
   cancancan (~> 1.9)
   cocoon

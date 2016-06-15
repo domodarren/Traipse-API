@@ -1,5 +1,6 @@
 @import url(http://fonts.googleapis.com/css?family=Roboto:400,100,300|Open+Sans:600,400|Architects+Daughter)
 @import "bootstrap-sprockets"
+@import "bootstrap-wysihtml5/bootstrap3-wysihtml5"
 @import "bootstrap"
 @import "bootstrap-datetimepicker"
 
@@ -24,25 +25,20 @@
 // General --------------
 body
   background-color: white
-
 h1
   font-weight: 100
   font-size: 55px
   font-family: 'Roboto', sans-serif
-
 h2
   font-weight: 100
   font-size: 34px
   font-family: 'Roboto', sans-serif
-
 h3
   font-weight: 300
   font-size: 26px
-
 h4
   font-weight: 300
   font-size: 22px
-
 p
   font-family: 'Open Sans', sans-serif
   font-size: 15px
@@ -53,6 +49,16 @@ a, a:hover
 
 #contact
   line-height: 4.8em
+
+ul.wysihtml5-toolbar
+  list-style: none
+  padding-left: 0
+  display: inline-block
+  float: right
+  li
+    display: inline-block
+    a.btn-sm
+      padding: 2px 6px
 
 // Utility Classes
 .text-left

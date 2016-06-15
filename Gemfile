@@ -24,6 +24,9 @@ gem 'acts_as_list'
 ## Dynamic nested forms
 gem "cocoon"
 
+# wysihtml5 for rich text editor
+gem "bootstrap-wysihtml5-rails"
+
 ## Required for date+time picker
 gem 'momentjs-rails'
 gem 'bootstrap3-datetimepicker-rails', '~> 4.17.37'
