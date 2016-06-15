@@ -10,28 +10,25 @@
 
 .main-content
   .container
-    .row
-      = form_tag search_challenges_path, method: :get, class: "navbar-form navbar-left" do
-        %p
-          = text_field_tag :search, params[:search], class: "form-control"
-          = submit_tag "Search", name: nil, class:"btn btn-primary"
-      %table.table
-        %thead
+    %table.table
+      %thead
+        %tr
+          %th Name
+          %th Email
+          %th # of Completed Stops
+          %th Admin?
+          %th Actions
+      %tbody
+        - @users.each do |user|
           %tr
-            %th Name
-            %th Email
-            %th Admin?
-            %th Actions
-        %tbody
-          - @users.each do |user|
-            %tr
-              %td= user.name
-              %td= user.email
-              %td
-                - if user.admin
-                  %i.glyphicon.glyphicon-ok
-                - else
+            %td= user.name
+            %td= user.email
+            %td= user.locations.where(approved: true).count
+            %td
+              - if user.admin
+                %i.glyphicon.glyphicon-ok
+              - else
 
-              -# %td= link_to 'Show', user_path(user)
-              %td
-                = link_to 'Destroy', user_path(user), :method => :delete, :data => { :confirm => 'Are you sure?' }
+            -# %td= link_to 'Show', user_path(user)
+            %td
+              = link_to 'Delete', user_path(user), :method => :delete, :data => { :confirm => 'Are you sure?' }

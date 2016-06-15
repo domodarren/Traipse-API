@@ -10,35 +10,29 @@
 
 .main-content
   .container
-    .row
-      = form_tag search_tours_path, method: :get, class: "navbar-form navbar-left" do
-        %p
-          = text_field_tag 'search', params[:search], class: "form-control"
-          = submit_tag "Search", name: nil, class:"btn btn-primary"
-      %table.table
-        %thead
+    %table.table
+      %thead
+        %tr
+          %th Name
+          %th Description
+          %th Challenge?
+          %th # Of Locations
+          %th Duration
+          %th Active
+          %th Actions
+      %tbody
+        - @tours.each do |tour|
           %tr
-            %th Name
-            %th Description
-            %th Challenge?
-            %th # Of Locations
-            %th Duration
-            %th Active
-            %th
-            %th
-            %th
-        %tbody
-          - @tours.each do |tour|
-            %tr
-              %td= tour.name
-              %td= raw(tour.description)
-              - if tour.challenge == 0
-                %td No
-              - else
-                %td Yes
-              %td= tour.locations.count
-              %td= tour.duration
-              %td= tour.active
-              %td= link_to 'Show', tour
-              %td= link_to 'Edit', edit_tour_path(tour)
-              %td= link_to 'Destroy', tour, :method => :delete, :data => { :confirm => 'Are you sure?' }
+            %td= tour.name
+            %td= raw(tour.description)
+            - if tour.challenge == 0
+              %td No
+            - else
+              %td Yes
+            %td= tour.locations.count
+            %td= tour.duration
+            %td= tour.active
+            %td
+              = link_to 'View', tour
+              = link_to 'Edit', edit_tour_path(tour)
+              = link_to 'Delete', tour, :method => :delete, :data => { :confirm => 'Are you sure?' }

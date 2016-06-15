@@ -73,9 +73,7 @@
               %th Difficulty
               %th Approved?
               %th Notes
-              %th
-              %th
-              %th
+              %th Actions
           %tbody
             - @locations.each do |location|
               %tr
@@ -94,6 +92,7 @@
                   %td
                     %i.glyphicon.glyphicon-remove
                 %td= location.notes
-                %td= link_to 'Show', location
-                %td= link_to 'Edit', edit_location_path(location)
-                %td= link_to 'Destroy', location, :method => :delete, :data => { :confirm => 'Are you sure?' }
+                %td
+                  = link_to 'View', location
+                  = link_to 'Edit', edit_location_path(location)
+                  = link_to 'Delete', location, :method => :delete, :data => { :confirm => 'Are you sure?' }

@@ -11,26 +11,20 @@
 
 .main-content
   .container
-    .row
-      = form_tag search_areas_path, method: :get, class: "navbar-form navbar-left" do
-        %p
-          = text_field_tag :search, params[:search], class: "form-control"
-          = submit_tag "Search", name: nil, class:"btn btn-primary"
-      %table.table
-        %thead
+    %table.table
+      %thead
+        %tr
+          %th Name
+          %th # of Locations
+          %th # of Tours
+          %th Actions
+      %tbody
+        - @areas.each do |area|
           %tr
-            %th Name
-            %th # of Locations
-            %th # of Tours
-            %th
-            %th
-            %th
-        %tbody
-          - @areas.each do |area|
-            %tr
-              %td= area.name
-              %td= area.locations.count
-              %td= area.tours.count
-              %td= link_to 'Show', area
-              %td= link_to 'Edit', edit_area_path(area)
-              %td= link_to 'Destroy', area, :method => :delete, :data => { :confirm => 'Are you sure?' }
+            %td= area.name
+            %td= area.locations.count
+            %td= area.tours.count
+            %td
+              = link_to 'View', area
+              = link_to 'Edit', edit_area_path(area)
+              = link_to 'Delete', area, :method => :delete, :data => { :confirm => 'Are you sure?' }
