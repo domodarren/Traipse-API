@@ -19,9 +19,9 @@
             = link_to "Areas", areas_path
         - if user_signed_in? && current_user.admin
           %li
-            = link_to "Locations", locations_path
-          %li
             = link_to "Tours", tours_path
+          %li
+            = link_to "Locations", locations_path
           %li
             = link_to "Challenges", challenges_path
         - elsif user_signed_in?
@@ -47,7 +47,7 @@
             - Area.all.order(name: :asc).each do |area|
               %li
                 = link_to area.name, area_leaderboard_path(area_id: area.id)
-            
+
         - if user_signed_in?
           %li
             = link_to "Sign out", destroy_user_session_path, :method => :delete

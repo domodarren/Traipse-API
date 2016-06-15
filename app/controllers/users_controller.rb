@@ -8,8 +8,7 @@ class UsersController < ApplicationController
   end
 
   def index
-    @users = User.all
-    # @users = User.where(admin: true, traipse_admin: false)
+    @users = User.order(email: :asc)
   end
 
   def set_admin_role
