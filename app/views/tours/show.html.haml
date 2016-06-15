@@ -22,7 +22,7 @@
                 %th Active
             %tbody
               %tr
-                %td= @tour.description
+                %td= raw(@tour.description)
                 %td= @tour.duration
                 %td= @tour.active
 

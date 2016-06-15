@@ -14,5 +14,7 @@
 //= require jquery_ujs
 //= require cocoon
 //= require moment
+//= require bootstrap
+//= require bootstrap-wysihtml5
 //= require bootstrap-sprockets
 //= require bootstrap-timepicker
