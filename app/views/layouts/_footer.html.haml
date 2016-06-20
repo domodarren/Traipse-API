@@ -3,9 +3,9 @@
     .row
       .col-md-4.col-sm-4
         %p.text-left © 2015 Traipse LLC. All rights reserved.
-      .col-md-4.col-sm-4
-        = link_to pages_privacy_policy_path do
-          %p.text-center Privacy Policy
+      .col-md-4.col-sm-4{style:"text-align:center"}
+        = link_to "Privacy Policy", pages_privacy_policy_path
+        = link_to 'Contact Us', 'mailto:go.traipse@gmail.com', style:"margin-left:6px"
       .col-md-4.col-sm-4
         .text-right
           = link_to 'https://www.facebook.com/go.traipse?_rdr' do
