@@ -1,5 +1,5 @@
 .row
-  = form_for @user do |f|
+  = form_for @user, url: update_user_path(@user), html: { method: :put } do |f|
     .col-md-6
       .form-group
         = f.label :name

@@ -3,6 +3,9 @@
 Rails.application.routes.draw do
   devise_for :user
 
+  get '/user/:id/edit', to: 'users#edit', as: 'edit_user'
+  put '/user/:id', to: 'users#update_user', as: 'update_user'
+
   scope '/administrator' do
     resources :users
   end
