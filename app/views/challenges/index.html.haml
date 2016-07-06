@@ -1,0 +1,42 @@
+.main-header
+  .container
+    .row
+      .col-md-8.col-md-offset-2
+        %h5 All
+        %h3 Challenges
+      .col-md-2
+        = link_to new_challenge_path do
+          %i.glyphicon.glyphicon-plus
+
+
+.main-content
+  .container
+    .row
+      = form_tag search_challenges_path, method: :get, class: "navbar-form navbar-left" do
+        %p
+          = text_field_tag 'search', params[:search], class: "form-control"
+          = submit_tag "Search", name: nil, class:"btn btn-primary"
+      %table.table
+        %thead
+          %tr
+            %th Question
+            %th Solutions
+            %th Hint?
+            %th Success Text
+            %th Difficulty
+            %th Actions
+        %tbody
+          - @challenges.each do |challenge|
+            %tr
+              %td= raw(challenge.question)
+              %td= challenge.solutions
+              - if challenge.hints == 0
+                %td No
+              - else
+                %td Yes
+              %td= raw(challenge.success_text)
+              %td= "#{challenge.difficulty}/5"
+              %td
+                = link_to 'View', challenge
+                = link_to 'Edit', edit_challenge_path(challenge)
+                = link_to 'Delete', challenge, :method => :delete, :data => { :confirm => 'Are you sure?' }

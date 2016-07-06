@@ -1,0 +1,88 @@
+.main-content
+  .container
+    = form_for @tour do |f|
+      - if @tour.errors.any?
+        #error_explanation
+          %h2= "#{pluralize(@tour.errors.count, "error")} prohibited this tag from being saved:"
+          %ul
+            - @tour.errors.full_messages.each do |msg|
+              %li= msg
+
+      .table-container
+        %h4.table-header Tour Details
+        %table.table
+          .table-body
+            .row
+              .col-md-4
+                .form-group
+                  = f.label :tour_name
+                  = f.text_field :name, class: "form-control"
+              .col-md-4
+                .form-group
+                  = f.label :starting_location
+                  = collection_select :tour, :start, @tour.locations, :id, :name, {}, {class: "form-control"}
+              .col-md-2
+                .form-group
+                  = f.label :tour_duration
+                  = f.number_field :duration, class: "form-control"
+              .col-md-2
+                .form-group
+                  = f.label :picture, style: "margin-bottom:10px"
+                  = f.file_field :picture
+            .row
+              .col-md-8
+                .form-group{style:"margin-bottom:0"}
+                  = f.label :tour_description
+                  = f.text_area :description, class: "form-control", rows: 4
+              .col-md-4
+                .form-group
+                  = f.label :tour_active
+                  = f.check_box :active, class: "form-control"
+
+      %br
+      %br
+
+      .table-container
+        %h4.table-header Tour Locations
+        %table.table
+          .table-body
+            #tour-locations
+              .row
+                .col-md-3
+                  %h4 Add existing locations:
+                .col-md-9.checkbox-list{style:"margin-top:14px"}
+                  .row
+                    = collection_check_boxes :tour, :location_ids, Location.all.order(name: :asc), :id, :name do |b|
+                      .col-md-4
+                        = b.label(class: "check_box") do
+                          = b.check_box(class: "check_box")
+                          = b.object.name
+              %br
+              %br
+              %h4 Add new locations:
+              %br
+              = f.fields_for :locations do |location|
+                = render 'location_fields', f: location
+              .links
+                = link_to_add_association 'Add New Location', f, :locations, class: "btn btn-primary"
+
+      %br
+      %br
+
+      .table-container
+        %h4.table-header Tour Challenges
+        %table.table
+          .table-body
+            #tour-challenges
+              = f.fields_for :challenge do |challenge|
+                = render 'challenge_fields', f: challenge
+            .links
+              = link_to_add_association 'Add Challenge', f, :challenge, force_non_association_create: true, class: "btn btn-primary"
+
+      %br
+      %br
+
+      .row
+        .col-md-12
+          .actions
+            = f.submit 'Save Changes', class: "btn btn-primary"

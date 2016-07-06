@@ -1,0 +1,98 @@
+- if user_signed_in? && !current_user.admin
+  .main-header
+    .container
+      .row
+        .col-md-8.col-md-offset-2
+          %h5 Your
+          %h3 Locations
+        .col-md-2
+          = link_to new_location_path do
+            %i.glyphicon.glyphicon-plus
+
+  .main-content
+    .container
+      .row
+        %table.table
+          %thead
+            %tr
+              %th Name
+              %th Description
+              %th Has Challenge?
+              %th Address
+              %th Difficulty
+              %th Approved?
+              %th Notes
+          %tbody
+            - @user_locations.each do |location|
+              %tr
+                %td= location.name
+                %td= raw(location.description)
+                - if location.challenges == 0
+                  %td No
+                - else
+                  %td Yes
+                %td= location.address
+                %td= "#{location.difficulty}/5"
+                - if location.approved
+                  %td
+                    %i.glyphicon.glyphicon-ok
+                - else
+                  %td
+                    %i.glyphicon.glyphicon-remove
+                %td= raw(location.notes)
+
+
+
+
+
+- if user_signed_in? && current_user.admin
+  .main-header
+    .container
+      .row
+        .col-md-8.col-md-offset-2
+          %h5 All
+          %h3 Locations
+        .col-md-2
+          = link_to new_location_path do
+            %i.glyphicon.glyphicon-plus
+
+  .main-content
+    .container
+      .row
+        = form_tag search_locations_path, method: :get, class: "navbar-form navbar-left" do
+          %p
+            = text_field_tag 'search', params[:search], class: "form-control"
+            = submit_tag "Search", name: nil, class:"btn btn-primary"
+        %table.table
+          %thead
+            %tr
+              %th Name
+              %th Description
+              %th Has Challenge?
+              %th Address
+              %th Difficulty
+              %th Approved?
+              %th Notes
+              %th Actions
+          %tbody
+            - @locations.each do |location|
+              %tr
+                %td= location.name
+                %td= location.description
+                - if location.challenges == 0
+                  %td No
+                - else
+                  %td Yes
+                %td= location.address
+                %td= "#{location.difficulty}/5"
+                - if location.approved
+                  %td
+                    %i.glyphicon.glyphicon-ok
+                - else
+                  %td
+                    %i.glyphicon.glyphicon-remove
+                %td= location.notes
+                %td
+                  = link_to 'View', location
+                  = link_to 'Edit', edit_location_path(location)
+                  = link_to 'Delete', location, :method => :delete, :data => { :confirm => 'Are you sure?' }

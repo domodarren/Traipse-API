@@ -1,0 +1,30 @@
+.main-header
+  .container
+    .row
+      .col-md-8.col-md-offset-2
+        %h5 All
+        %h3 Areas
+      .col-md-2
+        = link_to new_area_path do
+          %i.glyphicon.glyphicon-plus
+
+
+.main-content
+  .container
+    %table.table
+      %thead
+        %tr
+          %th Name
+          %th # of Locations
+          %th # of Tours
+          %th Actions
+      %tbody
+        - @areas.each do |area|
+          %tr
+            %td= area.name
+            %td= area.locations.count
+            %td= area.tours.count
+            %td
+              = link_to 'View', area
+              = link_to 'Edit', edit_area_path(area)
+              = link_to 'Delete', area, :method => :delete, :data => { :confirm => 'Are you sure?' }

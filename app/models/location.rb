@@ -1,0 +1,39 @@
+class Location < ActiveRecord::Base
+  include Elasticsearch::Model
+  include Elasticsearch::Model::Callbacks
+
+  has_many :ratings, as: :rateable
+  has_many :tour_locations
+  has_many :tours, through: :tour_locations
+  belongs_to :area
+  has_many :availabilities, dependent: :destroy
+  has_many :challenges, dependent: :destroy
+  accepts_nested_attributes_for :challenges, allow_destroy: true
+  accepts_nested_attributes_for :availabilities, allow_destroy: true
+  has_and_belongs_to_many :users
+  acts_as_list scope: :tour
+
+  # TODO: put missing pngs in place
+  has_attached_file :picture, :styles => { :medium => "400x300>", :thumb => "70x94>" }, :default_url => "img/:style/missing.png"
+  validates_attachment_content_type :picture, :content_type => /\Aimage\/.*\Z/
+
+  # Completed picture file attachment
+  has_attached_file :completed_picture, :styles => { :medium => "400x300>", :thumb => "70x94>" }, :default_url => "img/:style/missing.png"
+  validates_attachment_content_type :completed_picture, :content_type => /\Aimage\/.*\Z/
+
+  reverse_geocoded_by :lat, :lng
+
+  validates :name, presence: true
+  validates :description, presence: true
+  validates :address, presence: true
+  validates :lat, presence: true
+  validates :lng, presence: true
+
+  private
+
+    # This is what elasticsearch uses to index the model.
+    # If you want anything to be searchable, put it here.
+    def as_indexed_json(options = {})
+      as_json(only: [:name])
+    end
+end

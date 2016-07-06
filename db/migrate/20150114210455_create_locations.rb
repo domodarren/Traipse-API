@@ -1,0 +1,16 @@
+class CreateLocations < ActiveRecord::Migration
+  def change
+    create_table :locations do |t|
+      t.float :lat
+      t.float :lng
+      t.string :address
+      t.string :name
+      t.text :description
+      t.text :notes
+      t.integer :difficulty
+      t.references :tour, index: true
+
+      t.timestamps
+    end
+  end
+end

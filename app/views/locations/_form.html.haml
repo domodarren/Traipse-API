@@ -1,0 +1,95 @@
+.main-content#locations
+  .container
+    = form_for @location do |f|
+      - if @location.errors.any?
+        .col-md-4.col-md-offset-4
+          #error_explanation
+            %h2= "#{pluralize(@location.errors.count, "error")} prohibited this tag from being saved:"
+            %ul
+              - @location.errors.full_messages.each do |msg|
+                %li= msg
+
+      .table-container
+        %h4.table-header Location Details
+        %table.table
+          .table-body
+            .row
+              .col-md-6
+                .form-group
+                  = f.label :name
+                  = f.text_field :name, class: "form-control"
+              .col-md-2
+                .form-group
+                  = f.label :lat
+                  = f.number_field :lat, class: "form-control", step: 'any'
+              .col-md-2
+                .form-group
+                  = f.label :lng
+                  = f.number_field :lng, class: "form-control", step: 'any'
+              - if current_user.admin && current_user.traipse_admin
+                .col-md-2
+                  .form-group
+                    = f.label :approved
+                    %br
+                    = f.check_box :approved
+
+            .row
+              .col-md-6
+                .form-group
+                  = f.label :address
+                  = f.text_field :address, class: "form-control"
+              .col-md-3
+                .form-group
+                  = f.label :difficulty
+                  = f.number_field :difficulty, class: "form-control"
+              .col-md-3
+                .form-group
+                  = f.label :picture, style: "margin-bottom:10px"
+                  = f.file_field :picture
+                .form-group
+                  = f.label :location_completed_picture, style: "margin-bottom:10px"
+                  = f.file_field :completed_picture
+
+            .row
+              .col-md-6
+                .form-group
+                  = f.label :description
+                  = f.text_area :description, class: "form-control", rows: 4
+              .col-md-6
+                .form-group
+                  = f.label :notes
+                  = f.text_area :notes, class: "form-control textarea", rows: 4
+
+
+      %br
+      %br
+      .table-container
+        %h4.table-header Location Availability
+        %table.table
+          .table-body
+            #location-availability
+              = f.fields_for :availabilities do |availability|
+                = render 'availability_fields', f: availability
+              .links
+                = link_to_add_association 'Add Availability', f, :availabilities, class: "btn btn-primary"
+
+
+      %br
+      %br
+      .table-container
+        %h4.table-header Location Challenges
+        %table.table
+          .table-body
+            #location-challenges
+              = f.fields_for :challenges do |challenge|
+                = render 'challenge_fields', f: challenge
+              .links
+                = link_to_add_association 'Add Challenge', f, :challenges, class: "btn btn-primary"
+
+
+      %br
+      %br
+      .row
+        .col-md-12
+          .actions
+            = f.submit 'Save Changes', class: "btn btn-primary"

@@ -1,0 +1,22 @@
+.row
+  .nested-fields
+    .col-md-8
+      .form-group
+        = f.label :challenge_question
+        = f.text_area :question, class: "form-control", rows: 4
+    .col-md-4
+      .form-group
+        = f.label :challenge_success_text
+        = f.text_area :success_text, class: "form-control", rows: 4
+    .col-md-8
+      .form-group
+        = f.label :challenge_solutions
+        = f.text_field :solutions, class: "form-control"
+    .col-md-4
+      .form-group
+        = f.label :challenge_difficulty
+        = f.text_field :difficulty, class: "form-control"
+    .col-md-12
+      = link_to_remove_association f, class: "btn btn-danger" do
+        %i.glyphicon.glyphicon-trash
+        Delete

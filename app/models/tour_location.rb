@@ -1,0 +1,4 @@
+class TourLocation < ActiveRecord::Base
+  belongs_to :location
+  belongs_to :tour
+end

@@ -1,0 +1,89 @@
+class Api::MethodsController < ApplicationController
+  skip_before_filter :authenticate_user!, only: [:blob]
+  before_filter :handle_different_param_encodings, only: [:tours, :locations, :hints]
+
+  def blob
+    if params[:lat] && params[:lng]
+      @locations = Location.near([params[:lat], params[:lng]], 500).where(approved: true).order(position: :asc)
+
+      if @locations.any?
+        @tours = Tour.joins(:tour_locations).where(tour_locations: {location_id: @locations.map(&:id)}).uniq
+      else
+        @tours = []
+      end
+    else
+      @locations = Location.all.where(approved: true).order(position: :asc)
+      @tours = Tour.all
+    end
+    @challenges = Challenge.all
+    @hints = Hint.all
+    @areas = Area.all
+  end
+
+  def player_data
+    @tours = current_user.tours
+    @locations = current_user.locations
+    @hints = current_user.hints
+    @challenges = current_user.challenges_completed
+    @points = current_user.points
+  end
+
+  # Methods below could but in their own controllers, but keeping them here since it's pretty simple for now.
+
+  def tours
+    current_user.tour_ids = params[:ids]
+    if current_user.save
+      ok
+    else
+      failed_transaction
+    end
+  end
+
+  def locations
+    current_user.location_ids = params[:ids]
+    if current_user.save
+      ok
+    else
+      failed_transaction
+    end
+  end
+
+  def hints
+    current_user.hint_ids = params[:ids]
+    if current_user.save
+      ok
+    else
+      failed_transaction
+    end
+  end
+
+  def answers
+    challenge = Challenge.find(params[:challenge_id])
+    answer = current_user.answers.build(body: params[:body], challenge: challenge)
+    answer.correct = challenge.solutions.map(&:downcase).include?(answer.body.downcase)
+    if answer.save
+      ok
+    else
+      failed_transaction
+    end
+  end
+
+  # assumed we're only rating locations
+  def ratings
+    location = Location.find(params[:location_id])
+    location.ratings.build(user: current_user, stars: params[:stars])
+    if location.save
+      ok
+    else
+      failed_transaction
+    end
+  end
+
+  private
+
+  def handle_different_param_encodings
+    if params[:ids].is_a?(Hash)
+      params[:ids] = params[:ids].values
+    end
+  end
+end

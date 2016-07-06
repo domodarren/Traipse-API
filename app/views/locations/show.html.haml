@@ -1,0 +1,153 @@
+.main-header
+  .container
+    .row
+      .col-md-8.col-md-offset-2
+        %h5 Location
+        %h3= @location.name
+      .col-md-2
+        = link_to edit_location_path(@location) do
+          %i.glyphicon.glyphicon-pencil
+
+.main-content
+  .container
+    .row
+      .table-container
+        %h4.table-header Location Details
+        .table-body
+          %table.table
+            %thead
+              %tr
+                %th Description
+                %th Address
+                %th Difficulty
+                %th Latitude
+                %th Longitude
+                %th Notes
+                - if @location.picture?
+                  %th Picture
+                - if @location.completed_picture?
+                  %th Success Picture
+            %tbody
+              %td= raw(@location.description)
+              %td= @location.address
+              %td= "#{@location.difficulty}/5"
+              %td= @location.lat
+              %td= @location.lng
+              %td= raw(@location.notes)
+              - if @location.picture?
+                %td= image_tag @location.picture.url(:thumb)
+              - if @location.completed_picture?
+                %td= image_tag @location.completed_picture.url(:thumb)
+
+    - if @location.availabilities.count > 0
+      %br
+      %br
+      .row
+        .table-container
+          %h4.table-header Location Availability
+          .table-body
+            %table.table
+              %thead
+                %tr
+                  %th Day
+                  %th Open
+                  %th Close
+              - @location.availabilities.each do |availability|
+                %tbody
+                  %td= availability.week_day
+                  %td= format_time(availability.start_time)
+                  %td= format_time(availability.end_time)
+
+
+    - if @location.challenges.count > 0
+      %br
+      %br
+      .row
+        .table-container
+          %h4.table-header Location Challenges
+          .table-body
+            %table.table
+              %thead
+                %tr
+                  %th Question
+                  %th Solutions
+                  %th Difficulty
+                  %th Success Text
+                  %th
+                  %th
+              - @location.challenges.each do |challenge|
+                %tbody
+                  %td= challenge.question
+                  %td= challenge.solutions
+                  %td= "#{challenge.difficulty}/5"
+                  %td= challenge.success_text
+                  %td= link_to 'Show', challenge
+                  %td= link_to 'Edit', edit_challenge_path(challenge)
+
+
+-# .container{style: "padding: 60px 0"}
+-#   .row.content-header
+-#     .col-md-8
+-#       %h3
+-#         %b Location:
+-#         = @location.name
+-#     .col-md-4
+-#       = link_to 'Edit', edit_location_path(@location), class: "btn btn-primary"
+-#
+-#   %br
+-#   .row
+-#     .col-md-12
+-#       %table.table.table-hover
+-#         %thead
+-#           %tr
+-#             %th Description
+-#             %th Address
+-#             %th Difficulty
+-#             %th Latitude
+-#             %th Longitude
+-#             %th Notes
+-#         %tbody
+-#           %td= @location.description
+-#           %td= @location.address
+-#           %td= "#{@location.difficulty}/5"
+-#           %td= @location.lat
+-#           %td= @location.lng
+-#           %td= @location.notes
+-#
+    - if @location.completed_picture?
+      = image_tag @location.completed_picture.url(:medium)
+-#
+-#   .row
+-#     - @location.availabilities.each do |availability|
+-#       .card-header.challenge
+-#         %h4= availability.week_day
+-#       .card-body
+-#         %div
+-#           %h5
+-#             = format_time(availability.start_time)
+-#             to
+-#             = format_time(availability.end_time)
+-#
+-#   %br
+-#   %br
+-#
+  .row
+    - @location.challenges.each do |challenge|
+      .col-md-4
+        = link_to challenge do
+          .card
+            .card-header.challenge
+              %h4 Challenge
+            .card-body
+              %div
+                %h5 Question
+                %p= challenge.question
+              %div
+                %h5 Solutions
+                %p= challenge.solutions
+              %div
+                %h5 Difficulty
+                %p= "#{challenge.difficulty}/5"
+              %div
+                %h5 Success Text
+                %p= challenge.success_text

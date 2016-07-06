@@ -1,0 +1,13 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  challengeable_id: 
+  challengeable_type: Challengeable
+  question: MyText
+  solutions: 
+
+two:
+  challengeable_id: 
+  challengeable_type: Challengeable
+  question: MyText
+  solutions: 

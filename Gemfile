@@ -1,0 +1,51 @@
+source 'https://rubygems.org'
+ruby "2.2.4"
+
+gem 'rails', '4.1.6'
+gem 'pg'
+gem 'sass-rails', '~> 4.0.3'
+gem 'haml-rails'
+gem 'uglifier', '>= 1.3.0'
+gem 'coffee-rails', '~> 4.0.0'
+gem 'jquery-rails'
+gem 'sdoc', '~> 0.4.0',          group: :doc
+gem 'spring',        group: :development
+gem 'devise'
+gem 'cancancan', '~> 1.9'
+gem 'rails_12factor', group: :production
+gem 'rails_serve_static_assets'
+gem 'bootstrap-sass', '~> 3.2.0.1'
+gem 'geocoder'
+gem 'jbuilder', '~> 2.0'
+gem 'versioncake'
+gem 'paperclip', '~> 4.2'
+gem 'acts_as_list'
+
+## Dynamic nested forms
+gem "cocoon"
+
+# wysihtml5 for rich text editor
+gem "bootstrap-wysihtml5-rails"
+
+## Required for date+time picker
+gem 'momentjs-rails'
+gem 'bootstrap3-datetimepicker-rails', '~> 4.17.37'
+gem 'bootstrap-timepicker-rails-addon', '~> 0.5.1'
+
+## Search
+gem 'elasticsearch-model', require: 'elasticsearch/model'
+gem 'elasticsearch-rails'
+
+# Used to host profile images; version is set below 2.0 for
+# the following reason: http://ruby.awsblog.com/post/TxFKSK2QJE6RPZ/Upcoming-Stable-Release-of-AWS-SDK-for-Ruby-Version-2
+gem 'aws-sdk', '< 2.0'
+
+group :development do
+  gem 'pry-byebug'
+  gem 'letter_opener'
+  gem 'quiet_assets'
+  gem 'better_errors'
+  gem 'binding_of_caller'
+  gem 'rails-erd'
+  gem 'annotate'
+end

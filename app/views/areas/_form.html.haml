@@ -1,0 +1,53 @@
+.main-content
+  .container
+    = form_for @area do |f|
+      - if @area.errors.any?
+        #error_explanation
+          %h2= "#{pluralize(@area.errors.count, "error")} prohibited this tag from being saved:"
+          %ul
+            - @area.errors.full_messages.each do |msg|
+              %li= msg
+
+      .table-container
+        %h4.table-header Area Details
+        %table.table
+          .table-body
+            .row
+              .col-md-12
+                .form-group
+                  = f.label :area_name
+                  = f.text_field :name, class: "form-control"
+
+      %br
+      %br
+      .table-container
+        %h4.table-header Add an existing tour
+        %table.table
+          .table-body
+            #area-tours
+              .col-md-12
+                = collection_check_boxes :area, :tour_ids, Tour.all, :id, :name do |b|
+                  .col-md-4
+                    = b.label(class: "check_box") do
+                      = b.check_box(class: "check_box")
+                      = b.object.name
+
+
+      %br
+      %br
+      .table-container
+        %h4.table-header Add an existing location
+        %table.table
+          .table-body
+            #area-locations
+              .col-md-12
+                = collection_check_boxes :area, :location_ids, Location.all, :id, :name do |n|
+                  .col-md-4
+                    = n.label(class: "check_box") do
+                      = n.check_box(class: "check_box")
+                      = n.object.name
+
+      %br
+      %br
+      .actions
+        = f.submit 'Save Changes', class: "btn btn-primary"
