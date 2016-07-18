@@ -4,18 +4,19 @@ class Api::MethodsController < ApplicationController
 
   def blob
     if params[:lat] && params[:lng]
-      @locations = Location.near([params[:lat], params[:lng]], 500).where(approved: true).order(position: :asc)
+      @locations = Location.near([params[:lat], params[:lng]], 500).where(approved: true).order(position: :asc).eager_load(:challenges, :tours, :user)
 
       if @locations.any?
-        @tours = Tour.joins(:tour_locations).where(tour_locations: {location_id: @locations.map(&:id)}).uniq
+        @tours = Tour.joins(:tour_locations).where(tour_locations: {location_id: @locations.map(&:id)}).uniq.eager_load(:locations, :challenge)
       else
         @tours = []
       end
     else
-      @locations = Location.all.where(approved: true).order(position: :asc)
-      @tours = Tour.all
+      @locations = Location.all.where(approved: true).order(position: :asc).eager_load(:challenges, :tours, :user)
+      @tours = Tour.eager_load(:locations, :challenge)
     end
-    @challenges = Challenge.all
+    #@challenges = Challenge.all
+    @challenges = Challenge.eager_load(:hints)
     @hints = Hint.all
     @areas = Area.all
   end
