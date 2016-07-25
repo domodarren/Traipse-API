@@ -33,7 +33,7 @@
               .col-md-8
                 .form-group{style:"margin-bottom:0"}
                   = f.label :tour_description
-                  = f.text_area :description, class: "form-control textarea", rows: 4
+                  = f.text_area :description, class: "form-control", rows: 4
               .col-md-4
                 .form-group
                   = f.label :tour_active
@@ -55,7 +55,7 @@
                     = collection_check_boxes :tour, :location_ids, Location.all.order(name: :asc), :id, :name do |b|
                       .col-md-4
                         = b.label(class: "check_box") do
-                          = b.check_box(class: "check_box")
+                          = b.check_box(class: "check_box location")
                           = b.object.name
               %br
               %br
@@ -86,18 +86,3 @@
         .col-md-12
           .actions
             = f.submit 'Save Changes', class: "btn btn-primary"
-
-:javascript
-  $('.textarea').wysihtml5({
-    toolbar: {
-      "font-styles": false, //Font styling, e.g. h1, h2, etc. Default true
-      "emphasis": false, //Italics, bold, etc. Default true
-      "lists": false, //(Un)ordered lists, e.g. Bullets, Numbers. Default true
-      "html": false, //Button which allows you to edit the generated HTML. Default false
-      "link": true, //Button to insert a link. Default true
-      "image": false, //Button to insert an image. Default true,
-      "color": false, //Button to change color of font
-      "blockquote": false, //Blockquote
-      "size": 'sm' //default: none, other options are xs, sm, lg
-    }
-  });

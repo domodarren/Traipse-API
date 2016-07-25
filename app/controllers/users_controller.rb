@@ -1,7 +1,7 @@
 class UsersController < ApplicationController
 
-  before_action :set_user, only: [:show, :edit, :update, :destroy]
-  before_action :set_admin_role, except: [:leaderboards] 
+  before_action :set_user, only: [:show, :edit, :update, :update_user, :destroy]
+  before_action :set_admin_role, except: [:leaderboards]
 
   skip_before_filter :authenticate_user!, only: [:leaderboards]
 
@@ -44,6 +44,18 @@ class UsersController < ApplicationController
   end
 
   def update
+    respond_to do |format|
+      if @user.update_attributes(user_params)
+        format.html { redirect_to users_path, notice: 'User was successfully updated.' }
+        format.json { render :show, status: :created, user: @user }
+      else
+        format.html { render :edit }
+        format.json { render json: @user.errors, status: :unprocessable_entity }
+      end
+    end
+  end
+
+  def update_user
     respond_to do |format|
       if @user.update_attributes(user_params)
         format.html { redirect_to users_path, notice: 'User was successfully updated.' }

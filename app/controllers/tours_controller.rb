@@ -31,7 +31,14 @@ class ToursController < ApplicationController
 
   def update
     respond_to do |format|
-      if @tour.update_attributes(tour_params)
+      prms = tour_params.dup
+      Array(prms[:locations_attributes]).each do |id, loc_attrs|
+        if prms[:location_ids].exclude? loc_attrs[:id]
+          prms[:locations_attributes].delete(id)
+        end
+      end
+
+      if @tour.update_attributes(prms)
         format.html { redirect_to @tour, notice: 'Tour was successfully updated.' }
         format.json { render :show, status: :ok, tour: @tour }
       else

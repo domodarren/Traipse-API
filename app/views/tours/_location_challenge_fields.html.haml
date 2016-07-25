@@ -15,14 +15,14 @@
         .form-group
           = f.label :solutions
           = f.text_field :solutions, class: "form-control"
-      .col-md-4
+      .col-md-1
         .form-group
           = f.label :difficulty
           = f.text_field :difficulty, class: "form-control"
-      .col-md-1
-        = link_to_remove_association f, class: "item-delete btn btn-danger" do
+      .col-md-3
+        = link_to_remove_association f, class: "item-delete btn btn-danger", style: "margin-top:34px" do
           %i.glyphicon.glyphicon-trash
-          Delete
+          Delete Challenge
 
     .row{style: "margin:0 20px"}
       #challenge-hints

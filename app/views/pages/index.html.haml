@@ -43,22 +43,31 @@
         .col-md-6
         .col-md-6
           #content
-            %h2.inverse Traipse this spring through Staunton, Virginia!
-            %p Intrepid explorers are experiencing the unique adventure of Traipse for the first time in Spring 2015 in the <a href="http://visitstaunton.com/">historic city of Staunton.</a> 
+            %h2.inverse Traipse through beautiful Staunton, Virginia!
+            %p Intrepid explorers are experiencing the unique adventure of Traipse for the first time in the <a href="http://visitstaunton.com/">historic city of Staunton.</a> More locales will be added soon!
             %p <a href="mailto:go.traipse@gmail.com">Contact us</a> to get Traipse in your city.
 
   .partners
     %h3 Traipse Partners
     = link_to 'http://www.visitstaunton.com/' do
       = image_tag 'staunton-logo.png', class: "img-responsive"
+    = link_to 'http://stauntonfund.org/' do
+      = image_tag 'sccf.jpg', class: "img-responsive"
+    = link_to 'http://www.stauntondowntown.org/' do
+      = image_tag 'sdda.jpg', class: "img-responsive"
+    = link_to 'http://www.augustava.com/' do
+      = image_tag 'greater-augusta.jpg', class: "img-responsive"
+    = link_to 'http://www.stauntondowntown.org/brightrewired/' do
+      = image_tag 'bright-wired.jpg', class: "img-responsive"
 
   .call-to-action.text-center
     .container
       .row
         .col-md-7
-          = image_tag 'award.svg'
-          %h1 Traipse Staunton Leaderboard
-          %p Traipse scores are calculated by adding points for completed stops and the bonus puzzle, and subtracting for hints taken. Leaderboards will be coming soon!
+          = link_to leaderboards_path do
+            = image_tag 'award.svg'
+            %h1 Traipse Staunton Leaderboard
+          %p Traipse scores are calculated by adding points for completed stops and the bonus puzzle, and subtracting for hints taken.
           .app-store-container
             = link_to "https://itunes.apple.com/us/app/traipse/id976039827?mt=8" do
               = image_tag 'app-store.png'
