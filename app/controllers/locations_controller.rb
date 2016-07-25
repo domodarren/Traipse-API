@@ -1,6 +1,6 @@
 class LocationsController < ApplicationController
   before_action :set_location, only: [:show, :edit, :update, :destroy]
-  before_action :set_user_role, only: [:show, :edit, :update, :destroy]
+  before_action :require_admin, only: [:show, :edit, :update, :destroy]
 
   def index
     @locations = Location.all
@@ -21,13 +21,6 @@ class LocationsController < ApplicationController
     ).records
 
     render template: 'locations/index'
-  end
-
-  def set_user_role
-    if !current_user.admin
-      redirect_to locations_path
-    end
-    else
   end
 
   def show
@@ -86,5 +79,11 @@ class LocationsController < ApplicationController
 
     def location_params
       params.require(:location).permit!
+    end
+
+    def require_admin
+      if !current_user.admin || !current_user.traipse_admin
+        redirect_to locations_path
+      end
     end
 end

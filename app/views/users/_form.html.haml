@@ -8,21 +8,26 @@
       .form-group
         = f.label :email
         = f.email_field :email, class: "form-control"
-    .col-md-6
-      .form-group
-        = f.label :password
-        - if @validatable
-          %em
-            (#{@minimum_password_length} characters minimum)
-        = f.password_field :password, autocomplete: "off", class: "form-control"
-    .col-md-6
-      .form-group
-        = f.label :password_confirmation
-        = f.password_field :password_confirmation, autocomplete: "off", class: "form-control"
+    / .col-md-6
+    /   .form-group
+    /     = f.label :password
+    /     - if @validatable
+    /       %em
+    /         (#{@minimum_password_length} characters minimum)
+    /     = f.password_field :password, autocomplete: "off", class: "form-control"
+    / .col-md-6
+    /   .form-group
+    /     = f.label :password_confirmation
+    /     = f.password_field :password_confirmation, autocomplete: "off", class: "form-control"
     .col-md-2
-      .form-group
-        = f.label :user_is_admin?
-        = f.check_box :admin, class: "form-control"
+      - if current_user.traipse_admin
+        .form-group
+          = f.label :admin, 'Admin?'
+          = f.check_box :admin, class: "form-control"
+
+          .form-group
+          = f.label :traipse_admin, 'Traipse admin?'
+          = f.check_box :traipse_admin, class: "form-control"
 
     .col-md-12
       .actions
