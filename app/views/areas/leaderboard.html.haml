@@ -18,8 +18,9 @@
       %tbody
         - @user_areas.each do |user_area|
           %tr
-            %td
-              = user_area.user.name
-            %td
-              = user_area.points
+            - if user_area.user
+              %td
+                = user_area.user.name
+              %td
+                = user_area.points
              
