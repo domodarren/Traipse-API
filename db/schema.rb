@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160503182821) do
+ActiveRecord::Schema.define(version: 20160905142621) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -26,6 +26,7 @@ ActiveRecord::Schema.define(version: 20160503182821) do
   end
 
   add_index "answers", ["challenge_id"], name: "index_answers_on_challenge_id", using: :btree
+  add_index "answers", ["correct"], name: "index_answers_on_correct", using: :btree
   add_index "answers", ["user_id"], name: "index_answers_on_user_id", using: :btree
 
   create_table "areas", force: true do |t|
@@ -43,6 +44,8 @@ ActiveRecord::Schema.define(version: 20160503182821) do
     t.datetime "updated_at"
   end
 
+  add_index "availabilities", ["location_id"], name: "index_availabilities_on_location_id", using: :btree
+
   create_table "challenges", force: true do |t|
     t.integer  "tour_id"
     t.integer  "location_id"
@@ -54,6 +57,9 @@ ActiveRecord::Schema.define(version: 20160503182821) do
     t.integer  "difficulty"
   end
 
+  add_index "challenges", ["location_id"], name: "index_challenges_on_location_id", using: :btree
+  add_index "challenges", ["tour_id"], name: "index_challenges_on_tour_id", using: :btree
+
   create_table "hints", force: true do |t|
     t.integer  "challenge_id"
     t.text     "body"
@@ -62,6 +68,7 @@ ActiveRecord::Schema.define(version: 20160503182821) do
     t.datetime "updated_at"
   end
 
+  add_index "hints", ["bonus"], name: "index_hints_on_bonus", using: :btree
   add_index "hints", ["challenge_id"], name: "index_hints_on_challenge_id", using: :btree
 
   create_table "hints_users", force: true do |t|
@@ -99,7 +106,13 @@ ActiveRecord::Schema.define(version: 20160503182821) do
     t.boolean  "approved",                       default: false
   end
 
+  add_index "locations", ["approved"], name: "index_locations_on_approved", using: :btree
+  add_index "locations", ["area_id"], name: "index_locations_on_area_id", using: :btree
+  add_index "locations", ["lat"], name: "index_locations_on_lat", using: :btree
+  add_index "locations", ["lng"], name: "index_locations_on_lng", using: :btree
+  add_index "locations", ["start"], name: "index_locations_on_start", using: :btree
   add_index "locations", ["tour_id"], name: "index_locations_on_tour_id", using: :btree
+  add_index "locations", ["user_id"], name: "index_locations_on_user_id", using: :btree
 
   create_table "locations_users", force: true do |t|
     t.integer "location_id"
@@ -128,6 +141,9 @@ ActiveRecord::Schema.define(version: 20160503182821) do
     t.datetime "updated_at"
   end
 
+  add_index "tour_locations", ["location_id"], name: "index_tour_locations_on_location_id", using: :btree
+  add_index "tour_locations", ["tour_id"], name: "index_tour_locations_on_tour_id", using: :btree
+
   create_table "tours", force: true do |t|
     t.string   "name"
     t.text     "description"
@@ -144,6 +160,7 @@ ActiveRecord::Schema.define(version: 20160503182821) do
     t.integer  "area_id"
   end
 
+  add_index "tours", ["active"], name: "index_tours_on_active", using: :btree
   add_index "tours", ["location_id"], name: "index_tours_on_location_id", using: :btree
 
   create_table "tours_users", force: true do |t|
