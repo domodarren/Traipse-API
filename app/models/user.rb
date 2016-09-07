@@ -1,6 +1,7 @@
 class User < ActiveRecord::Base
   devise :database_authenticatable, :registerable,
-         :recoverable, :rememberable, :trackable, :validatable
+         :recoverable, :rememberable, :trackable, :validatable,
+         :omniauthable, :omniauth_providers => [:facebook, :google_oauth2]
 
   has_and_belongs_to_many :tours
   has_and_belongs_to_many :locations
@@ -13,6 +14,24 @@ class User < ActiveRecord::Base
 
   before_save :ensure_authentication_token
 
+  def self.from_omniauth(auth)
+    #first try and auth an existing user
+    user = where(provider: auth.provider, uid: auth.uid).first
+    if user.nil?
+      #if not found then look for a matching email user
+      user = where(email: auth.info.email).first
+      if user.nil?
+        #register a new user
+        pass = Devise.friendly_token[0,20]
+        user = self.create(name: auth.info.name, email: auth.info.email, password: pass, password_confirmation: pass, provider: auth.provider, uid: auth.uid)
+      else
+        #update email user with the new auth
+        user.provider = auth.provider
+        user.uid = auth.uid
+        user.save!
+      end
+    end
+  end
 
   # TODO: use caching for this
   def challenges_completed

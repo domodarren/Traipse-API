@@ -3,12 +3,7 @@ class ApplicationController < ActionController::Base
   before_filter :authenticate_user!
  
   private
-  
-  def authenticate_admin!
-    authenticate_or_request_with_http_basic("Admin") do |name, password|
-      name == Rails.application.secrets.admin_user_name && password == Rails.application.secrets.admin_user_password
-    end
-  end
+
 
   def authenticate_user_from_token!
     user_email = params[:email].presence

@@ -1,7 +1,7 @@
 # This could be more RESTful
 
 Rails.application.routes.draw do
-  devise_for :user
+  devise_for :user, :controllers => { :omniauth_callbacks => "api/users" }
 
   get '/user/:id/edit', to: 'users#edit', as: 'edit_user'
   put '/user/:id', to: 'users#update_user', as: 'update_user'

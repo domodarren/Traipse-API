@@ -232,7 +232,15 @@ Devise.setup do |config|
   # ==> OmniAuth
   # Add a new OmniAuth provider. Check the wiki for more information on setting
   # up on your models and hooks.
-  # config.omniauth :github, 'APP_ID', 'APP_SECRET', scope: 'user,public_repo'
+  config.omniauth :developer unless Rails.env.production?
+  #https://github.com/zquestz/omniauth-google-oauth2
+  config.omniauth :google_oauth2, ENV['GOOGLE_CONSUMER_KEY'], ENV['GOOGLE_SECRET_KEY'], {
+    #Custom scope for users only using Google for account creation/auth and do not require a refresh token.
+    :access_type => 'online',
+    :prompt => ''
+  }
+  #https://github.com/mkdynamic/omniauth-facebook
+  config.omniauth :facebook, ENV['FACEBOOK_CONSUMER_KEY'], ENV['FACEBOOK_SECRET_KEY'], scope: 'email', info_fields: 'name,email'
 
   # ==> Warden configuration
   # If you want to use other strategies, that are not supported by Devise, or

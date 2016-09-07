@@ -1,6 +1,34 @@
 class Api::UsersController < ApplicationController
   skip_before_filter :authenticate_user!, only: [:register, :log_in, :reset_password]
 
+  def facebook 
+    user = User.from_omniauth(request.env["omniauth.auth"])
+    
+    #if user.persisted?
+      sign_in user
+      send_auth(user.authentication_token)
+    #else
+    #  session["devise.facebook_data"] = request.env["omniauth.auth"]
+    #  redirect_to new_user_registration_url
+    #end
+  end
+  
+  def google_oauth2
+    user = User.from_omniauth(request.env["omniauth.auth"])
+    
+    #if user.persisted?
+      sign_in user
+      send_auth(user.authentication_token)
+    #else
+    #  session["devise.facebook_data"] = request.env["omniauth.auth"]
+    #  redirect_to new_user_registration_url
+    #end
+  end
+  
+  def failure
+    unauthorized
+  end
+  
   def register
     user = User.create(name: params[:name], email: params[:email], password: params[:password], password_confirmation: params[:password])
     if user.valid?
