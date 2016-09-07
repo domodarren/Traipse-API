@@ -1,8 +1,8 @@
 class Tour < ActiveRecord::Base
   has_many :ratings, as: :rateable
   has_and_belongs_to_many :users
-  has_many :tour_locations
-  has_many :locations, through: :tour_locations
+  has_many :tour_locations, -> { order(order: :asc) }
+  has_many :locations, -> { order('tour_locations.order ASC') }, through: :tour_locations
   belongs_to :area
   has_one :challenge, dependent: :destroy
   accepts_nested_attributes_for :locations
