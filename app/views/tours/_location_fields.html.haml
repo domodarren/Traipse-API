@@ -23,10 +23,15 @@
           .form-group
             = f.label :lng
             = f.number_field :lng, class: "form-control"
-        .col-md-2
+        .col-md-1
           .form-group
             = f.label :difficulty
             = f.number_field :difficulty, class: "form-control"
+        .col-md-1
+          .form-group
+            = f.fields_for :tour_locations do |tl| 
+              = tl.label :order
+              = tl.number_field :order, class: "form-control"
       .row
         .col-md-6
           .form-group

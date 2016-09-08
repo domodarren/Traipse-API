@@ -61,10 +61,61 @@
               %br
               %h4 Add new locations:
               %br
-              = f.fields_for :locations do |location|
-                = render 'location_fields', f: location
-              .links
-                = link_to_add_association 'Add New Location', f, :locations, class: "btn btn-primary"
+              = f.fields_for :tour_locations do |tl|
+                = tl.fields_for :location do |loc| 
+                  .nested-fields
+                    .card
+                      .card-header.location
+                        %h4 Location
+                        = link_to_remove_association loc do
+                          %i.glyphicon.glyphicon-trash
+                          Delete
+                      .card-body
+                        .row
+                          .col-md-3
+                            .form-group
+                              = loc.label :name
+                              = loc.text_field :name, class: "form-control"
+                          .col-md-3
+                            .form-group
+                              = loc.label :address
+                              = loc.text_field :address, class: "form-control"
+                          .col-md-2
+                            .form-group
+                              = loc.label :lat
+                              = loc.number_field :lat, class: "form-control"
+                          .col-md-2
+                            .form-group
+                              = loc.label :lng
+                              = loc.number_field :lng, class: "form-control"
+                          .col-md-1
+                            .form-group
+                              = loc.label :difficulty
+                              = loc.number_field :difficulty, class: "form-control"
+                          .col-md-1
+                            .form-group
+                              = tl.label :order
+                              = tl.number_field :order, class: "form-control"
+                        .row
+                          .col-md-6
+                            .form-group
+                              = loc.label :description
+                              = loc.text_area :description, class: "form-control", rows: 4
+                          .col-md-6
+                            .form-group
+                              = loc.label :notes
+                              = loc.text_area :notes, class: "form-control", rows: 4
+                  
+                        .row{style: "margin:0 10px"}
+                          #location-challenges
+                            = loc.fields_for :challenges do |challenge|
+                              = render 'location_challenge_fields', f: challenge
+                            .links
+                              = link_to_add_association 'Add Challenge', loc, :challenges, class: "btn btn-primary", style: "margin-left:-20px"
+                              
+              = f.fields_for :locations do |loc2|
+                .links
+                  = link_to_add_association 'Add New Location', f, :locations, class: "btn btn-primary"
 
       %br
       %br

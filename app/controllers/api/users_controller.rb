@@ -1,5 +1,5 @@
 class Api::UsersController < ApplicationController
-  skip_before_filter :authenticate_user!, only: [:register, :log_in, :reset_password]
+  skip_before_filter :authenticate_user!, only: [:register, :log_in, :reset_password, :facebook, :google_oauth2, :failure]
 
   def facebook 
     user = User.from_omniauth(request.env["omniauth.auth"])
@@ -25,7 +25,7 @@ class Api::UsersController < ApplicationController
     #end
   end
   
-  def failure
+  def google_oauth2
     unauthorized
   end
   

@@ -5,8 +5,9 @@ class Tour < ActiveRecord::Base
   has_many :locations, -> { order('tour_locations.order ASC') }, through: :tour_locations
   belongs_to :area
   has_one :challenge, dependent: :destroy
-  accepts_nested_attributes_for :locations
+  accepts_nested_attributes_for :tour_locations
   accepts_nested_attributes_for :challenge
+
 
   after_create :assign_tour_start
 

@@ -67,16 +67,18 @@
                   %th Latitude
                   %th Longitude
                   %th Notes
+                  %th Order
                   %th
                   %th
               %tbody
-                - @tour.locations.each do |location|
+                - @tour.tour_locations.each do |tour_location|
                   %tr
-                    %td= location.description
-                    %td= location.address
-                    %td= "#{location.difficulty}/5"
-                    %td= location.lat
-                    %td= location.lng
-                    %td= location.notes
-                    %td= link_to 'Show', location
-                    %td= link_to 'Edit', edit_location_path(location)
+                    %td= tour_location.location.description
+                    %td= tour_location.location.address
+                    %td= "#{tour_location.location.difficulty}/5"
+                    %td= tour_location.location.lat
+                    %td= tour_location.location.lng
+                    %td= tour_location.location.notes
+                    %td= tour_location.order
+                    %td= link_to 'Show', tour_location.location
+                    %td= link_to 'Edit', edit_location_path(tour_location.location)
