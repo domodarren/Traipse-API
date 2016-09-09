@@ -1,0 +1,19 @@
+.nested-fields
+  .card
+    .card-header.location
+      %h4 Location
+      = link_to_remove_association f do
+        %i.glyphicon.glyphicon-trash
+        Delete
+    .card-body
+      .form-group
+        = f.label :order, class: "col-form-label"
+        = f.number_field :order, class: "form-control"
+      = if !f.object.location
+        = f.object.build_location
+      = f.fields_for :location do |loc|
+        = render 'location_fields', f: loc
+      
+
+
+

@@ -1,14 +1,18 @@
-.row
-  .nested-fields
-    .col-md-9
-      .form-group
-        = f.label :hint_body
-        = f.text_area :body, class: "form-control", rows: 2
-    .col-md-3
-      .form-group
-        = f.label :hint_bonus
-        = f.check_box :bonus, class: "form-control"
-    .col-md-12
-      = link_to_remove_association f, class: "btn btn-danger" do
-        %i.glyphicon.glyphicon-trash
-        Delete Hint
+.nested-fields
+  .card
+    .card-header.hint
+      %h4 Hint
+    .card-body
+      .row
+        .col-md-8
+          .form-group
+            = f.label :hint_body
+            = f.text_area :body, class: "form-control", rows: 2
+        .col-md-2
+          .form-group
+            = f.label :hint_bonus
+            = f.check_box :bonus, class: "form-control"
+        .col-md-2
+          = link_to_remove_association f, class: "btn btn-danger" do
+            %i.glyphicon.glyphicon-trash
+            Delete

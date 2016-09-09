@@ -10,7 +10,8 @@ class Location < ActiveRecord::Base
   has_many :challenges, dependent: :destroy
   accepts_nested_attributes_for :challenges, allow_destroy: true
   accepts_nested_attributes_for :availabilities, allow_destroy: true
-  #accepts_nested_attributes_for :tour_locations
+  accepts_nested_attributes_for :tour_locations
+  accepts_nested_attributes_for :tours
   belongs_to :user
   acts_as_list scope: :tour
 
