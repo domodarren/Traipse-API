@@ -55,7 +55,7 @@
                     = collection_check_boxes :tour, :location_ids, Location.all.order(name: :asc), :id, :name do |b|
                       .col-md-4
                         = b.label(class: "check_box") do
-                          = b.check_box(class: "check_box")
+                          = b.check_box(class: "check_box location")
                           = b.object.name
               %br
               %br

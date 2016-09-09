@@ -1,45 +1,46 @@
-.nested-fields
-  .card
-    .card-header.location
-      %h4 Location
-      = link_to_remove_association f do
-        %i.glyphicon.glyphicon-trash
-        Delete
-    .card-body
-      .row
-        .col-md-3
-          .form-group
-            = f.label :name
-            = f.text_field :name, class: "form-control"
-        .col-md-3
-          .form-group
-            = f.label :address
-            = f.text_field :address, class: "form-control"
-        .col-md-2
-          .form-group
-            = f.label :lat
-            = f.number_field :lat, class: "form-control"
-        .col-md-2
-          .form-group
-            = f.label :lng
-            = f.number_field :lng, class: "form-control"
-        .col-md-2
-          .form-group
-            = f.label :difficulty
-            = f.number_field :difficulty, class: "form-control"
-      .row
-        .col-md-6
-          .form-group
-            = f.label :description
-            = f.text_area :description, class: "form-control", rows: 4
-        .col-md-6
-          .form-group
-            = f.label :notes
-            = f.text_area :notes, class: "form-control", rows: 4
+%div{id: dom_id(f.object)}
+  .nested-fields
+    .card
+      .card-header.location
+        %h4 Location
+        = link_to_remove_association f, class: 'location', data: {location_id: f.object.id} do
+          %i.glyphicon.glyphicon-trash
+          Delete
+      .card-body
+        .row
+          .col-md-3
+            .form-group
+              = f.label :name
+              = f.text_field :name, class: "form-control"
+          .col-md-3
+            .form-group
+              = f.label :address
+              = f.text_field :address, class: "form-control"
+          .col-md-2
+            .form-group
+              = f.label :lat
+              = f.number_field :lat, class: "form-control"
+          .col-md-2
+            .form-group
+              = f.label :lng
+              = f.number_field :lng, class: "form-control"
+          .col-md-2
+            .form-group
+              = f.label :difficulty
+              = f.number_field :difficulty, class: "form-control"
+        .row
+          .col-md-6
+            .form-group
+              = f.label :description
+              = f.text_area :description, class: "form-control", rows: 4
+          .col-md-6
+            .form-group
+              = f.label :notes
+              = f.text_area :notes, class: "form-control", rows: 4
 
-      .row{style: "margin:0 10px"}
-        #location-challenges
-          = f.fields_for :challenges do |challenge|
-            = render 'location_challenge_fields', f: challenge
-          .links
-            = link_to_add_association 'Add Challenge', f, :challenges, class: "btn btn-primary", style: "margin-left:-20px"
+        .row{style: "margin:0 10px"}
+          #location-challenges
+            = f.fields_for :challenges do |challenge|
+              = render 'location_challenge_fields', f: challenge
+            .links
+              = link_to_add_association 'Add Challenge', f, :challenges, class: "btn btn-primary", style: "margin-left:-20px"

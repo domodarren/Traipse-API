@@ -17,3 +17,4 @@
 //= require bootstrap
 //= require bootstrap-wysihtml5
 //= require bootstrap-timepicker
+//= require_tree .

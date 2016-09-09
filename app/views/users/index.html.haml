@@ -17,6 +17,7 @@
           %th Email
           %th # of Completed Stops
           %th Admin?
+          %th Traipse Admin?
           %th Actions
       %tbody
         - @users.each do |user|
@@ -27,8 +28,12 @@
             %td
               - if user.admin
                 %i.glyphicon.glyphicon-ok
-              - else
-
-            %td= link_to 'Edit', edit_user_path(user)
             %td
-              = link_to 'Delete', user_path(user), :method => :delete, :data => { :confirm => 'Are you sure?' }
+              - if user.traipse_admin
+                %i.glyphicon.glyphicon-ok
+            %td
+              - if current_user.traipse_admin
+                = link_to 'Edit', edit_user_path(user)
+                = link_to 'Delete', user_path(user), :method => :delete, :data => { :confirm => 'Are you sure?' }
+
+              -# %td= link_to 'Show', user_path(user)

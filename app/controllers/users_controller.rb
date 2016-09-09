@@ -46,7 +46,7 @@ class UsersController < ApplicationController
   def update
     respond_to do |format|
       if @user.update_attributes(user_params)
-        format.html { redirect_to @user, notice: 'User was successfully updated.' }
+        format.html { redirect_to users_path, notice: 'User was successfully updated.' }
         format.json { render :show, status: :created, user: @user }
       else
         format.html { render :edit }
@@ -82,7 +82,11 @@ class UsersController < ApplicationController
     end
 
     def user_params
-      params.require(:user).permit(:name, :email, :admin, :password, :password_confirmation)
+      if current_user.traipse_admin
+        params.require(:user).permit(:admin, :traipse_admin, :name, :email, :password, :password_confirmation)
+      else
+        params.require(:user).permit(:name, :email, :password, :password_confirmation)
+      end
     end
 
 end

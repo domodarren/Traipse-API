@@ -1,15 +1,9 @@
 json.(tour, :id, :name, :duration, :description, :active, :start)
 json.image tour.picture.url
-if tour.locations.loaded?
-  tmp = []
-  tour.locations.each { |location| tmp.push(location.id) }
-  json.locations do
-    json.array! tmp
-  end
-end
+json.locations tour.locations.pluck(:id)
 
-if tour.area_id
-  json.area tour.area_id
+if tour.area
+  json.area tour.area.id
 end
 
 if tour.challenge
