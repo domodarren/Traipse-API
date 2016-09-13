@@ -22,6 +22,7 @@ gem 'paperclip', '~> 4.2'
 gem 'acts_as_list'
 gem 'omniauth-google-oauth2'
 gem 'omniauth-facebook'
+gem 'will_paginate'
 
 ## Dynamic nested forms
 gem "cocoon"
