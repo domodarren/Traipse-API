@@ -236,8 +236,8 @@ Devise.setup do |config|
   #https://github.com/zquestz/omniauth-google-oauth2
   config.omniauth :google_oauth2, ENV['GOOGLE_CONSUMER_KEY'], ENV['GOOGLE_SECRET_KEY'], {
     #Custom scope for users only using Google for account creation/auth and do not require a refresh token.
-    :access_type => 'online',
-    :prompt => ''
+    #:access_type => 'online',
+    #:prompt => ''
   }
   #https://github.com/mkdynamic/omniauth-facebook
   config.omniauth :facebook, ENV['FACEBOOK_CONSUMER_KEY'], ENV['FACEBOOK_SECRET_KEY'], scope: 'email', info_fields: 'name,email'

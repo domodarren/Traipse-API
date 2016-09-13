@@ -25,10 +25,6 @@ class Api::UsersController < ApplicationController
     #end
   end
   
-  def google_oauth2
-    unauthorized
-  end
-  
   def register
     user = User.create(name: params[:name], email: params[:email], password: params[:password], password_confirmation: params[:password])
     if user.valid?

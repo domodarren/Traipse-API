@@ -6,7 +6,7 @@ class ToursController < ApplicationController
   end
 
   def show
-    @tour = Tour.joins({:tour_locations => :location}).find(params[:id])
+    @tour = Tour.joins({:tour_locations, :location}).find(params[:id])
   end
 
   def new
