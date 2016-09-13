@@ -3,7 +3,7 @@ class LocationsController < ApplicationController
   before_action :require_admin, only: [:show, :edit, :update, :destroy]
 
   def index
-    @locations = Location.all
+    @locations = Location.all.paginate(:page => params[:page], :per_page => 50)
     @user_locations = Location.where(:user_id => current_user.id).load
   end
 

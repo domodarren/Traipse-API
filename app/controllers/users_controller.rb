@@ -10,7 +10,7 @@ class UsersController < ApplicationController
   end
 
   def index
-    @users = User.order(email: :asc)
+    @users = User.order(email: :asc).paginate(:page => params[:page], :per_page => 50)
   end
 
   def set_admin_role

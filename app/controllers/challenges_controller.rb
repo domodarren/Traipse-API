@@ -2,7 +2,7 @@ class ChallengesController < ApplicationController
   before_action :set_challenge, only: [:show, :edit, :update, :destroy]
 
   def index
-    @challenges = Challenge.all
+    @challenges = Challenge.all.paginate(:page => params[:page], :per_page => 50)
   end
 
   def search

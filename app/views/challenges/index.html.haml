@@ -40,3 +40,5 @@
                 = link_to 'View', challenge
                 = link_to 'Edit', edit_challenge_path(challenge)
                 = link_to 'Delete', challenge, :method => :delete, :data => { :confirm => 'Are you sure?' }
+      .text-center
+        = will_paginate @challenges

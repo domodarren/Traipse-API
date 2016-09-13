@@ -96,3 +96,5 @@
                   = link_to 'View', location
                   = link_to 'Edit', edit_location_path(location)
                   = link_to 'Delete', location, :method => :delete, :data => { :confirm => 'Are you sure?' }
+      .text-center
+        = will_paginate @locations
