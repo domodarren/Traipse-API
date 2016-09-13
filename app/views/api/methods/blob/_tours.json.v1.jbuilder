@@ -9,8 +9,8 @@ if !tour.tour_locations.nil?
   end
 end
 
-if tour.area_id
-  json.area tour.area_id
+if tour.area
+  json.area tour.area.id
 end
 
 if tour.challenge

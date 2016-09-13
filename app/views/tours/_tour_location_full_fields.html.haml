@@ -1,0 +1,17 @@
+.row{style: "margin:10px 10px"}
+  .nested-fields
+    .card
+      .card-header.location
+        %h4 Location
+        = link_to_remove_association f, class: 'location', data: {location_id: f.object.id} do
+          %i.glyphicon.glyphicon-trash
+          Delete
+      .card-body
+        .row
+          .col-md-2
+            .form-group
+              = f.label :order
+              = f.number_field :order, :hint => 'Set a lower order value to move a location up the list', class: "form-control"
+          .col-md-9
+        = f.fields_for :location do |loc|
+          = render 'location_fields', :f => loc

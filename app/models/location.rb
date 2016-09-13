@@ -12,7 +12,8 @@ class Location < ActiveRecord::Base
   accepts_nested_attributes_for :availabilities, allow_destroy: true
   accepts_nested_attributes_for :tour_locations
   accepts_nested_attributes_for :tours
-  belongs_to :user
+  has_and_belongs_to_many :users
+
   acts_as_list scope: :tour
 
   # TODO: put missing pngs in place

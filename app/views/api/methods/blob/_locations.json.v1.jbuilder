@@ -10,8 +10,8 @@ if location.tours.loaded?
   end
 end
 
-if location.area_id
-  json.area location.area_id
+if location.area
+  json.area location.area.id
 end
 
 # json.tourId location.tour_id
@@ -20,7 +20,7 @@ end
 #   json.active location.tour.active
 # end
 
-if location.user && location.user.admin 
+if location.user_id && !User.find(location.user_id).admin
   json.user_created true
 else
   json.user_created false
