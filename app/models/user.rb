@@ -31,6 +31,7 @@ class User < ActiveRecord::Base
         user.save!
       end
     end
+    user
   end
 
   # TODO: use caching for this

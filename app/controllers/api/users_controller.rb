@@ -5,24 +5,36 @@ class Api::UsersController < ApplicationController
     user = User.from_omniauth(request.env["omniauth.auth"])
     
     #if user.persisted?
-      sign_in user
-      send_auth(user.authentication_token)
+      #sign_in user
+      #send_auth(user.authentication_token)
     #else
     #  session["devise.facebook_data"] = request.env["omniauth.auth"]
     #  redirect_to new_user_registration_url
     #end
+    if user.valid?
+      sign_in user
+      send_auth(user.authentication_token)
+    else
+      custom_error(user.errors.full_messages)
+    end
   end
   
   def google_oauth2
     user = User.from_omniauth(request.env["omniauth.auth"])
     
     #if user.persisted?
-      sign_in user
-      send_auth(user.authentication_token)
+      #sign_in user
+      #send_auth(user.authentication_token)
     #else
     #  session["devise.facebook_data"] = request.env["omniauth.auth"]
     #  redirect_to new_user_registration_url
     #end
+    if user.valid?
+      sign_in user
+      send_auth(user.authentication_token)
+    else
+      custom_error(user.errors.full_messages)
+    end
   end
   
   def register
