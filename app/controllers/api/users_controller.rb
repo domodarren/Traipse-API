@@ -39,7 +39,7 @@ class Api::UsersController < ApplicationController
       #id-token auth
       
       validator = GoogleIDToken::Validator.new
-      jwt = validator.check(params[:idToken], ENV['GOOGLE_CONSUMER_KEY'], '706265412352-fjpkmr6klnpbvt3p50lfjefb815dr2oa.apps.googleusercontent.com') #, required_audience, required_client_id)
+      jwt = validator.check(params[:idToken], ENV['GOOGLE_CONSUMER_KEY'], ENV['GOOGLE_CONSUMER_KEY']) #, required_audience, required_client_id)
       if jwt
         if jwt['email'].nil?
           custom_error('No email found for user via Google idToken')
@@ -110,7 +110,7 @@ class Api::UsersController < ApplicationController
       #id-token auth
       
       validator = GoogleIDToken::Validator.new
-      jwt = validator.check(params[:idToken], ENV['GOOGLE_CONSUMER_KEY']) #, required_audience, required_client_id)
+      jwt = validator.check(params[:idToken], ENV['GOOGLE_CONSUMER_KEY'], ENV['GOOGLE_CONSUMER_KEY']) #, required_audience, required_client_id)
       if jwt
         if jwt['email'].nil?
           custom_error('No email found for user via Google idToken')
@@ -136,8 +136,7 @@ class Api::UsersController < ApplicationController
       user = User.from_omniauth(request.env["omniauth.auth"])
     
       if user.valid?
-        sign_in user
-        send_auth(user.authentication_token)
+        sign_in_and_redirect user
       else
         custom_error(user.errors.full_messages)
       end
