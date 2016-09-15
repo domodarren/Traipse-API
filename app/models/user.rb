@@ -34,12 +34,16 @@ class User < ActiveRecord::Base
     user
   end
   
-  def self.from_email(name, email)
+  def self.from_email(name, email, provider, id)
     user = where(email: email).first
     if user.nil?
       #register a new user
       pass = Devise.friendly_token[0,20]
-      user = self.create(name: name, email: email, password: pass, password_confirmation: pass)
+      user = self.create(name: name, email: email, password: pass, password_confirmation: pass, provider: provider, uid: id)
+    else
+      user.provider = auth.provider
+      user.uid = auth.uid
+      user.save!
     end
     user
   end

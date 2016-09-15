@@ -11,10 +11,10 @@ class Api::UsersController < ApplicationController
       # You'll need to turn on 'Require proof on all calls' in the advanced section
       # of your app's settings when doing this.
       @graph = Koala::Facebook::API.new(params[:access_token], ENV['FACEBOOK_SECRET_KEY'])
-      profile = @graph.get_object("me")
+      profile = @graph.get_object("me",{fields: ['name', 'id', 'email']})
       
       if !profile.email.nil?
-        user = User.from_email(profile.name, profile.email)
+        user = User.from_email(profile.name, profile.email, 'facebook', profile.id)
         if user.valid?
           sign_in user
           send_auth(user.authentication_token)
@@ -42,7 +42,7 @@ class Api::UsersController < ApplicationController
         elsif jwt['name'].nil?
           custom_error('No name found for user via Google idToken, email: ' + jwt['email'])
         else
-          user = User.from_email(profile.name, profile.email)
+          user = User.from_email(jwt['name'], jwt['email'],'google_oauth2',jwt['id'])
           if user.valid?
             sign_in user
             send_auth(user.authentication_token)
@@ -72,7 +72,7 @@ class Api::UsersController < ApplicationController
       profile = @graph.get_object("me")
       
       if !profile.email.nil?
-        user = User.from_email(profile.name, profile.email)
+        user = User.from_email(profile.name, profile.email, provider, id)
         if user.valid?
           sign_in user
           send_auth(user.authentication_token)
@@ -107,7 +107,7 @@ class Api::UsersController < ApplicationController
         elsif jwt['name'].nil?
           custom_error('No name found for user via Google idToken, email: ' + jwt['email'])
         else
-          user = User.from_email(profile.name, profile.email)
+          user = User.from_email(jwt['name'], jwt['email'],'google_oauth2',jwt['id'])
           if user.valid?
             sign_in user
             send_auth(user.authentication_token)
