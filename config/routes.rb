@@ -24,6 +24,8 @@ Rails.application.routes.draw do
       post 'methods/ratings'
 
       # Authentication
+      post 'users/facebook_access_token'
+      post 'users/google_id_token'
       post 'users/register'
       post 'users/change_password'
       post 'users/reset_password'

@@ -1,6 +1,64 @@
 class Api::UsersController < ApplicationController
   skip_before_filter :authenticate_user!, only: [:register, :log_in, :reset_password, :facebook, :google_oauth2, :failure]
 
+  def facebook_access_token
+    if !params[:access_token].nil?
+      #access-token auth
+      
+      # For extra security (recommended), you can provide an appsecret parameter,
+      # tying your access tokens to your app secret.
+      # (See https://developers.facebook.com/docs/reference/api/securing-graph-api/
+      # You'll need to turn on 'Require proof on all calls' in the advanced section
+      # of your app's settings when doing this.
+      @graph = Koala::Facebook::API.new(params[:access_token], ENV['FACEBOOK_SECRET_KEY'])
+      profile = @graph.get_object("me")
+      
+      if !profile.email.nil?
+        user = User.from_email(profile.name, profile.email)
+        if user.valid?
+          sign_in user
+          send_auth(user.authentication_token)
+        else
+          custom_error(user.errors.full_messages)
+        end
+      else
+        custom_error(['No user email retrieved from Facebook'])
+      end
+      
+    else #Web auth
+      custom_error(['No FB access token found in input'])
+    end
+  end
+  
+  def google_id_token
+    if !params[:idToken].nil?
+      #id-token auth
+      
+      validator = GoogleIDToken::Validator.new
+      jwt = validator.check(params[:idToken]) #, required_audience, required_client_id)
+      if jwt
+        if jwt['email'].nil?
+          custom_error('No email found for user via Google idToken')
+        elsif jwt['name'].nil?
+          custom_error('No name found for user via Google idToken, email: ' + jwt['email'])
+        else
+          user = User.from_email(profile.name, profile.email)
+          if user.valid?
+            sign_in user
+            send_auth(user.authentication_token)
+          else
+            custom_error(user.errors.full_messages)
+          end
+        end
+      else
+        custom_error("Cannot validate: #{validator.problem}")
+      end
+
+    else
+      custom_error(['No Google idToken found in input'])
+    end
+  end
+  
   def facebook
     if !params[:access_token].nil?
       #access-token auth
