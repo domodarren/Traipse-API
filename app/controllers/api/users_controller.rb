@@ -1,5 +1,5 @@
 class Api::UsersController < ApplicationController
-  skip_before_filter :authenticate_user!, only: [:register, :log_in, :reset_password, :facebook, :google_oauth2, :failure]
+  skip_before_filter :authenticate_user!, only: [:register, :log_in, :reset_password, :facebook, :google_oauth2, :facebook_access_token, :google_id_token, :failure]
 
   def facebook_access_token
     if !params[:access_token].nil?
