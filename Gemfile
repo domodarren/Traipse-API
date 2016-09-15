@@ -23,6 +23,8 @@ gem 'acts_as_list'
 gem 'omniauth-google-oauth2'
 gem 'omniauth-facebook'
 gem 'will_paginate'
+gem 'koala'
+gem 'google-id-token'
 
 ## Dynamic nested forms
 gem "cocoon"

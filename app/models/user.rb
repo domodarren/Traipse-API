@@ -33,6 +33,16 @@ class User < ActiveRecord::Base
     end
     user
   end
+  
+  def self.from_email(name, email)
+    user = where(email: email).first
+    if user.nil?
+      #register a new user
+      pass = Devise.friendly_token[0,20]
+      user = self.create(name: name, email: email, password: pass, password_confirmation: pass)
+    end
+    user
+  end
 
   # TODO: use caching for this
   def challenges_completed
