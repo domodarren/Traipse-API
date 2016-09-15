@@ -39,7 +39,7 @@ class Api::UsersController < ApplicationController
       #id-token auth
       
       validator = GoogleIDToken::Validator.new
-      jwt = validator.check(params[:idToken]) #, required_audience, required_client_id)
+      jwt = validator.check(params[:idToken], ENV['GOOGLE_CONSUMER_KEY']) #, required_audience, required_client_id)
       if jwt
         if jwt['email'].nil?
           custom_error('No email found for user via Google idToken')
@@ -110,7 +110,7 @@ class Api::UsersController < ApplicationController
       #id-token auth
       
       validator = GoogleIDToken::Validator.new
-      jwt = validator.check(params[:idToken]) #, required_audience, required_client_id)
+      jwt = validator.check(params[:idToken], ENV['GOOGLE_CONSUMER_KEY']) #, required_audience, required_client_id)
       if jwt
         if jwt['email'].nil?
           custom_error('No email found for user via Google idToken')
