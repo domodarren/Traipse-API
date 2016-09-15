@@ -13,7 +13,13 @@ class Api::UsersController < ApplicationController
       @graph = Koala::Facebook::API.new(params[:access_token], ENV['FACEBOOK_SECRET_KEY'])
       profile = @graph.get_object("me",{fields: ['name', 'id', 'email']})
       
-      if !profile.email.nil?
+      if !profile.has_key?([:email])
+        custom_error(['No user email retrieved from Facebook'])
+      elsif !profile.has_key?([:email])
+        custom_error(['No user name retrieved from Facebook'])
+      elsif !profile.has_key?([:id])
+        custom_error(['No user Facebook ID retrieved from Facebook'])
+      else
         user = User.from_email(profile.name, profile.email, 'facebook', profile.id)
         if user.valid?
           sign_in user
@@ -21,8 +27,6 @@ class Api::UsersController < ApplicationController
         else
           custom_error(user.errors.full_messages)
         end
-      else
-        custom_error(['No user email retrieved from Facebook'])
       end
       
     else #Web auth
@@ -40,6 +44,8 @@ class Api::UsersController < ApplicationController
         if jwt['email'].nil?
           custom_error('No email found for user via Google idToken')
         elsif jwt['name'].nil?
+          custom_error('No name found for user via Google idToken, email: ' + jwt['email'])
+        elsif jwt['id'].nil?
           custom_error('No name found for user via Google idToken, email: ' + jwt['email'])
         else
           user = User.from_email(jwt['name'], jwt['email'],'google_oauth2',jwt['id'])
@@ -71,7 +77,13 @@ class Api::UsersController < ApplicationController
       @graph = Koala::Facebook::API.new(params[:access_token], ENV['FACEBOOK_SECRET_KEY'])
       profile = @graph.get_object("me")
       
-      if !profile.email.nil?
+      if !profile.has_key?([:email])
+        custom_error(['No user email retrieved from Facebook'])
+      elsif !profile.has_key?([:email])
+        custom_error(['No user name retrieved from Facebook'])
+      elsif !profile.has_key?([:id])
+        custom_error(['No user Facebook ID retrieved from Facebook'])
+      else
         user = User.from_email(profile.name, profile.email, provider, id)
         if user.valid?
           sign_in user
@@ -79,8 +91,6 @@ class Api::UsersController < ApplicationController
         else
           custom_error(user.errors.full_messages)
         end
-      else
-        custom_error(['No user email retrieved from Facebook'])
       end
       
       
@@ -105,6 +115,8 @@ class Api::UsersController < ApplicationController
         if jwt['email'].nil?
           custom_error('No email found for user via Google idToken')
         elsif jwt['name'].nil?
+          custom_error('No name found for user via Google idToken, email: ' + jwt['email'])
+        elsif jwt['id'].nil?
           custom_error('No name found for user via Google idToken, email: ' + jwt['email'])
         else
           user = User.from_email(jwt['name'], jwt['email'],'google_oauth2',jwt['id'])
