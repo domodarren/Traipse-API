@@ -55,10 +55,10 @@ class Api::UsersController < ApplicationController
           custom_error('No email found for user via Google id_token, data: ' + jwt.inspect)
         elsif jwt['name'].nil?
           custom_error('No name found for user via Google id_token, data: ' + jwt.inspect)
-        elsif jwt['id'].nil?
-          custom_error('No name found for user via Google id_token, data: ' + jwt.inspect)
+        elsif jwt['sub'].nil?
+          custom_error('No id (sub) found for user via Google id_token, data: ' + jwt)
         else
-          user = User.from_email(jwt['name'], jwt['email'],'google_oauth2',jwt['id'])
+          user = User.from_email(jwt['name'], jwt['email'],'google_oauth2',jwt['sub'])
           if user.valid?
             sign_in user
             send_auth(user.authentication_token)
