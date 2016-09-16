@@ -20,7 +20,7 @@ class Api::UsersController < ApplicationController
       elsif profile['id'].nil?
         custom_error(['No user Facebook ID retrieved from Facebook','Response data: ' + profile.to_json])
       else
-        user = User.from_email(profile.name, profile.email, 'facebook', profile.id)
+        user = User.from_email(profile['name'], profile['email'], 'facebook', profile['id'])
         if user.valid?
           sign_in user
           send_auth(user.authentication_token)
@@ -84,7 +84,7 @@ class Api::UsersController < ApplicationController
       elsif profile['id'].nil?
         custom_error(['No user Facebook ID retrieved from Facebook','Response data: ' + profile.to_json])
       else
-        user = User.from_email(profile.name, profile.email, provider, id)
+        user = User.from_email(profile['name'], profile['email'], 'facebook', profile['id'])
         if user.valid?
           sign_in user
           send_auth(user.authentication_token)
