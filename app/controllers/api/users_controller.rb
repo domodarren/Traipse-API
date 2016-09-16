@@ -41,9 +41,9 @@ class Api::UsersController < ApplicationController
       custom_error(['No Google id_token found in input'])
     else
       validator = GoogleIDToken::Validator.new
-      if platform.downcase == 'ios'
+      if params[:platform].downcase == 'ios'
         jwt = validator.check(params[:id_token], ENV['GOOGLE_CONSUMER_KEY'], ENV['GOOGLE_CONSUMER_KEY_IOS'])
-      elsif platform.downcase == 'android'
+      elsif params[:platform].downcase == 'android'
         jwt = validator.check(params[:id_token], ENV['GOOGLE_CONSUMER_KEY'], ENV['GOOGLE_CONSUMER_KEY_ANDROID'])
       else
         jwt = validator.check(params[:id_token], ENV['GOOGLE_CONSUMER_KEY'], ENV['GOOGLE_CONSUMER_KEY'])
