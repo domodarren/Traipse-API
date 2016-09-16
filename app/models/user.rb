@@ -24,6 +24,7 @@ class User < ActiveRecord::Base
         #register a new user
         pass = Devise.friendly_token[0,20]
         user = self.create(name: auth.info.name, email: auth.info.email, password: pass, password_confirmation: pass, provider: auth.provider, uid: auth.uid)
+        user.save!
       else
         #update email user with the new auth
         user.provider = auth.provider
@@ -40,6 +41,7 @@ class User < ActiveRecord::Base
       #register a new user
       pass = Devise.friendly_token[0,20]
       user = self.create(name: name, email: email, password: pass, password_confirmation: pass, provider: provider, uid: id)
+      user.save!
     else
       user.provider = auth.provider
       user.uid = auth.uid
