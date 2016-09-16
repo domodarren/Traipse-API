@@ -43,8 +43,8 @@ class User < ActiveRecord::Base
       user = self.create(name: name, email: email, password: pass, password_confirmation: pass, provider: provider, uid: id)
       user.save!
     else
-      user.provider = auth.provider
-      user.uid = auth.uid
+      user.provider = provider
+      user.uid = id
       user.save!
     end
     user
