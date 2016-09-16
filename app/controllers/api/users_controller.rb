@@ -13,11 +13,11 @@ class Api::UsersController < ApplicationController
       @graph = Koala::Facebook::API.new(params[:access_token])#, ENV['FACEBOOK_SECRET_KEY'])
       profile = @graph.get_object("me?fields=name,email")
       
-      if !profile.has_key?([:email])
-        custom_error(['No user email retrieved from Facebook.','Response data: ' + profile.to_json])
-      elsif !profile.has_key?([:name])
+      if profile['email'].nil?
+        custom_error(['No user email retrieved from Facebook.','Response data: ' + profile])
+      elsif profile['name'].nil?
         custom_error(['No user name retrieved from Facebook','Response data: ' + profile.to_json])
-      elsif !profile.has_key?([:id])
+      elsif profile['id'].nil?
         custom_error(['No user Facebook ID retrieved from Facebook','Response data: ' + profile.to_json])
       else
         user = User.from_email(profile.name, profile.email, 'facebook', profile.id)
@@ -77,11 +77,11 @@ class Api::UsersController < ApplicationController
       @graph = Koala::Facebook::API.new(params[:access_token])#, ENV['FACEBOOK_SECRET_KEY'])
       profile = @graph.get_object("me?fields=name,email")
       
-      if !profile.has_key?([:email])
-        custom_error(['No user email retrieved from Facebook','Response data: ' + profile.to_json])
-      elsif !profile.has_key?([:name])
+      if profile['email'].nil?
+        custom_error(['No user email retrieved from Facebook.','Response data: ' + profile])
+      elsif profile['name'].nil?
         custom_error(['No user name retrieved from Facebook','Response data: ' + profile.to_json])
-      elsif !profile.has_key?([:id])
+      elsif profile['id'].nil?
         custom_error(['No user Facebook ID retrieved from Facebook','Response data: ' + profile.to_json])
       else
         user = User.from_email(profile.name, profile.email, provider, id)
