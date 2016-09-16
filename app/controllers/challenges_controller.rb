@@ -1,6 +1,7 @@
 class ChallengesController < ApplicationController
   before_action :set_challenge, only: [:show, :edit, :update, :destroy]
-
+  before_action :require_admin, only: [:show, :edit, :update, :destroy]
+  
   def index
     @challenges = Challenge.all.paginate(:page => params[:page], :per_page => 50)
   end

@@ -1,6 +1,7 @@
 class ToursController < ApplicationController
   before_action :set_tour, only: [:show, :edit, :update, :destroy]
-
+  before_action :require_admin, only: [:show, :edit, :update, :destroy]
+  
   def index
     @tours = Tour.all
   end

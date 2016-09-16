@@ -31,5 +31,11 @@ class ApplicationController < ActionController::Base
   def unauthorized
     render nothing: true, status: 401
   end
+  
+  def require_admin
+    if !current_user.admin || !current_user.traipse_admin
+      redirect_to root_path
+    end
+  end
 
 end

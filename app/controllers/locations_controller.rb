@@ -1,6 +1,6 @@
 class LocationsController < ApplicationController
   before_action :set_location, only: [:show, :edit, :update, :destroy]
-  before_action :require_admin, only: [:show, :edit, :update, :destroy]
+  before_action :require_admin_locations, only: [:show, :edit, :update, :destroy]
 
   def index
     @locations = Location.all.paginate(:page => params[:page], :per_page => 50)
@@ -81,7 +81,7 @@ class LocationsController < ApplicationController
       params.require(:location).permit!
     end
 
-    def require_admin
+    def require_admin_locations
       if !current_user.admin || !current_user.traipse_admin
         redirect_to locations_path
       end
