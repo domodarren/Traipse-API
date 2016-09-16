@@ -35,11 +35,21 @@ class Api::UsersController < ApplicationController
   end
   
   def google_id_token
-    if !params[:id_token].nil?
-      #id-token auth
-      
+    if params[:platform].nil?
+      custom_error(['No platform specified in input'])
+    elsif params[:id_token].nil?
+      custom_error(['No Google id_token found in input'])
+    else
       validator = GoogleIDToken::Validator.new
-      jwt = validator.check(params[:id_token], ENV['GOOGLE_CONSUMER_KEY'], '706265412352-0q438sem4rfvjl097do99ma6d4au7c9b.apps.googleusercontent.com') #, required_audience, required_client_id)
+      if platform.downcase == 'ios'
+        jwt = validator.check(params[:id_token], ENV['GOOGLE_CONSUMER_KEY'], ENV['GOOGLE_CONSUMER_KEY_IOS'])
+      elsif platform.downcase == 'android'
+        jwt = validator.check(params[:id_token], ENV['GOOGLE_CONSUMER_KEY'], ENV['GOOGLE_CONSUMER_KEY_ANDROID'])
+      else
+        jwt = validator.check(params[:id_token], ENV['GOOGLE_CONSUMER_KEY'], ENV['GOOGLE_CONSUMER_KEY'])
+      end
+      
+       #, required_audience, required_client_id)
       if jwt
         if jwt['email'].nil?
           custom_error('No email found for user via Google id_token')
@@ -59,87 +69,26 @@ class Api::UsersController < ApplicationController
       else
         custom_error("Cannot validate: #{validator.problem}")
       end
-
-    else
-      custom_error(['No Google id_token found in input'])
     end
   end
   
   def facebook
-    if !params[:access_token].nil?
-      #access-token auth
-      
-      # For extra security (recommended), you can provide an appsecret parameter,
-      # tying your access tokens to your app secret.
-      # (See https://developers.facebook.com/docs/reference/api/securing-graph-api/
-      # You'll need to turn on 'Require proof on all calls' in the advanced section
-      # of your app's settings when doing this.
-      @graph = Koala::Facebook::API.new(params[:access_token])#, ENV['FACEBOOK_SECRET_KEY'])
-      profile = @graph.get_object("me?fields=name,email")
-      
-      if profile['email'].nil?
-        custom_error(['No user email retrieved from Facebook.','Response data: ' + profile])
-      elsif profile['name'].nil?
-        custom_error(['No user name retrieved from Facebook','Response data: ' + profile.to_json])
-      elsif profile['id'].nil?
-        custom_error(['No user Facebook ID retrieved from Facebook','Response data: ' + profile.to_json])
-      else
-        user = User.from_email(profile['name'], profile['email'], 'facebook', profile['id'])
-        if user.valid?
-          sign_in user
-          send_auth(user.authentication_token)
-        else
-          custom_error(user.errors.full_messages)
-        end
-      end
-      
-      
-    else #Web auth
-      user = User.from_omniauth(request.env["omniauth.auth"])
-    
-      if user.valid?
-        sign_in_and_redirect user
-      else
-        custom_error(user.errors.full_messages)
-      end
+    user = User.from_omniauth(request.env["omniauth.auth"])
+  
+    if user.valid?
+      sign_in_and_redirect user
+    else
+      custom_error(user.errors.full_messages)
     end
   end
   
   def google_oauth2
-    if !params[:id_token].nil?
-      #id-token auth
-      
-      validator = GoogleIDToken::Validator.new
-      jwt = validator.check(params[:id_token], ENV['GOOGLE_CONSUMER_KEY'], ENV['GOOGLE_CONSUMER_KEY']) #, required_audience, required_client_id)
-      if jwt
-        if jwt['email'].nil?
-          custom_error('No email found for user via Google id_token')
-        elsif jwt['name'].nil?
-          custom_error('No name found for user via Google id_token, email: ' + jwt['email'])
-        elsif jwt['id'].nil?
-          custom_error('No name found for user via Google id_token, email: ' + jwt['email'])
-        else
-          user = User.from_email(jwt['name'], jwt['email'],'google_oauth2',jwt['id'])
-          if user.valid?
-            sign_in user
-            send_auth(user.authentication_token)
-          else
-            custom_error(user.errors.full_messages)
-          end
-        end
-      else
-        custom_error("Cannot validate: #{validator.problem}")
-      end
-
+    user = User.from_omniauth(request.env["omniauth.auth"])
+  
+    if user.valid?
+      sign_in_and_redirect user
     else
-      #Web auth
-      user = User.from_omniauth(request.env["omniauth.auth"])
-    
-      if user.valid?
-        sign_in_and_redirect user
-      else
-        custom_error(user.errors.full_messages)
-      end
+      custom_error(user.errors.full_messages)
     end
   end
   
