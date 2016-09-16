@@ -39,14 +39,14 @@ class Api::UsersController < ApplicationController
       #id-token auth
       
       validator = GoogleIDToken::Validator.new
-      jwt = validator.check(params[:id_token], ENV['GOOGLE_CONSUMER_KEY'], ENV['GOOGLE_CONSUMER_KEY']) #, required_audience, required_client_id)
+      jwt = validator.check(params[:id_token], ENV['GOOGLE_CONSUMER_KEY'], '706265412352-0q438sem4rfvjl097do99ma6d4au7c9b.apps.googleusercontent.com') #, required_audience, required_client_id)
       if jwt
         if jwt['email'].nil?
-          custom_error('No email found for user via Google idToken')
+          custom_error('No email found for user via Google id_token')
         elsif jwt['name'].nil?
-          custom_error('No name found for user via Google idToken, email: ' + jwt['email'])
+          custom_error('No name found for user via Google id_token, email: ' + jwt['email'])
         elsif jwt['id'].nil?
-          custom_error('No name found for user via Google idToken, email: ' + jwt['email'])
+          custom_error('No name found for user via Google id_token, email: ' + jwt['email'])
         else
           user = User.from_email(jwt['name'], jwt['email'],'google_oauth2',jwt['id'])
           if user.valid?
@@ -61,7 +61,7 @@ class Api::UsersController < ApplicationController
       end
 
     else
-      custom_error(['No Google idToken found in input'])
+      custom_error(['No Google id_token found in input'])
     end
   end
   
@@ -113,11 +113,11 @@ class Api::UsersController < ApplicationController
       jwt = validator.check(params[:id_token], ENV['GOOGLE_CONSUMER_KEY'], ENV['GOOGLE_CONSUMER_KEY']) #, required_audience, required_client_id)
       if jwt
         if jwt['email'].nil?
-          custom_error('No email found for user via Google idToken')
+          custom_error('No email found for user via Google id_token')
         elsif jwt['name'].nil?
-          custom_error('No name found for user via Google idToken, email: ' + jwt['email'])
+          custom_error('No name found for user via Google id_token, email: ' + jwt['email'])
         elsif jwt['id'].nil?
-          custom_error('No name found for user via Google idToken, email: ' + jwt['email'])
+          custom_error('No name found for user via Google id_token, email: ' + jwt['email'])
         else
           user = User.from_email(jwt['name'], jwt['email'],'google_oauth2',jwt['id'])
           if user.valid?
