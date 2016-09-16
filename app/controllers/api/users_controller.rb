@@ -11,7 +11,7 @@ class Api::UsersController < ApplicationController
       # You'll need to turn on 'Require proof on all calls' in the advanced section
       # of your app's settings when doing this.
       @graph = Koala::Facebook::API.new(params[:access_token], ENV['FACEBOOK_SECRET_KEY'])
-      profile = @graph.get_object("me",:fields=>"email")
+      profile = @graph.get_object("me?fields=name,email")
       
       if !profile.has_key?([:email])
         custom_error(['No user email retrieved from Facebook'])
@@ -75,7 +75,7 @@ class Api::UsersController < ApplicationController
       # You'll need to turn on 'Require proof on all calls' in the advanced section
       # of your app's settings when doing this.
       @graph = Koala::Facebook::API.new(params[:access_token], ENV['FACEBOOK_SECRET_KEY'])
-      profile = @graph.get_object("me",:fields=>"email")
+      profile = @graph.get_object("me?fields=name,email")
       
       if !profile.has_key?([:email])
         custom_error(['No user email retrieved from Facebook'])
