@@ -11,7 +11,7 @@ class ToursController < ApplicationController
   end
 
   def new
-    @tour = Tour.build
+    @tour = Tour.new
     @tour.tour_locations.build
   end
 

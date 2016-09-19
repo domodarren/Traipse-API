@@ -25,6 +25,8 @@ gem 'omniauth-facebook'
 gem 'will_paginate'
 gem 'koala'
 gem 'google-id-token'
+gem 'bootstrap-social-rails'
+gem 'font-awesome-rails'
 
 ## Dynamic nested forms
 gem "cocoon"
