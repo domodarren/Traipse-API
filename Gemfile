@@ -55,4 +55,5 @@ group :development do
   gem 'binding_of_caller'
   gem 'rails-erd'
   gem 'annotate'
+  gem 'thin'
 end
