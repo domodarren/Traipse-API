@@ -252,10 +252,10 @@ Devise.setup do |config|
   # end
   
   Warden::Manager.after_set_user do |user,auth,opts|
-    if user.admin
-      auth.cookies[:signed_in] = 2
-    elsif user.traipse_admin
+    if user.traipse_admin
       auth.cookies[:signed_in] = 3
+    elsif user.admin
+      auth.cookies[:signed_in] = 2
     else
       auth.cookies[:signed_in] = 1
     end
