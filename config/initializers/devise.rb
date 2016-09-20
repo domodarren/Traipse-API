@@ -251,17 +251,14 @@ Devise.setup do |config|
   #   manager.default_strategies(scope: :user).unshift :some_external_strategy
   # end
   
-  #config.warden do |manager|
-  #  manager.after_set_user do |user,auth,opts|
-  #    auth.cookies[:signed_in] = 1
-  #  end
-  #  manager.before_logout do |user,auth,opts|
-  #    auth.cookies.delete :signed_in
-  #  end
-  #end
-  
   Warden::Manager.after_set_user do |user,auth,opts|
-    auth.cookies[:signed_in] = 1
+    if user.admin
+      auth.cookies[:signed_in] = 2
+    elsif user.traipse_admin
+      auth.cookies[:signed_in] = 3
+    else
+      auth.cookies[:signed_in] = 1
+    end
   end
 
   Warden::Manager.before_logout do |user,auth,opts|
