@@ -20,11 +20,16 @@
                 %th Description
                 %th Duration
                 %th Active
+                - if @tour.picture?
+                  %th Picture
             %tbody
               %tr
                 %td= raw(@tour.description)
                 %td= @tour.duration
                 %td= @tour.active
+                - if @tour.picture?
+                  %td= image_tag @tour.picture.url(:medium)
+                
 
     - if @tour.challenge
       %br

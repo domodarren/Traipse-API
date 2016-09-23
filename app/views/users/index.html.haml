@@ -13,11 +13,13 @@
     %table.table
       %thead
         %tr
-          %th Name
-          %th Email
+          %th= sortable "name", "Name"
+          %th= sortable "email", "Email"
           %th # of Completed Stops
-          %th Admin?
-          %th Traipse Admin?
+          %th= sortable "created_at", "Sign-up date"
+          %th= sortable "updated_at", "Last activity"
+          %th= sortable "admin", "Admin?"
+          %th= sortable "traipse_admin", "Traipse Admin?"
           %th Actions
       %tbody
         - @users.each do |user|
@@ -25,6 +27,8 @@
             %td= user.name
             %td= user.email
             %td= user.locations.where(approved: true).count
+            %td= user.created_at.strftime('%F')
+            %td= user.updated_at.strftime('%F')
             %td
               - if user.admin
                 %i.glyphicon.glyphicon-ok

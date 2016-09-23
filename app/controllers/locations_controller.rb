@@ -1,9 +1,18 @@
 class LocationsController < ApplicationController
+  helper_method :sort_column, :sort_direction
   before_action :set_location, only: [:show, :edit, :update, :destroy]
   before_action :require_admin_locations, only: [:show, :edit, :update, :destroy]
 
+  def sort_column
+    User.column_names.include?(params[:sort]) ? params[:sort] : "name"
+  end
+  
+  def sort_direction
+    %w[asc desc].include?(params[:direction]) ? params[:direction] : "asc"
+  end
+  
   def index
-    @locations = Location.all.paginate(:page => params[:page], :per_page => 50)
+    @locations = Location.all.order(sort_column + " " + sort_direction).paginate(:page => params[:page], :per_page => 50)
     @user_locations = Location.where(:user_id => current_user.id).load
   end
 

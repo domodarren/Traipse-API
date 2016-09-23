@@ -15,7 +15,11 @@ class Challenge < ActiveRecord::Base
   end
 
   def solutions_text
-    self.solutions.join(',')
+    if self.solutions.empty?
+      "{}"
+    else
+      self.solutions.join(',')
+    end
   end
 
   private

@@ -38,16 +38,25 @@
                 .form-group
                   = f.label :address
                   = f.text_field :address, class: "form-control"
-              .col-md-3
+              .col-md-2
                 .form-group
                   = f.label :difficulty
                   = f.number_field :difficulty, class: "form-control"
-              .col-md-3
+              .col-md-2
                 .form-group
                   = f.label :picture, style: "margin-bottom:10px"
+                  %br
+                  - if @location.picture?
+                    = image_tag @location.picture.url(:thumb)
+                  %br
                   = f.file_field :picture
+              .col-md-2
                 .form-group
-                  = f.label :location_completed_picture, style: "margin-bottom:10px"
+                  = f.label :completed_picture, style: "margin-bottom:10px"
+                  %br
+                  - if @location.completed_picture?
+                    = image_tag @location.completed_picture.url(:thumb)
+                  %br
                   = f.file_field :completed_picture
 
             .row

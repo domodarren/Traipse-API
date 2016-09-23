@@ -6,10 +6,12 @@
       = f.collection_select :location_id, Location.all.order(name: :asc), :id, :name, {prompt: 'Please select a location'}, {class: 'form-control'}
     .col-md-1
       - if !(f.object.location.nil? || f.object.location.id.nil?)
-        = link_to 'Show', f.object.location
+        .text-center
+          = link_to 'Show', f.object.location, :target => "_blank"
     .col-md-1
       - if !(f.object.location.nil? || f.object.location.id.nil?)
-        = link_to 'Edit', edit_location_path(f.object.location.id)
+        .text-center
+          = link_to 'Edit', edit_location_path(f.object.location.id), :target => "_blank"
     .col-md-1
       .text-center
         = link_to_remove_association f, class: "btn btn-danger" do

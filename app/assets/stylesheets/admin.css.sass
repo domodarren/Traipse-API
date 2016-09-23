@@ -59,7 +59,7 @@ input[type='checkbox']
 // Card styling
 .card
   box-shadow: 0 2px 5px 0 rgba(0,0,0,0.16),0 2px 10px 0 rgba(0,0,0,0.12)
-  margin-bottom: 30px
+  margin-bottom: 10px
   .card-header
     padding: 10px 20px
     margin-bottom: 0 !important
@@ -70,7 +70,7 @@ input[type='checkbox']
     a
       color: #fff
       float: right
-      line-height: 28px
+      line-height: 26px
     &.challenge
       background-color: #9575cd
     &.location
@@ -82,7 +82,7 @@ input[type='checkbox']
   .card-body
     padding: 10px
     div
-      margin-bottom: 20px
+      margin-bottom: 6px
       &:last-child
         margin-bottom: 0
       h5
@@ -92,14 +92,13 @@ input[type='checkbox']
         padding-bottom: 3px
 
 #tour-locations, #area-locations, #area-tours
-  .form-control
-    margin-bottom: -10px
   input
     vertical-align: middle
     margin-right: 3px
   label
     padding-right: 20px
-    line-height: 30px
+    line-height: 26px
+    margin-bottom: 0px
 
 #tour-locations, #area-locations, #area-tours
   .checkbox-list
@@ -109,3 +108,33 @@ input[type='checkbox']
       overflow: hidden
       text-overflow: ellipsis
       margin-bottom: -5px
+
+
+//KW: tweaks to compact layout
+.form-group
+  margin-bottom: 6px
+  
+.form-control
+  height: 26px
+  padding: 2px 8px
+  margin-bottom: 2px
+  
+.label
+  margin-bottom: 0px
+  
+.main-content .table-container .table-header, .main-content .table-container .table-body .card-header
+  padding: 4px 8px
+  
+// Buttons
+.btn
+  padding: 2px 8px
+  margin-bottom: 2px
+  
+#location-availability,
+#location-challenges,
+#challenge-hints
+  .row
+    margin-bottom: 8px
+    
+    
+    
