@@ -23,10 +23,7 @@
                 %th Latitude
                 %th Longitude
                 %th Notes
-                - if @location.picture?
-                  %th Picture
-                - if @location.completed_picture?
-                  %th Success Picture
+                %th Tweet
             %tbody
               %td= raw(@location.description)
               %td= @location.address
@@ -34,11 +31,29 @@
               %td= @location.lat
               %td= @location.lng
               %td= raw(@location.notes)
+              %td= raw(@location.twitter)
+    
+    %br
+    %br
+    .row
+      .table-container
+        %h4.table-header Location Images
+        .table-body
+          %table.table
+            %thead
+              %tr  
+                %th Picture
+                %th Success Picture
+            %tbody
               - if @location.picture?
-                %td= image_tag @location.picture.url(:thumb)
+                %td= image_tag @location.picture.url(:medium)
+              - else
+                %td= "<none set>"
               - if @location.completed_picture?
-                %td= image_tag @location.completed_picture.url(:thumb)
-
+                %td= image_tag @location.completed_picture.url(:medium)
+              - else
+                %td= "<none set>"
+                
     - if @location.availabilities.count > 0
       %br
       %br

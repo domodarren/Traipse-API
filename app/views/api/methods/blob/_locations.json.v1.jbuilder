@@ -33,3 +33,18 @@ if location.challenges.loaded?
     json.array! tmp
   end
 end
+
+if location.availabilities.loaded? && location.availabilities.length > 0
+  tmp = []
+  location.availabilities.each{ |avail| tmp.push([Availability.week_days[avail.week_day], avail.start_time.to_formatted_s(:time), avail.end_time.to_formatted_s(:time)]) }
+  
+  tmp = tmp.sort_by{ |a| [a[0], a[1], a[2]]} 
+  
+  json.availability do
+    json.array! tmp
+  end
+end
+
+
+
+

@@ -1,4 +1,4 @@
-json.(tour, :id, :name, :duration, :description, :active, :start)
+json.(tour, :id, :name, :duration, :description, :twitter, :active, :start)
 json.image tour.picture.url
 if !tour.tour_locations.nil?
   tmp = []

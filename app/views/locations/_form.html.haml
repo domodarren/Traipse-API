@@ -63,11 +63,16 @@
               .col-md-6
                 .form-group
                   = f.label :description
-                  = f.text_area :description, class: "form-control", rows: 4
+                  = f.text_area :description, class: "form-control textarea", rows: 4
               .col-md-6
                 .form-group
                   = f.label :notes
                   = f.text_area :notes, class: "form-control textarea", rows: 4
+            .row
+              .col-md-12
+                .form-group
+                  = f.label :tweet
+                  = f.text_field :twitter, class: "form-control"
 
 
       %br

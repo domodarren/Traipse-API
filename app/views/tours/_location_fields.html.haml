@@ -28,6 +28,10 @@
       .form-group
         = f.label :notes
         = f.text_area :notes, class: "form-control", rows: 4
+    .col-md-12
+      .form-group
+        = f.label :tweet
+        = f.text_field :twitter, class: "form-control"
 .row{style: "margin:0 10px"}
   #location-challenges
     = f.fields_for :challenges do |challenge|

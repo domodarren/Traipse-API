@@ -4,7 +4,7 @@ class Api::MethodsController < ApplicationController
 
   def blob
     if params[:lat] && params[:lng]
-      @locations = Location.near([params[:lat], params[:lng]], 500).where(approved: true).order(position: :asc).eager_load(:challenges, :tours, :users)
+      @locations = Location.near([params[:lat], params[:lng]], 500).where(approved: true).order(position: :asc).eager_load(:challenges, :tours, :users, :availabilities)
 
       if @locations.any?
         @tours = Tour.joins(:tour_locations).where(tour_locations: {location_id: @locations.map(&:id)}).uniq.eager_load(:challenge)
@@ -12,7 +12,7 @@ class Api::MethodsController < ApplicationController
         @tours = []
       end
     else
-      @locations = Location.all.where(approved: true).order(position: :asc).eager_load(:challenges, :tours, :users)
+      @locations = Location.all.where(approved: true).order(position: :asc).eager_load(:challenges, :tours, :users, :availabilities)
       @tours = Tour.eager_load(:locations, :challenge)
     end
     
