@@ -67,7 +67,7 @@
                   %th Day
                   %th Open
                   %th Close
-              - @location.availabilities.each do |availability|
+              - @location.availabilities.order(:week_day, :start_time).each do |availability|
                 %tbody
                   %td= availability.week_day
                   %td= format_time(availability.start_time)
