@@ -3,8 +3,9 @@ json.image location.picture.url
 json.completed_image location.completed_picture.url
 
 if location.tours.loaded?
-  tmp = []
-  location.tours.each { |tour| tmp.push(tour.id) }
+  #tmp = []
+  #location.tours.each { |tour| tmp.push(tour.id) }
+  tmp = location.tours.map(&:id)
   json.tours do
     json.array! tmp
   end
@@ -27,8 +28,9 @@ else
 end
 
 if location.challenges.loaded?
-  tmp = []
-  location.challenges.each { |challenge| tmp.push(challenge.id) }
+  #tmp = []
+  #location.challenges.each { |challenge| tmp.push(challenge.id) }
+  tmp = location.challenges.map(&:id)
   json.challenges do
     json.array! tmp
   end
