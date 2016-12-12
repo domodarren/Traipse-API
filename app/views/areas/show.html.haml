@@ -38,7 +38,7 @@
                     %td= tour.duration
                     %td= tour.active
                     %td= link_to 'Show', tour
-                    %td= link_to 'Edit', edit_tour_path
+                    %td= link_to 'Edit', edit_tour_path(tour)
 
     - if @area.locations.count > 0
       %br
@@ -73,4 +73,4 @@
                         %i.glyphicon.glyphicon-remove
                     %td= location.notes
                     %td= link_to 'Show', location
-                    %td= link_to 'Edit', edit_location_path
+                    %td= link_to 'Edit', edit_location_path(location)

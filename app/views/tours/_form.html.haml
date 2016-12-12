@@ -23,16 +23,20 @@
             .col-md-2
               .form-group
                 = f.label :tour_duration
-                = f.number_field :duration, class: "form-control"
+                = f.number_field :duration, class: "form-control", step: 0.25
             .col-md-2
               .form-group
                 = f.label :tour_active
                 = f.check_box :active, class: "form-control"
           .row
             .col-md-8
-              .form-group{style:"margin-bottom:0"}
-                = f.label :tour_description
-                = f.text_area :description, class: "form-control", rows: 4
+              .form-group
+                .form-group
+                  = f.label :tour_description
+                  = f.text_area :description, class: "form-control", rows: 4
+                .form-group
+                  = f.label :tweet
+                  = f.text_field :twitter, class: "form-control"  
             .col-md-4
               .form-group
                 = f.label :picture, style: "margin-bottom:10px"
