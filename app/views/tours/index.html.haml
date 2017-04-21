@@ -34,7 +34,7 @@
             %td= tour.duration
             %td= tour.active
             - if tour.sponsor_picture?
-              %td= image_tag @tour.sponsor_picture.url(:thumb)
+              %td= image_tag tour.sponsor_picture.url(:thumb)
             - else
               - if tour.sponsor_text
                 %td true
