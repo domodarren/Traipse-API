@@ -15,10 +15,10 @@ class Tour < ActiveRecord::Base
   has_attached_file :picture, :styles => { :medium => "400x300>", :thumb => "70x94>" }, :default_url => "img/:style/missing.png"
   validates_attachment_content_type :picture, :content_type => /\Aimage\/.*\Z/
 
-  has_attached_file :sponsor_splash_picture, :styles => { :large => "1024x1024>", :thumb => "128x128>" }, :default_url => "img/:style/missing.png"
+  has_attached_file :sponsor_splash_picture, :styles => { :large => "1024x1024>", :thumb => "128x128>" }, :default_url => ""
   validates_attachment_content_type :sponsor_splash_picture, :content_type => /\Aimage\/.*\Z/
 
-  has_attached_file :sponsor_picture, :styles => { :large => "512x128>", :thumb => "128x32>" }, :default_url => "img/:style/missing.png"
+  has_attached_file :sponsor_picture, :styles => { :large => "512x128>", :thumb => "128x32>" }, :default_url => ""
   validates_attachment_content_type :sponsor_picture, :content_type => /\Aimage\/.*\Z/
 
   validates :name, presence: true
