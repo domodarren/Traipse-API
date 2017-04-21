@@ -17,4 +17,5 @@
 //= require bootstrap
 //= require bootstrap-wysihtml5
 //= require bootstrap-timepicker
+//= require bootstrap-colorpicker
 //= require_tree .

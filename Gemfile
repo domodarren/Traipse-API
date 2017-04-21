@@ -39,6 +39,8 @@ gem 'momentjs-rails'
 gem 'bootstrap3-datetimepicker-rails', '~> 4.17.37'
 gem 'bootstrap-timepicker-rails-addon', '~> 0.5.1'
 
+gem "bootstrap-colorpicker-rails"
+
 ## Search
 gem 'elasticsearch-model', require: 'elasticsearch/model'
 gem 'elasticsearch-rails'

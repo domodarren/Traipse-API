@@ -45,10 +45,43 @@
                   = image_tag @tour.picture.url(:medium)
                 = f.file_field :picture
               
-                
-                
-                
-                
+      %br
+
+      .table-container
+        %h4.table-header Tour Sponsor
+        .table-body
+          .row
+            .col-md-4
+              .form-group
+                = f.label :sponsor_name
+                = f.text_field :sponsor_name, class: "form-control"
+            .col-md-2
+              .form-group
+                = f.label :background_color
+                .input-group.colorpicker.color{data: { color: "", color_format: "rgba" }}
+                  = f.text_field :sponsor_bg_color, class: "form-control input-small readonly"
+                  %span.input-group-addon.add-on
+                    %i{ :style => "background-color: rgb(255, 146, 180)" }
+            .col-md-6
+              .form-group
+                = f.label :text
+                = f.text_area :sponsor_text, class: "form-control", rows: 2
+          .row
+            .col-md-4
+            .col-md-4
+              .form-group
+                = f.label :sponsor_picture, style: "margin-bottom:10px"
+                %br
+                - if @tour.sponsor_picture?
+                  = image_tag @tour.sponsor_picture.url(:medium)
+                = f.file_field :sponsor_picture
+            .col-md-4
+              .form-group
+                = f.label :splash_picture, style: "margin-bottom:10px"
+                %br
+                - if @tour.sponsor_splash_picture?
+                  = image_tag @tour.sponsor_splash_picture.url(:medium)
+                = f.file_field :sponsor_splash_picture
                 
                 
 
@@ -87,3 +120,6 @@
         .col-md-12
           .actions
             = f.submit 'Save Changes', class: "btn btn-primary"
+
+:javascript
+  $('.colorpicker').colorpicker();

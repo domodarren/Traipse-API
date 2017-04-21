@@ -19,6 +19,7 @@
           %th # Of Locations
           %th Duration
           %th Active
+          %th Sponsored
           %th Actions
       %tbody
         - @tours.each do |tour|
@@ -32,6 +33,7 @@
             %td= tour.locations.count
             %td= tour.duration
             %td= tour.active
+            %td= tour.sponsor_text ? 'true' : 'false'
             %td
               = link_to 'View', tour
               = link_to 'Edit', edit_tour_path(tour)
