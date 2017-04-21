@@ -58,8 +58,8 @@
             .col-md-2
               .form-group
                 = f.label :background_color
-                .input-group.colorpicker.color{data: { color: "", color_format: "rgba" }}
-                  = f.text_field :sponsor_bg_color, class: "form-control input-small readonly"
+                .input-group.colorpicker.color{data: { color: @tour.sponsor_bg_color, color_format: "rgba" }}
+                  = f.text_field :sponsor_bg_color, class: "form-control input-small"
                   %span.input-group-addon.add-on
                     %i{ :style => "background-color: rgb(255, 146, 180)" }
             .col-md-6

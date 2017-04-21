@@ -49,7 +49,8 @@
                 %tr
                   %td= @tour.sponsor_name
                   %td= @tour.sponsor_text
-                  %td= @tour.sponsor_bg_color
+                  %td
+                    %i.colortile{ :style => "background-color: "+@tour.sponsor_bg_color+";" }
                   %td= image_tag @tour.sponsor_splash_picture.url(:thumb)
                   %td= image_tag @tour.sponsor_picture.url(:thumb)
 
