@@ -1,8 +1,8 @@
 json.ignore_nil!
 json.(tour, :id, :name, :duration, :description, :twitter, :active, :start, :sponsor_name, :sponsor_text, :sponsor_bg_color)
 json.image tour.picture.url
-json.sponsor_splash_image tour.sponsor_splash_picture.url
-json.sponsor_image tour.sponsor_picture.url
+json.sponsor_splash_image tour.sponsor_splash_picture.url(:large)
+json.sponsor_image tour.sponsor_picture.url(:large)
 if !tour.tour_locations.nil?
   #tmp = []
   #tour.locations.each { |location| tmp.push(location.id) }
