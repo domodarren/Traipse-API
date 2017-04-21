@@ -50,8 +50,8 @@
                   %td= @tour.sponsor_name
                   %td= @tour.sponsor_text
                   %td= @tour.sponsor_bg_color
-                  %td= image_tag @tour.sponsor_splash_picture.url(:medium)
-                  %td= image_tag @tour.sponsor_picture.url(:medium)
+                  %td= image_tag @tour.sponsor_splash_picture.url(:thumb)
+                  %td= image_tag @tour.sponsor_picture.url(:thumb)
 
     - if @tour.challenge
       %br
