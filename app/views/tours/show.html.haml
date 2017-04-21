@@ -43,6 +43,7 @@
                   %th Sponsor name
                   %th Sponsor text
                   %th Background color
+                  %th Text color
                   %th Splash image
                   %th Sponsor image
               %tbody
@@ -50,7 +51,11 @@
                   %td= @tour.sponsor_name
                   %td= @tour.sponsor_text
                   %td
-                    %i.colortile{ :style => "background-color: "+@tour.sponsor_bg_color+";" }
+                    - if @tour.sponsor_bg_color?
+                      %i.colortile{ :style => "background-color: "+@tour.sponsor_bg_color+";" }
+                  %td
+                    - if @tour.sponsor_text_color?
+                      %i.colortile{ :style => "background-color: "+@tour.sponsor_text_color+";" }
                   %td= image_tag @tour.sponsor_splash_picture.url(:thumb)
                   %td= image_tag @tour.sponsor_picture.url(:thumb)
 

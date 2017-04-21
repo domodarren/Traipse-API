@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170421134700) do
+ActiveRecord::Schema.define(version: 20170421182200) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -170,6 +170,7 @@ ActiveRecord::Schema.define(version: 20170421134700) do
     t.string   "sponsor_text"
     t.string   "sponsor_bg_color"
     t.string   "sponsor_name"
+    t.string   "sponsor_text_color"
   end
 
   add_index "tours", ["active"], name: "index_tours_on_active", using: :btree
