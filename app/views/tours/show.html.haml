@@ -30,7 +30,7 @@
                 - if @tour.picture?
                   %td= image_tag @tour.picture.url(:medium)
     
-    - if @tour.sponsor_text
+    - if @tour.sponsor_text && (@tour.sponsor_text != "")
       %br
       %br
       .row

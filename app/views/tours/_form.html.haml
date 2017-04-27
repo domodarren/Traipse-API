@@ -82,14 +82,19 @@
                 - if @tour.sponsor_picture?
                   = image_tag @tour.sponsor_picture.url(:thumb)
                 = f.file_field :sponsor_picture
-            .col-md-5
+            .col-md-4
               .form-group
                 = f.label :splash_picture, style: "margin-bottom:10px"
                 %br
                 - if @tour.sponsor_splash_picture?
                   = image_tag @tour.sponsor_splash_picture.url(:thumb)
                 = f.file_field :sponsor_splash_picture
-                
+            .col-md-1
+              .form-group
+                = f.label :clear, style: "margin-bottom:10px"
+                %br
+                %button#clear_sponsor_button.btn.btn-danger
+                  %i.glyphicon.glyphicon-trash
                 
 
       %br
@@ -130,3 +135,19 @@
 
 :javascript
   $('.colorpicker').colorpicker();
+  
+  var clear_sponsor = function() {
+    $('#tour_sponsor_name').val(null);
+    $('#tour_sponsor_bg_color').val(null);
+    $('#tour_sponsor_text_color').val(null);
+    $('#tour_sponsor_text').val(null);
+    $('#tour_sponsor_picture').val(null);
+    $('#tour_sponsor_picture').prev().remove();
+    $('#tour_sponsor_splash_picture').val(null);
+    $('#tour_sponsor_splash_picture').prev().remove();
+  };
+  
+  $('#clear_sponsor_button').on("click", function(event){
+    clear_sponsor();
+    event.preventDefault();
+  });
