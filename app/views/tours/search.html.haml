@@ -24,6 +24,7 @@
             %th # Of Locations
             %th Duration
             %th Active
+            %th Sponsored?
             %th
             %th
             %th
@@ -39,6 +40,7 @@
               %td= tour.locations.count
               %td= tour.duration
               %td= tour.active
+              %td= tour.sponsor_text ? 'true' : 'false'
               %td= link_to 'Show', tour
               %td= link_to 'Edit', edit_tour_path(tour)
               %td= link_to 'Destroy', tour, :method => :delete, :data => { :confirm => 'Are you sure?' }

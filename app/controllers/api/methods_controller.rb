@@ -13,7 +13,7 @@ class Api::MethodsController < ApplicationController
       end
     else
       @locations = Location.all.where(approved: true).order(position: :asc).eager_load(:challenges, :tours, :users, :availabilities)
-      @tours = Tour.eager_load(:locations, :challenge)
+      @tours = Tour.joins(:tour_locations).where(tour_locations: {location_id: @locations.map(&:id)}).uniq.eager_load(:challenge)
     end
     
     #

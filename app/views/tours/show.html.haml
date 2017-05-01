@@ -29,7 +29,35 @@
                 %td= @tour.active
                 - if @tour.picture?
                   %td= image_tag @tour.picture.url(:medium)
-                
+    
+    - if @tour.sponsor_text && (@tour.sponsor_text != "")
+      %br
+      %br
+      .row
+        .table-container
+          %h4.table-header Tour Sponsor
+          .table-body
+            %table.table
+              %thead
+                %tr
+                  %th Sponsor name
+                  %th Sponsor text
+                  %th Background color
+                  %th Text color
+                  %th Splash image
+                  %th Sponsor image
+              %tbody
+                %tr
+                  %td= @tour.sponsor_name
+                  %td= @tour.sponsor_text
+                  %td
+                    - if @tour.sponsor_bg_color?
+                      %i.colortile{ :style => "background-color: "+@tour.sponsor_bg_color+";" }
+                  %td
+                    - if @tour.sponsor_text_color?
+                      %i.colortile{ :style => "background-color: "+@tour.sponsor_text_color+";" }
+                  %td= image_tag @tour.sponsor_splash_picture.url(:thumb)
+                  %td= image_tag @tour.sponsor_picture.url(:thumb)
 
     - if @tour.challenge
       %br
