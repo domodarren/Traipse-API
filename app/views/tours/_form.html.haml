@@ -156,19 +156,14 @@
   });
   
   
-  
   var change_bg_color = function(color) {
     $('.image_bg').css('background-color', color);
   };
-  
   $(document).ready( function() {change_bg_color('#{@tour.sponsor_bg_color}');} );
   
-  
-  $('#bg_color_picker').colorpicker().on("changeColor", function(e) {
-    alert('called color changer');
-    change_bg_color(e.color.toString('rgba'));
+  $('#bg_color_picker').colorpicker().on("changeColor", function(event) {
+    change_bg_color(event.color.toString('rgba'));
   });
-  
   $('#text_color_picker').colorpicker();
   
   $('#clear_sponsor_button').on("click", function(event){
