@@ -58,7 +58,7 @@
             .col-md-2
               .form-group
                 = f.label :background_color
-                .input-group.colorpicker.color{data: { color: if @tour.sponsor_bg_color then @tour.sponsor_bg_color else "" end, color_format: "rgba" }}
+                .input-group.colorpicker.color#bg_color_picker{data: { color: if @tour.sponsor_bg_color then @tour.sponsor_bg_color else "" end, color_format: "rgba" }}
                   = f.text_field :sponsor_bg_color, class: "form-control input-small"
                   %span.input-group-addon.add-on
                     %i{ :style => "background-color: rgb(255, 146, 180)" }
@@ -80,14 +80,14 @@
                 = f.label :sponsor_picture, style: "margin-bottom:10px"
                 %br
                 - if @tour.sponsor_picture?
-                  = image_tag @tour.sponsor_picture.url(:thumb)
+                  = image_tag.image_bg @tour.sponsor_picture.url(:thumb)
                 = f.file_field :sponsor_picture
             .col-md-4
               .form-group
                 = f.label :splash_picture, style: "margin-bottom:10px"
                 %br
                 - if @tour.sponsor_splash_picture?
-                  = image_tag @tour.sponsor_splash_picture.url(:thumb)
+                  = image_tag.image_bg @tour.sponsor_splash_picture.url(:thumb)
                 = f.file_field :sponsor_splash_picture
             .col-md-1
               .form-group
@@ -146,6 +146,23 @@
     $('#tour_sponsor_splash_picture').val(null);
     $('#tour_sponsor_splash_picture').prev().remove();
   };
+  
+  $('#clear_sponsor_button').on("click", function(event){
+    clear_sponsor();
+    event.preventDefault();
+  });
+  
+  
+  
+  var change_bg_color = function(color) {
+    $('.image_bg').css('background-color', color);
+  };
+  
+  $(document).ready( function() {change_bg_color('#{@tour.sponsor_bg_color}');} );
+  
+  $('#bg_color_picker').on("changeColor", function(e) {
+    change_bg_color(e.color.toString('rgba'));
+  });
   
   $('#clear_sponsor_button').on("click", function(event){
     clear_sponsor();
