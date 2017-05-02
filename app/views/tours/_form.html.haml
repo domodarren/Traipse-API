@@ -65,7 +65,7 @@
             .col-md-2
               .form-group
                 = f.label :text_color
-                .input-group.colorpicker.color{data: { color: if @tour.sponsor_text_color then @tour.sponsor_text_color else "" end, color_format: "rgba" }}
+                .input-group.colorpicker.color#text_color_picker{data: { color: if @tour.sponsor_text_color then @tour.sponsor_text_color else "" end, color_format: "rgba" }}
                   = f.text_field :sponsor_text_color, class: "form-control input-small"
                   %span.input-group-addon.add-on
                     %i{ :style => "background-color: rgb(255, 146, 180)" }
@@ -134,7 +134,10 @@
             = f.submit 'Save Changes', class: "btn btn-primary"
 
 :javascript
-  $('.colorpicker').colorpicker();
+  //$('.colorpicker').colorpicker();
+  
+  
+  
   
   var clear_sponsor = function() {
     $('#tour_sponsor_name').val(null);
@@ -160,9 +163,13 @@
   
   $(document).ready( function() {change_bg_color('#{@tour.sponsor_bg_color}');} );
   
-  $('#bg_color_picker').on("changeColor", function(e) {
+  
+  $('#bg_color_picker').colorpicker().on("changeColor", function(e) {
+    alert('called color changer');
     change_bg_color(e.color.toString('rgba'));
   });
+  
+  $('#text_color_picker').colorpicker();
   
   $('#clear_sponsor_button').on("click", function(event){
     clear_sponsor();
