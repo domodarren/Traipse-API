@@ -32,14 +32,18 @@
               %td Yes
             %td= tour.locations.count
             %td= tour.duration
-            %td= tour.active
-            - if tour.sponsor_picture?
-              %td= image_tag tour.sponsor_picture.url(:thumb)
+            - if tour.active?
+              %td
+                %i.glyphicon.glyphicon-ok
             - else
-              - if tour.sponsor_text
-                %td true
-              - else
-                %td false
+              %td
+                %i.glyphicon.glyphicon-remove
+            - if tour.sponsor_text?
+              %td
+                %i.glyphicon.glyphicon-ok
+            - else
+              %td
+                %i.glyphicon.glyphicon-remove
             %td
               = link_to 'View', tour
               = link_to 'Edit', edit_tour_path(tour)

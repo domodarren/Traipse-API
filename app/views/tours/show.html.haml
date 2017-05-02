@@ -50,14 +50,14 @@
                 %tr
                   %td= @tour.sponsor_name
                   %td= @tour.sponsor_text
-                  %td
+                  %td.image_bg
                     - if @tour.sponsor_bg_color?
                       %i.colortile{ :style => "background-color: "+@tour.sponsor_bg_color+";" }
-                  %td
+                  %td.image_bg
                     - if @tour.sponsor_text_color?
                       %i.colortile{ :style => "background-color: "+@tour.sponsor_text_color+";" }
-                  %td= image_tag @tour.sponsor_splash_picture.url(:thumb)
-                  %td= image_tag @tour.sponsor_picture.url(:thumb)
+                  %td.image_bg= image_tag @tour.sponsor_splash_picture.url(:thumb)
+                  %td.image_bg= image_tag @tour.sponsor_picture.url(:thumb)
 
     - if @tour.challenge
       %br
@@ -115,3 +115,12 @@
                     %td= tour_location.order
                     %td= link_to 'Show', tour_location.location
                     %td= link_to 'Edit', edit_location_path(tour_location.location)
+
+:javascript
+  
+  var change_bg_color = function(color) {
+    $('.image_bg').css('background-color', color);
+  };
+  
+  $(document).ready( function() {change_bg_color('#{@tour.sponsor_bg_color}');} );
+  

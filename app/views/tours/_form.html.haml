@@ -58,14 +58,14 @@
             .col-md-2
               .form-group
                 = f.label :background_color
-                .input-group.colorpicker.color{data: { color: if @tour.sponsor_bg_color then @tour.sponsor_bg_color else "" end, color_format: "rgba" }}
+                .input-group.colorpicker.color#bg_color_picker{data: { color: if @tour.sponsor_bg_color then @tour.sponsor_bg_color else "" end, color_format: "rgba" }}
                   = f.text_field :sponsor_bg_color, class: "form-control input-small"
                   %span.input-group-addon.add-on
                     %i{ :style => "background-color: rgb(255, 146, 180)" }
             .col-md-2
               .form-group
                 = f.label :text_color
-                .input-group.colorpicker.color{data: { color: if @tour.sponsor_text_color then @tour.sponsor_text_color else "" end, color_format: "rgba" }}
+                .input-group.colorpicker.color#text_color_picker{data: { color: if @tour.sponsor_text_color then @tour.sponsor_text_color else "" end, color_format: "rgba" }}
                   = f.text_field :sponsor_text_color, class: "form-control input-small"
                   %span.input-group-addon.add-on
                     %i{ :style => "background-color: rgb(255, 146, 180)" }
@@ -80,14 +80,14 @@
                 = f.label :sponsor_picture, style: "margin-bottom:10px"
                 %br
                 - if @tour.sponsor_picture?
-                  = image_tag @tour.sponsor_picture.url(:thumb)
+                  = image_tag @tour.sponsor_picture.url(:thumb), class:"image_bg"
                 = f.file_field :sponsor_picture
             .col-md-4
               .form-group
                 = f.label :splash_picture, style: "margin-bottom:10px"
                 %br
                 - if @tour.sponsor_splash_picture?
-                  = image_tag @tour.sponsor_splash_picture.url(:thumb)
+                  = image_tag @tour.sponsor_splash_picture.url(:thumb), class:"image_bg"
                 = f.file_field :sponsor_splash_picture
             .col-md-1
               .form-group
@@ -134,7 +134,10 @@
             = f.submit 'Save Changes', class: "btn btn-primary"
 
 :javascript
-  $('.colorpicker').colorpicker();
+  //$('.colorpicker').colorpicker();
+  
+  
+  
   
   var clear_sponsor = function() {
     $('#tour_sponsor_name').val(null);
@@ -146,6 +149,26 @@
     $('#tour_sponsor_splash_picture').val(null);
     $('#tour_sponsor_splash_picture').prev().remove();
   };
+  
+  $('#clear_sponsor_button').on("click", function(event){
+    clear_sponsor();
+    event.preventDefault();
+  });
+  
+  
+  var change_bg_color = function(color) {
+    $('.image_bg').css('background-color', color);
+  };
+  $(document).ready( function() {change_bg_color('#{@tour.sponsor_bg_color}');} );
+  
+  $('#bg_color_picker').colorpicker().on("changeColor", function(event) {
+    var tmp = event.color.toRGB();
+    var color_tmp = "rgba(" + tmp.r + "," + tmp.g + "," + tmp.b + "," + tmp.a + ")";
+    console.log('CSS     color: ' + color_tmp);
+    
+    change_bg_color(color_tmp);
+  });
+  $('#text_color_picker').colorpicker();
   
   $('#clear_sponsor_button').on("click", function(event){
     clear_sponsor();
