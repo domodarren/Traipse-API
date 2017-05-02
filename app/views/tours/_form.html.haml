@@ -162,8 +162,11 @@
   $(document).ready( function() {change_bg_color('#{@tour.sponsor_bg_color}');} );
   
   $('#bg_color_picker').colorpicker().on("changeColor", function(event) {
-    console.log('setting color: ' + event.color.toString('rgba'));
-    change_bg_color(event.color.toString('rgba'));
+    var tmp = event.color.toRGB();
+    var color_tmp = "rgba(" + tmp.r + "," + tmp.g + "," + tmp.b + "," + tmp.a + ")";
+    console.log('CSS     color: ' + color_tmp);
+    
+    change_bg_color(color_tmp);
   });
   $('#text_color_picker').colorpicker();
   
