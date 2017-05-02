@@ -80,14 +80,14 @@
                 = f.label :sponsor_picture, style: "margin-bottom:10px"
                 %br
                 - if @tour.sponsor_picture?
-                  = image_tag.image_bg @tour.sponsor_picture.url(:thumb)
+                  = image_tag @tour.sponsor_picture.url(:thumb), class:"image_bg"
                 = f.file_field :sponsor_picture
             .col-md-4
               .form-group
                 = f.label :splash_picture, style: "margin-bottom:10px"
                 %br
                 - if @tour.sponsor_splash_picture?
-                  = image_tag.image_bg @tour.sponsor_splash_picture.url(:thumb)
+                  = image_tag @tour.sponsor_splash_picture.url(:thumb), class:"image_bg"
                 = f.file_field :sponsor_splash_picture
             .col-md-1
               .form-group
