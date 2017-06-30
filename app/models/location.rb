@@ -1,6 +1,6 @@
 class Location < ActiveRecord::Base
-  include Elasticsearch::Model
-  include Elasticsearch::Model::Callbacks
+  #include Elasticsearch::Model
+  #include Elasticsearch::Model::Callbacks
 
   has_many :ratings, as: :rateable
   has_many :tour_locations
@@ -32,11 +32,16 @@ class Location < ActiveRecord::Base
   validates :lat, presence: true
   validates :lng, presence: true
 
-  private
+  #CREATE INDEX location_txt_idx ON locations USING GIN (to_tsvector('english', (address || ' ' || name || ' ' || description || ' ' || notes)));
+  #SELECT * FROM locations
+  #WHERE to_tsvector('english', (address || ' ' || name || ' ' || description || ' ' || notes)) @@ plainto_tsquery('english','church sampson');
 
-    # This is what elasticsearch uses to index the model.
-    # If you want anything to be searchable, put it here.
-    def as_indexed_json(options = {})
-      as_json(only: [:name])
-    end
+
+  #private
+  #
+  #  # This is what elasticsearch uses to index the model.
+  #  # If you want anything to be searchable, put it here.
+  #  def as_indexed_json(options = {})
+  #    as_json(only: [:name])
+  #  end
 end

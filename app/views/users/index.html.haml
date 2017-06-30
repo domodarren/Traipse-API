@@ -10,6 +10,10 @@
 
 .main-content
   .container
+    = form_tag search_users_path, method: :get, class: "navbar-form navbar-left" do
+      %p
+        = text_field_tag 'search', params[:search], class: "form-control"
+        = submit_tag "Search", name: nil, class:"btn btn-primary"
     %table.table
       %thead
         %tr

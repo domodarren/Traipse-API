@@ -18,20 +18,37 @@
             %thead
               %tr
                 %th Description
-                %th Address
                 %th Difficulty
-                %th Latitude
-                %th Longitude
                 %th Notes
                 %th Tweet
+                %th Disabled
             %tbody
               %td= raw(@location.description)
-              %td= @location.address
               %td= "#{@location.difficulty}/5"
-              %td= @location.lat
-              %td= @location.lng
               %td= raw(@location.notes)
               %td= raw(@location.twitter)
+              - if @location.disabled
+                %td
+                  %i.glyphicon.glyphicon-remove
+              - else
+                %td
+
+    %br
+    %br
+    .row
+      .table-container
+        %h4.table-header Address Details
+        .table-body
+          %table.table
+            %thead
+              %tr
+                %th Address
+                %th Latitude
+                %th Longitude
+            %tbody
+              %td= @location.address
+              %td= @location.lat
+              %td= @location.lng
     
     %br
     %br

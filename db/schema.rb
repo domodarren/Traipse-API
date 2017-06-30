@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170421182200) do
+ActiveRecord::Schema.define(version: 20170627002100) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -50,13 +50,15 @@ ActiveRecord::Schema.define(version: 20170421182200) do
     t.integer  "tour_id"
     t.integer  "location_id"
     t.text     "question"
-    t.string   "solutions",    default: [], array: true
+    t.string   "solutions",    default: [],                 array: true
     t.datetime "created_at"
     t.datetime "updated_at"
     t.text     "success_text"
     t.integer  "difficulty"
+    t.boolean  "disabled",     default: false, null: false
   end
 
+  add_index "challenges", ["disabled"], name: "index_challenges_on_disabled", using: :btree
   add_index "challenges", ["location_id"], name: "index_challenges_on_location_id", using: :btree
   add_index "challenges", ["tour_id"], name: "index_challenges_on_tour_id", using: :btree
 
@@ -104,10 +106,12 @@ ActiveRecord::Schema.define(version: 20170421182200) do
     t.integer  "area_id"
     t.integer  "user_id"
     t.boolean  "approved",                       default: false
+    t.boolean  "disabled",                       default: false, null: false
   end
 
   add_index "locations", ["approved"], name: "index_locations_on_approved", using: :btree
   add_index "locations", ["area_id"], name: "index_locations_on_area_id", using: :btree
+  add_index "locations", ["disabled"], name: "index_locations_on_disabled", using: :btree
   add_index "locations", ["lat"], name: "index_locations_on_lat", using: :btree
   add_index "locations", ["lng"], name: "index_locations_on_lng", using: :btree
   add_index "locations", ["start"], name: "index_locations_on_start", using: :btree

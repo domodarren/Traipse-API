@@ -23,6 +23,10 @@ class Tour < ActiveRecord::Base
 
   validates :name, presence: true
 
+  #CREATE INDEX tour_txt_idx ON tours USING GIN (to_tsvector('english', (name || ' ' || description || ' ' || sponsor_text)));
+  #SELECT * FROM tours
+  #WHERE to_tsvector('english', (name || ' ' || description || ' ' || sponsor_text)) @@ plainto_tsquery('english','families downtown');
+
   private
 
     # give the tour a start if not assigned

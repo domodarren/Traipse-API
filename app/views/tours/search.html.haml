@@ -24,23 +24,34 @@
             %th # Of Locations
             %th Duration
             %th Active
-            %th Sponsored?
-            %th
-            %th
-            %th
+            %th Sponsored
+            %th Actions
         %tbody
           - @tours.each do |tour|
             %tr
               %td= tour.name
-              %td= tour.description
+              %td= raw(tour.description)
               - if tour.challenge == 0
                 %td No
               - else
                 %td Yes
               %td= tour.locations.count
               %td= tour.duration
-              %td= tour.active
-              %td= tour.sponsor_text ? 'true' : 'false'
-              %td= link_to 'Show', tour
-              %td= link_to 'Edit', edit_tour_path(tour)
-              %td= link_to 'Destroy', tour, :method => :delete, :data => { :confirm => 'Are you sure?' }
+              - if tour.active?
+                %td
+                  %i.glyphicon.glyphicon-ok
+              - else
+                %td
+                  %i.glyphicon.glyphicon-remove
+              - if tour.sponsor_text?
+                %td
+                  %i.glyphicon.glyphicon-ok
+              - else
+                %td
+                  %i.glyphicon.glyphicon-remove
+              %td
+                = link_to 'View', tour
+                = link_to 'Edit', edit_tour_path(tour)
+                = link_to 'Delete', tour, :method => :delete, :data => { :confirm => 'Are you sure?' }
+    .text-center
+      = will_paginate @tours

@@ -10,41 +10,48 @@
 
 .main-content
   .container
-    %table.table
-      %thead
-        %tr
-          %th Name
-          %th Description
-          %th Challenge?
-          %th # Of Locations
-          %th Duration
-          %th Active
-          %th Sponsored
-          %th Actions
-      %tbody
-        - @tours.each do |tour|
+    .row
+      = form_tag search_tours_path, method: :get, class: "navbar-form navbar-left" do
+        %p
+          = text_field_tag 'search', params[:search], class: "form-control"
+          = submit_tag "Search", name: nil, class:"btn btn-primary"
+      %table.table
+        %thead
           %tr
-            %td= tour.name
-            %td= raw(tour.description)
-            - if tour.challenge == 0
-              %td No
-            - else
-              %td Yes
-            %td= tour.locations.count
-            %td= tour.duration
-            - if tour.active?
+            %th Name
+            %th Description
+            %th Challenge?
+            %th # Of Locations
+            %th Duration
+            %th Active
+            %th Sponsored
+            %th Actions
+        %tbody
+          - @tours.each do |tour|
+            %tr
+              %td= tour.name
+              %td= raw(tour.description)
+              - if tour.challenge == 0
+                %td No
+              - else
+                %td Yes
+              %td= tour.locations.count
+              %td= tour.duration
+              - if tour.active?
+                %td
+                  %i.glyphicon.glyphicon-ok
+              - else
+                %td
+                  %i.glyphicon.glyphicon-remove
+              - if tour.sponsor_text?
+                %td
+                  %i.glyphicon.glyphicon-ok
+              - else
+                %td
+                  %i.glyphicon.glyphicon-remove
               %td
-                %i.glyphicon.glyphicon-ok
-            - else
-              %td
-                %i.glyphicon.glyphicon-remove
-            - if tour.sponsor_text?
-              %td
-                %i.glyphicon.glyphicon-ok
-            - else
-              %td
-                %i.glyphicon.glyphicon-remove
-            %td
-              = link_to 'View', tour
-              = link_to 'Edit', edit_tour_path(tour)
-              = link_to 'Delete', tour, :method => :delete, :data => { :confirm => 'Are you sure?' }
+                = link_to 'View', tour
+                = link_to 'Edit', edit_tour_path(tour)
+                = link_to 'Delete', tour, :method => :delete, :data => { :confirm => 'Are you sure?' }
+    .text-center
+      = will_paginate @tours

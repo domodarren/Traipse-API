@@ -2,8 +2,14 @@
   .nested-fields
     .col-md-2
       = f.number_field :order, :hint => 'Set a lower order value to move a location up the list', class: "form-control"
-    .col-md-7
-      = f.collection_select :location_id, Location.all.order(name: :asc), :id, :name, {prompt: 'Please select a location'}, {class: 'form-control'}
+    .col-md-6
+      = f.collection_select :location_id, Location.all.where(disabled: false).order(name: :asc), :id, :name, {prompt: 'Please select a location'}, {class: 'form-control'}
+    .col-md-1
+      - if (!f.object.location.nil? && f.object.location.disabled)
+        %td
+          %i.glyphicon.glyphicon-remove
+      - else
+        %td
     .col-md-1
       - if !(f.object.location.nil? || f.object.location.id.nil?)
         .text-center

@@ -4,7 +4,7 @@ class Api::MethodsController < ApplicationController
 
   def blob
     if params[:lat] && params[:lng]
-      @locations = Location.near([params[:lat], params[:lng]], 75).where(approved: true).order(position: :asc).eager_load(:challenges, :tours, :users, :availabilities)
+      @locations = Location.near([params[:lat], params[:lng]], 75).where(approved: true, disabled: false).order(position: :asc).eager_load(:challenges, :tours, :users, :availabilities)
 
       if @locations.any?
         @tours = Tour.joins(:tour_locations).where(tour_locations: {location_id: @locations.map(&:id)}).uniq.eager_load(:challenge)
@@ -12,8 +12,8 @@ class Api::MethodsController < ApplicationController
         @tours = []
       end
     else
-      @locations = Location.all.where(approved: true).order(position: :asc).eager_load(:challenges, :tours, :users, :availabilities)
-      @tours = Tour.joins(:tour_locations).where(tour_locations: {location_id: @locations.map(&:id)}).uniq.eager_load(:challenge)
+      @locations = Location.includes(:challenges, :tours, :users, :availabilities).where({approved: true, disabled: false, 'challenges.disabled': false}).order(position: :asc)
+      @tours = Tour.includes(:challenge).joins(:tour_locations => :location).where({tour_locations: {location_id: @locations.map(&:id)}, locations: {disabled: false}, 'challenges.disabled': false}).uniq
     end
     
     #
@@ -26,8 +26,7 @@ class Api::MethodsController < ApplicationController
     #@challenges = Challenge.eager_load(:hints)
     
     query = Challenge.unscoped.where(location_id: @locations.map(&:id), tour_id: @tours.map(&:id))
-    @challenges = Challenge.where(query.where_values.inject(:or)).eager_load(:hints)
-    
+    @challenges = Challenge.where(query.where_values.inject(:or))
     @hints = Hint.where(challenge_id: @challenges.map(&:id))
     #@hints = Hint.all
     

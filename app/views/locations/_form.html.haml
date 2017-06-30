@@ -27,11 +27,28 @@
                   = f.label :lng
                   = f.number_field :lng, class: "form-control", step: 'any'
               - if current_user.admin && current_user.traipse_admin
-                .col-md-2
+                .col-md-1
                   .form-group
                     = f.label :approved
                     %br
                     = f.check_box :approved
+                .col-md-1
+                  .form-group
+                    = f.label :disabled
+                    %br
+                    = f.check_box :disabled
+              - else
+                .col-md-1
+                  .form-group
+                    = f.label :approved
+                    %br
+                    = f.check_box :approved, :disabled => true
+                .col-md-1
+                  .form-group
+                    = f.label :disabled
+                    %br
+                    = f.check_box :disabled, :disabled => true
+                    
 
             .row
               .col-md-6

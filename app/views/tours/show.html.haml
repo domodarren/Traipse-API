@@ -94,11 +94,12 @@
             %table.table
               %thead
                 %tr
-                  %th Description
+                  %th Name
                   %th Address
                   %th Difficulty
                   %th Latitude
                   %th Longitude
+                  %th Disabled
                   %th Notes
                   %th Order
                   %th
@@ -106,11 +107,16 @@
               %tbody
                 - @tour.tour_locations.each do |tour_location|
                   %tr
-                    %td= tour_location.location.description
+                    %td= tour_location.location.name
                     %td= tour_location.location.address
                     %td= "#{tour_location.location.difficulty}/5"
                     %td= tour_location.location.lat
                     %td= tour_location.location.lng
+                    - if tour_location.location.disabled
+                      %td
+                        %i.glyphicon.glyphicon-remove
+                    - else
+                      %td
                     %td= tour_location.location.notes
                     %td= tour_location.order
                     %td= link_to 'Show', tour_location.location

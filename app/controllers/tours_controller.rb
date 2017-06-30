@@ -3,7 +3,7 @@ class ToursController < ApplicationController
   before_action :require_admin, only: [:index, :show, :edit, :update, :destroy]
   
   def index
-    @tours = Tour.all
+    @tours = Tour.all.paginate(:page => params[:page], :per_page => 50);
   end
 
   def show
@@ -16,6 +16,21 @@ class ToursController < ApplicationController
   end
 
   def edit
+  end
+
+  def search
+    #CREATE INDEX tour_txt_idx ON tours USING GIN (to_tsvector('english', (name || ' ' || description || ' ' || sponsor_text)));
+    #SELECT * FROM tours
+    #WHERE to_tsvector('english', (name || ' ' || description || ' ' || sponsor_text)) @@ plainto_tsquery('english','families downtown');
+
+
+    if (!params[:search].blank?)
+      @tours = Tour.all.where('to_tsvector(\'english\', (name || \' \' || description || \' \' || sponsor_text)) @@ plainto_tsquery(\'english\',?)', params[:search]).paginate(:page => params[:page], :per_page => 50);
+    else 
+      @tours = Tour.all.paginate(:page => params[:page]);
+    end
+
+    render template: 'tours/index'
   end
 
   def create

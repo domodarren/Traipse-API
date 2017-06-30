@@ -30,6 +30,23 @@ class UsersController < ApplicationController
 
   def show
   end
+  
+  def search
+    #CREATE INDEX user_txt_idx ON users USING GIN (to_tsvector('english', (email || ' ' || name)));
+    #SELECT * FROM users
+    #WHERE to_tsvector('english', (email || ' ' || name)) @@ plainto_tsquery('english','carmel');
+
+    if (!params[:search].blank?)
+      #users = User.all.where('to_tsvector(\'english\', (email || \' \' || name)) @@ plainto_tsquery(\'english\',?)', params[:search]).paginate(:page => params[:page], :per_page => 50);
+      @query = params[:search]
+      @users = User.all.where('email ILIKE ? OR name ILIKE ?', "%#{@query}%", "%#{@query}%").paginate(:page => params[:page], :per_page => 50);
+    
+    else 
+      @users = User.all.paginate(:page => params[:page]);
+    end
+
+    render template: 'users/index'
+  end
 
   def new
     @user = User.new

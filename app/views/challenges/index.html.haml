@@ -24,6 +24,7 @@
             %th Hint?
             %th Success Text
             %th Difficulty
+            %th Disabled
             %th Actions
         %tbody
           - @challenges.each do |challenge|
@@ -36,6 +37,11 @@
                 %td Yes
               %td= raw(challenge.success_text)
               %td= "#{challenge.difficulty}/5"
+              - if challenge.disabled
+                %td
+                  %i.glyphicon.glyphicon-remove
+              - else
+                %td
               %td
                 = link_to 'View', challenge
                 = link_to 'Edit', edit_challenge_path(challenge)
