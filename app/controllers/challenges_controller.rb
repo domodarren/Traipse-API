@@ -6,18 +6,34 @@ class ChallengesController < ApplicationController
     @challenges = Challenge.all.paginate(:page => params[:page], :per_page => 50)
   end
 
+  #def search
+  #  
+  #  
+  #  conditions = []
+  #
+  #  if params[:search].present?
+  #    conditions << { query_string: {
+  #      default_field: '_all', query: params[:search].downcase }
+  #    }
+  #  end
+  #
+  #  @challenges = Challenge.search(
+  #    query: { bool: { must: conditions } }
+  #  ).records
+  #
+  #  render template: 'challenges/index'
+  #end
+
   def search
-    conditions = []
+    #CREATE INDEX challenge_txt_idx ON challenges USING GIN (to_tsvector('english', (question || ' ' || success_text)));
+    #SELECT * FROM challenges
+    #WHERE to_tsvector('english', (question || ' ' || success_text)) @@ plainto_tsquery('city baltimore');
 
-    if params[:search].present?
-      conditions << { query_string: {
-        default_field: '_all', query: params[:search].downcase }
-      }
+    if (!params[:search].blank?)
+      @challenges = Challenge.all.where('to_tsvector(\'english\', (question || \' \' || success_text)) @@ plainto_tsquery(\'english\',?)', params[:search]).paginate(:page => params[:page], :per_page => 50);
+    else 
+      @challenges = Challenge.all.paginate(:page => params[:page], :per_page => 50);
     end
-
-    @challenges = Challenge.search(
-      query: { bool: { must: conditions } }
-    ).records
 
     render template: 'challenges/index'
   end
@@ -38,7 +54,7 @@ class ChallengesController < ApplicationController
     respond_to do |format|
       if @challenge.save
         format.html { redirect_to @challenge, notice: 'Challenge was successfully created.' }
-        format.json { render :show, status: :created, location: @challenge }
+        format.json { render :show, status: :created, challenge: @challenge }
       else
         format.html { render :new }
         format.json { render json: @challenge.errors, status: :unprocessable_entity }
@@ -50,7 +66,7 @@ class ChallengesController < ApplicationController
     respond_to do |format|
       if @challenge.update(challenge_params)
         format.html { redirect_to @challenge, notice: 'Challenge was successfully updated.' }
-        format.json { render :show, status: :ok, location: @challenge }
+        format.json { render :show, status: :ok, challenge: @challenge }
       else
         format.html { render :edit }
         format.json { render json: @challenge.errors, status: :unprocessable_entity }
@@ -72,7 +88,7 @@ class ChallengesController < ApplicationController
     end
 
     def challenge_params
-      params.require(:challenge).permit(:tour_id, :location_id, :question, :solutions, :success_text, :difficulty,
+      params.require(:challenge).permit(:tour_id, :location_id, :question, :solutions, :success_text, :difficulty, :disabled,
       hints_attributes: [ :id, :challenge_id, :body, :bonus, :_destroy])
     end
 end

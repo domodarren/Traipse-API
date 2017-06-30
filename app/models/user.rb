@@ -14,6 +14,10 @@ class User < ActiveRecord::Base
 
   before_save :ensure_authentication_token
 
+  #CREATE INDEX user_txt_idx ON users USING GIN (to_tsvector('english', (email || ' ' || name)));
+  #SELECT * FROM users
+  #WHERE to_tsvector('english', (email || ' ' || name)) @@ plainto_tsquery('english','carmel');
+
   def self.from_omniauth(auth)
     #first try and auth an existing user
     user = where(provider: auth.provider, uid: auth.uid).first

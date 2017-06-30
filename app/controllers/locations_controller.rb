@@ -16,18 +16,32 @@ class LocationsController < ApplicationController
     @user_locations = Location.where(:user_id => current_user.id).load
   end
 
+  #def search
+  #  conditions = []
+  #
+  #  if params[:search].present?
+  #    conditions << { query_string: {
+  #      default_field: '_all', query: params[:search].downcase }
+  #    }
+  #  end
+  #
+  #  @locations = Location.search(
+  #    query: { bool: { must: conditions } }
+  #  ).records
+  #
+  #  render template: 'locations/index'
+  #end
+
   def search
-    conditions = []
+    #CREATE INDEX location_txt_idx ON locations USING GIN (to_tsvector('english', (address || ' ' || name || ' ' || description || ' ' || notes)));
+    #SELECT * FROM locations
+    #WHERE to_tsvector('english', (address || ' ' || name || ' ' || description || ' ' || notes)) @@ plainto_tsquery('english','church sampson');
 
-    if params[:search].present?
-      conditions << { query_string: {
-        default_field: '_all', query: params[:search].downcase }
-      }
+    if (!params[:search].blank?)
+      @locations = Location.all.where('to_tsvector(\'english\', (address || \' \' || name || \' \' || description || \' \' || notes)) @@ plainto_tsquery(\'english\',?)', params[:search]).paginate(:page => params[:page], :per_page => 50);
+    else 
+      @locations = Location.all.paginate(:page => params[:page], :per_page => 50);
     end
-
-    @locations = Location.search(
-      query: { bool: { must: conditions } }
-    ).records
 
     render template: 'locations/index'
   end

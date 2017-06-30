@@ -25,10 +25,14 @@
                 .form-group
                   = f.label :challenge_solutions
                   = f.text_field :solutions, class: "form-control"
-              .col-md-4
+              .col-md-3
                 .form-group
                   = f.label :challenge_difficulty
                   = f.number_field :difficulty, class: "form-control"
+              .col-md-1
+                .form-group
+                  = f.label :disabled
+                  = f.check_box :disabled
 
       %br
       %br

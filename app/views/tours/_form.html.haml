@@ -106,8 +106,10 @@
             .row
               .col-md-2
                 = f.label :order, class: 'col-form-label'
-              .col-md-7
+              .col-md-6
                 = f.label :location, class: 'col-form-label'
+              .col-md-1
+                = f.label :disabled, class: 'col-form-label'
               .col-md-3
             = f.fields_for :tour_locations do |tl|
               = render 'tour_location_fields', :f => tl

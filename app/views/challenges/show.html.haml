@@ -21,12 +21,17 @@
                 %th Solutions
                 %th Success Text
                 %th Difficulty
+                %th Disabled
             %tbody
               %td= raw(@challenge.question)
               %td= @challenge.solutions
               %td= raw(@challenge.success_text)
               %td= "#{@challenge.difficulty}/5"
-
+              - if @challenge.disabled
+                %td
+                  %i.glyphicon.glyphicon-remove
+              - else
+                %td
 
     - if @challenge.hints.count > 0
       %br
