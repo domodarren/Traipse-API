@@ -92,6 +92,19 @@
                   = f.text_field :twitter, class: "form-control"
 
 
+      
+      %br
+      %br
+      .table-container{ id: "gallery_form"}
+        %h4.table-header Location Image Gallery
+        %table.table
+          .table-body
+            #location-gallery
+              = f.fields_for :gallery_images, f.object.gallery_images do |gimage|
+                = render 'gallery_fields', f: gimage
+              .links
+                = link_to_add_association 'Add Gallery Image', f, :gallery_images, class: "btn btn-primary"
+
       %br
       %br
       .table-container{ id: "avail_form"}

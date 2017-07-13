@@ -4,7 +4,7 @@ class Api::MethodsController < ApplicationController
 
   def blob
     if params[:lat] && params[:lng]
-      @locations = Location.near([params[:lat], params[:lng]], 75).where(approved: true, disabled: false).order(position: :asc).eager_load(:challenges, :tours, :users, :availabilities)
+      @locations = Location.near([params[:lat], params[:lng]], 75).where(approved: true, disabled: false).order(position: :asc).eager_load(:challenges, :tours, :users, :availabilities, :gallery_images)
 
       if @locations.any?
         @tours = Tour.joins(:tour_locations).where(tour_locations: {location_id: @locations.map(&:id)}).uniq.eager_load(:challenge)
@@ -12,7 +12,7 @@ class Api::MethodsController < ApplicationController
         @tours = []
       end
     else
-      @locations = Location.includes(:challenges, :tours, :users, :availabilities).where({approved: true, disabled: false, 'challenges.disabled': false}).order(position: :asc)
+      @locations = Location.includes(:challenges, :tours, :users, :availabilities, :gallery_images).where({approved: true, disabled: false, 'challenges.disabled': false}).order(position: :asc)
       @tours = Tour.includes(:challenge).joins(:tour_locations => :location).where({tour_locations: {location_id: @locations.map(&:id)}, locations: {disabled: false}, 'challenges.disabled': false}).uniq
     end
     
@@ -26,7 +26,7 @@ class Api::MethodsController < ApplicationController
     #@challenges = Challenge.eager_load(:hints)
     
     query = Challenge.unscoped.where(location_id: @locations.map(&:id), tour_id: @tours.map(&:id))
-    @challenges = Challenge.where(query.where_values.inject(:or))
+    @challenges = Challenge.includes(:hints).where(query.where_values.inject(:or))
     @hints = Hint.where(challenge_id: @challenges.map(&:id))
     #@hints = Hint.all
     
@@ -71,9 +71,22 @@ class Api::MethodsController < ApplicationController
   end
 
   def answers
+    #challenge = Challenge.find(params[:challenge_id])
+    #answer = current_user.answers.build(body: params[:body], challenge: challenge)
+    #answer.correct = challenge.solutions.map(&:downcase).include?(answer.body.downcase)
+
     challenge = Challenge.find(params[:challenge_id])
-    answer = current_user.answers.build(body: params[:body], challenge: challenge)
-    answer.correct = challenge.solutions.map(&:downcase).include?(answer.body.downcase)
+    #TODO: change this to a createOrUpdate
+    answer = current_user.answers.build(body: params[:body].downcase, challenge: challenge)
+    solution = Solution.all.where('challenge_id=? AND lower(text)=?',params[:challenge_id], answer.body).first
+    if solution && solution.correct
+      answer.correct = true
+    else
+      answer.correct = false
+    end
+    
+    #TODO: figure out and update score here
+    
     if answer.save
       ok
     else

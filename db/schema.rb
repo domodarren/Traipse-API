@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170627002100) do
+ActiveRecord::Schema.define(version: 20170706123204) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -50,17 +50,28 @@ ActiveRecord::Schema.define(version: 20170627002100) do
     t.integer  "tour_id"
     t.integer  "location_id"
     t.text     "question"
-    t.string   "solutions",    default: [],                 array: true
     t.datetime "created_at"
     t.datetime "updated_at"
     t.text     "success_text"
     t.integer  "difficulty"
     t.boolean  "disabled",     default: false, null: false
+    t.string   "solutions",    default: [],                 array: true
   end
 
   add_index "challenges", ["disabled"], name: "index_challenges_on_disabled", using: :btree
   add_index "challenges", ["location_id"], name: "index_challenges_on_location_id", using: :btree
   add_index "challenges", ["tour_id"], name: "index_challenges_on_tour_id", using: :btree
+
+  create_table "gallery_images", force: true do |t|
+    t.integer  "location_id"
+    t.string   "image_file_name"
+    t.string   "image_content_type"
+    t.integer  "image_file_size"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+  end
+
+  add_index "gallery_images", ["location_id"], name: "index_gallery_images_on_location_id", using: :btree
 
   create_table "hints", force: true do |t|
     t.integer  "challenge_id"

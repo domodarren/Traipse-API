@@ -6,7 +6,9 @@ class Challenge < ActiveRecord::Base
   belongs_to :location
   has_many :hints, dependent: :destroy
   has_many :answers
+  has_many :solutions, dependent: :destroy
   accepts_nested_attributes_for :hints, allow_destroy: true
+  accepts_nested_attributes_for :solutions, allow_destroy: true
 
   scope :bonus, -> { where(location_id: nil) }
 
@@ -14,24 +16,13 @@ class Challenge < ActiveRecord::Base
   #SELECT * FROM challenges WHERE to_tsvector('english', (question || ' ' || success_text)) @@ plainto_tsquery('city baltimore');
 
 
-  #def build_solution
-  #  ""
+
+  #def solutions_text=(val)
+  #  self.solutions = val.strip.split(',')
   #end
   #
-  #def build_solutions
-  #  {}
-  #end
-
-  def solutions_text=(val)
-    self.solutions = val.strip.split(',')
-  end
-  
   def solutions_text
-    if self.solutions.empty?
-      "{}"
-    else
-      self.solutions.join(',')
-    end
+    self.solutions.pluck(:text)
   end
 
   #private

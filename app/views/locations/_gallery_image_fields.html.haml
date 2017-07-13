@@ -1,0 +1,16 @@
+.row
+  .nested-fields
+    .col-md-10
+      .form-group
+        - if f.object.image?
+          = image_tag f.object.image.url(:thumb)
+        %br
+        = f.file_field :image
+    
+    .col-md-2
+      .form-group
+        %label &nbsp;
+        %br
+        = link_to_remove_association f, class: "btn btn-danger" do
+          %i.glyphicon.glyphicon-trash
+          Delete
