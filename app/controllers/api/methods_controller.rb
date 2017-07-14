@@ -26,7 +26,7 @@ class Api::MethodsController < ApplicationController
     #@challenges = Challenge.eager_load(:hints)
     
     query = Challenge.unscoped.where(location_id: @locations.map(&:id), tour_id: @tours.map(&:id))
-    @challenges = Challenge.includes(:hints).where(query.where_values.inject(:or))
+    @challenges = Challenge.includes(:hints,:solutions).where(query.where_values.inject(:or))
     @hints = Hint.where(challenge_id: @challenges.map(&:id))
     #@hints = Hint.all
     
