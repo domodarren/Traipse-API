@@ -8,10 +8,12 @@ class Location < ActiveRecord::Base
   belongs_to :area
   has_many :availabilities, dependent: :destroy
   has_many :challenges, dependent: :destroy
+  has_many :gallery_images, dependent: :destroy
   accepts_nested_attributes_for :challenges, allow_destroy: true
   accepts_nested_attributes_for :availabilities, allow_destroy: true
   accepts_nested_attributes_for :tour_locations
   accepts_nested_attributes_for :tours
+  accepts_nested_attributes_for :gallery_images
   has_and_belongs_to_many :users
 
   acts_as_list scope: :tour

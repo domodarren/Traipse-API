@@ -1,5 +1,8 @@
 json.ignore_nil!
-json.(tour, :id, :name, :duration, :description, :twitter, :active, :start, :sponsor_name, :sponsor_text, :sponsor_bg_color, :sponsor_text_color)
+json.(tour, :id, :name, :duration, :description, :twitter, :active, :start)
+if !tour.sponsor_name.blank?
+  json.(tour, :sponsor_name, :sponsor_text, :sponsor_bg_color, :sponsor_text_color)
+end
 json.image tour.picture.url
 if tour.sponsor_splash_picture?
   json.sponsor_splash_image tour.sponsor_splash_picture.url(:large)

@@ -30,7 +30,7 @@
           - @challenges.each do |challenge|
             %tr
               %td= raw(challenge.question)
-              %td= challenge.solutions
+              %td= challenge.solutions_txt
               - if challenge.hints == 0
                 %td No
               - else

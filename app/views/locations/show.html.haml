@@ -70,6 +70,16 @@
                 %td= image_tag @location.completed_picture.url(:medium)
               - else
                 %td= "<none set>"
+        
+        %h5.table-header Additional gallery images
+        .table-body
+          %table.table
+            %tbody
+              - if @location.gallery_images.count > 0
+                - @location.gallery_images.each do |gimage|
+                  %td= image_tag gimage.image.url(:medium)
+              - else
+                %td= "<none set>"
                 
     - if @location.availabilities.count > 0
       %br
@@ -110,7 +120,7 @@
               - @location.challenges.each do |challenge|
                 %tbody
                   %td= challenge.question
-                  %td= challenge.solutions
+                  %td= challenge.solutions_text
                   %td= "#{challenge.difficulty}/5"
                   %td= challenge.success_text
                   %td= link_to 'Show', challenge

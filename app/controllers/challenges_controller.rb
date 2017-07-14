@@ -3,7 +3,7 @@ class ChallengesController < ApplicationController
   before_action :require_admin, only: [:index, :show, :edit, :update, :destroy]
   
   def index
-    @challenges = Challenge.all.paginate(:page => params[:page], :per_page => 50)
+    @challenges = Challenge.joins(:solutions).select('challenges.*, array_agg(solutions.text) as solutions_txt').group('challenges.id').paginate(:page => params[:page], :per_page => 50)
   end
 
   #def search
@@ -30,15 +30,16 @@ class ChallengesController < ApplicationController
     #WHERE to_tsvector('english', (question || ' ' || success_text)) @@ plainto_tsquery('city baltimore');
 
     if (!params[:search].blank?)
-      @challenges = Challenge.all.where('to_tsvector(\'english\', (question || \' \' || success_text)) @@ plainto_tsquery(\'english\',?)', params[:search]).paginate(:page => params[:page], :per_page => 50);
+      @challenges = Challenge.joins(:solutions).select('challenges.*, array_agg(solutions.text) as solutions_txt').where('to_tsvector(\'english\', (question || \' \' || success_text)) @@ plainto_tsquery(\'english\',?)', params[:search]).group('challenges.id').paginate(:page => params[:page], :per_page => 50)
     else 
-      @challenges = Challenge.all.paginate(:page => params[:page], :per_page => 50);
+      @challenges = Challenge.joins(:solutions).select('challenges.*, array_agg(solutions.text) as solutions_txt').group('challenges.id').paginate(:page => params[:page], :per_page => 50)
     end
 
     render template: 'challenges/index'
   end
 
   def show
+    @challenge = Challenge.joins(:solutions).select('challenges.*, array_agg(solutions.text) as solutions_txt').group('challenges.id').find(params[:id])
   end
 
   def new

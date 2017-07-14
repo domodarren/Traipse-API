@@ -22,9 +22,6 @@
                   = f.label :challenge_success_text
                   = f.text_area :success_text, class: "form-control", rows: 4
               .col-md-8
-                .form-group
-                  = f.label :challenge_solutions
-                  = f.text_field :solutions, class: "form-control"
               .col-md-3
                 .form-group
                   = f.label :challenge_difficulty
@@ -34,6 +31,19 @@
                   = f.label :disabled
                   = f.check_box :disabled
 
+      %br
+      %br
+
+      .table-container
+        %h4.table-header Challenge Solutions
+        %table.table
+          .table-body
+            #challenge-solutions
+              = f.fields_for :solutions do |solution|
+                = render 'solution_fields', f: solution
+              .links
+                = link_to_add_association 'Add Solution', f, :solutions, class: "btn btn-primary"
+                
       %br
       %br
 

@@ -24,7 +24,7 @@
                 %th Disabled
             %tbody
               %td= raw(@challenge.question)
-              %td= @challenge.solutions
+              %td= @challenge.solutions_txt
               %td= raw(@challenge.success_text)
               %td= "#{@challenge.difficulty}/5"
               - if @challenge.disabled

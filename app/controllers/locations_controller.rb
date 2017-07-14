@@ -42,6 +42,7 @@ class LocationsController < ApplicationController
     else 
       @locations = Location.all.paginate(:page => params[:page], :per_page => 50);
     end
+    @user_locations = Location.where(:user_id => current_user.id).load
 
     render template: 'locations/index'
   end
