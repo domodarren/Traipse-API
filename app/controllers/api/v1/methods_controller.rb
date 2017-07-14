@@ -1,4 +1,4 @@
-class Api::MethodsController < ApplicationController
+class Api::V1::MethodsController < ApplicationController
   skip_before_filter :authenticate_user!, only: [:blob]
   before_filter :handle_different_param_encodings, only: [:tours, :locations, :hints]
 

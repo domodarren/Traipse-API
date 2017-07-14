@@ -8,7 +8,34 @@ Rails.application.routes.draw do
   end
 
   namespace :api, defaults: {format: :json} do
-    scope "(v:api_version)" do
+    namespace :v1 do
+    #scope "(v:api_version)" do
+
+      # Pre-load all data
+      get 'methods/blob'
+
+      # Update user's data
+      post 'methods/tours'
+      post 'methods/locations'
+      post 'methods/hints'
+      post 'methods/answers'
+      get 'methods/player_data'
+
+      # ratings
+      post 'methods/ratings'
+
+      # Authentication
+      post 'users/facebook_access_token'
+      post 'users/google_id_token'
+      post 'users/register'
+      post 'users/change_password'
+      post 'users/reset_password'
+      post 'users/log_in'
+      delete 'users/log_out'
+    end
+  
+    namespace :v2 do
+    #scope "(v:api_version)" do
 
       # Pre-load all data
       get 'methods/blob'
