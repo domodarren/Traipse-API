@@ -111,16 +111,18 @@
             %table.table
               %thead
                 %tr
+                  %th Type
                   %th Question
-                  %th Solutions
+                  %th Image
                   %th Difficulty
                   %th Success Text
                   %th
                   %th
               - @location.challenges.each do |challenge|
                 %tbody
+                  %td= challenge.challenge_type
                   %td= challenge.question
-                  %td= challenge.solutions_text
+                  %td= image_tag challenge.image.url(:thumb)
                   %td= "#{challenge.difficulty}/5"
                   %td= challenge.success_text
                   %td= link_to 'Show', challenge

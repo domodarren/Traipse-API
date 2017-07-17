@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170706123204) do
+ActiveRecord::Schema.define(version: 20170717114600) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -46,21 +46,8 @@ ActiveRecord::Schema.define(version: 20170706123204) do
 
   add_index "availabilities", ["location_id"], name: "index_availabilities_on_location_id", using: :btree
 
-  create_table "challenges", force: true do |t|
-    t.integer  "tour_id"
-    t.integer  "location_id"
-    t.text     "question"
-    t.datetime "created_at"
-    t.datetime "updated_at"
-    t.text     "success_text"
-    t.integer  "difficulty"
-    t.boolean  "disabled",     default: false, null: false
-    t.string   "solutions",    default: [],                 array: true
-  end
-
-  add_index "challenges", ["disabled"], name: "index_challenges_on_disabled", using: :btree
-  add_index "challenges", ["location_id"], name: "index_challenges_on_location_id", using: :btree
-  add_index "challenges", ["tour_id"], name: "index_challenges_on_tour_id", using: :btree
+# Could not dump table "challenges" because of following StandardError
+#   Unknown type 'challenge_type' for column 'type'
 
   create_table "gallery_images", force: true do |t|
     t.integer  "location_id"
@@ -76,9 +63,12 @@ ActiveRecord::Schema.define(version: 20170706123204) do
   create_table "hints", force: true do |t|
     t.integer  "challenge_id"
     t.text     "body"
-    t.boolean  "bonus",        default: false
+    t.boolean  "bonus",              default: false
     t.datetime "created_at"
     t.datetime "updated_at"
+    t.string   "image_file_name"
+    t.string   "image_content_type"
+    t.integer  "image_file_size"
   end
 
   add_index "hints", ["bonus"], name: "index_hints_on_bonus", using: :btree
@@ -148,6 +138,20 @@ ActiveRecord::Schema.define(version: 20170706123204) do
 
   add_index "ratings", ["rateable_id", "rateable_type"], name: "index_ratings_on_rateable_id_and_rateable_type", using: :btree
   add_index "ratings", ["user_id"], name: "index_ratings_on_user_id", using: :btree
+
+  create_table "solutions", force: true do |t|
+    t.integer  "challenge_id"
+    t.boolean  "correct",            default: true
+    t.integer  "order",              default: 0
+    t.string   "text"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+    t.string   "image_file_name"
+    t.string   "image_content_type"
+    t.integer  "image_file_size"
+  end
+
+  add_index "solutions", ["challenge_id"], name: "index_solutions_on_challenge_id", using: :btree
 
   create_table "tour_locations", force: true do |t|
     t.integer  "tour_id"

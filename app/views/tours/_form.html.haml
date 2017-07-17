@@ -3,7 +3,7 @@
     = form_for @tour do |f|
       - if @tour.errors.any?
         #error_explanation
-          %h2= "#{pluralize(@tour.errors.count, "error")} prohibited this tag from being saved:"
+          %h2= "#{pluralize(@tour.errors.count, "error")} prohibited this tour from being saved:"
           %ul
             - @tour.errors.full_messages.each do |msg|
               %li= msg

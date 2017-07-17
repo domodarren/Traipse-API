@@ -70,7 +70,7 @@
               %thead
                 %tr
                   %th Question
-                  %th Solutions
+                  %th Image
                   %th Difficulty
                   %th Success Text
                   %th
@@ -78,7 +78,7 @@
               %tbody
                 %tr
                   %td= @tour.challenge.question
-                  %td= @tour.challenge.solutions_text
+                  %td= image_tag @tour.challenge.image.url(:thumb)
                   %td= "#{@tour.challenge.difficulty}/5"
                   %td= @tour.challenge.success_text
                   %td= link_to 'Show', @tour.challenge

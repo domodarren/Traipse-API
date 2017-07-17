@@ -4,7 +4,7 @@
       - if @location.errors.any?
         .col-md-4.col-md-offset-4
           #error_explanation
-            %h2= "#{pluralize(@location.errors.count, "error")} prohibited this tag from being saved:"
+            %h2= "#{pluralize(@location.errors.count, "error")} prohibited this location from being saved:"
             %ul
               - @location.errors.full_messages.each do |msg|
                 %li= msg

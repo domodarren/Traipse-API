@@ -19,8 +19,9 @@
       %table.table
         %thead
           %tr
+            %th Type
             %th Question
-            %th Solutions
+            %th Image
             %th Hint?
             %th Success Text
             %th Difficulty
@@ -31,8 +32,9 @@
         %tbody
           - @challenges.each do |challenge|
             %tr
+              %td= challenge.challenge_type
               %td= challenge.question
-              %td= challenge.solutions_txt
+              %td= image_tag challenge.image.url(:thumb)
               - if challenge.hints == 0
                 %td No
               - else
