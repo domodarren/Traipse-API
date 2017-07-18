@@ -44,7 +44,7 @@ Rails.application.routes.draw do
       post 'methods/tours'
       post 'methods/locations'
       post 'methods/hints'
-      post 'methods/answers'
+      post 'methods/answer'
       get 'methods/player_data'
 
       # ratings

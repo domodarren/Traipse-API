@@ -71,31 +71,37 @@ class Api::V1::MethodsController < ApplicationController
   end
 
   def answers
-    #challenge = Challenge.find(params[:challenge_id])
-    #answer = current_user.answers.build(body: params[:body], challenge: challenge)
-    #answer.correct = challenge.solutions.map(&:downcase).include?(answer.body.downcase)
-
+    input = nil
+    if !params[:body].blank?
+      input = params[:body].downcase
+    end
     challenge = Challenge.includes(:location, :tour).find(params[:challenge_id])
     #TODO: change this to a createOrUpdate
-    
     answer = Answer.where(user_id: current_user.id, challenge_id: params[:challenge_id]).first
     
     updated = false
-    input = params[:body].downcase
+    
     if answer.exists?
       #only update if a new answer and it wasn't already correct
-      if !(answer.correct || answer.body == input)
+      if !(input.nil? || answer.correct || answer.body == input)
           answer.body = input
           updated = true
       end
     else
-      answer = current_user.answers.build(body: params[:body].downcase, challenge: challenge)
+      answer = current_user.answers.build(body: input, challenge: challenge)
       updated = true
     end
     
-    if updated
+    if challenge.bonus && challenge.tour
+      area_id = challenge.tour.area_id
+    else
+      area_id = challenge.location.area_id
+    end
+    user = User.include(:hints).find(current_user.id).where('hints.bonus = false AND hints.challenge_id = ?', challenge.id).first
+    user_area = UserArea.find_by(user_id: user.id, area_id: area_id)
+    
+    if updated && !input.nil?
       solution = Solution.all.where('challenge_id=? AND lower(text)=?', params[:challenge_id], answer.body).first
-      user = User.include(:hints).where('hints.bonus = false AND hints.challenge_id = ?', challenge.id).first
       
       if solution && solution.correct
         answer.correct = true
@@ -104,15 +110,11 @@ class Api::V1::MethodsController < ApplicationController
         points = 0
         if challenge.bonus && challenge.tour
           points = 25 - (user.hints.count * 2)
-          area_id = challenge.tour.area_id
         else
           points = (challenge.diffulty * 2) - (user.hints.count * 2)
-          area_id = challenge.location.area_id
         end
         user.total_points += points
-        
-        user_area = UserArea.find_by(user_id: user.id, area_id: area_id)
-        
+
         if answer.save
           if user.save
             if user_area
@@ -133,18 +135,26 @@ class Api::V1::MethodsController < ApplicationController
           render json: {success: false, correct: true, message: 'Failed to save answer data for correct answer'}
         end
         
-      else
-        #new wrong answer
+      else 
+        #new wrong answer or no answer (just opening challenge)
         answer.correct = false
+        area_points = 0;
+        if user_area
+          area_points = user_area.points;
+        end
         if answer.save
-          render json: {success: true, correct: false, points_gained: 0, total_points: user.total_points}, status: :ok
+          render json: {success: true, correct: false, points_gained: 0, total_points: user.total_points, area_points: area_points}, status: :ok
         else
           render json: {success: false, correct: false, message: 'Failed to save answer data for wrong answer'}
         end
       end
     else
       #no change...
-      render json: {success: true, correct: answer.correct, message: 'No change, we\'ve either seen that answer before or you\'d already answered this challenge correctly'}
+      area_points = 0;
+      if user_area
+        area_points = user_area.points;
+      end
+      render json: {success: true, correct: answer.correct, points_gained: 0, total_points: user.total_points, area_points: area_points, message: 'No change, we\'ve either seen that answer before or you\'d already answered this challenge correctly'}, status: :ok
     end
   end
 
