@@ -103,7 +103,7 @@ class Api::V1::MethodsController < ApplicationController
         
         points = 0
         if challenge.bonus && challenge.tour
-          points = (challenge.tour.locations.count * 5) - (user.hints.count * 2)
+          points = 25 - (user.hints.count * 2)
           area_id = challenge.tour.area_id
         else
           points = (challenge.diffulty * 2) - (user.hints.count * 2)

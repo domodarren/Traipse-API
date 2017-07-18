@@ -2,20 +2,25 @@
   .row
     .col-md-8
       .form-group
-        = f.label :hint
+        = f.label :text
         = f.text_area :body, class: "form-control", rows: 2
     .col-md-2
       .form-group
-        = f.label :hint_bonus
+        = f.label :bonus
         = f.check_box :bonus, class: "form-control"
     .col-md-2
-      = link_to_remove_association f, class: "btn btn-danger" do
-        %i.glyphicon.glyphicon-trash
-        Delete hint
+      .form-group
+        = f.label :order
+        = f.number_field :order, :hint => 'Set a lower order value to move a hint up the list', class: "form-control"
     .col-md-8
       .form-group
         = f.label :image, style: "margin-bottom:10px"
         - if f.object.image?
           = image_tag f.object.image.url(:thumb)
         = f.file_field :image
+    .col-md-2
+    .col-md-2
+      = link_to_remove_association f, class: "btn btn-danger" do
+        %i.glyphicon.glyphicon-trash
+        Delete
 %hr

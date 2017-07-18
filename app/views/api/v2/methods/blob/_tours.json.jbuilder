@@ -11,11 +11,7 @@ if tour.sponsor_picture?
   json.sponsor_image tour.sponsor_picture.url(:large)
 end
 if !tour.tour_locations.nil?
-  #tmp = []
-  #tour.locations.each { |location| tmp.push(location.id) }
-  #tour.tour_locations.each { |tl| tmp.push(tl.location_id) }
   tmp = tour.tour_locations.map(&:location_id)
-  
   json.locations do
     json.array! tmp
   end

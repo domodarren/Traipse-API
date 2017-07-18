@@ -1,5 +1,8 @@
-json.(challenge, :id, :location_id, :question, :success_text, :difficulty)
-json.solutions challenge.solutions_text
+json.(challenge, :id, :challenge_type, :location_id, :question, :success_text, :difficulty)
+json.solutions challenge.solutions, partial: 'api/v2/methods/blob/solutions', as: :solution
+if challenge.image?
+  json.image challenge.image.url(:large)
+end
 if challenge.hints.loaded?
   tmp = []
   challenge.hints.each { |hint| tmp.push(hint.id) }

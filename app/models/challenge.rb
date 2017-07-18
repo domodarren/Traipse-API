@@ -15,9 +15,9 @@ class Challenge < ActiveRecord::Base
 
   belongs_to :tour
   belongs_to :location
-  has_many :hints, dependent: :destroy
+  has_many :hints, -> { order('hints.order ASC') }, dependent: :destroy
   has_many :answers
-  has_many :solutions, dependent: :destroy
+  has_many :solutions, -> { order('solutions.order ASC') }, dependent: :destroy
   accepts_nested_attributes_for :hints, allow_destroy: true
   accepts_nested_attributes_for :solutions, allow_destroy: true
 

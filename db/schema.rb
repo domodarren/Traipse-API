@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170717114600) do
+ActiveRecord::Schema.define(version: 20170718104100) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -47,7 +47,7 @@ ActiveRecord::Schema.define(version: 20170717114600) do
   add_index "availabilities", ["location_id"], name: "index_availabilities_on_location_id", using: :btree
 
 # Could not dump table "challenges" because of following StandardError
-#   Unknown type 'challenge_type' for column 'type'
+#   Unknown type 'challenge_type' for column 'challenge_type'
 
   create_table "gallery_images", force: true do |t|
     t.integer  "location_id"
@@ -69,6 +69,7 @@ ActiveRecord::Schema.define(version: 20170717114600) do
     t.string   "image_file_name"
     t.string   "image_content_type"
     t.integer  "image_file_size"
+    t.integer  "order",              default: 99999
   end
 
   add_index "hints", ["bonus"], name: "index_hints_on_bonus", using: :btree
@@ -142,7 +143,7 @@ ActiveRecord::Schema.define(version: 20170717114600) do
   create_table "solutions", force: true do |t|
     t.integer  "challenge_id"
     t.boolean  "correct",            default: true
-    t.integer  "order",              default: 0
+    t.integer  "order",              default: 99999
     t.string   "text"
     t.datetime "created_at"
     t.datetime "updated_at"
