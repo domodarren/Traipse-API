@@ -14,6 +14,9 @@ class AreasController < ApplicationController
   end
 
   def show
+    ids = Location.near([@area.lat, @area.lng], @area.radius_miles).map(&:id) + AreaLocation.where('area_id = ?', @area.id).pluck(:id)
+    @locations = Location.where(id: ids.uniq)
+    @tours = Tour.joins(:tour_locations).where(tour_locations: {location_id: ids}).uniq
   end
 
   def new
@@ -21,6 +24,9 @@ class AreasController < ApplicationController
   end
 
   def edit
+    ids = Location.near([@area.lat, @area.lng], @area.radius_miles).map(&:id) + AreaLocation.where('area_id = ?', @area.id).pluck(:id)
+    @locations = Location.where(id: ids.uniq)
+    @tours = Tour.joins(:tour_locations).where(tour_locations: {location_id: ids}).uniq
   end
 
   def create

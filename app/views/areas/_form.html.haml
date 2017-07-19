@@ -20,8 +20,8 @@
       
       var markers = handler.addMarkers([
         #{
-          array = (0...@area.locations.length).to_a
-          array.map{ |i| "{ lat: #{@area.locations[i].lat}, lng: #{@area.locations[i].lng}, title: \"#{URI.escape(@area.locations[i].name)}\"}" }.join ', '
+          array = (0...@locations.length).to_a
+          array.map{ |i| "{ lat: #{@locations[i].lat}, lng: #{@locations[i].lng}, title: \"#{URI.escape(@locations[i].name)}\"}" }.join ', '
         }
       ]);
       
@@ -29,10 +29,10 @@
       var polylines = handler.addPolylines(
         [
           #{
-            t_array = (0...@area.tours.length).to_a
+            t_array = (0...@tours.length).to_a
             t_array.map{ |t| "[ #{
-              l_array = (0...@area.tours[t].locations.length).to_a
-              l_array.map{ |i| "{ lat: #{@area.tours[t].locations[i].lat}, lng: #{@area.tours[t].locations[i].lng} }" }.join ', '
+              l_array = (0...@tours[t].locations.length).to_a
+              l_array.map{ |i| "{ lat: #{@tours[t].locations[i].lat}, lng: #{@tours[t].locations[i].lng} }" }.join ', '
               } ]" }.join ', '
           }
         ],
@@ -90,7 +90,7 @@
           .table-body
             #area-tours
               .col-md-12
-                = collection_check_boxes :area, :tour_ids, Tour.joins(:tour_locations).where(tour_locations: {location_id: Location.near([@area.lat, @area.lng], @area.radius_miles).map(&:id)}).uniq, :id, :name do |b|
+                = collection_check_boxes :area, :tour_ids, @tours, :id, :name do |b|
                   .col-md-4
                     = b.label(class: "check_box") do
                       = b.check_box(class: "check_box")
@@ -105,7 +105,7 @@
           .table-body
             #area-locations
               .col-md-12
-                = collection_check_boxes :area, :location_ids, Location.near([@area.lat, @area.lng], @area.radius_miles), :id, :name do |n|
+                = collection_check_boxes :area, :location_ids, @locations, :id, :name do |n|
                   .col-md-4
                     = n.label(class: "check_box") do
                       = n.check_box(class: "check_box")
