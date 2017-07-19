@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170718104100) do
+ActiveRecord::Schema.define(version: 20170719143000) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -29,10 +29,23 @@ ActiveRecord::Schema.define(version: 20170718104100) do
   add_index "answers", ["correct"], name: "index_answers_on_correct", using: :btree
   add_index "answers", ["user_id"], name: "index_answers_on_user_id", using: :btree
 
+  create_table "area_locations", force: true do |t|
+    t.integer  "area_id"
+    t.integer  "location_id"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+  end
+
+  add_index "area_locations", ["area_id"], name: "index_area_locations_on_area_id", using: :btree
+  add_index "area_locations", ["location_id"], name: "index_area_locations_on_location_id", using: :btree
+
   create_table "areas", force: true do |t|
     t.string   "name"
     t.datetime "created_at"
     t.datetime "updated_at"
+    t.float    "lat"
+    t.float    "lng"
+    t.float    "radius_miles"
   end
 
   create_table "availabilities", force: true do |t|
@@ -105,14 +118,12 @@ ActiveRecord::Schema.define(version: 20170718104100) do
     t.string   "completed_picture_content_type"
     t.integer  "completed_picture_file_size"
     t.datetime "completed_picture_updated_at"
-    t.integer  "area_id"
     t.integer  "user_id"
     t.boolean  "approved",                       default: false
     t.boolean  "disabled",                       default: false, null: false
   end
 
   add_index "locations", ["approved"], name: "index_locations_on_approved", using: :btree
-  add_index "locations", ["area_id"], name: "index_locations_on_area_id", using: :btree
   add_index "locations", ["disabled"], name: "index_locations_on_disabled", using: :btree
   add_index "locations", ["lat"], name: "index_locations_on_lat", using: :btree
   add_index "locations", ["lng"], name: "index_locations_on_lng", using: :btree

@@ -3,7 +3,6 @@ class Api::V2::MethodsController < ApplicationController
   before_filter :handle_different_param_encodings, only: [:tours, :locations, :hints]
 
   def blob
-    
     if current_user.traipse_admin?
       #return unapproved stuff for admins
       if params[:lat] && params[:lng]

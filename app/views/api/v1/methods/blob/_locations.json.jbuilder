@@ -47,14 +47,3 @@ if location.availabilities.loaded? && location.availabilities.length > 0
   end
 end
 
-if location.gallery_images.loaded? && location.gallery_images.length > 0
-  tmp = []
-  location.gallery_images.each{ |gimage| tmp.push(gimage.url) }
-  
-  json.gallery_images do
-    json.array! tmp
-  end
-end
-
-
-

@@ -1,6 +1,7 @@
 class Area < ActiveRecord::Base
   has_many :tours
-  has_many :locations
+  has_many :area_locations
+  has_many :locations, through: :area_locations
   has_many :user_areas
   has_many :users, through: :user_areas
 

@@ -27,7 +27,8 @@ gem 'koala'
 gem 'google-id-token'
 gem 'bootstrap-social-rails'
 gem 'font-awesome-rails'
-
+gem 'gmaps4rails'
+gem 'underscore-rails'
 ## Dynamic nested forms
 gem "cocoon"
 
@@ -42,8 +43,8 @@ gem 'bootstrap-timepicker-rails-addon', '~> 0.5.1'
 gem "bootstrap-colorpicker-rails"
 
 ## Search
-gem 'elasticsearch-model', require: 'elasticsearch/model'
-gem 'elasticsearch-rails'
+#gem 'elasticsearch-model', require: 'elasticsearch/model'
+#gem 'elasticsearch-rails'
 
 # Used to host profile images; version is set below 2.0 for
 # the following reason: http://ruby.awsblog.com/post/TxFKSK2QJE6RPZ/Upcoming-Stable-Release-of-AWS-SDK-for-Ruby-Version-2

@@ -1,3 +1,29 @@
+- content_for :javascripts do
+  = javascript_include_tag "//maps.google.com/maps/api/js?key=AIzaSyD5_uwwaEzn-GTtxxGx6uZVFHqAYAuypi4", 'data-turbolinks-track' => true, 'charset' => 'utf-8'
+  = javascript_include_tag "//cdn.rawgit.com/mahnunchik/markerclustererplus/master/dist/markerclusterer.min.js", 'data-turbolinks-track' => true, 'charset' => 'utf-8'
+
+:javascript
+  $( document ).ready(function() {
+    var handler = Gmaps.build('Google');
+    handler.buildMap({ internal: {id: 'area_map'}}, function(){
+      var circles = handler.addCircles(
+        [ #{
+          array = (0...@areas.length).to_a
+          array.map{ |i| "{ lat: #{@areas[i].lat}, lng: #{@areas[i].lng}, radius: (#{@areas[i].radius_miles } * 1609.34) }" }.join ', '
+        } ],
+        { strokeColor: '#FF0000',
+          strokeOpacity: 0.8,
+          strokeWeight: 2,
+          fillColor: '#FF0000',
+          fillOpacity: 0.1
+        }
+      );
+    
+      handler.bounds.extendWith(circles);
+      handler.fitMapToBounds();
+    });
+  });
+
 .main-header
   .container
     .row
@@ -11,6 +37,12 @@
 
 .main-content
   .container
+    .row
+      .table-container
+        %h4.table-header Area Map
+        .table-body
+          %div#area_map.area_map
+  
     %table.table
       %thead
         %tr

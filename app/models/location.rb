@@ -5,7 +5,10 @@ class Location < ActiveRecord::Base
   has_many :ratings, as: :rateable
   has_many :tour_locations
   has_many :tours, through: :tour_locations
-  belongs_to :area
+  
+  has_many :area_locations
+  has_many :area, through: :area_locations
+  
   has_many :availabilities, dependent: :destroy
   has_many :challenges, dependent: :destroy
   has_many :gallery_images, dependent: :destroy
