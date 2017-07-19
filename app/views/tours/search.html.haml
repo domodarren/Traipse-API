@@ -32,9 +32,11 @@
               %td= tour.name
               %td= raw(tour.description)
               - if tour.challenge == 0
-                %td No
+                %td
+                  %i.glyphicon.glyphicon-remove
               - else
-                %td Yes
+                %td
+                  %i.glyphicon.glyphicon-ok
               %td= tour.locations.count
               %td= tour.duration
               - if tour.active?

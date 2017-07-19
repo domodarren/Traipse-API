@@ -6,6 +6,11 @@
       .row
         .col-md-8
           .form-group
+            = f.label :type
+            = f.select :challenge_type, Challenge.challenge_types.keys, {}, {class: "form-control"}
+      .row
+        .col-md-8
+          .form-group
             = f.label :challenge_question
             = f.text_area :question, class: "form-control", rows: 4
         .col-md-4
@@ -13,6 +18,11 @@
             = f.label :challenge_success_text
             = f.text_area :success_text, class: "form-control", rows: 4
         .col-md-8
+          .form-group
+            = f.label :challenge_image, style: "margin-bottom:10px"
+            - if f.object.image?
+              = image_tag f.object.image.url(:thumb)
+            = f.file_field :image
         .col-md-3
           .form-group
             = f.label :challenge_difficulty

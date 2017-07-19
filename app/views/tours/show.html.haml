@@ -1,3 +1,35 @@
+- content_for :javascripts do
+  = javascript_include_tag "//maps.google.com/maps/api/js?key=" + ENV['GOOGLE_MAPS_KEY'], 'data-turbolinks-track' => true, 'charset' => 'utf-8'
+  = javascript_include_tag "//cdn.rawgit.com/mahnunchik/markerclustererplus/master/dist/markerclusterer.min.js", 'data-turbolinks-track' => true, 'charset' => 'utf-8'
+
+:javascript
+  $( document ).ready(function() {
+    var handler = Gmaps.build('Google');
+    handler.buildMap({ internal: {id: 'tour_map'}}, function(){
+      
+      var markers = handler.addMarkers([
+        #{
+          array = (0...@tour.locations.length).to_a
+          array.map{ |i| "{ lat: #{@tour.locations[i].lat}, lng: #{@tour.locations[i].lng}, title: \"#{URI.escape(@tour.locations[i].name)}\"}" }.join ', '
+        }
+      ]);
+      handler.bounds.extendWith(markers);
+      
+      var polylines = handler.addPolylines(
+        [[
+          #{
+            l_array = (0...@tour.locations.length).to_a
+            l_array.map{ |i| "{ lat: #{@tour.locations[i].lat}, lng: #{@tour.locations[i].lng} }" }.join ', '
+          }
+        ]],
+        { strokeColor: '#FF0000'}
+      ); 
+      handler.bounds.extendWith(polylines);
+
+      handler.fitMapToBounds();
+    });
+  });
+
 .main-header
   .container
     .row
@@ -10,6 +42,14 @@
 
 .main-content
   .container
+
+    .row
+      .table-container
+        %h4.table-header Tour Map
+        .table-body
+          %div#tour_map
+    %br
+    %br      
     .row
       .table-container
         %h4.table-header Tour Details
@@ -70,7 +110,7 @@
               %thead
                 %tr
                   %th Question
-                  %th Solutions
+                  %th Image
                   %th Difficulty
                   %th Success Text
                   %th
@@ -78,7 +118,7 @@
               %tbody
                 %tr
                   %td= @tour.challenge.question
-                  %td= @tour.challenge.solutions_text
+                  %td= image_tag @tour.challenge.image.url(:thumb)
                   %td= "#{@tour.challenge.difficulty}/5"
                   %td= @tour.challenge.success_text
                   %td= link_to 'Show', @tour.challenge

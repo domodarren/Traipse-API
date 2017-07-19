@@ -19,8 +19,9 @@
       %table.table
         %thead
           %tr
+            %th Type
             %th Question
-            %th Solutions
+            %th Image
             %th Hint?
             %th Success Text
             %th Difficulty
@@ -29,12 +30,15 @@
         %tbody
           - @challenges.each do |challenge|
             %tr
+              %td= challenge.challenge_type
               %td= raw(challenge.question)
-              %td= challenge.solutions_txt
-              - if challenge.hints == 0
-                %td No
+              %td= image_tag challenge.image.url(:thumb)
+              - if !challenge.hints.empty?
+                %td
+                  %i.glyphicon.glyphicon-ok
               - else
-                %td Yes
+                %td
+                  %i.glyphicon.glyphicon-remove
               %td= raw(challenge.success_text)
               %td= "#{challenge.difficulty}/5"
               - if challenge.disabled

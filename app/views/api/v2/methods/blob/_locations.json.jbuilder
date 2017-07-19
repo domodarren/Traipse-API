@@ -1,6 +1,7 @@
 json.(location, :id, :name, :description, :address, :lat, :lng, :difficulty, :start, :twitter, :position)
-json.image location.picture.url
-json.completed_image location.completed_picture.url
+json.image location.picture.url(:large)
+json.completed_image location.completed_picture.url(:large)
+json.approved hint.approved?
 
 if location.tours.loaded?
   #tmp = []
@@ -49,7 +50,7 @@ end
 
 if location.gallery_images.loaded? && location.gallery_images.length > 0
   tmp = []
-  location.gallery_images.each{ |gimage| tmp.push(gimage.url) }
+  location.gallery_images.each{ |gimage| tmp.push(gimage.url(:large)) }
   
   json.gallery_images do
     json.array! tmp

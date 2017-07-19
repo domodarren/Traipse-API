@@ -1,3 +1,50 @@
+- content_for :javascripts do
+  = javascript_include_tag "//maps.google.com/maps/api/js?key=" + ENV['GOOGLE_MAPS_KEY'], 'data-turbolinks-track' => true, 'charset' => 'utf-8'
+  = javascript_include_tag "//cdn.rawgit.com/mahnunchik/markerclustererplus/master/dist/markerclusterer.min.js", 'data-turbolinks-track' => true, 'charset' => 'utf-8'
+
+:javascript
+  $( document ).ready(function() {
+    var handler = Gmaps.build('Google');
+    handler.buildMap({ internal: {id: 'area_map'}}, function(){
+      var circles = handler.addCircles(
+        [{ lat: #{@area.lat}, lng: #{@area.lng}, radius: #{@area.radius_miles * 1609.34}}],
+        { strokeColor: '#FF0000',
+          strokeOpacity: 0.8,
+          strokeWeight: 2,
+          fillColor: '#FF0000',
+          fillOpacity: 0.1
+        }
+      );
+    
+      handler.bounds.extendWith(circles);
+      
+      var markers = handler.addMarkers([
+        #{
+          array = (0...@area.locations.length).to_a
+          array.map{ |i| "{ lat: #{@area.locations[i].lat}, lng: #{@area.locations[i].lng}, title: \"#{URI.escape(@area.locations[i].name)}\"}" }.join ', '
+        }
+      ]);
+      
+      /*
+      var polylines = handler.addPolylines(
+        [
+          #{
+            t_array = (0...@area.tours.length).to_a
+            t_array.map{ |t| "[ #{
+              l_array = (0...@area.tours[t].locations.length).to_a
+              l_array.map{ |i| "{ lat: #{@area.tours[t].locations[i].lat}, lng: #{@area.tours[t].locations[i].lng} }" }.join ', '
+              } ]" }.join ', '
+          }
+        ],
+        { strokeColor: '#FF0000'}
+      ); */
+      
+      
+      handler.bounds.extendWith(markers);
+      handler.fitMapToBounds();
+    });
+  });
+
 .main-content
   .container
     = form_for @area do |f|
@@ -13,20 +60,37 @@
         %table.table
           .table-body
             .row
-              .col-md-12
+              .col-md-6
                 .form-group
                   = f.label :area_name
                   = f.text_field :name, class: "form-control"
+              .col-md-2
+                .form-group
+                  = f.label :lat
+                  = f.number_field :lat, class: "form-control", step: 'any'
+              .col-md-2
+                .form-group
+                  = f.label :lng
+                  = f.number_field :lng, class: "form-control", step: 'any'
+              .col-md-2
+                .form-group
+                  = f.label :radius_miles
+                  = f.number_field :radius_miles, class: "form-control", step: 'any'
 
       %br
       %br
+      .table-container
+        %h4.table-header Area Map
+        .table-body
+          %div#area_map
+      
       .table-container
         %h4.table-header Add an existing tour
         %table.table
           .table-body
             #area-tours
               .col-md-12
-                = collection_check_boxes :area, :tour_ids, Tour.all, :id, :name do |b|
+                = collection_check_boxes :area, :tour_ids, Tour.joins(:tour_locations).where(tour_locations: {location_id: Location.near([@area.lat, @area.lng], @area.radius_miles).map(&:id)}).uniq, :id, :name do |b|
                   .col-md-4
                     = b.label(class: "check_box") do
                       = b.check_box(class: "check_box")
@@ -41,7 +105,7 @@
           .table-body
             #area-locations
               .col-md-12
-                = collection_check_boxes :area, :location_ids, Location.all, :id, :name do |n|
+                = collection_check_boxes :area, :location_ids, Location.near([@area.lat, @area.lng], @area.radius_miles), :id, :name do |n|
                   .col-md-4
                     = n.label(class: "check_box") do
                       = n.check_box(class: "check_box")

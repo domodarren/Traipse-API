@@ -1,9 +1,42 @@
+- content_for :javascripts do
+  = javascript_include_tag "//maps.google.com/maps/api/js?key=" + ENV['GOOGLE_MAPS_KEY'], 'data-turbolinks-track' => true, 'charset' => 'utf-8'
+  = javascript_include_tag "//cdn.rawgit.com/mahnunchik/markerclustererplus/master/dist/markerclusterer.min.js", 'data-turbolinks-track' => true, 'charset' => 'utf-8'
+
+:javascript
+  $( document ).ready(function() {
+    var handler = Gmaps.build('Google');
+    handler.buildMap({ internal: {id: 'tour_map'}}, function(){
+      
+      var markers = handler.addMarkers([
+        #{
+          array = (0...@tour.locations.length).to_a
+          array.map{ |i| "{ lat: #{@tour.locations[i].lat}, lng: #{@tour.locations[i].lng}, title: \"#{URI.escape(@tour.locations[i].name)}\"}" }.join ', '
+        }
+      ]);
+      handler.bounds.extendWith(markers);
+      
+      var polylines = handler.addPolylines(
+        [[
+          #{
+            l_array = (0...@tour.locations.length).to_a
+            l_array.map{ |i| "{ lat: #{@tour.locations[i].lat}, lng: #{@tour.locations[i].lng} }" }.join ', '
+          }
+        ]],
+        { strokeColor: '#FF0000'}
+      ); 
+      handler.bounds.extendWith(polylines);
+
+      handler.fitMapToBounds();
+    });
+  });
+
+
 .main-content
   .container
     = form_for @tour do |f|
       - if @tour.errors.any?
         #error_explanation
-          %h2= "#{pluralize(@tour.errors.count, "error")} prohibited this tag from being saved:"
+          %h2= "#{pluralize(@tour.errors.count, "error")} prohibited this tour from being saved:"
           %ul
             - @tour.errors.full_messages.each do |msg|
               %li= msg
@@ -102,6 +135,9 @@
       .table-container
         %h4.table-header Tour Locations
         .table-body
+          #tour_map
+          %br
+          %br
           #tour-locations
             .row
               .col-md-2
