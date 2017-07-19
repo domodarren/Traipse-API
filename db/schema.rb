@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170706123204) do
+ActiveRecord::Schema.define(version: 20170713001100) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -55,7 +55,6 @@ ActiveRecord::Schema.define(version: 20170706123204) do
     t.text     "success_text"
     t.integer  "difficulty"
     t.boolean  "disabled",     default: false, null: false
-    t.string   "solutions",    default: [],                 array: true
   end
 
   add_index "challenges", ["disabled"], name: "index_challenges_on_disabled", using: :btree
@@ -148,6 +147,17 @@ ActiveRecord::Schema.define(version: 20170706123204) do
 
   add_index "ratings", ["rateable_id", "rateable_type"], name: "index_ratings_on_rateable_id_and_rateable_type", using: :btree
   add_index "ratings", ["user_id"], name: "index_ratings_on_user_id", using: :btree
+
+  create_table "solutions", force: true do |t|
+    t.integer  "challenge_id"
+    t.boolean  "correct",      default: true
+    t.integer  "order",        default: 0
+    t.string   "text"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+  end
+
+  add_index "solutions", ["challenge_id"], name: "index_solutions_on_challenge_id", using: :btree
 
   create_table "tour_locations", force: true do |t|
     t.integer  "tour_id"
