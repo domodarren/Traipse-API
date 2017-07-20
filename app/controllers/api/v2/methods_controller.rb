@@ -1,43 +1,36 @@
 class Api::V2::MethodsController < ApplicationController
   #skip_before_filter :authenticate_user!, only: [:blob]
-  before_filter :handle_different_param_encodings, only: [:tours, :locations, :hints]
+  before_filter :handle_different_param_encodings, only: [:tours, :locations, :hints, :areas]
+
+  def areas
+    if params[:lat] && params[:lng]
+      @near_areas = Area.near([params[:lat], params[:lng]], 75)
+    end
+    if(params[:id])
+      @requested = Array(Area.find(params[:id]))
+    elsif params[:ids] && params[:ids].length > 0
+      @requested = Area.find(params[:ids])
+    else
+      @all_areas = Area.all
+    end
+  end
 
   def blob
-    if current_user.traipse_admin?
-      #return unapproved stuff for admins
-      if params[:lat] && params[:lng]
-        @locations = Location.near([params[:lat], params[:lng]], 75).where(disabled: false).order(position: :asc).eager_load(:challenges, :tours, :users, :availabilities, :gallery_images)
-  
-        if @locations.any?
-          @tours = Tour.joins(:tour_locations).where(tour_locations: {location_id: @locations.map(&:id)}).uniq.eager_load(:challenge)
-        else
-          @tours = []
-        end
-      else
-        @locations = Location.includes(:challenges, :tours, :users, :availabilities, :gallery_images).where({disabled: false, 'challenges.disabled': false}).order(position: :asc)
-        @tours = Tour.includes(:challenge).joins(:tour_locations => :location).where({tour_locations: {location_id: @locations.map(&:id)}, locations: {disabled: false}, 'challenges.disabled': false}).uniq
-      end
-      
-    else
-      if params[:lat] && params[:lng]
-        @locations = Location.near([params[:lat], params[:lng]], 75).where(approved: true, disabled: false).order(position: :asc).eager_load(:challenges, :tours, :users, :availabilities, :gallery_images)
-  
-        if @locations.any?
-          @tours = Tour.joins(:tour_locations).where(tour_locations: {location_id: @locations.map(&:id)}).uniq.eager_load(:challenge)
-        else
-          @tours = []
-        end
-      else
-        @locations = Location.includes(:challenges, :tours, :users, :availabilities, :gallery_images).where({approved: true, disabled: false, 'challenges.disabled': false}).order(position: :asc)
-        @tours = Tour.includes(:challenge).joins(:tour_locations => :location).where({tour_locations: {location_id: @locations.map(&:id)}, locations: {disabled: false}, 'challenges.disabled': false}).uniq
-      end
-    end
-    query = Challenge.unscoped.where(location_id: @locations.map(&:id), tour_id: @tours.map(&:id))
-    @challenges = Challenge.includes(:hints,:solutions).where(query.where_values.inject(:or))
-    @hints = Hint.where(challenge_id: @challenges.map(&:id))
-    #@hints = Hint.all
     
-    @areas = Area.all
+    if params[:id]
+      @area = Area.find(params[:id])
+      if current_user.traipse_admin?
+        #return unapproved stuff for admins
+        @locations = Location.joins(:area_locations).where(area_locations: {area_id: params[:id]}, disabled: false).order(position: :asc).eager_load(:challenges, :tours, :users, :availabilities, :gallery_images)
+      else
+        @locations = Location.joins(:area_locations).where(area_locations: {area_id: params[:id]}, approved: true, disabled: false).order(position: :asc).eager_load(:challenges, :tours, :users, :availabilities, :gallery_images)
+      end
+      @tours = Tour.includes(:challenge, :locations).where(area_id: params[:id], 'challenges.disabled': false, 'locations.disabled': false)
+      query = Challenge.unscoped.where(location_id: @locations.map(&:id), tour_id: @tours.map(&:id))
+      @challenges = Challenge.includes(:hints,:solutions).where(query.where_values.inject(:or))
+    else
+      custom_error(["No area id passed to request blob for - ensure that the request contains an id parameter"])
+    end
   end
 
   def player_data
@@ -90,96 +83,109 @@ class Api::V2::MethodsController < ApplicationController
   end
 
   def answer
-    input = nil
-    if !params[:body].blank?
-      input = params[:body].downcase
-    end
-    challenge = Challenge.includes(:location, :tour).find(params[:challenge_id])
-    #TODO: change this to a createOrUpdate
-    answer = Answer.where(user_id: current_user.id, challenge_id: params[:challenge_id]).first
-    
-    updated = false
-    
-    if answer.exists?
-      #only update if a new answer and it wasn't already correct
-      if !(input.nil? || answer.correct || answer.body == input)
-          answer.body = input
-          updated = true
-      end
-    else
-      answer = current_user.answers.build(body: input, challenge: challenge)
-      updated = true
-    end
-    
-    if challenge.bonus && challenge.tour
-      area_id = challenge.tour.area_id
-    else
-      area_id = challenge.location.area_id
-    end
-    user = User.include(:hints).find(current_user.id).where('hints.bonus = false AND hints.challenge_id = ?', challenge.id)
-    user_area = UserArea.find_by(user_id: user.id, area_id: area_id)
-    
-    if updated && !input.nil?
-      #TODO: update htis to support different ways of identifying the solution
-      solution = Solution.all.where('challenge_id=? AND lower(text)=?', params[:challenge_id], answer.body).first
+    if params[:challenge_id]
       
-      if solution && solution.correct
-        answer.correct = true
-        #new correct answer
-        
-        points = 0
-        if challenge.bonus && challenge.tour
-          points = 25 - (user.hints.count * 2)
-        else
-          points = (challenge.diffulty * 2) - (user.hints.count * 2)
+      if params[:solution_id]
+        solution = Solution.find(params[:solution_id])
+      elsif !params[:body].blank?
+        input = params[:body].downcase
+        solution = Solution.all.where('challenge_id=? AND lower(text)=?', params[:challenge_id], input).first
+      end
+      
+      challenge = Challenge.includes(:location, :tour).find(params[:challenge_id])
+      #TODO: change this to a createOrUpdate
+      answer = Answer.where(user_id: current_user.id, challenge_id: params[:challenge_id]).first
+      
+      updated = false
+      
+      if answer.exists?
+        #only update if a new answer and it wasn't already correct
+        if !answer.correct && !solution.nil? 
+            answer.body = solution.text
+            answer.correct = solution.correct
+            answer.solution_id = solution.id
+            updated = true
         end
-        user.total_points += points
-
-        if answer.save
-          if user.save
-            if user_area
-              user_area.points += points
-              if user_area.save
-                render json: {success: true, correct: true, points_gained: points, total_points: user.total_points, area_points: user_area.points}, status: :ok
+      else
+        if !solution.nil?
+          answer = current_user.answers.build(body: solution.text, challenge: challenge, solution_id: solution.id)
+        else
+          answer = current_user.answers.build(challenge: challenge)
+        end
+        updated = true
+      end
+      
+      if challenge.bonus && challenge.tour
+        area_id = challenge.tour.area_id
+      else
+        area_id = challenge.location.area_id
+      end
+      user = User.include(:hints).find(current_user.id).where('hints.bonus = false AND hints.challenge_id = ?', challenge.id)
+      user_area = UserArea.find_by(user_id: user.id, area_id: area_id)
+      
+      if updated && !solution.nil?
+        
+        if solution && solution.correct
+          answer.correct = true
+          #new correct answer
+          
+          points = 0
+          if challenge.bonus && challenge.tour
+            points = 25 - (user.hints.count * 2)
+          else
+            points = (challenge.diffulty * 2) - (user.hints.count * 2)
+          end
+          user.total_points += points
+  
+          if answer.save
+            if user.save
+              if user_area
+                user_area.points += points
+                if user_area.save
+                  render json: {success: true, correct: true, points_gained: points, total_points: user.total_points, area_points: user_area.points}, status: :ok
+                else
+                  render json: {success: false, correct: true, message: 'Failed to save updated areascore, but did save correct answer and total score'}
+                end
               else
-                render json: {success: false, correct: true, message: 'Failed to save updated areascore, but did save correct answer and total score'}
+                UserArea.create(user_id: user.id, area_id: area.id, points: points)
+                render json: {success: true, correct: true, points_gained: points, total_points: user.total_points, area_points: points}, status: :ok
               end
             else
-              UserArea.create(user_id: user.id, area_id: area.id, points: points)
-              render json: {success: true, correct: true, points_gained: points, total_points: user.total_points, area_points: points}, status: :ok
+              render json: {success: false, correct: true, message: 'Failed to save updated score, but did save correct answer'}
             end
           else
-            render json: {success: false, correct: true, message: 'Failed to save updated score, but did save correct answer'}
+            render json: {success: false, correct: true, message: 'Failed to save answer data for correct answer'}
           end
-        else
-          render json: {success: false, correct: true, message: 'Failed to save answer data for correct answer'}
+          
+        else 
+          #new wrong answer or no answer (just opening challenge)
+          answer.correct = false
+          area_points = 0;
+          if user_area
+            area_points = user_area.points;
+          end
+          if answer.save
+            render json: {success: true, correct: false, points_gained: 0, total_points: user.total_points, area_points: area_points}, status: :ok
+          else
+            render json: {success: false, correct: false, message: 'Failed to save answer data for wrong answer'}
+          end
         end
-        
-      else 
-        #new wrong answer or no answer (just opening challenge)
-        answer.correct = false
+      else
+        #no change...
         area_points = 0;
         if user_area
           area_points = user_area.points;
         end
-        if answer.save
-          render json: {success: true, correct: false, points_gained: 0, total_points: user.total_points, area_points: area_points}, status: :ok
-        else
-          render json: {success: false, correct: false, message: 'Failed to save answer data for wrong answer'}
-        end
+        render json: {success: true, correct: answer.correct, points_gained: 0, total_points: user.total_points, area_points: area_points, message: 'No change, we\'ve either seen that answer before or you\'d already answered this challenge correctly'}, status: :ok
       end
     else
-      #no change...
-      area_points = 0;
-      if user_area
-        area_points = user_area.points;
-      end
-      render json: {success: true, correct: answer.correct, points_gained: 0, total_points: user.total_points, area_points: area_points, message: 'No change, we\'ve either seen that answer before or you\'d already answered this challenge correctly'}, status: :ok
+      custom_error(["No chellenge id passed to answer - ensure that the request contains a challenge_id parameter"])
+      
     end
   end
 
   # assumed we're only rating locations
-  def ratings
+  def rate
     location = Location.find(params[:location_id])
     location.ratings.build(user: current_user, stars: params[:stars])
     if location.save

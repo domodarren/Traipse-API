@@ -21,6 +21,8 @@ class Challenge < ActiveRecord::Base
   accepts_nested_attributes_for :hints, allow_destroy: true
   accepts_nested_attributes_for :solutions, allow_destroy: true
 
+  after_save :updateAreaTimestamp
+
   scope :bonus, -> { where(location_id: nil) }
   
   has_attached_file :image, :styles => { :medium => "400x300>", :large => "1024x768>", :thumb => "70x94>" }, :default_url => "img/:style/missing.png"
@@ -29,21 +31,21 @@ class Challenge < ActiveRecord::Base
   #CREATE INDEX challenge_txt_idx ON challenges USING GIN (to_tsvector('english', (question || ' ' || success_text)));
   #SELECT * FROM challenges WHERE to_tsvector('english', (question || ' ' || success_text)) @@ plainto_tsquery('city baltimore');
 
-
-
-  #def solutions_text=(val)
-  #  self.solutions = val.strip.split(',')
-  #end
-  #
   def solutions_text
     self.solutions.pluck(:text)
   end
 
-  #private
-  #
-  #  # This is what elasticsearch uses to index the model.
-  #  # If you want anything to be searchable, put it here.
-  #  def as_indexed_json(options = {})
-  #    as_json(only: [:question, :solutions])
-  #  end
+  private
+  
+    def updateAreaTimestamp
+      if !self.tour_id.nil?
+        areas = Tour.find(self.tour_id).area_id
+      elsif !self.location_id.nil?
+        areas = AreaLocation.where(location_id: self.location_id).pluck(:area_id).uniq
+      end
+      
+      Area.where(:id => areas).update_all(last_edit: Time.now.getutc.to_i)
+      
+    end
+      
 end

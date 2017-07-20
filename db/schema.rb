@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170719143000) do
+ActiveRecord::Schema.define(version: 20170720112400) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -46,6 +46,7 @@ ActiveRecord::Schema.define(version: 20170719143000) do
     t.float    "lat"
     t.float    "lng"
     t.float    "radius_miles"
+    t.integer  "last_edit",    default: 0
   end
 
   create_table "availabilities", force: true do |t|

@@ -2,6 +2,8 @@ class Location < ActiveRecord::Base
   #include Elasticsearch::Model
   #include Elasticsearch::Model::Callbacks
 
+  after_save :updateAreaTimestamp
+
   has_many :ratings, as: :rateable
   has_many :tour_locations
   has_many :tours, through: :tour_locations
@@ -42,11 +44,13 @@ class Location < ActiveRecord::Base
   #WHERE to_tsvector('english', (address || ' ' || name || ' ' || description || ' ' || notes)) @@ plainto_tsquery('english','church sampson');
 
 
-  #private
-  #
-  #  # This is what elasticsearch uses to index the model.
-  #  # If you want anything to be searchable, put it here.
-  #  def as_indexed_json(options = {})
-  #    as_json(only: [:name])
-  #  end
+  private
+  
+    def updateAreaTimestamp
+      areas = AreaLocation.where(location_id: self.id).pluck(:area_id).uniq
+      if areas && areas.length > 0
+        Area.where(:id => areas).update_all(last_edit: Time.now.getutc.to_i)
+      end
+    end
+
 end
