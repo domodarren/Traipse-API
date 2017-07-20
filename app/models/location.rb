@@ -9,7 +9,7 @@ class Location < ActiveRecord::Base
   has_many :tours, through: :tour_locations
   
   has_many :area_locations
-  has_many :area, through: :area_locations
+  has_many :areas, through: :area_locations
   
   has_many :availabilities, dependent: :destroy
   has_many :challenges, dependent: :destroy

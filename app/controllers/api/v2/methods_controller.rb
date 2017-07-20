@@ -21,9 +21,9 @@ class Api::V2::MethodsController < ApplicationController
       @area = Area.find(params[:id])
       if current_user.traipse_admin?
         #return unapproved stuff for admins
-        @locations = Location.joins(:area_locations).where(area_locations: {area_id: params[:id]}, disabled: false).order(position: :asc).eager_load(:challenges, :tours, :users, :availabilities, :gallery_images)
+        @locations = Location.joins(:area_locations).where(area_locations: {area_id: params[:id]}, disabled: false).order(position: :asc).eager_load(:areas, :challenges, :tours, :users, :availabilities, :gallery_images)
       else
-        @locations = Location.joins(:area_locations).where(area_locations: {area_id: params[:id]}, approved: true, disabled: false).order(position: :asc).eager_load(:challenges, :tours, :users, :availabilities, :gallery_images)
+        @locations = Location.joins(:area_locations).where(area_locations: {area_id: params[:id]}, approved: true, disabled: false).order(position: :asc).eager_load(:areas, :challenges, :tours, :users, :availabilities, :gallery_images)
       end
       @tours = Tour.includes(:challenge, :locations).where(area_id: params[:id], 'challenges.disabled': false, 'locations.disabled': false)
       query = Challenge.unscoped.where(location_id: @locations.map(&:id), tour_id: @tours.map(&:id))
