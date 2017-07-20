@@ -59,20 +59,8 @@ ActiveRecord::Schema.define(version: 20170719143000) do
 
   add_index "availabilities", ["location_id"], name: "index_availabilities_on_location_id", using: :btree
 
-  create_table "challenges", force: true do |t|
-    t.integer  "tour_id"
-    t.integer  "location_id"
-    t.text     "question"
-    t.datetime "created_at"
-    t.datetime "updated_at"
-    t.text     "success_text"
-    t.integer  "difficulty"
-    t.boolean  "disabled",     default: false, null: false
-  end
-
-  add_index "challenges", ["disabled"], name: "index_challenges_on_disabled", using: :btree
-  add_index "challenges", ["location_id"], name: "index_challenges_on_location_id", using: :btree
-  add_index "challenges", ["tour_id"], name: "index_challenges_on_tour_id", using: :btree
+# Could not dump table "challenges" because of following StandardError
+#   Unknown type 'challenge_type' for column 'challenge_type'
 
   create_table "gallery_images", force: true do |t|
     t.integer  "location_id"
