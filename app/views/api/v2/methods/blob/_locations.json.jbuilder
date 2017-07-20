@@ -1,7 +1,7 @@
 json.(location, :id, :name, :description, :address, :lat, :lng, :difficulty, :start, :twitter, :position)
 json.image location.picture.url(:large)
 json.completed_image location.completed_picture.url(:large)
-json.approved hint.approved?
+json.approved location.approved?
 
 if location.tours.loaded?
   #tmp = []
@@ -12,8 +12,8 @@ if location.tours.loaded?
   end
 end
 
-if location.area
-  json.area location.area.id
+if location.area_ids
+  json.areas location.area_ids
 end
 
 # json.tourId location.tour_id

@@ -38,17 +38,18 @@ Rails.application.routes.draw do
     #scope "(v:api_version)" do
 
       # Pre-load all data
+      get 'methods/areas'
       get 'methods/blob'
 
       # Update user's data
-      post 'methods/tours'
-      post 'methods/locations'
-      post 'methods/hints'
+      post 'methods/add_tours'
+      post 'methods/add_locations'
+      post 'methods/add_hints'
       post 'methods/answer'
       get 'methods/player_data'
 
       # ratings
-      post 'methods/ratings'
+      post 'methods/rate'
 
       # Authentication
       post 'users/facebook_access_token'

@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170719143000) do
+ActiveRecord::Schema.define(version: 20170720125939) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -23,10 +23,12 @@ ActiveRecord::Schema.define(version: 20170719143000) do
     t.boolean  "correct"
     t.datetime "created_at"
     t.datetime "updated_at"
+    t.integer  "solution_id"
   end
 
   add_index "answers", ["challenge_id"], name: "index_answers_on_challenge_id", using: :btree
   add_index "answers", ["correct"], name: "index_answers_on_correct", using: :btree
+  add_index "answers", ["solution_id"], name: "index_answers_on_solution_id", using: :btree
   add_index "answers", ["user_id"], name: "index_answers_on_user_id", using: :btree
 
   create_table "area_locations", force: true do |t|
@@ -46,6 +48,7 @@ ActiveRecord::Schema.define(version: 20170719143000) do
     t.float    "lat"
     t.float    "lng"
     t.float    "radius_miles"
+    t.integer  "last_edit",    default: 0
   end
 
   create_table "availabilities", force: true do |t|

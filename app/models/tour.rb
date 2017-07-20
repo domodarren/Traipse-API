@@ -11,6 +11,7 @@ class Tour < ActiveRecord::Base
 
 
   after_create :assign_tour_start
+  after_save :updateAreaTimestamp
 
   has_attached_file :picture, :styles => { :medium => "400x300>", :large => "1024x768>", :thumb => "70x94>" }, :default_url => "img/:style/missing.png"
   validates_attachment_content_type :picture, :content_type => /\Aimage\/.*\Z/
@@ -37,6 +38,10 @@ class Tour < ActiveRecord::Base
           self.save
         end
       end
+    end
+    
+    def updateAreaTimestamp
+      Area.where(:id => self.area_id).update_all(last_edit: Time.now.getutc.to_i)
     end
 
 end

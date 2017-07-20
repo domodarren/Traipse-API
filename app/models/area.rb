@@ -4,6 +4,15 @@ class Area < ActiveRecord::Base
   has_many :locations, through: :area_locations
   has_many :user_areas
   has_many :users, through: :user_areas
+  
+  reverse_geocoded_by :lat, :lng
+  
+  validates :name, presence: true
+  validates :lat, presence: true
+  validates :lng, presence: true
+  
+  before_save :updateAreaTimestamp
+      
 
   def self.update_points
     Area.all.each do |area|
@@ -24,5 +33,10 @@ class Area < ActiveRecord::Base
       end
     end
   end
+  
+  private
+    def updateAreaTimestamp
+      self.last_edit = Time.now.getutc.to_i
+    end
 
 end

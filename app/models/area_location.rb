@@ -1,6 +1,12 @@
 class AreaLocation < ActiveRecord::Base
 
   belongs_to :area 
-  belongs_to :location 
+  belongs_to :location
+  after_save :updateAreaTimestamp
+  
+  private
+    def updateAreaTimestamp
+      Area.where(:id => self.area_id).update_all(last_edit: Time.now.getutc.to_i)
+    end
 
 end
