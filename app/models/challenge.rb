@@ -32,7 +32,7 @@ class Challenge < ActiveRecord::Base
   #SELECT * FROM challenges WHERE to_tsvector('english', (question || ' ' || success_text)) @@ plainto_tsquery('city baltimore');
 
   def solutions_text
-    self.solutions.pluck(:text)
+    self.solutions.map(&:text)
   end
 
   private

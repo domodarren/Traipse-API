@@ -11,8 +11,8 @@ if location.tours.loaded?
   end
 end
 
-if location.area
-  json.area location.area.id
+if location.areas[0]
+  json.area location.areas[0].id
 end
 
 # json.tourId location.tour_id
