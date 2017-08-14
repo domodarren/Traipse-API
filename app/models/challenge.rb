@@ -1,4 +1,4 @@
-class Challenge < ActiveRecord::Base
+class Challenge < ApplicationRecord
   #include Elasticsearch::Model
   #include Elasticsearch::Model::Callbacks
 
@@ -13,8 +13,8 @@ class Challenge < ActiveRecord::Base
     order_vertical:         'order_vertical'
   }
 
-  belongs_to :tour
-  belongs_to :location
+  belongs_to :tour, optional: true
+  belongs_to :location, optional: true
   has_many :hints, -> { order('hints.order ASC') }, dependent: :destroy
   has_many :answers
   has_many :solutions, -> { order('solutions.order ASC') }, dependent: :destroy
@@ -25,7 +25,7 @@ class Challenge < ActiveRecord::Base
 
   scope :bonus, -> { where(location_id: nil) }
   
-  has_attached_file :image, :styles => { :medium => "400x300>", :large => "1024x768>", :thumb => "70x94>" }, :default_url => "img/:style/missing.png"
+  has_attached_file :image, :styles => { :medium => "400x300>", :large => "1024x768>", :thumb => "70x94>" }, :default_url => ":style/missing.png"
   validates_attachment_content_type :image, :content_type => /\Aimage\/.*\Z/
 
   #CREATE INDEX challenge_txt_idx ON challenges USING GIN (to_tsvector('english', (question || ' ' || success_text)));
@@ -41,7 +41,7 @@ class Challenge < ActiveRecord::Base
       if !self.tour_id.nil?
         areas = Tour.find(self.tour_id).area_id
       elsif !self.location_id.nil?
-        areas = AreaLocation.where(location_id: self.location_id).pluck(:area_id).uniq
+        areas = AreaLocation.where(location_id: self.location_id).pluck(:area_id).distinct
       end
       
       Area.where(:id => areas).update_all(last_edit: Time.now.getutc.to_i)

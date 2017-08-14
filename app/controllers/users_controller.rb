@@ -4,7 +4,7 @@ class UsersController < ApplicationController
   before_action :set_user, only: [:show, :edit, :update, :update_user, :destroy]
   before_action :set_admin_role, except: [:leaderboards]
 
-  skip_before_filter :authenticate_user!, only: [:leaderboards]
+  skip_before_action :authenticate_user!, only: [:leaderboards]
 
   def sort_column
     User.column_names.include?(params[:sort]) ? params[:sort] : "name"

@@ -1,4 +1,4 @@
-class Availability < ActiveRecord::Base
+class Availability < ApplicationRecord
   belongs_to :location
 
   validates_presence_of :start_time, :end_time, :week_day

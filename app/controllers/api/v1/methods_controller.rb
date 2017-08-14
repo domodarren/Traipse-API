@@ -1,19 +1,19 @@
 class Api::V1::MethodsController < ApplicationController
-  skip_before_filter :authenticate_user!, only: [:blob]
-  before_filter :handle_different_param_encodings, only: [:tours, :locations, :hints]
+  skip_before_action :authenticate_user!, only: [:blob]
+  before_action :handle_different_param_encodings, only: [:tours, :locations, :hints]
 
   def blob
     if params[:lat] && params[:lng]
       @locations = Location.near([params[:lat], params[:lng]], 75).where(approved: true, disabled: false).order(position: :asc).eager_load(:challenges, :tours, :users, :availabilities, :gallery_images, :areas)
 
       if @locations.any?
-        @tours = Tour.joins(:tour_locations => :location).where(tour_locations: {location_id: @locations.map(&:id)}).uniq.eager_load(:challenge, :locations, :area)
+        @tours = Tour.joins(:tour_locations => :location).where(tour_locations: {location_id: @locations.map(&:id)}).distinct.eager_load(:challenge, :locations, :area)
       else
         @tours = []
       end
     else
       @locations = Location.includes(:challenges, :tours, :users, :availabilities, :gallery_images, :areas).where({approved: true, disabled: false, 'challenges.disabled': false}).order(position: :asc)
-      @tours = Tour.joins(:tour_locations => :location).where({tour_locations: {location_id: @locations.map(&:id)}, locations: {disabled: false}, 'challenges.disabled': false}).uniq.eager_load(:challenge, :locations, :area)
+      @tours = Tour.joins(:tour_locations => :location).where({tour_locations: {location_id: @locations.map(&:id)}, locations: {disabled: false}, 'challenges.disabled': false}).distinct.eager_load(:challenge, :locations, :area)
     end
     
     #
@@ -25,8 +25,8 @@ class Api::V1::MethodsController < ApplicationController
     #@challenges = Challenge.all
     #@challenges = Challenge.eager_load(:hints)
     
-    query = Challenge.unscoped.where(location_id: @locations.map(&:id), tour_id: @tours.map(&:id))
-    @challenges = Challenge.includes(:hints,:solutions).where(query.where_values.inject(:or))
+    chall = Challenge.includes(:hints,:solutions)
+    @challenges = chall.where(location_id: @locations.map(&:id)).or(chall.where(tour_id: @tours.map(&:id)))
     @hints = Hint.where(challenge_id: @challenges.map(&:id))
     #@hints = Hint.all
     
