@@ -19,10 +19,7 @@
       handler.bounds.extendWith(circles);
       
       var markers = handler.addMarkers([
-        #{
-          array = (0...@locations.length).to_a
-          array.map{ |i| "{ lat: #{@locations[i].lat}, lng: #{@locations[i].lng}, title: \"#{URI.escape(@locations[i].name)}\"}" }.join ', '
-        }
+        #{ area_map_markers(@locations) }
       ]);
       
       /*

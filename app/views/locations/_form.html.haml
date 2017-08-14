@@ -10,7 +10,7 @@
       provider: {zoom:  17, center: { lat: #{@location.lat}, lng: #{@location.lng }}}},
       function(){
         var markers = handler.addMarkers([
-          { lat: #{@location.lat}, lng: #{@location.lng}, title: "#{URI.escape(@location.name)}" }
+          #{ location_map_marker(@location) }
         ]);
   
         handler.bounds.extendWith(markers);
@@ -21,13 +21,6 @@
 .main-content#locations
   .container
     .row
-      .table-container
-        %h4.table-header Location Map
-        .table-body
-          #location_map
-    %br
-    %br
-  
     = form_for @location do |f|
       - if @location.errors.any?
         .col-md-4.col-md-offset-4
@@ -118,7 +111,10 @@
                 .form-group
                   = f.label :tweet
                   = f.text_field :twitter, class: "form-control"
-
+            .row
+              .col-md-12
+                %br
+                #location_map
 
       
       %br

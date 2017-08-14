@@ -19,26 +19,8 @@
       handler.bounds.extendWith(circles);
       
       var markers = handler.addMarkers([
-        #{
-          array = (0...@locations.length).to_a
-          array.map{ |i| "{ lat: #{@locations[i].lat}, lng: #{@locations[i].lng}, title: \"#{URI.escape(@locations[i].name)}\"}" }.join ', '
-        }
+        #{ area_map_markers(@locations) }
       ]);
-      
-      /*
-      var polylines = handler.addPolylines(
-        [
-          #{
-            t_array = (0...@tours.length).to_a
-            t_array.map{ |t| "[ #{
-              l_array = (0...@tours[t].locations.length).to_a
-              l_array.map{ |i| "{ lat: #{@tours[t].locations[i].lat}, lng: #{@tours[t].locations[i].lng} }" }.join ', '
-              } ]" }.join ', '
-          }
-        ],
-        { strokeColor: '#FF0000'}
-      ); */
-      
       
       handler.bounds.extendWith(markers);
       handler.fitMapToBounds();
