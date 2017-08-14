@@ -1,7 +1,7 @@
 source 'https://rubygems.org'
 ruby "2.3.1"
 
-gem 'rails', '>= 5.0.5', '< 5.1'
+gem 'rails', '~> 5.1.3'
 gem 'pg'
 gem 'sass-rails'
 gem 'haml-rails'
@@ -55,6 +55,7 @@ gem 'responders'
 gem 'aws-sdk'
 
 group :development do
+  gem 'listen'
   gem 'pry-byebug'
   gem 'letter_opener'
   #gem 'quiet_assets'

@@ -15,12 +15,17 @@ class AreasController < ApplicationController
 
   def show
     ids = Location.near([@area.lat, @area.lng], @area.radius_miles).map(&:id) + AreaLocation.where('area_id = ?', @area.id).pluck(:id)
-    @locations = Location.where(id: ids.distinct)
+    @locations = Location.where(id: ids.uniq)
     @tours = Tour.joins(:tour_locations).where(tour_locations: {location_id: ids}).distinct
   end
 
   def new
     @area = Area.new
+    @area.tours.build
+    
+    @tours = Tour.all
+    @locations = Location.all
+
   end
 
   def edit

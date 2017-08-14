@@ -63,4 +63,6 @@ Rails.application.configure do
     },
     :s3_region => ENV['AWS_REGION']
   }
+  
+  config.file_watcher = ActiveSupport::EventedFileUpdateChecker
 end
