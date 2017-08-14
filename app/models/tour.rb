@@ -1,4 +1,4 @@
-class Tour < ActiveRecord::Base
+class Tour < ApplicationRecord
   has_many :ratings, as: :rateable
   has_and_belongs_to_many :users
   has_many :tour_locations, -> { order(order: :asc) }
@@ -13,7 +13,7 @@ class Tour < ActiveRecord::Base
   after_create :assign_tour_start
   after_save :updateAreaTimestamp
 
-  has_attached_file :picture, :styles => { :medium => "400x300>", :large => "1024x768>", :thumb => "70x94>" }, :default_url => "img/:style/missing.png"
+  has_attached_file :picture, :styles => { :medium => "400x300>", :large => "1024x768>", :thumb => "70x94>" }, :default_url => ":style/missing.png"
   validates_attachment_content_type :picture, :content_type => /\Aimage\/.*\Z/
 
   has_attached_file :sponsor_splash_picture, :styles => { :large => "1024x1024>", :thumb => "128x128>" }, :default_url => ""

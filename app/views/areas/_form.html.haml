@@ -7,7 +7,7 @@
     var handler = Gmaps.build('Google');
     handler.buildMap({ internal: {id: 'area_map'}}, function(){
       var circles = handler.addCircles(
-        [{ lat: #{@area.lat}, lng: #{@area.lng}, radius: #{@area.radius_miles * 1609.34}}],
+        [#{area_map_circle(@area)}],
         { strokeColor: '#FF0000',
           strokeOpacity: 0.8,
           strokeWeight: 2,
@@ -19,26 +19,8 @@
       handler.bounds.extendWith(circles);
       
       var markers = handler.addMarkers([
-        #{
-          array = (0...@locations.length).to_a
-          array.map{ |i| "{ lat: #{@locations[i].lat}, lng: #{@locations[i].lng}, title: \"#{URI.escape(@locations[i].name)}\"}" }.join ', '
-        }
+        #{ area_map_markers(@locations) }
       ]);
-      
-      /*
-      var polylines = handler.addPolylines(
-        [
-          #{
-            t_array = (0...@tours.length).to_a
-            t_array.map{ |t| "[ #{
-              l_array = (0...@tours[t].locations.length).to_a
-              l_array.map{ |i| "{ lat: #{@tours[t].locations[i].lat}, lng: #{@tours[t].locations[i].lng} }" }.join ', '
-              } ]" }.join ', '
-          }
-        ],
-        { strokeColor: '#FF0000'}
-      ); */
-      
       
       handler.bounds.extendWith(markers);
       handler.fitMapToBounds();
@@ -77,39 +59,40 @@
                   = f.label :radius_miles
                   = f.number_field :radius_miles, class: "form-control", step: 'any'
 
-      %br
-      %br
-      .table-container
-        %h4.table-header Area Map
-        .table-body
-          %div#area_map
+      - if@area.lat && @area.lng
+        %br
+        %br
+        .table-container
+          %h4.table-header Area Map
+          .table-body
+            %div#area_map
       
-      .table-container
-        %h4.table-header Add an existing tour
-        %table.table
-          .table-body
-            #area-tours
-              .col-md-12
-                = collection_check_boxes :area, :tour_ids, @tours, :id, :name do |b|
-                  .col-md-4
-                    = b.label(class: "check_box") do
-                      = b.check_box(class: "check_box")
-                      = b.object.name
-
-
-      %br
-      %br
-      .table-container
-        %h4.table-header Add an existing location
-        %table.table
-          .table-body
-            #area-locations
-              .col-md-12
-                = collection_check_boxes :area, :location_ids, @locations, :id, :name do |n|
-                  .col-md-4
-                    = n.label(class: "check_box") do
-                      = n.check_box(class: "check_box")
-                      = n.object.name
+        .table-container
+          %h4.table-header Add an existing tour
+          %table.table
+            .table-body
+              #area-tours
+                .col-md-12
+                  = collection_check_boxes :area, :tour_ids, @tours, :id, :name do |b|
+                    .col-md-4
+                      = b.label(class: "check_box") do
+                        = b.check_box(class: "check_box")
+                        = b.object.name
+  
+  
+        %br
+        %br
+        .table-container
+          %h4.table-header Add an existing location
+          %table.table
+            .table-body
+              #area-locations
+                .col-md-12
+                  = collection_check_boxes :area, :location_ids, @locations, :id, :name do |n|
+                    .col-md-4
+                      = n.label(class: "check_box") do
+                        = n.check_box(class: "check_box")
+                        = n.object.name
 
       %br
       %br

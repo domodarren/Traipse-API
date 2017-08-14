@@ -10,7 +10,7 @@
       provider: {zoom:  17, center: { lat: #{@location.lat}, lng: #{@location.lng }}}},
       function(){
         var markers = handler.addMarkers([
-          { lat: #{@location.lat}, lng: #{@location.lng}, title: "#{URI.escape(@location.name)}" }
+          #{ location_map_marker(@location) }
         ]);
   
         handler.bounds.extendWith(markers);

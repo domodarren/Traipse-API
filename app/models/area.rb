@@ -1,4 +1,4 @@
-class Area < ActiveRecord::Base
+class Area < ApplicationRecord
   has_many :tours
   has_many :area_locations
   has_many :locations, through: :area_locations

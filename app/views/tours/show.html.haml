@@ -8,19 +8,13 @@
     handler.buildMap({ internal: {id: 'tour_map'}}, function(){
       
       var markers = handler.addMarkers([
-        #{
-          array = (0...@tour.locations.length).to_a
-          array.map{ |i| "{ lat: #{@tour.locations[i].lat}, lng: #{@tour.locations[i].lng}, title: \"#{URI.escape(@tour.locations[i].name)}\"}" }.join ', '
-        }
+        #{ tour_map_markers(@tour.locations) }
       ]);
       handler.bounds.extendWith(markers);
       
       var polylines = handler.addPolylines(
         [[
-          #{
-            l_array = (0...@tour.locations.length).to_a
-            l_array.map{ |i| "{ lat: #{@tour.locations[i].lat}, lng: #{@tour.locations[i].lng} }" }.join ', '
-          }
+          #{ tour_map_polylines(@tour.locations) }
         ]],
         { strokeColor: '#FF0000'}
       ); 

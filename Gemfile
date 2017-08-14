@@ -1,12 +1,12 @@
 source 'https://rubygems.org'
 ruby "2.3.1"
 
-gem 'rails', '4.1.6'
+gem 'rails', '~> 5.1.3'
 gem 'pg'
-gem 'sass-rails', '~> 4.0.3'
+gem 'sass-rails'
 gem 'haml-rails'
 gem 'uglifier', '>= 1.3.0'
-gem 'coffee-rails', '~> 4.0.0'
+gem 'coffee-rails'
 gem 'jquery-rails'
 gem 'sdoc', '~> 0.4.0',          group: :doc
 gem 'spring',        group: :development
@@ -18,7 +18,7 @@ gem 'bootstrap-sass', '~> 3.2.0.1'
 gem 'geocoder'
 gem 'jbuilder', '~> 2.0'
 gem 'versioncake'
-gem 'paperclip', '~> 4.2'
+gem 'paperclip'
 gem 'acts_as_list'
 gem 'omniauth-google-oauth2'
 gem 'omniauth-facebook'
@@ -42,21 +42,27 @@ gem 'bootstrap-timepicker-rails-addon', '~> 0.5.1'
 
 gem "bootstrap-colorpicker-rails"
 
+
+# rails update
+gem 'responders'
+
 ## Search
 #gem 'elasticsearch-model', require: 'elasticsearch/model'
 #gem 'elasticsearch-rails'
 
 # Used to host profile images; version is set below 2.0 for
 # the following reason: http://ruby.awsblog.com/post/TxFKSK2QJE6RPZ/Upcoming-Stable-Release-of-AWS-SDK-for-Ruby-Version-2
-gem 'aws-sdk', '< 2.0'
+gem 'aws-sdk'
 
 group :development do
+  gem 'listen'
   gem 'pry-byebug'
   gem 'letter_opener'
-  gem 'quiet_assets'
-  gem 'better_errors'
+  #gem 'quiet_assets'
+  gem 'better_errors', '= 2.2.0'
   gem 'binding_of_caller'
   gem 'rails-erd'
   gem 'annotate'
   gem 'thin'
+  gem 'web-console'
 end

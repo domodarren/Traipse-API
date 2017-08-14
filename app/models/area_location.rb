@@ -1,4 +1,4 @@
-class AreaLocation < ActiveRecord::Base
+class AreaLocation < ApplicationRecord
 
   belongs_to :area 
   belongs_to :location

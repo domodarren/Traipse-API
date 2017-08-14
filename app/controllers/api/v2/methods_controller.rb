@@ -1,6 +1,6 @@
 class Api::V2::MethodsController < ApplicationController
-  #skip_before_filter :authenticate_user!, only: [:blob]
-  before_filter :handle_different_param_encodings, only: [:tours, :locations, :hints, :areas]
+  #skip_before_action :authenticate_user!, only: [:blob]
+  before_action :handle_different_param_encodings, only: [:tours, :locations, :hints, :areas]
 
   def areas
     if params[:lat] && params[:lng]
@@ -26,8 +26,9 @@ class Api::V2::MethodsController < ApplicationController
         @locations = Location.joins(:area_locations).where(area_locations: {area_id: params[:id]}, approved: true, disabled: false).order(position: :asc).eager_load(:areas, :challenges, :tours, :users, :availabilities, :gallery_images)
       end
       @tours = Tour.includes(:challenge, :locations, :area).where(area_id: params[:id], 'challenges.disabled': false, 'locations.disabled': false)
-      query = Challenge.unscoped.where(location_id: @locations.map(&:id), tour_id: @tours.map(&:id))
-      @challenges = Challenge.includes(:hints,:solutions).where(query.where_values.inject(:or))
+      
+      chall = Challenge.includes(:hints,:solutions)
+      @challenges = chall.where(location_id: @locations.map(&:id)).or(chall.where(tour_id: @tours.map(&:id)))
     else
       custom_error(["No area id passed to request blob for - ensure that the request contains an id parameter"])
     end

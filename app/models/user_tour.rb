@@ -1,4 +1,4 @@
-class UserTour < ActiveRecord::Base
+class UserTour < ApplicationRecord
   belongs_to :user
   belongs_to :tour
 
