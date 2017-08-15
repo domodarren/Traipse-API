@@ -86,6 +86,13 @@ class Api::V2::MethodsController < ApplicationController
   def answer
     if params[:challenge_id]
       
+      if params[:created_at]
+        c_at = Time.at(params[:created_at] / 1000.0f)
+      end
+      if params[:updated_at]
+        u_at = Time.at(params[:updated_at] / 1000.0f)
+      end
+      
       if params[:solution_id]
         solution = Solution.find(params[:solution_id])
       elsif !params[:body].blank?
@@ -107,6 +114,16 @@ class Api::V2::MethodsController < ApplicationController
             answer.solution_id = solution.id
             updated = true
         end
+        
+        # OR if created_at and updated_at passed use them to update answer fields for time at location tracking
+        if c_at && (!answer.created_at || c_at < answer.created_at)
+          answer.created_at = c_at
+          updated = true
+        end
+        if u_at && (!answer.updated_at || u_at > answer.updated_at)
+          answer.updated_at = u_at
+          updated = true
+        end
       else
         if !solution.nil?
           answer = current_user.answers.build(body: solution.text, challenge: challenge, solution_id: solution.id)
@@ -114,6 +131,13 @@ class Api::V2::MethodsController < ApplicationController
           answer = current_user.answers.build(challenge: challenge)
         end
         updated = true
+        #if created_at and updated_at passed use them to update answer fields for time at location tracking
+        if c_at && (!answer.created_at || c_at < answer.created_at)
+          answer.created_at = c_at
+        end
+        if u_at && (!answer.updated_at)
+          answer.updated_at = u_at
+        end
       end
       
       if challenge.bonus && challenge.tour
@@ -162,6 +186,7 @@ class Api::V2::MethodsController < ApplicationController
           #new wrong answer or no answer (just opening challenge)
           answer.correct = false
           area_points = 0;
+          
           if user_area
             area_points = user_area.points;
           end
