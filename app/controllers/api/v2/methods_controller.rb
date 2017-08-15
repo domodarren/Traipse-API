@@ -135,7 +135,7 @@ class Api::V2::MethodsController < ApplicationController
         if c_at && (!answer.created_at || c_at < answer.created_at)
           answer.created_at = c_at
         end
-        if u_at && (!answer.updated_at)
+        if u_at #creating it for first time with updated time
           answer.updated_at = u_at
         end
       end
