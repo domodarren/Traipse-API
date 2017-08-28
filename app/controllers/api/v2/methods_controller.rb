@@ -87,10 +87,10 @@ class Api::V2::MethodsController < ApplicationController
     if params[:challenge_id]
       
       if params[:created_at]
-        c_at = Time.at(params[:created_at] / 1000.0f)
+        c_at = Time.at(params[:created_at] / 1000.0)
       end
       if params[:updated_at]
-        u_at = Time.at(params[:updated_at] / 1000.0f)
+        u_at = Time.at(params[:updated_at] / 1000.0)
       end
       
       if params[:solution_id]
