@@ -14,5 +14,5 @@
               = f.number_field :order, :hint => 'Set a lower order value to move a location up the list', class: "form-control"
           .col-md-9
         = f.fields_for :location do |loc|
-          = render 'location_fields', :f => loc
+          = render 'location_fields', f: loc, locals: {form_tour_id: form_tour_id}
 %hr

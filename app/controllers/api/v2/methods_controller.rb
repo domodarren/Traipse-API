@@ -21,14 +21,15 @@ class Api::V2::MethodsController < ApplicationController
       @area = Area.find(params[:id])
       if current_user.traipse_admin?
         #return unapproved stuff for admins
-        @locations = Location.joins(:area_locations).where(area_locations: {area_id: params[:id]}, disabled: false).order(position: :asc).eager_load(:areas, :challenges, :tours, :users, :availabilities, :gallery_images)
+        @locations = Location.includes(:availabilities, :gallery_images, :area_locations, :tour_locations, location_challenges: {challenge: [:hints, :solutions]}).where(area_locations: {area_id: params[:id]}, disabled: false) #.order(position: :asc)
       else
-        @locations = Location.joins(:area_locations).where(area_locations: {area_id: params[:id]}, approved: true, disabled: false).order(position: :asc).eager_load(:areas, :challenges, :tours, :users, :availabilities, :gallery_images)
+        @locations = Location.includes(:availabilities, :gallery_images, :area_locations, :tour_locations, location_challenges: {challenge: [:hints, :solutions]}).where(area_locations: {area_id: params[:id]}, approved: true, disabled: false) #.order(position: :asc)
       end
-      @tours = Tour.includes(:challenge, :locations, :area).where(area_id: params[:id], 'challenges.disabled': false, 'locations.disabled': false)
+      @tours = Tour.includes({tour_locations: :location}, :area, tour_challenge: {challenge: [:hints, :solutions]}).where(area_id: params[:id], 'challenges.disabled': false, 'locations.disabled': false)
       
-      chall = Challenge.includes(:hints,:solutions)
-      @challenges = chall.where(location_id: @locations.map(&:id)).or(chall.where(tour_id: @tours.map(&:id)))
+      #chall = Challenge.joins(:location_challenges, :tour_challenges).includes()
+      #@challenges = chall.where('location_challenges.location_id': @locations.map(&:id)).or(chall.where('tour_challenges.tour_id': @tours.map(&:id)))
+      
     else
       custom_error(["No area id passed to request blob for - ensure that the request contains an id parameter"])
     end
@@ -87,10 +88,10 @@ class Api::V2::MethodsController < ApplicationController
     if params[:challenge_id]
       
       if params[:created_at]
-        c_at = Time.at(params[:created_at] / 1000.0f)
+        c_at = Time.at(params[:created_at] / 1000.0)
       end
       if params[:updated_at]
-        u_at = Time.at(params[:updated_at] / 1000.0f)
+        u_at = Time.at(params[:updated_at] / 1000.0)
       end
       
       if params[:solution_id]
@@ -100,7 +101,7 @@ class Api::V2::MethodsController < ApplicationController
         solution = Solution.all.where('challenge_id=? AND lower(text)=?', params[:challenge_id], input).first
       end
       
-      challenge = Challenge.includes(:location, :tour).find(params[:challenge_id])
+      challenge = Challenge.includes(:locations, :tours).find(params[:challenge_id])
       #TODO: change this to a createOrUpdate
       answer = Answer.where(user_id: current_user.id, challenge_id: params[:challenge_id]).first
       
@@ -140,12 +141,15 @@ class Api::V2::MethodsController < ApplicationController
         end
       end
       
-      if challenge.bonus && challenge.tour
-        area_id = challenge.tour.area_id
+      user = User.include(:hints).find(current_user.id).where('hints.bonus = false AND hints.challenge_id = ?', challenge.id)
+      
+      #TODO: update to handle multiple tours per challenge (shouldn't happen but is possible in data model)
+      #      would need to know which area they were answerng for OR update the output format to allow for multiple area 
+      if challenge.bonus && challenge.tours && challenge.tours.length > 0
+        area_id = challenge.tours[0].area_id
       else
         area_id = challenge.location.area_id
       end
-      user = User.include(:hints).find(current_user.id).where('hints.bonus = false AND hints.challenge_id = ?', challenge.id)
       user_area = UserArea.find_by(user_id: user.id, area_id: area_id)
       
       if updated && !solution.nil?
@@ -155,7 +159,7 @@ class Api::V2::MethodsController < ApplicationController
           #new correct answer
           
           points = 0
-          if challenge.bonus && challenge.tour
+          if challenge.bonus && challenge.tours && challenge.tours[0]
             points = 25 - (user.hints.count * 2)
           else
             points = (challenge.diffulty * 2) - (user.hints.count * 2)

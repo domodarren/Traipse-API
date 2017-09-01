@@ -4,11 +4,15 @@ class Tour < ApplicationRecord
   has_many :tour_locations, -> { order(order: :asc) }
   has_many :locations, -> { order('tour_locations.order ASC') }, through: :tour_locations
   belongs_to :area
-  has_one :challenge, dependent: :destroy
+  
+  has_one :tour_challenge, dependent: :destroy
+  has_one :challenge, through: :tour_challenge, dependent: :destroy
+  
   accepts_nested_attributes_for :tour_locations, :reject_if => :all_blank, :allow_destroy => true
-  accepts_nested_attributes_for :challenge
   accepts_nested_attributes_for :locations
-
+  accepts_nested_attributes_for :tour_challenge
+  accepts_nested_attributes_for :challenge
+  
 
   after_create :assign_tour_start
   after_save :updateAreaTimestamp

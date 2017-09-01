@@ -21,6 +21,7 @@ if tour.area
   json.area tour.area.id
 end
 
-if tour.challenge
-  json.challenge tour.challenge.id
+if tour.tour_challenge
+  #json.challenge tour.challenge.id
+  json.challenge tour.tour_challenge, partial: 'api/v2/methods/blob/challenges', as: :link_challenge
 end

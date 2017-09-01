@@ -3,39 +3,32 @@ json.image location.picture.url(:large)
 json.completed_image location.completed_picture.url(:large)
 json.approved location.approved?
 
-if location.tours.loaded?
+#if location.tours.loaded?
   #tmp = []
   #location.tours.each { |tour| tmp.push(tour.id) }
-  tmp = location.tours.map(&:id)
+  tmp = location.tour_locations.map(&:tour_id)
   json.tours do
     json.array! tmp
   end
-end
+#end
 
-if location.area_ids
-  json.areas location.area_ids
-end
-
-# json.tourId location.tour_id
-#
-# if location.tours.any?
-#   json.active location.tour.active
-# end
-
-if location.user_id && !User.find(location.user_id).admin
-  json.user_created true
-else
-  json.user_created false
-end
-
-if location.challenges.loaded?
-  #tmp = []
-  #location.challenges.each { |challenge| tmp.push(challenge.id) }
-  tmp = location.challenges.map(&:id)
-  json.challenges do
-    json.array! tmp
+#if location.area_locations.any?
+  tmp2 = location.area_locations.map(&:area_id)
+  json.areas do
+    json.array! tmp2
   end
-end
+#end
+
+
+#if location.user_id && !User.find(location.user_id).admin
+#  json.user_created true
+#else
+#  json.user_created false
+#end
+
+#if location.location_challenges
+  json.challenges location.location_challenges, partial: 'api/v2/methods/blob/challenges', as: :link_challenge
+#end
 
 if location.availabilities.loaded? && location.availabilities.length > 0
   tmp = []
