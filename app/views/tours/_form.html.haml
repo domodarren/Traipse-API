@@ -39,11 +39,11 @@
         %h4.table-header Tour Details
         .table-body
           .row
-            .col-md-4
+            .col-md-3
               .form-group
                 = f.label :tour_name
                 = f.text_field :name, class: "form-control"
-            .col-md-4
+            .col-md-3
               .form-group
                 = f.label :starting_location
                 = collection_select :tour, :start, @tour.locations, :id, :name, {}, {class: "form-control"}
@@ -51,6 +51,10 @@
               .form-group
                 = f.label :tour_duration
                 = f.number_field :duration, class: "form-control", step: 0.25
+            .col-md-2
+              .form-group
+                = f.label :reward_points
+                = f.number_field :reward_points, class: "form-control", step: 1
             .col-md-2
               .form-group
                 = f.label :tour_active

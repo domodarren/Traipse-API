@@ -16,7 +16,6 @@ class Api::V2::MethodsController < ApplicationController
   end
 
   def blob
-    
     if params[:id]
       @area = Area.find(params[:id])
       if current_user.traipse_admin?
@@ -41,6 +40,7 @@ class Api::V2::MethodsController < ApplicationController
     @hints = current_user.hints
     @challenges = current_user.challenges_completed
     @points = current_user.points
+    @user_areas = current_user.user_areas
   end
 
   # Methods below could but in their own controllers, but keeping them here since it's pretty simple for now.
@@ -85,7 +85,7 @@ class Api::V2::MethodsController < ApplicationController
   end
 
   def answer
-    if params[:challenge_id]
+    if (params[:location_id] || params[:tour_id]) && params[:challenge_id]
       
       if params[:created_at]
         c_at = Time.at(params[:created_at] / 1000.0)
@@ -148,7 +148,7 @@ class Api::V2::MethodsController < ApplicationController
       if challenge.bonus && challenge.tours && challenge.tours.length > 0
         area_id = challenge.tours[0].area_id
       else
-        area_id = challenge.location.area_id
+        area_id = challenge.locations[0].area_id
       end
       user_area = UserArea.find_by(user_id: user.id, area_id: area_id)
       
@@ -165,19 +165,35 @@ class Api::V2::MethodsController < ApplicationController
             points = (challenge.diffulty * 2) - (user.hints.count * 2)
           end
           user.total_points += points
+          
+          reward_points = 0
+          if params[:location_id] && challenge.locations && challenge.locations.length > 0
+            challenge.locations.each do |loc|
+              if loc.id == params[:location_id]
+                reward_points = loc.reward_points
+              end
+            end
+          elsif params[:tour_id] && challenge.tours && challenge.tours.length > 0
+            challenge.tours.each do |tou|
+              if tou.id == params[:tour_id]
+                reward_points = tou.reward_points
+              end
+            end
+          end
   
           if answer.save
             if user.save
               if user_area
                 user_area.points += points
+                user_area.reward_points += reward_points
                 if user_area.save
-                  render json: {success: true, correct: true, points_gained: points, total_points: user.total_points, area_points: user_area.points}, status: :ok
+                  render json: {success: true, correct: true, points_gained: points, total_points: user.total_points, area_points: user_area.points, area_reward_points: user_area.reward_points}, status: :ok
                 else
                   render json: {success: false, correct: true, message: 'Failed to save updated areascore, but did save correct answer and total score'}
                 end
               else
-                UserArea.create(user_id: user.id, area_id: area.id, points: points)
-                render json: {success: true, correct: true, points_gained: points, total_points: user.total_points, area_points: points}, status: :ok
+                UserArea.create(user_id: user.id, area_id: area.id, points: points, reward_points: reward_points)
+                render json: {success: true, correct: true, points_gained: points, total_points: user.total_points, area_points: points, area_reward_points: reward_points}, status: :ok
               end
             else
               render json: {success: false, correct: true, message: 'Failed to save updated score, but did save correct answer'}
@@ -186,16 +202,18 @@ class Api::V2::MethodsController < ApplicationController
             render json: {success: false, correct: true, message: 'Failed to save answer data for correct answer'}
           end
           
-        else 
+        else
           #new wrong answer or no answer (just opening challenge)
           answer.correct = false
           area_points = 0;
+          reward_points = 0;
           
           if user_area
             area_points = user_area.points;
+            area_reward_points = user_area.reward_points;
           end
           if answer.save
-            render json: {success: true, correct: false, points_gained: 0, total_points: user.total_points, area_points: area_points}, status: :ok
+            render json: {success: true, correct: false, points_gained: 0, total_points: user.total_points, area_points: area_points, area_reward_points: area_reward_points}, status: :ok
           else
             render json: {success: false, correct: false, message: 'Failed to save answer data for wrong answer'}
           end
@@ -205,12 +223,14 @@ class Api::V2::MethodsController < ApplicationController
         area_points = 0;
         if user_area
           area_points = user_area.points;
+          area_reward_points = user_area.reward_points;
         end
-        render json: {success: true, correct: answer.correct, points_gained: 0, total_points: user.total_points, area_points: area_points, message: 'No change, we\'ve either seen that answer before or you\'d already answered this challenge correctly'}, status: :ok
+        render json: {success: true, correct: answer.correct, points_gained: 0, total_points: user.total_points, area_points: area_points, area_reward_points: area_reward_points, message: 'No change, we\'ve either seen that answer before or you\'d already answered this challenge correctly'}, status: :ok
       end
+    elsif !(params[:location_id] || params[:tour_id])
+      custom_error(["No location or tour id passed to answer - ensure that the request contains a location_id or tour_id parameter"])
     else
       custom_error(["No chellenge id passed to answer - ensure that the request contains a challenge_id parameter"])
-      
     end
   end
 

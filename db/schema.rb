@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170901134900) do
+ActiveRecord::Schema.define(version: 20170901235100) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -129,6 +129,7 @@ ActiveRecord::Schema.define(version: 20170901134900) do
     t.integer "user_id"
     t.boolean "approved", default: false
     t.boolean "disabled", default: false, null: false
+    t.integer "reward_points", default: 0
     t.index ["approved"], name: "index_locations_on_approved"
     t.index ["disabled"], name: "index_locations_on_disabled"
     t.index ["lat"], name: "index_locations_on_lat"
@@ -214,6 +215,7 @@ ActiveRecord::Schema.define(version: 20170901134900) do
     t.string "sponsor_bg_color", limit: 255
     t.string "sponsor_name", limit: 255
     t.string "sponsor_text_color", limit: 255
+    t.integer "reward_points", default: 0
     t.index ["active"], name: "index_tours_on_active"
   end
 
@@ -230,6 +232,8 @@ ActiveRecord::Schema.define(version: 20170901134900) do
     t.integer "points"
     t.datetime "created_at"
     t.datetime "updated_at"
+    t.integer "reward_points", default: 0
+    t.integer "reward_points_spent", default: 0
     t.index ["area_id"], name: "index_user_areas_on_area_id"
     t.index ["user_id"], name: "index_user_areas_on_user_id"
   end

@@ -107,10 +107,14 @@
                   = f.label :notes
                   = f.text_area :notes, class: "form-control textarea", rows: 4
             .row
-              .col-md-12
+              .col-md-6
                 .form-group
                   = f.label :tweet
                   = f.text_field :twitter, class: "form-control"
+              .col-md-6
+                .form-group
+                  = f.label :Reward_points
+                  = f.number_field :reward_points, class: "form-control", step: 1
             .row
               .col-md-12
                 %br
