@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170720125939) do
+ActiveRecord::Schema.define(version: 20170901235100) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -92,6 +92,18 @@ ActiveRecord::Schema.define(version: 20170720125939) do
     t.index ["user_id"], name: "index_hints_users_on_user_id"
   end
 
+  create_table "location_challenges", force: :cascade do |t|
+    t.bigint "location_id"
+    t.bigint "challenge_id"
+    t.bigint "tour_id"
+    t.boolean "primary", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["challenge_id"], name: "index_location_challenges_on_challenge_id"
+    t.index ["location_id"], name: "index_location_challenges_on_location_id"
+    t.index ["tour_id"], name: "index_location_challenges_on_tour_id"
+  end
+
   create_table "locations", id: :serial, force: :cascade do |t|
     t.float "lat"
     t.float "lng"
@@ -117,6 +129,7 @@ ActiveRecord::Schema.define(version: 20170720125939) do
     t.integer "user_id"
     t.boolean "approved", default: false
     t.boolean "disabled", default: false, null: false
+    t.integer "reward_points", default: 0
     t.index ["approved"], name: "index_locations_on_approved"
     t.index ["disabled"], name: "index_locations_on_disabled"
     t.index ["lat"], name: "index_locations_on_lat"
@@ -157,6 +170,15 @@ ActiveRecord::Schema.define(version: 20170720125939) do
     t.index ["challenge_id"], name: "index_solutions_on_challenge_id"
   end
 
+  create_table "tour_challenges", force: :cascade do |t|
+    t.bigint "tour_id"
+    t.bigint "challenge_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["challenge_id"], name: "index_tour_challenges_on_challenge_id"
+    t.index ["tour_id"], name: "index_tour_challenges_on_tour_id"
+  end
+
   create_table "tour_locations", id: :serial, force: :cascade do |t|
     t.integer "tour_id"
     t.integer "location_id"
@@ -193,6 +215,7 @@ ActiveRecord::Schema.define(version: 20170720125939) do
     t.string "sponsor_bg_color", limit: 255
     t.string "sponsor_name", limit: 255
     t.string "sponsor_text_color", limit: 255
+    t.integer "reward_points", default: 0
     t.index ["active"], name: "index_tours_on_active"
   end
 
@@ -209,6 +232,8 @@ ActiveRecord::Schema.define(version: 20170720125939) do
     t.integer "points"
     t.datetime "created_at"
     t.datetime "updated_at"
+    t.integer "reward_points", default: 0
+    t.integer "reward_points_spent", default: 0
     t.index ["area_id"], name: "index_user_areas_on_area_id"
     t.index ["user_id"], name: "index_user_areas_on_user_id"
   end

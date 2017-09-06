@@ -4,4 +4,5 @@ json.myData do
   json.hints @hints.pluck(:id)
   json.challenges @challenges.pluck(:id)
   json.points @points
+  json.user_areas @user_areas, partial: 'api/v2/methods/player_data/user_area', as: :user_area
 end

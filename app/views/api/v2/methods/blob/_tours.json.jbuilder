@@ -1,5 +1,5 @@
 json.ignore_nil!
-json.(tour, :id, :name, :duration, :description, :twitter, :active, :start)
+json.(tour, :id, :name, :duration, :description, :twitter, :active, :start, :reward_points)
 if !tour.sponsor_name.blank?
   json.(tour, :sponsor_name, :sponsor_text, :sponsor_bg_color, :sponsor_text_color)
 end
@@ -21,6 +21,7 @@ if tour.area
   json.area tour.area.id
 end
 
-if tour.challenge
-  json.challenge tour.challenge.id
+if tour.tour_challenge
+  #json.challenge tour.challenge.id
+  json.challenge tour.tour_challenge, partial: 'api/v2/methods/blob/challenges', as: :link_challenge
 end

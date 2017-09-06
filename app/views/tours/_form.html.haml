@@ -39,11 +39,11 @@
         %h4.table-header Tour Details
         .table-body
           .row
-            .col-md-4
+            .col-md-3
               .form-group
                 = f.label :tour_name
                 = f.text_field :name, class: "form-control"
-            .col-md-4
+            .col-md-3
               .form-group
                 = f.label :starting_location
                 = collection_select :tour, :start, @tour.locations, :id, :name, {}, {class: "form-control"}
@@ -51,6 +51,10 @@
               .form-group
                 = f.label :tour_duration
                 = f.number_field :duration, class: "form-control", step: 0.25
+            .col-md-2
+              .form-group
+                = f.label :reward_points
+                = f.number_field :reward_points, class: "form-control", step: 1
             .col-md-2
               .form-group
                 = f.label :tour_active
@@ -142,10 +146,10 @@
                 = f.label :disabled, class: 'col-form-label'
               .col-md-3
             = f.fields_for :tour_locations do |tl|
-              = render 'tour_location_fields', :f => tl
+              = render 'tour_location_fields', f: tl
             .links
               = link_to_add_association 'Add Existing Location', f, :tour_locations, force_non_association_create: true, class: "btn btn-primary"
-              = link_to_add_association 'Add New Location', f, :tour_locations, force_non_association_create: true, wrap_object: Proc.new {|tour_location| tour_location.build_location; tour_location }, partial: 'tour_location_full_fields', class: "btn btn-primary"
+              = link_to_add_association 'Add New Location', f, :tour_locations, force_non_association_create: true, wrap_object: Proc.new {|tour_location| tour_location.build_location; tour_location }, render_options: {locals: { form_tour_id: @tour.id} }, partial: 'tour_location_full_fields', class: "btn btn-primary"
 
       %br
 

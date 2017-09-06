@@ -23,6 +23,7 @@
             %th Challenge?
             %th # Of Locations
             %th Duration
+            %th Reward points
             %th Active
             %th Sponsored
             %th Actions
@@ -39,6 +40,7 @@
                   %i.glyphicon.glyphicon-ok
               %td= tour.locations.count
               %td= tour.duration
+              %td= tour.reward_points
               - if tour.active?
                 %td
                   %i.glyphicon.glyphicon-ok

@@ -47,12 +47,14 @@
                 %th Difficulty
                 %th Notes
                 %th Tweet
+                %th Reward points
                 %th Disabled
             %tbody
               %td= raw(@location.description)
               %td= "#{@location.difficulty}/5"
               %td= raw(@location.notes)
               %td= raw(@location.twitter)
+              %td= @location.reward_points
               - if @location.disabled
                 %td
                   %i.glyphicon.glyphicon-remove
@@ -127,7 +129,7 @@
                   %td= format_time(availability.end_time)
 
 
-    - if @location.challenges.count > 0
+    - if @location.location_challenges.count > 0
       %br
       %br
       .row
@@ -142,83 +144,28 @@
                   %th Image
                   %th Difficulty
                   %th Success Text
+                  %th Primary
+                  %th Tour
                   %th
                   %th
-              - @location.challenges.each do |challenge|
+              - @location.location_challenges.each do |location_challenge|
                 %tbody
-                  %td= challenge.challenge_type
-                  %td= challenge.question
-                  %td= image_tag challenge.image.url(:thumb)
-                  %td= "#{challenge.difficulty}/5"
-                  %td= challenge.success_text
-                  %td= link_to 'Show', challenge
-                  %td= link_to 'Edit', edit_challenge_path(challenge)
+                  %td= location_challenge.challenge.challenge_type
+                  %td= location_challenge.challenge.question
+                  %td= image_tag location_challenge.challenge.image.url(:thumb)
+                  %td= "#{location_challenge.challenge.difficulty}/5"
+                  %td= location_challenge.challenge.success_text
+                  - if location_challenge.primary
+                    %td
+                      %i.glyphicon.glyphicon-ok
+                  - else
+                    %td
+                      %i.glyphicon.glyphicon-remove
+                  - if location_challenge.tour_id
+                    %td= location_challenge.tour_id
+                  - else
+                    %td
+                      %i.glyphicon.glyphicon-remove
+                  %td= link_to 'Show', location_challenge.challenge
+                  %td= link_to 'Edit', edit_challenge_path(location_challenge.challenge)
 
-
--# .container{style: "padding: 60px 0"}
--#   .row.content-header
--#     .col-md-8
--#       %h3
--#         %b Location:
--#         = @location.name
--#     .col-md-4
--#       = link_to 'Edit', edit_location_path(@location), class: "btn btn-primary"
--#
--#   %br
--#   .row
--#     .col-md-12
--#       %table.table.table-hover
--#         %thead
--#           %tr
--#             %th Description
--#             %th Address
--#             %th Difficulty
--#             %th Latitude
--#             %th Longitude
--#             %th Notes
--#         %tbody
--#           %td= @location.description
--#           %td= @location.address
--#           %td= "#{@location.difficulty}/5"
--#           %td= @location.lat
--#           %td= @location.lng
--#           %td= @location.notes
--#
-    - if @location.completed_picture?
-      = image_tag @location.completed_picture.url(:medium)
--#
--#   .row
--#     - @location.availabilities.each do |availability|
--#       .card-header.challenge
--#         %h4= availability.week_day
--#       .card-body
--#         %div
--#           %h5
--#             = format_time(availability.start_time)
--#             to
--#             = format_time(availability.end_time)
--#
--#   %br
--#   %br
--#
-  .row
-    - @location.challenges.each do |challenge|
-      .col-md-4
-        = link_to challenge do
-          .card
-            .card-header.challenge
-              %h4 Challenge
-            .card-body
-              %div
-                %h5 Question
-                %p= challenge.question
-              %div
-                %h5 Solutions
-                %p= challenge.solutions
-              %div
-                %h5 Difficulty
-                %p= "#{challenge.difficulty}/5"
-              %div
-                %h5 Success Text
-                %p= challenge.success_text
-                

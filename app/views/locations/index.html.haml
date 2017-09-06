@@ -80,6 +80,7 @@
               %th Address
               %th Difficulty
               %th Approved?
+              %th Reward points
               %th Disabled
               %th Notes
               %th Actions
@@ -104,6 +105,7 @@
                 - else
                   %td
                     %i.glyphicon.glyphicon-remove
+                %td= location.reward_points
                 - if location.disabled
                   %td
                     %i.glyphicon.glyphicon-remove

@@ -107,10 +107,14 @@
                   = f.label :notes
                   = f.text_area :notes, class: "form-control textarea", rows: 4
             .row
-              .col-md-12
+              .col-md-6
                 .form-group
                   = f.label :tweet
                   = f.text_field :twitter, class: "form-control"
+              .col-md-6
+                .form-group
+                  = f.label :Reward_points
+                  = f.number_field :reward_points, class: "form-control", step: 1
             .row
               .col-md-12
                 %br
@@ -151,7 +155,7 @@
 
           var prev = $("#location-availability div.row:eq(-2)");
           var prev_day = prev.find(".form-group:first select").val();
-          var prev_start = prev.find(".form-group:eq(1) input").val();
+          var prev_start = prev.find(".form-group:eq(1) input").val();coc
           var prev_end = prev.find(".form-group:eq(2) input").val()
           
           var dayIdx = days.indexOf(prev_day);
@@ -170,10 +174,10 @@
         %table.table
           .table-body
             #location-challenges
-              = f.fields_for :challenges do |challenge|
-                = render 'challenge_fields', f: challenge
+              = f.fields_for :location_challenges do |challenge|
+                = render 'location_challenge_fields', f: challenge
               .links
-                = link_to_add_association 'Add Challenge', f, :challenges, class: "btn btn-primary"
+                = link_to_add_association 'Add Challenge', f, :location_challenges, class: "btn btn-primary"
 
 
       %br

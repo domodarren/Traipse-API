@@ -68,14 +68,13 @@ class User < ApplicationRecord
     hints_unlocked = self.hints.where(bonus: false).size * -2
 
     correct_solutions = 0
-    self.answers.where(correct: true).joins({challenge: :location}).each do |answer|
-      correct_solutions += (answer.challenge.location.difficulty || 0) * 2
+    self.answers.joins(challenge: {location_challenges: :location}).where(correct: true).each do |answer|
+      correct_solutions += (answer.challenge.locations[0].difficulty || 0) * 2
     end
 
     bonuses_completed = 0
-    self.answers.where(correct: true).joins({challenge: :tour}).each do |bonus|
-      tour_bonus = Challenge.find(bonus.challenge_id).tour.locations.size * 5
-
+    self.answers.joins({challenge: {tour_challenges: :tour}}).where(correct: true).each do |bonus|
+      tour_bonus = 25#Challenge.find(bonus.challenge_id).tour.locations.size * 5
       bonuses_completed += tour_bonus
     end
 
@@ -99,7 +98,7 @@ class User < ApplicationRecord
 
     # add points for each correct answer
     correct_solutions = 0
-    self.answers.where(correct: true).joins({challenge: :location}).each do |answer|
+    self.answers.where(correct: true).joins(challenge: {location_challenges: :location}).each do |answer|
       solution_challenge = Challenge.find(answer.challenge_id)
 
       if area_locations.include?(solution_challenge.location)
@@ -109,7 +108,7 @@ class User < ApplicationRecord
 
     # add tour bonus points for tour answer, bonus points is 5 per location
     bonus_completed = 0
-    self.answers.where(correct: true).joins({challenge: :tour}).each do |bonus|
+    self.answers.where(correct: true).joins({challenge: {tour_challenges: :tour}}).each do |bonus|
 
       bonus_challenge = Challenge.find(bonus.challenge_id)
       bonus_tour = bonus_challenge.tour

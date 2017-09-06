@@ -12,8 +12,12 @@ class Location < ApplicationRecord
   has_many :areas, through: :area_locations
   
   has_many :availabilities, dependent: :destroy
-  has_many :challenges, dependent: :destroy
+  
+  has_many :location_challenges, dependent: :destroy
+  has_many :challenges, through: :location_challenges, dependent: :destroy
+  
   has_many :gallery_images, dependent: :destroy
+  accepts_nested_attributes_for :location_challenges, allow_destroy: true
   accepts_nested_attributes_for :challenges, allow_destroy: true
   accepts_nested_attributes_for :availabilities, allow_destroy: true
   accepts_nested_attributes_for :tour_locations

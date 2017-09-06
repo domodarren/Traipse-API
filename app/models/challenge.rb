@@ -13,8 +13,15 @@ class Challenge < ApplicationRecord
     order_vertical:         'order_vertical'
   }
 
-  belongs_to :tour, optional: true
-  belongs_to :location, optional: true
+  #belongs_to :tour, optional: true
+  #belongs_to :location, optional: true
+  
+  has_many :location_challenges
+  has_many :locations, through: :location_challenges
+  
+  has_many :tour_challenges
+  has_many :tours, through: :tour_challenges
+  
   has_many :hints, -> { order('hints.order ASC') }, dependent: :destroy
   has_many :answers
   has_many :solutions, -> { order('solutions.order ASC') }, dependent: :destroy
@@ -38,10 +45,10 @@ class Challenge < ApplicationRecord
   private
   
     def updateAreaTimestamp
-      if !self.tour_id.nil?
-        areas = Tour.find(self.tour_id).area_id
-      elsif !self.location_id.nil?
-        areas = AreaLocation.where(location_id: self.location_id).pluck(:area_id).distinct
+      if !(self.tours.nil? || self.tours.empty?)
+        areas = self.tours.pluck(:area_id).distinct
+      elsif !(self.locations.nil? || self.locations.empty?)
+        areas = AreaLocation.where(location_id: self.locations.pluck(:id)).distinct.pluck(:area_id)
       end
       
       Area.where(:id => areas).update_all(last_edit: Time.now.getutc.to_i)

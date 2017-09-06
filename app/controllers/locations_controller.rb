@@ -48,6 +48,7 @@ class LocationsController < ApplicationController
   end
 
   def show
+    @location = Location.includes(:location_challenges, :challenges).find(params[:id])
   end
 
   def new
