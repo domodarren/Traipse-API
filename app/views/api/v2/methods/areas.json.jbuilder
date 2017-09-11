@@ -1,3 +1,5 @@
+json.prettify! if %w(1 yes true).include?(params["pretty"])
+
 json.areas do
   if @near_areas && @near_areas.length > 0
     json.near @near_areas, partial: 'api/v2/methods/blob/areas', as: :area
