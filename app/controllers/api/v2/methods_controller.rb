@@ -4,21 +4,21 @@ class Api::V2::MethodsController < ApplicationController
 
   def areas
     if params[:lat] && params[:lng]
-      @near_areas = Area.near([params[:lat], params[:lng]], 75)
+      @near_areas = Area.includes(:tours).near([params[:lat], params[:lng]], 75)
     end
     if(params[:id])
-      @requested = Array(Area.find(params[:id]))
+      @requested = Array(Area.includes(:tours).find(params[:id]))
     elsif params[:ids] && params[:ids].length > 0
-      @requested = Area.find(params[:ids])
+      @requested = Area.includes(:tours).find(params[:ids])
     else
-      @all_areas = Area.all
+      @all_areas = Area.includes(:tours).all.order('id ASC')
     end
   end
 
   def blob
     if params[:id]
       @area = Area.find(params[:id])
-      if current_user && current_user.traipse_admin?
+      if user_signed_in? && current_user.traipse_admin?
         #return unapproved stuff for admins
         @locations = Location.includes(:availabilities, :gallery_images, :area_locations, :tour_locations, location_challenges: {challenge: [:hints, :solutions]}).where(area_locations: {area_id: params[:id]}, disabled: false) #.order(position: :asc)
       else
