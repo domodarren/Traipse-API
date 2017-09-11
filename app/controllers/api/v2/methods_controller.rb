@@ -4,14 +4,14 @@ class Api::V2::MethodsController < ApplicationController
 
   def areas
     if params[:lat] && params[:lng]
-      @near_areas = Area.includes(:tours).near([params[:lat], params[:lng]], 75)
+      @near_areas = Area.select('areas.*, count(tours.active) as num_tours').joins('LEFT OUTER JOIN tours ON tours.area_id=areas.id AND tours.active=true').group('areas.id').near([params[:lat], params[:lng]], 75)
     end
     if(params[:id])
-      @requested = Array(Area.includes(:tours).find(params[:id]))
+      @requested = Array(Area.select('areas.*, count(tours.active) as num_tours').joins('LEFT OUTER JOIN tours ON tours.area_id=areas.id AND tours.active=true').group('areas.id').find(params[:id]))
     elsif params[:ids]# && params[:ids].length > 0
-      @requested = Array(Area.includes(:tours).find(params[:ids].split(',')))
+      @requested = Array(Area.select('areas.*, count(tours.active) as num_tours').joins('LEFT OUTER JOIN tours ON tours.area_id=areas.id AND tours.active=true').group('areas.id').find(params[:ids].split(',')))
     else
-      @all_areas = Array(Area.includes(:tours).all.order('id ASC'))
+      @all_areas = Array(Area.all.select('areas.*, count(tours.active) as num_tours').joins('LEFT OUTER JOIN tours ON tours.area_id=areas.id AND tours.active=true').group('areas.id').order('areas.id ASC'))
     end
   end
 
