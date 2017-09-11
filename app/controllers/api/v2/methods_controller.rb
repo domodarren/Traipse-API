@@ -8,10 +8,10 @@ class Api::V2::MethodsController < ApplicationController
     end
     if(params[:id])
       @requested = Array(Area.includes(:tours).find(params[:id]))
-    elsif params[:ids] && params[:ids].length > 0
-      @requested = Area.includes(:tours).find(params[:ids])
+    elsif params[:ids]# && params[:ids].length > 0
+      @requested = Array(Area.includes(:tours).find(params[:ids].split(',')))
     else
-      @all_areas = Area.includes(:tours).all.order('id ASC')
+      @all_areas = Array(Area.includes(:tours).all.order('id ASC'))
     end
   end
 
