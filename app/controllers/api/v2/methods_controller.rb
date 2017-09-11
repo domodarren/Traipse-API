@@ -18,7 +18,7 @@ class Api::V2::MethodsController < ApplicationController
   def blob
     if params[:id]
       @area = Area.find(params[:id])
-      if current_user.traipse_admin?
+      if current_user && current_user.traipse_admin?
         #return unapproved stuff for admins
         @locations = Location.includes(:availabilities, :gallery_images, :area_locations, :tour_locations, location_challenges: {challenge: [:hints, :solutions]}).where(area_locations: {area_id: params[:id]}, disabled: false) #.order(position: :asc)
       else
