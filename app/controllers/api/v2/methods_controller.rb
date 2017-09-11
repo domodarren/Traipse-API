@@ -1,5 +1,5 @@
 class Api::V2::MethodsController < ApplicationController
-  #skip_before_action :authenticate_user!, only: [:blob]
+  skip_before_action :authenticate_user!, only: [:blob, :areas]
   before_action :handle_different_param_encodings, only: [:tours, :locations, :hints, :areas]
 
   def areas
