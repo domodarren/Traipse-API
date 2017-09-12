@@ -25,7 +25,7 @@ class Api::V1::MethodsController < ApplicationController
     #@challenges = Challenge.all
     #@challenges = Challenge.eager_load(:hints)
     
-    chall = Challenge.joins(:location_challenges, :tour_challenges).includes(:hints, :solutions)
+    chall = Challenge.joins(:location_challenges, :tour_challenges).references(:location_challenges, :tour_challenges).includes(:hints, :solutions)
     @challenges = chall.where('location_challenges.location_id': @locations.map(&:id)).or(chall.where('tour_challenges.tour_id': @tours.map(&:id)))
     @hints = Hint.where(challenge_id: @challenges.map(&:id))
     #@hints = Hint.all
