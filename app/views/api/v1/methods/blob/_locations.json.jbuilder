@@ -21,7 +21,7 @@ end
 #   json.active location.tour.active
 # end
 
-if location.user_id && !User.find(location.user_id).admin
+if location.user_id
   json.user_created true
 else
   json.user_created false
