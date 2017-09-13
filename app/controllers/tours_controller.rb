@@ -3,11 +3,11 @@ class ToursController < ApplicationController
   before_action :require_admin, only: [:index, :show, :edit, :update, :destroy]
   
   def index
-    @tours = Tour.all.paginate(:page => params[:page], :per_page => 50);
+    @tours = Tour.includes({:tour_locations => :location}).all.order(name: :asc).paginate(:page => params[:page], :per_page => 50);
   end
 
   def show
-    @tour = Tour.joins({:tour_locations => :location}).find(params[:id])
+    @tour = Tour.includes({:tour_locations => :location}).order('tour_locations.order ASC').find(params[:id])
   end
 
   def new
@@ -16,6 +16,7 @@ class ToursController < ApplicationController
   end
 
   def edit
+    @tour = Tour.includes({:tour_locations => :location}).order('tour_locations.order ASC').find(params[:id])
   end
 
   def search

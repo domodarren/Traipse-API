@@ -47,7 +47,7 @@
         .table-body
           %div#area_map
 
-    - if @area.tours.count > 0
+    - if @tours.count > 0
       %br
       %br
       .row
@@ -65,7 +65,7 @@
                   %th
                   %th
               %tbody
-                - @area.tours.each do |tour|
+                - @tours.each do |tour|
                   %tr
                     %td= tour.name
                     %td= tour.description
@@ -78,7 +78,7 @@
                     %td= link_to 'Show', tour
                     %td= link_to 'Edit', edit_tour_path(tour)
 
-    - if @area.locations.count > 0
+    - if @locations.count > 0
       %br
       %br
       .row
@@ -97,7 +97,7 @@
                   %th
                   %th
               %tbody
-                - @area.locations.each do |location|
+                - @locations.each do |location|
                   %tr
                     %td= location.name
                     %td= location.description
