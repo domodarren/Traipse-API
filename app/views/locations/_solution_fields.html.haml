@@ -1,26 +1,19 @@
 .nested-fields
   .row
-    .col-md-8
-      .form-group
-        = f.label :text
-        = f.text_field :text, class: "form-control", rows: 2
     .col-md-2
       .form-group
-        = f.label :correct
-        = f.check_box :correct, class: "form-control"
-    .col-md-2
-      .form-group
-        = f.label :order
         = f.number_field :order, :hint => 'Set a lower order value to move a solution up the list', class: "form-control"
-    .col-md-8
+    .col-md-1
       .form-group
-        = f.label :image, style: "margin-bottom:10px"
+        = f.check_box :correct, class: "form-control"
+    .col-md-4
+      .form-group
+        = f.text_field :text, class: "form-control", rows: 2
+    .col-md-4
+      .form-group
         - if f.object.image?
           = image_tag f.object.image.url(:thumb)
         = f.file_field :image
-    .col-md-2
-    .col-md-2
+    .col-md-1
       = link_to_remove_association f, class: "btn btn-danger" do
         %i.glyphicon.glyphicon-trash
-        Delete
-%hr
