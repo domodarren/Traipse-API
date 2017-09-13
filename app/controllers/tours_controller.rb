@@ -41,7 +41,7 @@ class ToursController < ApplicationController
 
 
     if (!the_query.nil?)
-      @tours = Tour.all.where('to_tsvector(\'english\', (name || \' \' || description || \' \' || sponsor_text)) @@ plainto_tsquery(\'english\',?)', params[:search]).order(sort_column + " " + sort_direction).paginate(:page => params[:page], :per_page => 50);
+      @tours = Tour.all.where('to_tsvector(\'english\', (COALESCE(tours.name, \'\') || \' \' || COALESCE(tours.description, \'\') || \' \' || COALESCE(tours.sponsor_text, \'\'))) @@ plainto_tsquery(\'english\',?)', params[:search]).order(sort_column + " " + sort_direction).paginate(:page => params[:page], :per_page => 50);
     else 
       @tours = Tour.all.paginate(:page => params[:page]);
     end
