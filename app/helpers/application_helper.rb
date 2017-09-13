@@ -12,9 +12,9 @@ module ApplicationHelper
     direction = column == sort_column && sort_direction == "asc" ? "desc" : "asc"
     #link_to title, {:sort => column, :direction => direction}, {:class => css_class}
     if css_class.nil?
-      link_to "#{title}".html_safe, {:sort => column, :direction => direction}, {:class => css_class}
+      link_to "#{title}".html_safe, {:sort => column, :direction => direction, :search => the_query}, {:class => css_class}
     else
-      link_to "#{title} <i class='#{direction == "desc" ? "fa fa-chevron-down" : "fa fa-chevron-up"}'></i>".html_safe, {:sort => column, :direction => direction}, {:class => css_class}
+      link_to "#{title} <i class='#{direction == "desc" ? "fa fa-chevron-down" : "fa fa-chevron-up"}'></i>".html_safe, {:sort => column, :direction => direction, :search => the_query}, {:class => css_class}
     end
   end
 end

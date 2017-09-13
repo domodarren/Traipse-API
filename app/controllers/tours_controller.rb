@@ -2,8 +2,23 @@ class ToursController < ApplicationController
   before_action :set_tour, only: [:show, :edit, :update, :destroy]
   before_action :require_admin, only: [:index, :show, :edit, :update, :destroy]
   
+  helper_method :sort_column, :sort_direction, :the_query
+
+  def sort_column
+    Tour.column_names.include?(params[:sort]) ? params[:sort] : "name"
+  end
+  
+  def sort_direction
+    %w[asc desc].include?(params[:direction]) ? params[:direction] : "asc"
+  end
+  
+  def the_query
+    params[:search].blank? ? nil : params[:search]
+  end
+  
+  
   def index
-    @tours = Tour.includes({:tour_locations => :location}).all.order(name: :asc).paginate(:page => params[:page], :per_page => 50);
+    @tours = Tour.includes({:tour_locations => :location}).all.order(sort_column + " " + sort_direction).paginate(:page => params[:page], :per_page => 50);
   end
 
   def show
@@ -25,8 +40,8 @@ class ToursController < ApplicationController
     #WHERE to_tsvector('english', (name || ' ' || description || ' ' || sponsor_text)) @@ plainto_tsquery('english','families downtown');
 
 
-    if (!params[:search].blank?)
-      @tours = Tour.all.where('to_tsvector(\'english\', (name || \' \' || description || \' \' || sponsor_text)) @@ plainto_tsquery(\'english\',?)', params[:search]).paginate(:page => params[:page], :per_page => 50);
+    if (!the_query.nil?)
+      @tours = Tour.all.where('to_tsvector(\'english\', (name || \' \' || description || \' \' || sponsor_text)) @@ plainto_tsquery(\'english\',?)', params[:search]).order(sort_column + " " + sort_direction).paginate(:page => params[:page], :per_page => 50);
     else 
       @tours = Tour.all.paginate(:page => params[:page]);
     end
