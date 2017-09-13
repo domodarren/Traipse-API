@@ -18,13 +18,13 @@
       %table.table
         %thead
           %tr
-            %th Name
+            %th= sortable "name", "Name"
             %th Description
             %th Challenge?
             %th # Of Locations
-            %th Duration
-            %th Reward points
-            %th Active
+            %th= sortable "duration", "Duration"
+            %th= sortable "reward_points", "Reward points"
+            %th= sortable "active", "Active"
             %th Sponsored
             %th Actions
         %tbody

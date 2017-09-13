@@ -1,14 +1,18 @@
 class LocationsController < ApplicationController
-  helper_method :sort_column, :sort_direction
+  helper_method :sort_column, :sort_direction, :the_query
   before_action :set_location, only: [:show, :edit, :update, :destroy]
   before_action :require_admin_locations, only: [:show, :edit, :update, :destroy]
 
   def sort_column
-    User.column_names.include?(params[:sort]) ? params[:sort] : "name"
+    Location.column_names.include?(params[:sort]) ? params[:sort] : "name"
   end
   
   def sort_direction
     %w[asc desc].include?(params[:direction]) ? params[:direction] : "asc"
+  end
+  
+  def the_query
+    params[:search].blank? ? nil : params[:search]
   end
   
   def index
@@ -37,10 +41,10 @@ class LocationsController < ApplicationController
     #SELECT * FROM locations
     #WHERE to_tsvector('english', (address || ' ' || name || ' ' || description || ' ' || notes)) @@ plainto_tsquery('english','church sampson');
 
-    if (!params[:search].blank?)
-      @locations = Location.all.where('to_tsvector(\'english\', (address || \' \' || name || \' \' || description || \' \' || notes)) @@ plainto_tsquery(\'english\',?)', params[:search]).paginate(:page => params[:page], :per_page => 50);
+    if (!the_query.nil?)
+      @locations = Location.all.where('to_tsvector(\'english\', (address || \' \' || name || \' \' || description || \' \' || notes)) @@ plainto_tsquery(\'english\',?)', the_query).order(sort_column + " " + sort_direction).paginate(:page => params[:page], :per_page => 50);
     else 
-      @locations = Location.all.paginate(:page => params[:page], :per_page => 50);
+      @locations = Location.all.order(sort_column + " " + sort_direction).paginate(:page => params[:page], :per_page => 50);
     end
     @user_locations = Location.where(:user_id => current_user.id).load
 
