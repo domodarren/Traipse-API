@@ -42,7 +42,7 @@ class LocationsController < ApplicationController
     #WHERE to_tsvector('english', (address || ' ' || name || ' ' || description || ' ' || notes)) @@ plainto_tsquery('english','church sampson');
 
     if (!the_query.nil?)
-      @locations = Location.all.where('to_tsvector(\'english\', (address || \' \' || name || \' \' || description || \' \' || notes)) @@ plainto_tsquery(\'english\',?)', the_query).order(sort_column + " " + sort_direction).paginate(:page => params[:page], :per_page => 50);
+      @locations = Location.all.where('to_tsvector(\'english\', (COALESCE(address, \'\') || \' \' || COALESCE(name, \'\') || \' \' || COALESCE(description, \'\') || \' \' || COALESCE(notes, \'\'))) @@ plainto_tsquery(\'english\',?)', the_query).order(sort_column + " " + sort_direction).paginate(:page => params[:page], :per_page => 50);
     else 
       @locations = Location.all.order(sort_column + " " + sort_direction).paginate(:page => params[:page], :per_page => 50);
     end
