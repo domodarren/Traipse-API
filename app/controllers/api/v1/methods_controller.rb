@@ -25,8 +25,14 @@ class Api::V1::MethodsController < ApplicationController
     #@challenges = Challenge.all
     #@challenges = Challenge.eager_load(:hints)
     
-    chall = Challenge.joins(:location_challenges, :tour_challenges).references(:location_challenges, :tour_challenges).includes(:hints, :solutions)
-    @challenges = chall.where('location_challenges.location_id': @locations.map(&:id)).or(chall.where('tour_challenges.tour_id': @tours.map(&:id)))
+    #chall = Challenge.joins(:location_challenges, :tour_challenges).references(:location_challenges, :tour_challenges).includes(:hints, :solutions)
+    #@challenges = chall.where('location_challenges.location_id': @locations.map(&:id)).or(chall.where('tour_challenges.tour_id': @tours.map(&:id)))
+    
+    loc_chall = Challenge.left_joins(:location_challenges, :tour_challenges).references(:location_challenges, :tour_challenges).where('location_challenges.location_id': @locations.map(&:id))
+    tour_chall = Challenge.left_joins(:location_challenges, :tour_challenges).references(:location_challenges, :tour_challenges).where('tour_challenges.tour_id': @tours.map(&:id)) 
+    
+    @challenges = loc_chall.or(tour_chall).includes(:location_challenges, :hints, :solutions)
+    
     @hints = Hint.where(challenge_id: @challenges.map(&:id))
     #@hints = Hint.all
     
