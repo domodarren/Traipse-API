@@ -64,7 +64,8 @@ class Api::V2::MethodsController < ApplicationController
 
   # Methods below could but in their own controllers, but keeping them here since it's pretty simple for now.
   def add_tours
-    params[:ids].each do |t_id|
+    params.permit!
+    params[:ids].values.each do |t_id|
       #check this relationship doesn't already exist
       if current_user.tour_ids.index(t_id) == nil
         current_user.tour_ids.push(t_id);
@@ -78,7 +79,8 @@ class Api::V2::MethodsController < ApplicationController
   end
 
   def add_locations
-    params[:ids].each do |l_id|
+    params.permit!
+    params[:ids].values.each do |l_id|
       if current_user.location_ids.index(l_id) == nil
         current_user.location_ids.push(l_id);
       end
@@ -91,7 +93,8 @@ class Api::V2::MethodsController < ApplicationController
   end
 
   def add_hints
-    params[:ids].each do |h_id|
+    params.permit!
+    params[:ids].values.each do |h_id|
       if current_user.hint_ids.index(h_id) == nil
         current_user.hint_ids.push(h_id);
       end
@@ -104,6 +107,7 @@ class Api::V2::MethodsController < ApplicationController
   end
 
   def answer
+    params.permit!
     if (params[:location_id] || params[:tour_id]) && params[:challenge_id]
       
       if params[:created_at]
@@ -255,6 +259,7 @@ class Api::V2::MethodsController < ApplicationController
 
   # assumed we're only rating locations
   def rate
+    params.permit!
     location = Location.find(params[:location_id])
     location.ratings.build(user: current_user, stars: params[:stars])
     if location.save
