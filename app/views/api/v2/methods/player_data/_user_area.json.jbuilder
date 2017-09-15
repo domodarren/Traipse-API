@@ -1,1 +1,1 @@
-json.(:user_area, :area_id, :points, :reward_points)
+json.(user_area, :area_id, :points, :reward_points)
