@@ -68,6 +68,10 @@ class Api::V1::MethodsController < ApplicationController
   end
 
   def hints
+    logger.debug "Params:           #{params.inspect}" 
+    logger.debug "Params permitted: #{params.permit([:ids]).inspect}" 
+    logger.debug "Params to hash:   #{params.permit([:ids]).to_h.inspect}" 
+
     logger.debug "Current user: #{current_user.inspect}" 
     logger.debug "hints: #{current_user.hint_ids.inspect}"
     logger.debug "hint hash passed: #{params.permit([:ids]).to_h}"
