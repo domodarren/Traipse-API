@@ -86,7 +86,7 @@ class Api::V1::MethodsController < ApplicationController
     if !params[:body].blank?
       input = params[:body].downcase
     end
-    challenge = Challenge.includes(:location, :tour).find(params[:challenge_id])
+    challenge = Challenge.includes(:locations, :tour).find(params[:challenge_id])
     #TODO: change this to a createOrUpdate
     answer = Answer.where(user_id: current_user.id, challenge_id: params[:challenge_id]).first
     
@@ -104,9 +104,9 @@ class Api::V1::MethodsController < ApplicationController
     end
     
     if challenge.bonus && challenge.tour
-      area_id = challenge.tour.area_id
+      area_id = challenge.tours[0].area_id
     else
-      area_id = challenge.location.area_id
+      area_id = challenge.locations[0].area_id
     end
     user = User.include(:hints).find(current_user.id).where('hints.bonus = false AND hints.challenge_id = ?', challenge.id).first
     user_area = UserArea.find_by(user_id: user.id, area_id: area_id)
