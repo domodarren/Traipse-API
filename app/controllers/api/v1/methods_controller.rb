@@ -73,7 +73,7 @@ class Api::V1::MethodsController < ApplicationController
     logger.debug "Params permitted:    #{params.inspect}" 
     logger.debug "Params to hash:      #{params.to_h.inspect}"
     logger.debug "Param values:        #{params.values}"
-    logger.debug "Param.[:ids] values: #{params[:ids].value}"
+    logger.debug "Param.[:ids] values: #{params[:ids].values}"
     logger.debug "user_hints: #{current_user.hint_ids.inspect}"
     current_user.hint_ids =  params[:ids].values
     logger.debug "Set user hints to: #{current_user.hint_ids.inspect}"
