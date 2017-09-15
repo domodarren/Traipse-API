@@ -50,7 +50,7 @@ class Api::V1::MethodsController < ApplicationController
   # Methods below could but in their own controllers, but keeping them here since it's pretty simple for now.
 
   def tours
-    current_user.tour_ids = params[:ids]
+    current_user.tour_ids =  params.permit([:ids]).to_h[:ids]
     if current_user.save
       ok
     else
@@ -59,7 +59,7 @@ class Api::V1::MethodsController < ApplicationController
   end
 
   def locations
-    current_user.location_ids = params[:ids]
+    current_user.location_ids =  params.permit([:ids]).to_h[:ids]
     if current_user.save
       ok
     else
@@ -68,7 +68,7 @@ class Api::V1::MethodsController < ApplicationController
   end
 
   def hints
-    current_user.hint_ids = params[:ids]
+    current_user.hint_ids =  params.permit([:ids]).to_h[:ids]
     if current_user.save
       ok
     else
@@ -181,9 +181,6 @@ class Api::V1::MethodsController < ApplicationController
   private
 
   def handle_different_param_encodings
-    if params[:ids]
-      params = params.permit([:ids]).to_h
-    end
     if params[:ids].is_a?(Hash)
       params[:ids] = params[:ids].values
     end
