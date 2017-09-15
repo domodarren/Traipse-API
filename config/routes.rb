@@ -60,15 +60,11 @@ Rails.application.routes.draw do
       post 'users/log_in'
       delete 'users/log_out'
       
-      #get 'users/facebook_access_token'
-      #get 'users/google_id_token'
     end
     
     #legacy app adapter
-    #get 'users/facebook_access_token' => 'api/v2/users/facebook_access_token'
-    #post 'users/google_id_token' => 'api/v2/users/google_id_token'
     post 'users/facebook_access_token', to: 'v2/users#facebook_access_token'
-    #get '*path', :to => redirect("/api/v2/%{path}")
+    post 'users/google_id_token', to: 'v2/users#google_id_token'
   end
 
   get 'pages/index'
