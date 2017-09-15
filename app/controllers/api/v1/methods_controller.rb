@@ -171,7 +171,7 @@ class Api::V1::MethodsController < ApplicationController
 
   # assumed we're only rating locations
   def ratings
-    params = params.permit!
+    params.permit!
     location = Location.find(params[:location_id])
     location.ratings.build(user: current_user, stars: params[:stars])
     if location.save
