@@ -30,6 +30,7 @@ Rails.application.routes.draw do
       post 'users/register'
       post 'users/change_password'
       post 'users/reset_password'
+      post 'users/reset_password.json', to: 'users#reset_password'
       post 'users/log_in'
       delete 'users/log_out'
     end
