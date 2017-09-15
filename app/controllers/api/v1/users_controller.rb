@@ -157,6 +157,6 @@ class Api::V1::UsersController < ApplicationController
   end
   
   def unauthorized
-    render nothing: true, status: 401
+    render json: {}, status: 401
   end
 end
