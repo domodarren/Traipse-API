@@ -155,4 +155,8 @@ class Api::V1::UsersController < ApplicationController
   def send_auth(token)
     render json: {user_token: token}
   end
+  
+  def unauthorized
+    render nothing: true, status: 401
+  end
 end
