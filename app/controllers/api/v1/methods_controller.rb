@@ -92,7 +92,7 @@ class Api::V1::MethodsController < ApplicationController
     
     updated = false
     
-    if answer.exists?
+    if answer
       #only update if a new answer and it wasn't already correct
       if !(input.nil? || answer.correct || answer.body == input)
           answer.body = input
