@@ -67,7 +67,7 @@ Rails.application.routes.draw do
     #legacy app adapter
     #get 'users/facebook_access_token' => 'api/v2/users/facebook_access_token'
     #post 'users/google_id_token' => 'api/v2/users/google_id_token'
-    post '*path', :to => redirect("/api/v2/%{path}"), via: :post 
+    post 'users/facebook_access_token', to: 'v2/users#facebook_access_token'
     #get '*path', :to => redirect("/api/v2/%{path}")
   end
 
