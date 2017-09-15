@@ -50,7 +50,8 @@ class Api::V1::MethodsController < ApplicationController
   # Methods below could but in their own controllers, but keeping them here since it's pretty simple for now.
 
   def tours
-    current_user.tour_ids =  params.permit([:ids]).to_h.values[:ids]
+   params.permit!
+     current_user.tour_ids =  params[:ids].values
     if current_user.save
       ok
     else
@@ -59,7 +60,8 @@ class Api::V1::MethodsController < ApplicationController
   end
 
   def locations
-    current_user.location_ids =  params.permit([:ids]).to_h.values[:ids]
+    params.permit!
+    current_user.location_ids =  params[:ids].values
     if current_user.save
       ok
     else
@@ -68,16 +70,8 @@ class Api::V1::MethodsController < ApplicationController
   end
 
   def hints
-    logger.debug "Params:              #{params.inspect}"
     params.permit!
-    logger.debug "Params permitted:    #{params.inspect}" 
-    logger.debug "Params to hash:      #{params.to_h.inspect}"
-    logger.debug "Param values:        #{params.values}"
-    logger.debug "Param.[:ids] values: #{params[:ids].values}"
-    logger.debug "user_hints: #{current_user.hint_ids.inspect}"
     current_user.hint_ids =  params[:ids].values
-    logger.debug "Set user hints to: #{current_user.hint_ids.inspect}"
-    logger.debug "Current user: #{current_user.inspect}" 
     if current_user.save
       ok
     else
@@ -86,15 +80,15 @@ class Api::V1::MethodsController < ApplicationController
   end
 
   def answers
+    params.permit!
     input = nil
-    hparams = params.permit([:body, :challenge_id]).to_h
     
-    if !hparams[:body].blank?
-      input = hparams[:body].downcase
+    if !params[:body].blank?
+      input = params[:body].downcase
     end
-    challenge = Challenge.includes(:location, :tour).find(hparams[:challenge_id])
+    challenge = Challenge.includes(:location, :tour).find(params[:challenge_id])
     #TODO: change this to a createOrUpdate
-    answer = Answer.where(user_id: current_user.id, challenge_id: hparams[:challenge_id]).first
+    answer = Answer.where(user_id: current_user.id, challenge_id: params[:challenge_id]).first
     
     updated = false
     
@@ -118,7 +112,7 @@ class Api::V1::MethodsController < ApplicationController
     user_area = UserArea.find_by(user_id: user.id, area_id: area_id)
     
     if updated && !input.nil?
-      solution = Solution.all.where('challenge_id=? AND lower(text)=?', hparams[:challenge_id], answer.body).first
+      solution = Solution.all.where('challenge_id=? AND lower(text)=?', params[:challenge_id], answer.body).first
       
       if solution && solution.correct
         answer.correct = true
@@ -177,9 +171,9 @@ class Api::V1::MethodsController < ApplicationController
 
   # assumed we're only rating locations
   def ratings
-    hparams = params.permit([:location_id, :stars]).to_h
-    location = Location.find(hparams[:location_id])
-    location.ratings.build(user: current_user, stars: hparams[:stars])
+    params = params.permit!
+    location = Location.find(params[:location_id])
+    location.ratings.build(user: current_user, stars: params[:stars])
     if location.save
       ok
     else
