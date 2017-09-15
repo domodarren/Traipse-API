@@ -50,6 +50,9 @@ if location.gallery_images.loaded? && location.gallery_images.length > 0
   end
 end
 
+if !location.approved
+  json.approved location.approved?
+end
 if !location.disabled
   json.disabled location.disabled?
 end
