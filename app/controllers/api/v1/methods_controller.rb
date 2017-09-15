@@ -68,7 +68,7 @@ class Api::V1::MethodsController < ApplicationController
   end
 
   def hints
-    current_user.hint_ids = params.permit([:ids]).to_h[:ids]
+    current_user.hint_ids = params[:ids]
     if current_user.save
       ok
     else
@@ -78,12 +78,14 @@ class Api::V1::MethodsController < ApplicationController
 
   def answers
     input = nil
+    hparams = params.permit([:body, :challenge_id]).to_h
+    
     if !params[:body].blank?
       input = params[:body].downcase
     end
-    challenge = Challenge.includes(:location, :tour).find(params[:challenge_id])
+    challenge = Challenge.includes(:location, :tour).find(hparams[:challenge_id])
     #TODO: change this to a createOrUpdate
-    answer = Answer.where(user_id: current_user.id, challenge_id: params[:challenge_id]).first
+    answer = Answer.where(user_id: current_user.id, challenge_id: hparams[:challenge_id]).first
     
     updated = false
     
@@ -107,7 +109,7 @@ class Api::V1::MethodsController < ApplicationController
     user_area = UserArea.find_by(user_id: user.id, area_id: area_id)
     
     if updated && !input.nil?
-      solution = Solution.all.where('challenge_id=? AND lower(text)=?', params[:challenge_id], answer.body).first
+      solution = Solution.all.where('challenge_id=? AND lower(text)=?', hparams[:challenge_id], answer.body).first
       
       if solution && solution.correct
         answer.correct = true
@@ -166,8 +168,9 @@ class Api::V1::MethodsController < ApplicationController
 
   # assumed we're only rating locations
   def ratings
-    location = Location.find(params[:location_id])
-    location.ratings.build(user: current_user, stars: params[:stars])
+    hparams = params.permit([:location_id, :stars]).to_h
+    location = Location.find(hparams[:location_id])
+    location.ratings.build(user: current_user, stars: hparams[:stars])
     if location.save
       ok
     else
@@ -178,6 +181,9 @@ class Api::V1::MethodsController < ApplicationController
   private
 
   def handle_different_param_encodings
+    if params[:ids]
+      params = params.permit([:ids]).to_h
+    end
     if params[:ids].is_a?(Hash)
       params[:ids] = params[:ids].values
     end
