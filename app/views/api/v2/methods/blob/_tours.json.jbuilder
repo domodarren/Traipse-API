@@ -22,12 +22,11 @@ if tour.area
 end
 
 if tour.tour_challenge
-  #json.challenge tour.challenge.id
   json.challenge tour.tour_challenge, partial: 'api/v2/methods/blob/challenges', as: :link_challenge
 end
 if !tour.approved
-  json.approved false
+  json.approved tour.approved?
 emd
 if !tour.disabled
-  json.disabled true
+  json.disabled tour.disabled?
 end
