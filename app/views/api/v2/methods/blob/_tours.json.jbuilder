@@ -26,7 +26,7 @@ if tour.tour_challenge
 end
 if !tour.approved
   json.approved tour.approved?
-emd
+end
 if !tour.disabled
   json.disabled tour.disabled?
 end
