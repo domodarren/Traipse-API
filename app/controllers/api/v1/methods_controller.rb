@@ -86,7 +86,7 @@ class Api::V1::MethodsController < ApplicationController
     if !params[:body].blank?
       input = params[:body].downcase
     end
-    challenge = Challenge.includes(:locations, :tour).find(params[:challenge_id])
+    challenge = Challenge.includes(:locations, :tours).find(params[:challenge_id])
     #TODO: change this to a createOrUpdate
     answer = Answer.where(user_id: current_user.id, challenge_id: params[:challenge_id]).first
     
