@@ -24,6 +24,3 @@ end
 if tour.tour_challenge
   json.challenge tour.tour_challenge, partial: 'api/v2/methods/blob/challenges', as: :link_challenge
 end
-if !tour.disabled
-  json.disabled tour.disabled?
-end
