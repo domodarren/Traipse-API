@@ -50,5 +50,7 @@ if location.gallery_images.loaded? && location.gallery_images.length > 0
   end
 end
 
-
+if !location.disabled
+  json.disabled true
+end
 
