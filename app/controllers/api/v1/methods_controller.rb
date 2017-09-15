@@ -68,7 +68,7 @@ class Api::V1::MethodsController < ApplicationController
   end
 
   def hints
-    current_user.hint_ids = params[:ids].to_a
+    current_user.hint_ids = params.permit([:ids]).to_h[:ids]
     if current_user.save
       ok
     else
