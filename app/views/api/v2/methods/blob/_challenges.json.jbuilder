@@ -11,5 +11,5 @@ if link_challenge.attributes['tour_id'] && link_challenge.attributes['location_i
   json.tour_id link_challenge.tour_id
 end
 if !link_challenge.challenge.disabled
-  json.disabled true
+  json.disabled link_challenge.challenge.disabled?
 end
