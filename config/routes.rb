@@ -41,6 +41,9 @@ Rails.application.routes.draw do
       # Pre-load all data
       get 'methods/areas'
       get 'methods/blob'
+      
+      get 'methods/admin_areas'
+      get 'methods/admin_blob'
 
       # Update user's data
       post 'methods/add_tours'

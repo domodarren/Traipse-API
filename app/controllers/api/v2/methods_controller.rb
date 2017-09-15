@@ -18,17 +18,36 @@ class Api::V2::MethodsController < ApplicationController
   def blob
     if params[:id]
       @area = Area.find(params[:id])
+      @locations = Location.includes(:availabilities, :gallery_images, :area_locations, :tour_locations, location_challenges: {challenge: [:hints, :solutions]}).where(area_locations: {area_id: params[:id]}, approved: true, disabled: false) #.order(position: :asc)
+      @tours = Tour.includes({tour_locations: :location}, :area, tour_challenge: {challenge: [:hints, :solutions]}).where(area_id: params[:id], 'challenges.disabled': false, 'locations.disabled': false)
+    else
+      custom_error(["No area id passed to request blob for - ensure that the request contains an id parameter"])
+    end
+  end
+  
+  def admin_areas
+    if params[:lat] && params[:lng]
+      @near_areas = Area.select('areas.*, count(tours.active) as num_tours').joins('LEFT OUTER JOIN tours ON tours.area_id=areas.id').group('areas.id').near([params[:lat], params[:lng]], 75)
+    end
+    if(params[:id])
+      @requested = Array(Area.select('areas.*, count(tours.active) as num_tours').joins('LEFT OUTER JOIN tours ON tours.area_id=areas.id').group('areas.id').find(params[:id]))
+    elsif params[:ids]# && params[:ids].length > 0
+      @requested = Array(Area.select('areas.*, count(tours.active) as num_tours').joins('LEFT OUTER JOIN tours ON tours.area_id=areas.id').group('areas.id').find(params[:ids].split(',')))
+    else
+      @all_areas = Array(Area.all.select('areas.*, count(tours.active) as num_tours').joins('LEFT OUTER JOIN tours ON tours.area_id=areas.id').group('areas.id').order('areas.id ASC'))
+    end
+  end
+
+  def admin_blob
+    if params[:id]
+      @area = Area.find(params[:id])
       if user_signed_in? && current_user.traipse_admin?
         #return unapproved stuff for admins
-        @locations = Location.includes(:availabilities, :gallery_images, :area_locations, :tour_locations, location_challenges: {challenge: [:hints, :solutions]}).where(area_locations: {area_id: params[:id]}, disabled: false) #.order(position: :asc)
+        @locations = Location.includes(:availabilities, :gallery_images, :area_locations, :tour_locations, location_challenges: {challenge: [:hints, :solutions]}).where(area_locations: {area_id: params[:id]}) #.order(position: :asc)
+        @tours = Tour.includes({tour_locations: :location}, :area, tour_challenge: {challenge: [:hints, :solutions]}).where(area_id: params[:id])
       else
-        @locations = Location.includes(:availabilities, :gallery_images, :area_locations, :tour_locations, location_challenges: {challenge: [:hints, :solutions]}).where(area_locations: {area_id: params[:id]}, approved: true, disabled: false) #.order(position: :asc)
+        custom_error(["Sorry only Traipse admins can view this data"])
       end
-      @tours = Tour.includes({tour_locations: :location}, :area, tour_challenge: {challenge: [:hints, :solutions]}).where(area_id: params[:id], 'challenges.disabled': false, 'locations.disabled': false)
-      
-      #chall = Challenge.joins(:location_challenges, :tour_challenges).includes()
-      #@challenges = chall.where('location_challenges.location_id': @locations.map(&:id)).or(chall.where('tour_challenges.tour_id': @tours.map(&:id)))
-      
     else
       custom_error(["No area id passed to request blob for - ensure that the request contains an id parameter"])
     end
