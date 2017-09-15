@@ -1,6 +1,6 @@
 class Api::V1::MethodsController < ApplicationController
   skip_before_action :authenticate_user!, only: [:blob]
-  before_action :handle_different_param_encodings, only: [:tours, :locations, :hints]
+  #before_action :handle_different_param_encodings, only: [:tours, :locations, :hints]
 
   def blob
     if params[:lat] && params[:lng]
@@ -50,7 +50,7 @@ class Api::V1::MethodsController < ApplicationController
   # Methods below could but in their own controllers, but keeping them here since it's pretty simple for now.
 
   def tours
-    current_user.tour_ids =  params.permit([:ids]).to_h[:ids]
+    current_user.tour_ids =  params.permit([:ids]).to_h.values[:ids]
     if current_user.save
       ok
     else
@@ -59,7 +59,7 @@ class Api::V1::MethodsController < ApplicationController
   end
 
   def locations
-    current_user.location_ids =  params.permit([:ids]).to_h[:ids]
+    current_user.location_ids =  params.permit([:ids]).to_h.values[:ids]
     if current_user.save
       ok
     else
@@ -68,7 +68,7 @@ class Api::V1::MethodsController < ApplicationController
   end
 
   def hints
-    current_user.hint_ids =  params.permit([:ids]).to_h[:ids]
+    current_user.hint_ids =  params.permit([:ids]).to_h.values[:ids]
     if current_user.save
       ok
     else
@@ -80,8 +80,8 @@ class Api::V1::MethodsController < ApplicationController
     input = nil
     hparams = params.permit([:body, :challenge_id]).to_h
     
-    if !params[:body].blank?
-      input = params[:body].downcase
+    if !hparams[:body].blank?
+      input = hparams[:body].downcase
     end
     challenge = Challenge.includes(:location, :tour).find(hparams[:challenge_id])
     #TODO: change this to a createOrUpdate
@@ -180,9 +180,9 @@ class Api::V1::MethodsController < ApplicationController
 
   private
 
-  def handle_different_param_encodings
-    if params[:ids].is_a?(Hash)
-      params[:ids] = params[:ids].values
-    end
-  end
+  #def handle_different_param_encodings
+  #  if params[:ids].is_a?(Hash)
+  #    params[:ids] = params[:ids].values
+  #  end
+  #end
 end
