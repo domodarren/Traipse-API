@@ -2,6 +2,7 @@ source 'https://rubygems.org'
 ruby "2.3.1"
 
 gem 'rails', '~> 5.1.3'
+gem 'rack-cors', :require => 'rack/cors'
 gem 'pg'
 gem 'sass-rails'
 gem 'haml-rails'
