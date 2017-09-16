@@ -65,7 +65,7 @@ class Api::V2::MethodsController < ApplicationController
   # Methods below could but in their own controllers, but keeping them here since it's pretty simple for now.
   def add_tours
     params.permit!
-    params[:ids].values.each do |t_id|
+    params[:ids].each do |t_id|
       #check this relationship doesn't already exist
       if current_user.tour_ids.index(t_id) == nil
         current_user.tour_ids.push(t_id);
@@ -80,7 +80,7 @@ class Api::V2::MethodsController < ApplicationController
 
   def add_locations
     params.permit!
-    params[:ids].values.each do |l_id|
+    params[:ids].each do |l_id|
       if current_user.location_ids.index(l_id) == nil
         current_user.location_ids.push(l_id);
       end
@@ -94,7 +94,7 @@ class Api::V2::MethodsController < ApplicationController
 
   def add_hints
     params.permit!
-    params[:ids].values.each do |h_id|
+    params[:ids].each do |h_id|
       if current_user.hint_ids.index(h_id) == nil
         current_user.hint_ids.push(h_id);
       end
