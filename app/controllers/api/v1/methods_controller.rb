@@ -173,12 +173,20 @@ class Api::V1::MethodsController < ApplicationController
   def ratings
     params.permit!
     location = Location.find(params[:location_id])
-    location.ratings.build(user: current_user, stars: params[:stars])
-    if location.save
+    rating = Rating.create(user: current_user, stars: params[:stars])
+    rating.update_attribute(:rateable, location)
+    if rating.save
       ok
     else
       failed_transaction
     end
+    
+    #location.ratings.build(user: current_user, stars: params[:stars])
+    #if location.save
+    #  ok
+    #else
+    #  failed_transaction
+    #end
   end
 
   private
