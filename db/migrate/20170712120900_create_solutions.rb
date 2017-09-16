@@ -1,4 +1,4 @@
-class CreateSolutions < ActiveRecord::Migration
+class CreateSolutions < ActiveRecord::Migration[4.2]
   def change
     create_table :solutions do |s|
       s.references :challenge, index: true

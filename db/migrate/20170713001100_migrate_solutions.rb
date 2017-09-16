@@ -1,4 +1,4 @@
-class MigrateSolutions < ActiveRecord::Migration
+class MigrateSolutions < ActiveRecord::Migration[4.2]
 
   def up
     #create_table :solutions do |s|

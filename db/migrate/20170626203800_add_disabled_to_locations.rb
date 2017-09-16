@@ -1,4 +1,4 @@
-class AddDisabledToLocations < ActiveRecord::Migration
+class AddDisabledToLocations < ActiveRecord::Migration[4.2]
   def self.up
     add_column :locations, :disabled, :boolean, null: false, default: false
     add_index :locations, :disabled
