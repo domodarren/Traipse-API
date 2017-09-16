@@ -1,4 +1,4 @@
-class AddImageAndTypeToChallenges < ActiveRecord::Migration
+class AddImageAndTypeToChallenges < ActiveRecord::Migration[4.1]
   def self.up
     
     execute <<-SQL

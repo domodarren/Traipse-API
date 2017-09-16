@@ -1,4 +1,4 @@
-class AddOrderToSolutions < ActiveRecord::Migration
+class AddOrderToSolutions < ActiveRecord::Migration[4.1]
   def change
     change_column :solutions, :order, :integer, default: 99999
   end

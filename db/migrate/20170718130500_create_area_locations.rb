@@ -1,4 +1,4 @@
-class CreateAreaLocations < ActiveRecord::Migration
+class CreateAreaLocations < ActiveRecord::Migration[4.1]
   def change
     create_table :area_locations do |t|
       t.belongs_to :area, index: true
