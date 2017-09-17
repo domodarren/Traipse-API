@@ -103,12 +103,13 @@ class Api::V1::MethodsController < ApplicationController
       updated = true
     end
     
-    if challenge.bonus && challenge.tour
+    if challenge.tour
       area_id = challenge.tours[0].area_id
     else
       area_id = challenge.locations[0].area_id
     end
-    user = User.include(:hints).find(current_user.id).where('hints.bonus = false AND hints.challenge_id = ?', challenge.id).first
+    user = current_user
+    hints = Hint.where(id: user.hint_ids, challenge_id: challenge.id)
     user_area = UserArea.find_by(user_id: user.id, area_id: area_id)
     
     if updated && !input.nil?
@@ -119,10 +120,10 @@ class Api::V1::MethodsController < ApplicationController
         #new correct answer
         
         points = 0
-        if challenge.bonus && challenge.tour
-          points = 25 - (user.hints.count * 2)
+        if challenge.tour
+          points = 25 - (hints.size * 2)
         else
-          points = (challenge.diffulty * 2) - (user.hints.count * 2)
+          points = (challenge.diffulty * 2) - (hints.size * 2)
         end
         user.total_points += points
 
