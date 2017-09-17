@@ -164,7 +164,8 @@ class Api::V2::MethodsController < ApplicationController
         end
       end
       
-      user = User.includes(:hints).references(:hints).where('hints.bonus = false AND hints.challenge_id = ?', challenge.id).find(current_user.id)
+      user = current_user
+      hints = Hint.where(id: user.hint_ids, challenge_id: challenge.id)
       
       #TODO: update to handle multiple tours per challenge (shouldn't happen but is possible in data model)
       #      would need to know which area they were answerng for OR update the output format to allow for multiple area 
@@ -183,9 +184,9 @@ class Api::V2::MethodsController < ApplicationController
           
           points = 0
           if challenge.bonus && challenge.tours && challenge.tours[0]
-            points = 25 - (user.hints.count * 2)
+            points = 25 - (hints.size * 2)
           else
-            points = (challenge.diffulty * 2) - (user.hints.count * 2)
+            points = (challenge.diffulty * 2) - (hints.size * 2)
           end
           user.total_points += points
           
