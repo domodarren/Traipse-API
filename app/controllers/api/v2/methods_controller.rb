@@ -187,7 +187,7 @@ class Api::V2::MethodsController < ApplicationController
           if challenge.tours && challenge.tours[0]
             points = 25 - (hints.size * 2)
           else
-            points = (challenge.diffculty * 2) - (hints.size * 2)
+            points = (challenge.difficulty * 2) - (hints.size * 2)
           end
           user.total_points += points
           
