@@ -111,10 +111,10 @@ class Api::V2::MethodsController < ApplicationController
     if (params[:location_id] || params[:tour_id]) && params[:challenge_id]
       
       if params[:created_at]
-        c_at = Time.at(params[:created_at] / 1000.0)
+        c_at = Time.at(Integer(params[:created_at]) / 1000.0)
       end
       if params[:updated_at]
-        u_at = Time.at(params[:updated_at] / 1000.0)
+        u_at = Time.at(Integer(params[:updated_at]) / 1000.0)
       end
       
       if params[:solution_id]
