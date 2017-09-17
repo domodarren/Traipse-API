@@ -172,7 +172,8 @@ class Api::V2::MethodsController < ApplicationController
       if challenge.tours && challenge.tours.length > 0
         area_id = challenge.tours[0].area_id
       else
-        area_id = challenge.locations[0].area_id
+        #TODO: need to handle multiple areas per locaiton
+        area_id = challenge.locations[0].area_ids[0]
       end
       user_area = UserArea.find_by(user_id: user.id, area_id: area_id)
       
