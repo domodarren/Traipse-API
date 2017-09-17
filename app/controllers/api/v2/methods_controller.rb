@@ -164,7 +164,7 @@ class Api::V2::MethodsController < ApplicationController
         end
       end
       
-      user = User.include(:hints).find(current_user.id).where('hints.bonus = false AND hints.challenge_id = ?', challenge.id)
+      user = User.includes(:hints).references(:hints).find(current_user.id).where('hints.bonus = false AND hints.challenge_id = ?', challenge.id)
       
       #TODO: update to handle multiple tours per challenge (shouldn't happen but is possible in data model)
       #      would need to know which area they were answerng for OR update the output format to allow for multiple area 
