@@ -169,7 +169,7 @@ class Api::V2::MethodsController < ApplicationController
       
       #TODO: update to handle multiple tours per challenge (shouldn't happen but is possible in data model)
       #      would need to know which area they were answerng for OR update the output format to allow for multiple area 
-      if challenge.bonus && challenge.tours && challenge.tours.length > 0
+      if challenge.tours && challenge.tours.length > 0
         area_id = challenge.tours[0].area_id
       else
         area_id = challenge.locations[0].area_id
@@ -183,7 +183,7 @@ class Api::V2::MethodsController < ApplicationController
           #new correct answer
           
           points = 0
-          if challenge.bonus && challenge.tours && challenge.tours[0]
+          if challenge.tours && challenge.tours[0]
             points = 25 - (hints.size * 2)
           else
             points = (challenge.diffulty * 2) - (hints.size * 2)
