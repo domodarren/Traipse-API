@@ -114,7 +114,7 @@ class User < ApplicationRecord
       bonus_tour = bonus_challenge.tour
 
       if area_tours.include?(bonus_tour)
-        bonus_tour_points = bonus_tour.locations.size * 5
+        bonus_tour_points = 25#bonus_tour.locations.size * 5
         bonus_completed += bonus_tour_points
       end
     end
