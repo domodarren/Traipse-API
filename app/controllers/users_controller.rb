@@ -1,10 +1,10 @@
 class UsersController < ApplicationController
-  helper_method :sort_column, :sort_direction
+  helper_method :sort_column, :sort_direction, :the_query
   
   before_action :set_user, only: [:show, :edit, :update, :update_user, :destroy]
   before_action :set_admin_role, except: [:leaderboards]
 
-  skip_before_filter :authenticate_user!, only: [:leaderboards]
+  skip_before_action :authenticate_user!, only: [:leaderboards]
 
   def sort_column
     User.column_names.include?(params[:sort]) ? params[:sort] : "name"
@@ -12,6 +12,10 @@ class UsersController < ApplicationController
   
   def sort_direction
     %w[asc desc].include?(params[:direction]) ? params[:direction] : "asc"
+  end
+  
+  def the_query
+    params[:search].blank? ? nil : params[:search]
   end
 
   def leaderboards
@@ -29,6 +33,22 @@ class UsersController < ApplicationController
   end
 
   def show
+  end
+  
+  def search
+    #CREATE INDEX user_txt_idx ON users USING GIN (to_tsvector('english', (email || ' ' || name)));
+    #SELECT * FROM users
+    #WHERE to_tsvector('english', (email || ' ' || name)) @@ plainto_tsquery('english','carmel');
+
+    if (!the_query.nil?)
+      #users = User.all.where('to_tsvector(\'english\', (email || \' \' || name)) @@ plainto_tsquery(\'english\',?)', params[:search]).paginate(:page => params[:page], :per_page => 50);
+      @users = User.all.where('email ILIKE ? OR name ILIKE ?', "%#{the_query}%", "%#{the_query}%").order(sort_column + " " + sort_direction).paginate(:page => params[:page], :per_page => 50);
+    
+    else 
+      @users = User.all.paginate(:page => params[:page]);
+    end
+
+    render template: 'users/index'
   end
 
   def new
@@ -97,5 +117,4 @@ class UsersController < ApplicationController
         params.require(:user).permit(:name, :email, :password, :password_confirmation)
       end
     end
-
 end

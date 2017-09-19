@@ -1,9 +1,36 @@
+- content_for :javascripts do
+  = javascript_include_tag "//maps.google.com/maps/api/js?key=" + ENV['GOOGLE_MAPS_KEY'], 'data-turbolinks-track' => true, 'charset' => 'utf-8'
+  = javascript_include_tag "//cdn.rawgit.com/mahnunchik/markerclustererplus/master/dist/markerclusterer.min.js", 'data-turbolinks-track' => true, 'charset' => 'utf-8'
+
+:javascript
+  $( document ).ready(function() {
+    var handler = Gmaps.build('Google');
+    handler.buildMap({ internal: {id: 'tour_map'}}, function(){
+      
+      var markers = handler.addMarkers([
+        #{ tour_map_markers(@tour.locations) }
+      ]);
+      handler.bounds.extendWith(markers);
+      
+      var polylines = handler.addPolylines(
+        [[
+          #{ tour_map_polylines(@tour.locations) }
+        ]],
+        { strokeColor: '#FF0000'}
+      ); 
+      handler.bounds.extendWith(polylines);
+
+      handler.fitMapToBounds();
+    });
+  });
+
+
 .main-content
   .container
     = form_for @tour do |f|
       - if @tour.errors.any?
         #error_explanation
-          %h2= "#{pluralize(@tour.errors.count, "error")} prohibited this tag from being saved:"
+          %h2= "#{pluralize(@tour.errors.count, "error")} prohibited this tour from being saved:"
           %ul
             - @tour.errors.full_messages.each do |msg|
               %li= msg
@@ -12,11 +39,11 @@
         %h4.table-header Tour Details
         .table-body
           .row
-            .col-md-4
+            .col-md-3
               .form-group
                 = f.label :tour_name
                 = f.text_field :name, class: "form-control"
-            .col-md-4
+            .col-md-3
               .form-group
                 = f.label :starting_location
                 = collection_select :tour, :start, @tour.locations, :id, :name, {}, {class: "form-control"}
@@ -24,6 +51,10 @@
               .form-group
                 = f.label :tour_duration
                 = f.number_field :duration, class: "form-control", step: 0.25
+            .col-md-2
+              .form-group
+                = f.label :reward_points
+                = f.number_field :reward_points, class: "form-control", step: 1
             .col-md-2
               .form-group
                 = f.label :tour_active
@@ -102,18 +133,23 @@
       .table-container
         %h4.table-header Tour Locations
         .table-body
+          #tour_map
+          %br
+          %br
           #tour-locations
             .row
               .col-md-2
                 = f.label :order, class: 'col-form-label'
-              .col-md-7
+              .col-md-6
                 = f.label :location, class: 'col-form-label'
+              .col-md-1
+                = f.label :disabled, class: 'col-form-label'
               .col-md-3
             = f.fields_for :tour_locations do |tl|
-              = render 'tour_location_fields', :f => tl
+              = render 'tour_location_fields', f: tl
             .links
               = link_to_add_association 'Add Existing Location', f, :tour_locations, force_non_association_create: true, class: "btn btn-primary"
-              = link_to_add_association 'Add New Location', f, :tour_locations, force_non_association_create: true, wrap_object: Proc.new {|tour_location| tour_location.build_location; tour_location }, partial: 'tour_location_full_fields', class: "btn btn-primary"
+              = link_to_add_association 'Add New Location', f, :tour_locations, force_non_association_create: true, wrap_object: Proc.new {|tour_location| tour_location.build_location; tour_location }, render_options: {locals: { form_tour_id: @tour.id} }, partial: 'tour_location_full_fields', class: "btn btn-primary"
 
       %br
 

@@ -1,0 +1,206 @@
+//moved out of sass as it crashes it currently - moved to views/layouts/application.html.haml
+//@import url(//fonts.googleapis.com/css?family=Roboto:400,100,300|Open+Sans:600,400|Architects+Daughter)
+@import "bootstrap-sprockets"
+@import "bootstrap-wysihtml5/bootstrap3-wysihtml5"
+@import "bootstrap-timepicker"
+@import "bootstrap-colorpicker"
+@import "bootstrap-datetimepicker"
+@import "bootstrap-social"
+@import "bootstrap"
+@import "font-awesome"
+
+@import "admin"
+@import "pages"
+@import "general"
+
+// Mixins
+@mixin padding
+  padding: 80px 0
+
+// Devise forms
+#registration, #login
+  @include padding
+  h3
+    margin-bottom: 40px
+    text-align: center
+
+// General --------------
+body
+  background-color: white
+h1
+  font-weight: 100
+  font-size: 55px
+  font-family: 'Roboto', sans-serif
+h2
+  font-weight: 100
+  font-size: 34px
+  font-family: 'Roboto', sans-serif
+h3
+  font-weight: 300
+  font-size: 26px
+h4
+  font-weight: 300
+  font-size: 22px
+p
+  font-family: 'Open Sans', sans-serif
+  font-size: 15px
+  color: #8c8c8c
+
+a, a:hover
+  text-decoration: none
+
+#contact
+  line-height: 4.8em
+
+ul.wysihtml5-toolbar
+  list-style: none
+  padding-left: 0
+  display: inline-block
+  float: right
+  li
+    display: inline-block
+    a.btn-sm
+      padding: 2px 6px
+
+// Utility Classes
+.text-left
+  text-align: left
+
+.text-right
+  text-align: right
+
+.text-center
+  text-align: center
+
+.inverse
+  color: white
+
+.jumbotron
+  background-image: image-url('coffee-shop.jpg')
+  background-size: cover
+  background-repeat: no-repeat
+  background-position: center
+
+  margin-bottom: 0
+
+.close-btn
+  background-color: #f36e5f
+  color: white
+  padding: 10px 15px
+  position: absolute
+  top: 0
+  left: 0
+  font-weight: bold
+
+.testimonial, .pricing, .jumbotron
+  position: relative
+
+.jumbotron .responsive-note
+  height: 500px
+  width: 10px
+  background-color: transparent
+  position: absolute
+  right: 0
+
+  
+// Buttons
+.btn
+  //border: 1px solid #fc5356
+  border-radius: 3px
+  //background-color: #fc5356
+  text-transform: uppercase
+  color: white
+
+  &:hover
+    color: white
+    
+.btn-red
+  border: 1px solid #fc5356
+  border-radius: 3px
+  background-color: #fc5356
+  text-transform: uppercase
+  color: white
+
+  &:hover
+    background-color: #e33639
+    border-color: #e33639
+    color: white
+    
+// Header
+
+.navbar
+  border-radius: 0
+  border: none
+  background-color: white
+  box-shadow: -1px 1px 12px rgba(50,50,50, 0.1)
+
+  margin-bottom: 0
+
+  .navbar-header .navbar-brand
+    width: 140px
+    height: 70px
+
+  ul.navbar-nav li
+    height: 50px
+
+    a
+      text-transform: uppercase
+      font-size: 12px
+      line-height: 40px
+
+    a#registration
+      border: 1px solid #343434
+      border-radius: 3px
+
+      margin-top: 11px
+      padding: 3px 8px
+
+  @media (max-width: 767px)
+    ul.navbar-nav li
+      max-height: 35px
+
+      a#registration
+        border: none
+        padding: 10px 15px
+        margin: 0
+
+.input-group-addon
+  padding: 3px 12px
+  
+.colorpicker .input-group-addon i
+  display: inline-block
+  width: 16px
+  height: 16px
+  
+.colortile
+  display: inline-block
+  width: 16px
+  height: 16px
+
+// Privacy Policy
+#privacy-policy
+  .container
+    max-width: 960px
+    padding: 80px 0
+
+    h2
+      margin-top: 50px
+    hr
+      margin: 10px 0 20px 0
+
+    p, li
+      color: #333
+
+// Footer --------------
+#footer
+  background-color: #263237
+  padding: 10px 0
+  line-height: 5em
+  p
+    color: white
+    line-height: 5em
+    font-size: 14px
+  a
+    color: #fff
+  a:hover
+    text-decoration: none

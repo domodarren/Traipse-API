@@ -1,14 +1,15 @@
 # This could be more RESTful
 
 Rails.application.routes.draw do
-  devise_for :user, :controllers => { :omniauth_callbacks => "api/users" }
+  devise_for :user, :controllers => { :omniauth_callbacks => "api/v2/users" }
 
   scope '/administrator' do
     resources :users
   end
 
   namespace :api, defaults: {format: :json} do
-    scope "(v:api_version)" do
+    namespace :v1 do
+    #scope "(v:api_version)" do
 
       # Pre-load all data
       get 'methods/blob'
@@ -29,9 +30,45 @@ Rails.application.routes.draw do
       post 'users/register'
       post 'users/change_password'
       post 'users/reset_password'
+      post 'users/reset_password.json', to: 'users#reset_password'
       post 'users/log_in'
       delete 'users/log_out'
     end
+  
+    namespace :v2 do
+    #scope "(v:api_version)" do
+
+      # Pre-load all data
+      get 'methods/areas'
+      get 'methods/blob'
+      
+      get 'methods/admin_areas'
+      get 'methods/admin_blob'
+
+      # Update user's data
+      post 'methods/add_tours'
+      post 'methods/add_locations'
+      post 'methods/add_hints'
+      post 'methods/answer'
+      get 'methods/player_data'
+
+      # ratings
+      post 'methods/rate'
+
+      # Authentication
+      post 'users/facebook_access_token'
+      post 'users/google_id_token'
+      post 'users/register'
+      post 'users/change_password'
+      post 'users/reset_password'
+      post 'users/log_in'
+      delete 'users/log_out'
+      
+    end
+    
+    #legacy app adapter
+    post 'users/facebook_access_token', to: 'v2/users#facebook_access_token'
+    post 'users/google_id_token', to: 'v2/users#google_id_token'
   end
 
   get 'pages/index'
@@ -61,6 +98,12 @@ Rails.application.routes.draw do
   end
 
   resources :challenges do
+    collection do
+      get 'search'
+    end
+  end
+  
+  resources :users do
     collection do
       get 'search'
     end

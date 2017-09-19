@@ -1,0 +1,27 @@
+.nested-fields
+  .card
+    .card-header.challenge
+      %h4 Challenge
+    .card-body
+
+      .row
+        .col-md-2
+          .form-group
+            = f.label :primary_challenge
+            %br
+            = f.check_box :primary
+        .col-md-4
+          .form-group
+            = f.label :optional_tour_relationship
+            = f.collection_select :tour_id, Tour.all.order(name: :asc), :id, :name, {prompt: '<Select tour to relate challenge to>', include_blank: '<none>'}, {class: 'form-control'}
+
+      - if !f.object.challenge
+        - f.object.build_challenge 
+      = f.fields_for :challenge do |challenge|
+        = render 'challenge_fields', f: challenge
+                
+      .row
+        .col-md-12
+          = link_to_remove_association f, class: "btn btn-danger" do
+            %i.glyphicon.glyphicon-trash
+            Delete Challenge

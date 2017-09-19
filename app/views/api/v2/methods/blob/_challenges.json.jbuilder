@@ -1,0 +1,15 @@
+json.(link_challenge.challenge, :id, :challenge_type, :question, :success_text, :difficulty)
+json.solutions link_challenge.challenge.solutions, partial: 'api/v2/methods/blob/solutions', as: :solution
+json.hints link_challenge.challenge.hints, partial: 'api/v2/methods/blob/hints', as: :hint
+if link_challenge.challenge.image?
+  json.image link_challenge.challenge.image.url(:large)
+end
+if link_challenge.attributes['primary']
+  json.primary link_challenge.primary
+end
+if link_challenge.attributes['tour_id'] && link_challenge.attributes['location_id']
+  json.tour_id link_challenge.tour_id
+end
+if !link_challenge.challenge.disabled
+  json.disabled link_challenge.challenge.disabled?
+end

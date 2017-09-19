@@ -21,6 +21,7 @@
               %th Address
               %th Difficulty
               %th Approved?
+              %th Disabled
               %th Notes
           %tbody
             - @user_locations.each do |location|
@@ -39,6 +40,11 @@
                 - else
                   %td
                     %i.glyphicon.glyphicon-remove
+                - if location.disabled
+                  %td
+                    %i.glyphicon.glyphicon-remove
+                - else
+                  %td
                 %td= raw(location.notes)
 
 
@@ -72,8 +78,10 @@
               %th Description
               %th Has Challenge?
               %th Address
-              %th Difficulty
-              %th Approved?
+              %th= sortable "difficulty", "Difficulty"
+              %th= sortable "approved", "Approved"
+              %th= sortable "reward_points", "Reward Points"
+              %th= sortable "disabled", "Disabled"
               %th Notes
               %th Actions
           %tbody
@@ -84,9 +92,11 @@
                 %td= location.updated_at.strftime('%F')
                 %td= location.description
                 - if location.challenges == 0
-                  %td No
+                  %td
+                    %i.glyphicon.glyphicon-remove
                 - else
-                  %td Yes
+                  %td
+                    %i.glyphicon.glyphicon-ok
                 %td= location.address
                 %td= "#{location.difficulty}/5"
                 - if location.approved
@@ -95,6 +105,12 @@
                 - else
                   %td
                     %i.glyphicon.glyphicon-remove
+                %td= location.reward_points
+                - if location.disabled
+                  %td
+                    %i.glyphicon.glyphicon-remove
+                - else
+                  %td
                 %td= location.notes
                 %td
                   = link_to 'View', location

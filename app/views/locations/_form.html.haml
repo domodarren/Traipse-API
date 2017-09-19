@@ -1,10 +1,31 @@
+- content_for :javascripts do
+  = javascript_include_tag "//maps.google.com/maps/api/js?key=" + ENV['GOOGLE_MAPS_KEY'], 'data-turbolinks-track' => true, 'charset' => 'utf-8'
+  = javascript_include_tag "//cdn.rawgit.com/mahnunchik/markerclustererplus/master/dist/markerclusterer.min.js", 'data-turbolinks-track' => true, 'charset' => 'utf-8'
+
+:javascript
+  $( document ).ready(function() {
+    var handler = Gmaps.build('Google');
+    handler.buildMap({
+      internal: {id: 'location_map'},
+      provider: {zoom:  17, center: { lat: #{@location.lat}, lng: #{@location.lng }}}},
+      function(){
+        var markers = handler.addMarkers([
+          #{ location_map_marker(@location) }
+        ]);
+  
+        handler.bounds.extendWith(markers);
+      });
+  });
+  
+
 .main-content#locations
   .container
+    .row
     = form_for @location do |f|
       - if @location.errors.any?
         .col-md-4.col-md-offset-4
           #error_explanation
-            %h2= "#{pluralize(@location.errors.count, "error")} prohibited this tag from being saved:"
+            %h2= "#{pluralize(@location.errors.count, "error")} prohibited this location from being saved:"
             %ul
               - @location.errors.full_messages.each do |msg|
                 %li= msg
@@ -27,11 +48,28 @@
                   = f.label :lng
                   = f.number_field :lng, class: "form-control", step: 'any'
               - if current_user.admin && current_user.traipse_admin
-                .col-md-2
+                .col-md-1
                   .form-group
                     = f.label :approved
                     %br
                     = f.check_box :approved
+                .col-md-1
+                  .form-group
+                    = f.label :disabled
+                    %br
+                    = f.check_box :disabled
+              - else
+                .col-md-1
+                  .form-group
+                    = f.label :approved
+                    %br
+                    = f.check_box :approved, :disabled => true
+                .col-md-1
+                  .form-group
+                    = f.label :disabled
+                    %br
+                    = f.check_box :disabled, :disabled => true
+                    
 
             .row
               .col-md-6
@@ -69,11 +107,31 @@
                   = f.label :notes
                   = f.text_area :notes, class: "form-control textarea", rows: 4
             .row
-              .col-md-12
+              .col-md-6
                 .form-group
                   = f.label :tweet
                   = f.text_field :twitter, class: "form-control"
+              .col-md-6
+                .form-group
+                  = f.label :Reward_points
+                  = f.number_field :reward_points, class: "form-control", step: 1
+            .row
+              .col-md-12
+                %br
+                #location_map
 
+      
+      %br
+      %br
+      .table-container{ id: "gallery_form"}
+        %h4.table-header Location Image Gallery
+        %table.table
+          .table-body
+            #location-gallery
+              = f.fields_for :gallery_images, f.object.gallery_images do |gimage|
+                = render 'gallery_image_fields', f: gimage
+              .links
+                = link_to_add_association 'Add Gallery Image', f, :gallery_images, class: "btn btn-primary"
 
       %br
       %br
@@ -97,7 +155,7 @@
 
           var prev = $("#location-availability div.row:eq(-2)");
           var prev_day = prev.find(".form-group:first select").val();
-          var prev_start = prev.find(".form-group:eq(1) input").val();
+          var prev_start = prev.find(".form-group:eq(1) input").val();coc
           var prev_end = prev.find(".form-group:eq(2) input").val()
           
           var dayIdx = days.indexOf(prev_day);
@@ -116,10 +174,10 @@
         %table.table
           .table-body
             #location-challenges
-              = f.fields_for :challenges do |challenge|
-                = render 'challenge_fields', f: challenge
+              = f.fields_for :location_challenges do |challenge|
+                = render 'location_challenge_fields', f: challenge
               .links
-                = link_to_add_association 'Add Challenge', f, :challenges, class: "btn btn-primary"
+                = link_to_add_association 'Add Challenge', f, :location_challenges, class: "btn btn-primary"
 
 
       %br

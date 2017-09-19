@@ -19,25 +19,33 @@
       %table.table
         %thead
           %tr
+            %th Type
             %th Question
-            %th Solutions
+            %th Image
             %th Hint?
             %th Success Text
             %th Difficulty
+            %th Disabled
             %th
             %th
             %th
         %tbody
           - @challenges.each do |challenge|
             %tr
+              %td= challenge.challenge_type
               %td= challenge.question
-              %td= challenge.solutions
+              %td= image_tag challenge.image.url(:thumb)
               - if challenge.hints == 0
                 %td No
               - else
                 %td Yes
               %td= challenge.success_text
               %td= "#{challenge.difficulty}/5"
+              - if challenge.disabled
+                %td
+                  %i.glyphicon.glyphicon-remove
+              - else
+                %td
               %td= link_to 'Show', challenge
               %td= link_to 'Edit', edit_challenge_path(challenge)
               %td= link_to 'Destroy', challenge, :method => :delete, :data => { :confirm => 'Are you sure?' }

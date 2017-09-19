@@ -4,31 +4,89 @@
       %h4 Challenge
     .card-body
       .row
-        .col-md-8
+        .col-md-3
+          .form-group
+            = f.label :type
+            = f.select :challenge_type, Challenge.challenge_types.keys, {}, {class: "form-control"}
+        .col-md-2
+          .form-group
+            = f.label :challenge_difficulty
+            = f.number_field :difficulty, class: "form-control"
+        .col-md-1
+        .col-md-5
+          .form-group
+            = f.label :challenge_image, style: "margin-bottom:10px"
+            - if f.object.image?
+              = image_tag f.object.image.url(:thumb)
+            = f.file_field :image
+        .col-md-1
+          .form-group
+            = f.label :disabled
+            = f.check_box :disabled
+      .row
+        .col-md-6
           .form-group
             = f.label :challenge_question
             = f.text_area :question, class: "form-control", rows: 4
-        .col-md-4
+        .col-md-6
           .form-group
             = f.label :challenge_success_text
             = f.text_area :success_text, class: "form-control", rows: 4
-        .col-md-8
-          .form-group
-            = f.label :challenge_solutions
-            = f.text_field :solutions, class: "form-control"
-        .col-md-4
-          .form-group
-            = f.label :challenge_difficulty
-            = f.text_field :difficulty, class: "form-control"
+
+      .row
+        .col-md-12
+          .card
+            .card-header.solution
+              %h4 Solutions
+            .card-body
+              #challenge-solutions{style: "margin:0 20px"}
+                .row
+                  .col-md-2
+                    .form-group
+                      = f.label :order
+                  .col-md-1
+                    .form-group
+                      = f.label :correct
+                  .col-md-4
+                    .form-group
+                      = f.label :text
+                  .col-md-4
+                    .form-group
+                      = f.label :image, style: "margin-bottom:10px"
+                  .col-md-1
+                    .form-group
+                      = f.label :delete
+                = f.fields_for :solutions do |solution|
+                  = render 'solution_fields', f: solution
+                .links
+                  = link_to_add_association 'Add Solution', f, :solutions, class: "btn btn-primary"
+      .row          
+        .col-md-12
+          .card
+            .card-header.hint
+              %h4 Hints
+            .card-body
+              #challenge-hints{style: "margin:0 20px"}
+                .row
+                  .col-md-2
+                    .form-group
+                      = f.label :order
+                  .col-md-5
+                    .form-group
+                      = f.label :text
+                  .col-md-4
+                    .form-group
+                      = f.label :image, style: "margin-bottom:10px"
+                  .col-md-1
+                    .form-group
+                      = f.label :delete
+                = f.fields_for :hints do |hint|
+                  = render 'hint_fields', f: hint
+                .links
+                  = link_to_add_association 'Add Hint', f, :hints, class: "btn btn-primary"
+                
+      .row
         .col-md-12
           = link_to_remove_association f, class: "btn btn-danger" do
             %i.glyphicon.glyphicon-trash
             Delete Challenge
-
-      .row
-        #challenge-hints{style: "margin:0 20px"}
-          = f.fields_for :hints do |hint|
-            = render 'hint_fields', f: hint
-          .links
-            = link_to_add_association 'Add Hint', f, :hints, class: "btn btn-primary"
-

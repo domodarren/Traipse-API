@@ -1,4 +1,4 @@
-class User < ActiveRecord::Base
+class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :trackable, :validatable,
          :omniauthable, :omniauth_providers => [:facebook, :google_oauth2]
@@ -13,6 +13,10 @@ class User < ActiveRecord::Base
   has_many :challenges, through: :answers
 
   before_save :ensure_authentication_token
+
+  #CREATE INDEX user_txt_idx ON users USING GIN (to_tsvector('english', (email || ' ' || name)));
+  #SELECT * FROM users
+  #WHERE to_tsvector('english', (email || ' ' || name)) @@ plainto_tsquery('english','carmel');
 
   def self.from_omniauth(auth)
     #first try and auth an existing user
@@ -64,14 +68,13 @@ class User < ActiveRecord::Base
     hints_unlocked = self.hints.where(bonus: false).size * -2
 
     correct_solutions = 0
-    self.answers.where(correct: true).joins({challenge: :location}).each do |answer|
-      correct_solutions += (answer.challenge.location.difficulty || 0) * 2
+    self.answers.joins(challenge: {location_challenges: :location}).where(correct: true).each do |answer|
+      correct_solutions += (answer.challenge.locations[0].difficulty || 0) * 2
     end
 
     bonuses_completed = 0
-    self.answers.where(correct: true).joins({challenge: :tour}).each do |bonus|
-      tour_bonus = Challenge.find(bonus.challenge_id).tour.locations.size * 5
-
+    self.answers.joins({challenge: {tour_challenges: :tour}}).where(correct: true).each do |bonus|
+      tour_bonus = 25#Challenge.find(bonus.challenge_id).tour.locations.size * 5
       bonuses_completed += tour_bonus
     end
 
@@ -95,7 +98,7 @@ class User < ActiveRecord::Base
 
     # add points for each correct answer
     correct_solutions = 0
-    self.answers.where(correct: true).joins({challenge: :location}).each do |answer|
+    self.answers.where(correct: true).joins(challenge: {location_challenges: :location}).each do |answer|
       solution_challenge = Challenge.find(answer.challenge_id)
 
       if area_locations.include?(solution_challenge.location)
@@ -105,13 +108,13 @@ class User < ActiveRecord::Base
 
     # add tour bonus points for tour answer, bonus points is 5 per location
     bonus_completed = 0
-    self.answers.where(correct: true).joins({challenge: :tour}).each do |bonus|
+    self.answers.where(correct: true).joins({challenge: {tour_challenges: :tour}}).each do |bonus|
 
       bonus_challenge = Challenge.find(bonus.challenge_id)
       bonus_tour = bonus_challenge.tour
 
       if area_tours.include?(bonus_tour)
-        bonus_tour_points = bonus_tour.locations.size * 5
+        bonus_tour_points = 25#bonus_tour.locations.size * 5
         bonus_completed += bonus_tour_points
       end
     end

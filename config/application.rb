@@ -20,6 +20,13 @@ module TraipseRails
     # config.i18n.load_path += Dir[Rails.root.join('my', 'locales', '*.{rb,yml}').to_s]
     # config.i18n.default_locale = :de
 
+    config.middleware.insert_before 0, Rack::Cors do
+      allow do
+        origins '*'
+        resource '*', :headers => :any, :methods => [:get, :post, :delete, :options]
+      end
+    end
+
     config.action_dispatch.default_headers = {
       'Access-Control-Allow-Origin' => '*',
       'Access-Control-Request-Method' => '*'
@@ -31,5 +38,8 @@ module TraipseRails
         ENV[key.to_s] = value
       end if File.exists?(env_file)
     end
+    
+    config.active_record.time_zone_aware_types = [:datetime, :time]
+    
   end
 end

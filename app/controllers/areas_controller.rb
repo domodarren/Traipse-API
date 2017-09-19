@@ -2,7 +2,7 @@ class AreasController < ApplicationController
   before_action :set_area, only: [:show, :edit, :update, :destroy]
   before_action :require_admin, only: [:index, :show, :edit, :update, :destroy]
   
-  skip_before_filter :authenticate_user!, only: [:leaderboard]
+  skip_before_action :authenticate_user!, only: [:leaderboard]
 
   def leaderboard
     @area = Area.find(params[:area_id])
@@ -14,13 +14,21 @@ class AreasController < ApplicationController
   end
 
   def show
+    #ids = Location.near([@area.lat, @area.lng], @area.radius_miles).map(&:id) + AreaLocation.where('area_id = ?', @area.id).pluck(:location_id)
+    #@locations = Location.where(id: ids.uniq).order(name: :asc)
+    @locations = Location.joins(:area_locations).where('area_locations.area_id = ?', @area.id).order(name: :asc)
+    @tours = Tour.where('area_id =?', @area.id).order(name: :asc)
   end
 
   def new
     @area = Area.new
+    @area.tours.build
   end
 
   def edit
+    ids = Location.near([@area.lat, @area.lng], @area.radius_miles).map(&:id) + AreaLocation.where('area_id = ?', @area.id).pluck(:location_id)
+    @locations = Location.where(id: ids.uniq).order(name: :asc)
+    @tours = Tour.joins(:tour_locations).where(tour_locations: {location_id: ids}).distinct.order(name: :asc)
   end
 
   def create

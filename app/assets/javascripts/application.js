@@ -19,3 +19,5 @@
 //= require bootstrap-timepicker
 //= require bootstrap-colorpicker
 //= require_tree .
+//= require underscore
+//= require gmaps/google
