@@ -12,7 +12,7 @@ class PatchToursUsers < ActiveRecord::Migration[5.1]
           SELECT DISTINCT CONCAT(tu.user_id,'_', tu.tour_id) AS unique_constraint, tu.user_id AS user_id,tu.tour_id AS tour_id
         FROM tours_users tu) existing ON calc.unique_constraint=existing.unique_constraint
       WHERE existing.unique_constraint IS NULL
-      ORDER BY calc.user_id ASC, calc.location_id ASC
+      ORDER BY calc.user_id ASC, calc.tour_id ASC
     SQL
   end
   
