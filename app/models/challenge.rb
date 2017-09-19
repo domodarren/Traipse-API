@@ -46,7 +46,7 @@ class Challenge < ApplicationRecord
   
     def updateAreaTimestamp
       if !(self.tours.nil? || self.tours.empty?)
-        areas = self.tours.pluck(:area_id).distinct
+        areas = self.tours.pluck(:area_id).uniq
       elsif !(self.locations.nil? || self.locations.empty?)
         areas = AreaLocation.where(location_id: self.locations.pluck(:id)).distinct.pluck(:area_id)
       end
