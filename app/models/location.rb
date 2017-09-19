@@ -1,7 +1,4 @@
 class Location < ApplicationRecord
-  #include Elasticsearch::Model
-  #include Elasticsearch::Model::Callbacks
-
   after_save :updateAreaTimestamp
 
   has_many :ratings, as: :rateable

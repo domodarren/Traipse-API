@@ -19,7 +19,7 @@ class Api::V2::MethodsController < ApplicationController
     if params[:id]
       @area = Area.find(params[:id])
       @locations = Location.includes(:availabilities, :gallery_images, :area_locations, :tour_locations, location_challenges: {challenge: [:hints, :solutions]}).where(area_locations: {area_id: params[:id]}, approved: true, disabled: false) #.order(position: :asc)
-      @tours = Tour.includes({tour_locations: :location}, :area, tour_challenge: {challenge: [:hints, :solutions]}).where(area_id: params[:id], 'challenges.disabled': false, 'locations.disabled': false)
+      @tours = Tour.includes({tour_locations: :location}, :area, tour_challenge: {challenge: [:hints, :solutions]}).where(area_id: params[:id], 'tours.active': true, 'challenges.disabled': false, 'locations.disabled': false, 'locations.approved': true)
     else
       custom_error(["No area id passed to request blob for - ensure that the request contains an id parameter"])
     end
