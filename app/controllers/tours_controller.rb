@@ -27,7 +27,8 @@ class ToursController < ApplicationController
 
   def new
     @tour = Tour.new
-    @tour.tour_locations.build
+    #@tour.tour_locations.build
+    @tour.tour_challenge = TourChallenge.new
   end
 
   def edit

@@ -2,6 +2,7 @@ class TourChallenge < ApplicationRecord
   belongs_to :tour
   belongs_to :challenge
   accepts_nested_attributes_for :challenge
+  accepts_nested_attributes_for :tour
   
   after_save :updateAreaTimestamp
   

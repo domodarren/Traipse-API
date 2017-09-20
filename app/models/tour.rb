@@ -10,7 +10,7 @@ class Tour < ApplicationRecord
   
   accepts_nested_attributes_for :tour_locations, :reject_if => :all_blank, :allow_destroy => true
   accepts_nested_attributes_for :locations
-  accepts_nested_attributes_for :tour_challenge
+  accepts_nested_attributes_for :tour_challenge, :reject_if => :all_blank, :allow_destroy => true
   accepts_nested_attributes_for :challenge
   
 
