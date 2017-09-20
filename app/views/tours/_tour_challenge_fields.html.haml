@@ -1,0 +1,9 @@
+.nested-fields
+  .card
+    .card-header.challenge
+      %h4 Challenge
+    .card-body
+      - if !f.object.challenge
+        - f.object.build_challenge 
+      = f.fields_for :challenge do |challenge|
+        = render 'challenge_fields', f: challenge

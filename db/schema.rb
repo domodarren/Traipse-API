@@ -58,24 +58,13 @@ ActiveRecord::Schema.define(version: 20170919164500) do
     t.index ["location_id"], name: "index_availabilities_on_location_id"
   end
 
-  create_table "challenges", id: :serial, force: :cascade do |t|
-    t.text "question"
-    t.datetime "created_at"
-    t.datetime "updated_at"
-    t.text "success_text"
-    t.integer "difficulty"
-    t.boolean "disabled", default: false, null: false
-    t.string "challenge_type", default: "text", null: false
-    t.string "image_file_name"
-    t.string "image_content_type"
-    t.integer "image_file_size"
-    t.index ["disabled"], name: "index_challenges_on_disabled"
-  end
+# Could not dump table "challenges" because of following StandardError
+#   Unknown type 'challenge_type' for column 'challenge_type'
 
   create_table "gallery_images", id: :serial, force: :cascade do |t|
     t.integer "location_id"
-    t.string "image_file_name"
-    t.string "image_content_type"
+    t.string "image_file_name", limit: 255
+    t.string "image_content_type", limit: 255
     t.integer "image_file_size"
     t.datetime "created_at"
     t.datetime "updated_at"
@@ -88,8 +77,8 @@ ActiveRecord::Schema.define(version: 20170919164500) do
     t.boolean "bonus", default: false
     t.datetime "created_at"
     t.datetime "updated_at"
-    t.string "image_file_name"
-    t.string "image_content_type"
+    t.string "image_file_name", limit: 255
+    t.string "image_content_type", limit: 255
     t.integer "image_file_size"
     t.integer "order", default: 99999
     t.index ["bonus"], name: "index_hints_on_bonus"
@@ -172,11 +161,11 @@ ActiveRecord::Schema.define(version: 20170919164500) do
     t.integer "challenge_id"
     t.boolean "correct", default: true
     t.integer "order", default: 99999
-    t.string "text"
+    t.string "text", limit: 255
     t.datetime "created_at"
     t.datetime "updated_at"
-    t.string "image_file_name"
-    t.string "image_content_type"
+    t.string "image_file_name", limit: 255
+    t.string "image_content_type", limit: 255
     t.integer "image_file_size"
     t.index ["challenge_id"], name: "index_solutions_on_challenge_id"
   end

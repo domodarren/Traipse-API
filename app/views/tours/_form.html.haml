@@ -157,10 +157,11 @@
         %h4.table-header Tour Challenges
         .table-body
           #tour-challenges
-            = f.fields_for :challenge do |challenge|
-              = render 'challenge_fields', f: challenge
-          .links
-            = link_to_add_association 'Add Challenge', f, :challenge, force_non_association_create: true, class: "btn btn-primary"
+            = f.fields_for :tour_challenge do |tour_challenge|
+              = render 'tour_challenge_fields', f: tour_challenge
+          - if !@tour.tour_challenge
+            .links
+              = link_to_add_association 'Add Challenge', f, :tour_challenge, force_non_association_create: true, class: "btn btn-primary"
 
       %br
 
