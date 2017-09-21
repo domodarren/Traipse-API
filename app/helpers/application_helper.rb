@@ -17,4 +17,12 @@ module ApplicationHelper
       link_to "#{title} <i class='#{direction == "desc" ? "fa fa-chevron-down" : "fa fa-chevron-up"}'></i>".html_safe, {:sort => column, :direction => direction, :search => the_query}, {:class => css_class}
     end
   end
+  
+  def mobile_url(url)
+    if url.include? "missing.png"
+      "assets/images/missing/"+url
+    else
+      url
+    end
+  end
 end
