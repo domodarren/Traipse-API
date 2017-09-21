@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170919164500) do
+ActiveRecord::Schema.define(version: 20170921100301) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -58,13 +58,24 @@ ActiveRecord::Schema.define(version: 20170919164500) do
     t.index ["location_id"], name: "index_availabilities_on_location_id"
   end
 
-# Could not dump table "challenges" because of following StandardError
-#   Unknown type 'challenge_type' for column 'challenge_type'
+  create_table "challenges", id: :serial, force: :cascade do |t|
+    t.text "question"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+    t.text "success_text"
+    t.integer "difficulty"
+    t.boolean "disabled", default: false, null: false
+    t.string "challenge_type", default: "text", null: false
+    t.string "image_file_name"
+    t.string "image_content_type"
+    t.integer "image_file_size"
+    t.index ["disabled"], name: "index_challenges_on_disabled"
+  end
 
   create_table "gallery_images", id: :serial, force: :cascade do |t|
     t.integer "location_id"
-    t.string "image_file_name", limit: 255
-    t.string "image_content_type", limit: 255
+    t.string "image_file_name"
+    t.string "image_content_type"
     t.integer "image_file_size"
     t.datetime "created_at"
     t.datetime "updated_at"
@@ -77,8 +88,8 @@ ActiveRecord::Schema.define(version: 20170919164500) do
     t.boolean "bonus", default: false
     t.datetime "created_at"
     t.datetime "updated_at"
-    t.string "image_file_name", limit: 255
-    t.string "image_content_type", limit: 255
+    t.string "image_file_name"
+    t.string "image_content_type"
     t.integer "image_file_size"
     t.integer "order", default: 99999
     t.index ["bonus"], name: "index_hints_on_bonus"
@@ -130,6 +141,7 @@ ActiveRecord::Schema.define(version: 20170919164500) do
     t.boolean "approved", default: false
     t.boolean "disabled", default: false, null: false
     t.integer "reward_points", default: 0
+    t.integer "geofence", default: 0
     t.index ["approved"], name: "index_locations_on_approved"
     t.index ["disabled"], name: "index_locations_on_disabled"
     t.index ["lat"], name: "index_locations_on_lat"
@@ -161,11 +173,11 @@ ActiveRecord::Schema.define(version: 20170919164500) do
     t.integer "challenge_id"
     t.boolean "correct", default: true
     t.integer "order", default: 99999
-    t.string "text", limit: 255
+    t.string "text"
     t.datetime "created_at"
     t.datetime "updated_at"
-    t.string "image_file_name", limit: 255
-    t.string "image_content_type", limit: 255
+    t.string "image_file_name"
+    t.string "image_content_type"
     t.integer "image_file_size"
     t.index ["challenge_id"], name: "index_solutions_on_challenge_id"
   end
