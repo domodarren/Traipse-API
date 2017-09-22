@@ -2,7 +2,7 @@ json.(link_challenge.challenge, :id, :challenge_type, :question, :success_text, 
 json.solutions link_challenge.challenge.solutions, partial: 'api/v2/methods/blob/solutions', as: :solution
 json.hints link_challenge.challenge.hints, partial: 'api/v2/methods/blob/hints', as: :hint
 if link_challenge.challenge.image?
-  json.image link_challenge.challenge.image.url(:large)
+  json.image mobile_url(link_challenge.challenge.image.url(:large))
 end
 if link_challenge.attributes['primary']
   json.primary link_challenge.primary

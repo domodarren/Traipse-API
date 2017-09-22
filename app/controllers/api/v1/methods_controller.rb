@@ -7,13 +7,13 @@ class Api::V1::MethodsController < ApplicationController
       @locations = Location.near([params[:lat], params[:lng]], 75).where(approved: true, disabled: false).order(position: :asc).eager_load(:challenges, :tours, :users, :availabilities, :gallery_images, :areas)
 
       if @locations.any?
-        @tours = Tour.joins(:tour_locations => :location).where(tour_locations: {location_id: @locations.map(&:id)}, locations: {disabled: false}).distinct.includes(:challenge, :tour_locations, :area)
+        @tours = Tour.joins(:tour_locations => :location).where(tour_locations: {location_id: @locations.map(&:id)}, locations: {disabled: false}).distinct.includes(:challenge, :tour_locations, :area).order('tour_locations.order ASC')
       else
         @tours = []
       end
     else
       @locations = Location.includes(:challenges, :tours, :users, :availabilities, :gallery_images, :areas).where({approved: true, disabled: false, 'challenges.disabled': false}).order(position: :asc)
-      @tours = Tour.joins(:tour_locations => :location).where({tour_locations: {location_id: @locations.map(&:id)}, locations: {disabled: false}, 'challenges.disabled': false}).distinct.includes(:challenge, :tour_locations, :area)
+      @tours = Tour.joins(:tour_locations => :location).where({tour_locations: {location_id: @locations.map(&:id)}, locations: {disabled: false}, 'challenges.disabled': false}).distinct.includes(:challenge, :tour_locations, :area).order('tour_locations.order ASC')
     end
     
     #
@@ -31,7 +31,7 @@ class Api::V1::MethodsController < ApplicationController
     loc_chall = Challenge.left_joins(:location_challenges, :tour_challenges).references(:location_challenges, :tour_challenges).where('location_challenges.location_id': @locations.map(&:id))
     tour_chall = Challenge.left_joins(:location_challenges, :tour_challenges).references(:location_challenges, :tour_challenges).where('tour_challenges.tour_id': @tours.map(&:id)) 
     
-    @challenges = loc_chall.or(tour_chall).includes(:location_challenges, :hints, :solutions)
+    @challenges = loc_chall.or(tour_chall).includes(:hints, :solutions).order('hints.order ASC', 'solutions.order ASC')
     
     @hints = Hint.where(challenge_id: @challenges.map(&:id))
     #@hints = Hint.all
