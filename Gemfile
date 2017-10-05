@@ -15,7 +15,7 @@ gem 'devise'
 gem 'cancancan', '~> 1.9'
 gem 'rails_12factor', group: :production
 gem 'rails_serve_static_assets'
-gem 'bootstrap-sass', '~> 3.2.0.1'
+gem 'bootstrap-sass'#, '~> 3.2.0.1'
 gem 'geocoder'
 gem 'jbuilder', '~> 2.0'
 gem 'versioncake'
@@ -38,8 +38,8 @@ gem "bootstrap-wysihtml5-rails"
 
 ## Required for date+time picker
 gem 'momentjs-rails'
-gem 'bootstrap3-datetimepicker-rails', '~> 4.17.37'
-gem 'bootstrap-timepicker-rails-addon', '~> 0.5.1'
+gem 'bootstrap3-datetimepicker-rails'
+gem 'bootstrap-timepicker-rails-addon'
 
 gem "bootstrap-colorpicker-rails"
 

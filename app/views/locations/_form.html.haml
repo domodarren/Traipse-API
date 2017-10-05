@@ -153,14 +153,14 @@
       :javascript
         //JS hack to simplify availability time entry
         $('#avail_form').on('cocoon:after-insert', function(e, insertedItem) {
-        
+          console.log("hacking availabilities");
           //find last element in list, copy times and increment day
           var days = ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
 
           var prev = $("#location-availability div.row:eq(-2)");
           var prev_day = prev.find(".form-group:first select").val();
-          var prev_start = prev.find(".form-group:eq(1) input").val();coc
-          var prev_end = prev.find(".form-group:eq(2) input").val()
+          var prev_start = prev.find(".form-group:eq(1) input").val();
+          var prev_end = prev.find(".form-group:eq(2) input").val();
           
           var dayIdx = days.indexOf(prev_day);
           var nextDayIdx = dayIdx<6 ? dayIdx+1 : 0;
@@ -168,7 +168,7 @@
           var curr = $("#location-availability div.row:last");
           curr.find(".form-group:first select").val(days[nextDayIdx]);
           curr.find(".form-group:eq(1) input").val(prev_start);
-          curr.find(".form-group:eq(2) input").val(prev_end)
+          curr.find(".form-group:eq(2) input").val(prev_end);
         });
 
       %br
