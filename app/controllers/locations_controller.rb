@@ -52,7 +52,7 @@ class LocationsController < ApplicationController
   end
 
   def show
-    @location = Location.includes(:location_challenges, :challenges).find(params[:id])
+    @location = Location.includes(:location_challenges, :challenges, :availabilities).find(params[:id])
   end
 
   def new
@@ -103,7 +103,7 @@ class LocationsController < ApplicationController
 
   private
     def set_location
-      @location = Location.find(params[:id])
+      @location = Location.includes(:location_challenges, :challenges, :availabilities).find(params[:id])
     end
 
     def location_params

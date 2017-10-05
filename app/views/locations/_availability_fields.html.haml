@@ -7,15 +7,15 @@
     .col-md-4
       .form-group
         = f.label :open_at
-        .input-group.bootstrap-timepicker
-          = f.text_field :start_time, class: "form-control timepicker input-small", data: { provide: "timepicker" }, ignore_date: true
+        .input-group.datetimepicker
+          = f.text_field :start_time, class: "form-control datetimepicker input-small", value: f.object.start_time ? f.object.start_time.strftime('%H:%M') : ""#, data: { provide: "timepicker" }, ignore_date: true
           %span.input-group-addon
             %i.glyphicon.glyphicon-time
     .col-md-4
       .form-group
         = f.label :close_at
-        .input-group.bootstrap-timepicker
-          = f.text_field :end_time, class: "form-control timepicker input-small", data: { provide: "timepicker" }, ignore_date: true
+        .input-group.datetimepicker
+          = f.text_field :end_time, class: "form-control datetimepicker input-small", value: f.object.end_time ? f.object.end_time.strftime('%H:%M') : ""
           %span.input-group-addon
             %i.glyphicon.glyphicon-time
     .col-md-2
@@ -27,6 +27,9 @@
           Delete
 
 :javascript
-  $('.timepicker').timepicker({
-    'minuteStep': 30
+  $('.datetimepicker').datetimepicker({
+      format: 'LT'
   });
+  //$('.timepicker').timepicker({
+  //  'minuteStep': 30
+  //});

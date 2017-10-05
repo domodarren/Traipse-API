@@ -31,7 +31,7 @@ class Api::V1::MethodsController < ApplicationController
     loc_chall = Challenge.left_joins(:location_challenges, :tour_challenges).references(:location_challenges, :tour_challenges).where('location_challenges.location_id': @locations.map(&:id))
     tour_chall = Challenge.left_joins(:location_challenges, :tour_challenges).references(:location_challenges, :tour_challenges).where('tour_challenges.tour_id': @tours.map(&:id)) 
     
-    @challenges = loc_chall.or(tour_chall).includes(:location_challenges, :hints, :solutions)
+    @challenges = loc_chall.or(tour_chall).includes(:hints, :solutions).order('hints.order ASC', 'solutions.order ASC')
     
     @hints = Hint.where(challenge_id: @challenges.map(&:id))
     #@hints = Hint.all
