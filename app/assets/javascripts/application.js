@@ -16,7 +16,7 @@
 //= require moment
 //= require bootstrap
 //= require bootstrap-wysihtml5
-//= require bootstrap-timepicker
+//= require bootstrap-datetimepicker
 //= require bootstrap-colorpicker
 //= require_tree .
 //= require underscore
