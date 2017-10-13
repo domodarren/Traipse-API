@@ -47,6 +47,33 @@
         .table-body
           %div#area_map
 
+    %br
+    %br
+    .row
+      .table-container
+        %h4.table-header Area Introduction
+        .table-body
+          %table.table
+            %thead
+              %tr
+                %th Intro text
+                %th Intro URL
+                %th Intro Image
+            %tbody
+              %tr
+                - if @area.intro_text?
+                  %td= @area.intro_text
+                - else
+                  %td= "<none set>"
+                - if @area.url?
+                  %td= link_to "Intro link", @area.url
+                - else
+                  %td= "<none set>"
+                - if @area.intro_image?
+                  %td= image_tag @area.intro_image.url(:medium)
+                - else
+                  %td= "<none set>"
+                  
     - if @tours.count > 0
       %br
       %br
