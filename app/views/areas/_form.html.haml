@@ -58,6 +58,24 @@
                 .form-group
                   = f.label :radius_miles
                   = f.number_field :radius_miles, class: "form-control", step: 'any'
+            .row
+              .col-md-6
+                .form-group
+                  = f.label :intro_text
+                  = f.text_area :intro_text, class: "form-control textarea", rows: 5
+              .col-md-6
+                .form-group
+                  = f.label :intro_url
+                  = f.text_field :url, class: "form-control"
+              .col-md-6
+                .form-group
+                  = f.label :Intro_picture, style: "margin-bottom:10px"
+                  %br
+                  - if @area.intro_image?
+                    = image_tag @area.intro_image.url(:thumb)
+                  %br
+                  = f.file_field :intro_image
+                  
 
       - if@area.lat && @area.lng
         %br

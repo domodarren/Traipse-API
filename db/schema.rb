@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170921100301) do
+ActiveRecord::Schema.define(version: 20171013123000) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -46,6 +46,12 @@ ActiveRecord::Schema.define(version: 20170921100301) do
     t.float "lng"
     t.float "radius_miles"
     t.integer "last_edit", default: 0
+    t.string "intro_image_file_name"
+    t.string "intro_image_content_type"
+    t.integer "intro_image_file_size"
+    t.datetime "intro_image_updated_at"
+    t.string "url"
+    t.text "intro_text"
   end
 
   create_table "availabilities", id: :serial, force: :cascade do |t|
