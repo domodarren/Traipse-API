@@ -1,23 +1,26 @@
-json.(location, :id, :name, :description, :address, :lat, :lng, :difficulty, :start, :twitter, :position, :reward_points, :geofence)
+json.(location, :id, :name, :description, :address, :lat, :lng, :difficulty, :start, :twitter, :position, :reward_points, :geofence, :disabled)
 json.image mobile_url(location.picture.url(:large))
 json.completed_image mobile_url(location.completed_picture.url(:large))
 json.approved location.approved?
+json.(location, :id, :name, :description, :address, :lat, :lng, :difficulty, :start, :twitter, :position, :reward_points, :geofence, :disabled)
+json.image mobile_url(location.picture.url(:large))
 
-#if location.tours.loaded?
-  #tmp = []
-  #location.tours.each { |tour| tmp.push(tour.id) }
-  tmp = location.tour_locations.map(&:tour_id)
-  json.tours do
-    json.array! tmp
-  end
-#end
+if location.audio?
+  json.audio = mobile_url(location.audio.url())
+end
+if location.vimeo?
+  json.vimeo location.vimeo
+end
 
-#if location.area_locations.any?
-  tmp2 = location.area_locations.map(&:area_id)
-  json.areas do
-    json.array! tmp2
-  end
-#end
+tmp = location.tour_locations.map(&:tour_id)
+json.tours do
+  json.array! tmp
+end
+
+tmp2 = location.area_locations.map(&:area_id)
+json.areas do
+  json.array! tmp2
+end
 
 
 #if location.user_id && !User.find(location.user_id).admin
@@ -26,9 +29,7 @@ json.approved location.approved?
 #  json.user_created false
 #end
 
-#if location.location_challenges
-  json.challenges location.location_challenges, partial: 'api/v2/methods/blob/challenges', as: :link_challenge
-#end
+json.challenges location.location_challenges, partial: 'api/v2/methods/blob/challenges', as: :link_challenge
 
 if location.availabilities.loaded? && location.availabilities.length > 0
   tmp = []
@@ -53,7 +54,3 @@ end
 if !location.approved
   json.approved location.approved?
 end
-if !location.disabled
-  json.disabled location.disabled?
-end
-

@@ -69,7 +69,6 @@
                     = f.label :disabled
                     %br
                     = f.check_box :disabled, :disabled => true
-                    
 
             .row
               .col-md-6
@@ -78,12 +77,26 @@
                   = f.text_field :address, class: "form-control"
               .col-md-2
                 .form-group
-                  = f.label :geofence
+                  = f.label :geofence_meters
                   = f.number_field :geofence, class: "form-control"
               .col-md-2
                 .form-group
                   = f.label :difficulty
                   = f.number_field :difficulty, class: "form-control"
+              .col-md-2
+                .form-group
+                  = f.label :Reward_points
+                  = f.number_field :reward_points, class: "form-control", step: 1
+            .row
+              .col-md-6
+                .form-group
+                  = f.label :description
+                  = f.text_area :description, class: "form-control textarea", rows: 4
+              .col-md-6
+                .form-group
+                  = f.label :notes
+                  = f.text_area :notes, class: "form-control textarea", rows: 4
+            .row  
               .col-md-2
                 .form-group
                   = f.label :picture, style: "margin-bottom:10px"
@@ -100,25 +113,23 @@
                     = image_tag @location.completed_picture.url(:thumb)
                   %br
                   = f.file_field :completed_picture
-
-            .row
-              .col-md-6
+              .col-md-2
                 .form-group
-                  = f.label :description
-                  = f.text_area :description, class: "form-control textarea", rows: 4
-              .col-md-6
+                  = f.label :Narration_audio, style: "margin-bottom:10px"
+                  %br
+                  - if @location.audio?
+                    = audio_tag @location.audio.url()
+                  %br
+                  = f.file_field :audio
+              .col-md-2
                 .form-group
-                  = f.label :notes
-                  = f.text_area :notes, class: "form-control textarea", rows: 4
-            .row
-              .col-md-6
+                  = f.label 'Narration Vimeo ID'
+                  = f.text_field :vimeo, class: "form-control"
+              .col-md-4
                 .form-group
                   = f.label :tweet
                   = f.text_field :twitter, class: "form-control"
-              .col-md-6
-                .form-group
-                  = f.label :Reward_points
-                  = f.number_field :reward_points, class: "form-control", step: 1
+            
             .row
               .col-md-12
                 %br
