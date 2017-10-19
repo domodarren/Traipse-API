@@ -1,0 +1,66 @@
+%nav.navbar.navbar-default
+  .container
+    / Brand and toggle get grouped for better mobile display
+    .navbar-header
+      %button.navbar-toggle.collapsed{"data-target" => "#bs-example-navbar-collapse-1", "data-toggle" => "collapse", :type => "button"}
+        %span.sr-only Toggle navigation
+        %span.icon-bar
+        %span.icon-bar
+        %span.icon-bar
+      = link_to root_path do
+        = image_tag "traipse-logo.jpg", class: "navbar-brand"
+    / Collect the nav links, forms, and other content for toggling
+    #bs-example-navbar-collapse-1.collapse.navbar-collapse
+      %ul.nav.navbar-nav.navbar-right
+        - if user_signed_in? && current_user.admin && current_user.traipse_admin
+          %li
+            = link_to "Users", users_path
+          %li
+            = link_to "Areas", areas_path
+        - if user_signed_in? && current_user.admin
+          %li
+            = link_to "Tours", tours_path
+          %li
+            = link_to "Locations", locations_path
+          %li
+            = link_to "Challenges", challenges_path
+        - elsif user_signed_in?
+          %li
+            = link_to "Submit a Stop", new_location_path
+          %li
+            = link_to "View Your Stops", locations_path
+        - else
+          %li
+            = link_to "Sign In", new_user_session_path
+          %li
+            = link_to 'Contact Us', 'mailto:go.traipse@gmail.com'
+          %li#contact
+            .btn.btn-red.btn-go{"data-target" => "#launchModal", "data-toggle" => "modal", :type => "button"}
+              Are you a business?
+        %li.dropdown
+          %a.dropdown-toggle{"aria-expanded" => "false", "aria-haspopup" => "true", "data-toggle" => "dropdown", :href => "#", :role => "button"}
+            Leaderboards
+            %span.caret
+          %ul.dropdown-menu
+            %li
+              = link_to 'Overall', leaderboards_path
+            - Area.all.order(name: :asc).each do |area|
+              %li
+                = link_to area.name, area_leaderboard_path(area_id: area.id)
+
+        - if user_signed_in?
+          %li
+            = link_to "Sign out", destroy_user_session_path, :method => :delete
+
+#launchModal.modal.fade{"aria-hidden" => "true", "aria-labelledby" => "launchModalLabel", :role => "dialog", :tabindex => "-1"}
+  .modal-dialog
+    .modal-content
+      .modal-header
+        %button.close{"data-dismiss" => "modal", :type => "button"}
+          %span{"aria-hidden" => "true"} ×
+          %span.sr-only Close
+        %h2#launchMocalLabel.modal-title
+          %strong Traipse for Businesses
+      .modal-body
+        %p Traipse connects potential customers to your business. Don’t just put an ad in front of them – get them in your door! When a Traipse stop is located at a business, the app user or group of users has to come inside to solve a riddle or puzzle, designed to expose them to your offerings while not interfering with your operations. And there’s no time factor for the game, so no disincentive for them to stick around and browse, or maybe even buy something! Between April and September 2015, there is no cost to businesses for participating. If you're a business in the Staunton, Virginia area, contact us to be considered for one of our tours.
+        %p Contact: <a href="mailto:go.traipse@gmail.com">go.traipse@gmail.com</a>
