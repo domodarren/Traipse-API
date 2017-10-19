@@ -25,6 +25,10 @@
       handler.bounds.extendWith(markers);
       handler.fitMapToBounds();
     });
+    
+    $( ".auto_select" ).select2({
+      theme: "bootstrap"
+    });
   });
 
 .main-content
@@ -79,12 +83,12 @@
 
       - if@area.lat && @area.lng
         %br
-        %br
         .table-container
           %h4.table-header Area Map
           .table-body
             %div#area_map
       
+        %br
         .table-container
           %h4.table-header Add an existing tour
           %table.table
@@ -97,8 +101,6 @@
                         = b.check_box(class: "check_box")
                         = b.object.name
   
-  
-        %br
         %br
         .table-container
           %h4.table-header Add an existing location
@@ -111,6 +113,23 @@
                       = n.label(class: "check_box") do
                         = n.check_box(class: "check_box")
                         = n.object.name
+
+        %br
+        .table-container
+          %h4.table-header Add an area administrator
+          %table.table
+            .table-body
+              #area-admins
+                .row
+                  .col-md-6
+                    = f.label :user, class: 'col-form-label'
+                  .col-md-3
+                    = f.label :name, class: 'col-form-label'
+                = f.fields_for :area_admins do |aa|
+                  = render 'area_admin_fields', f: aa    
+                .links
+                  = link_to_add_association 'Add Administrator', f, :area_admins, force_non_association_create: true, class: "btn btn-primary"
+
 
       %br
       %br

@@ -1,0 +1,16 @@
+.row
+  .nested-fields
+    .col-md-6
+      = f.collection_select :user_id, User.all.order(name: :asc), :id, :email, {prompt: 'Please select a user email'}, {class: 'form-control, auto_select'}
+    .col-md-4
+      - if !(f.object.nil? || f.object.user.nil?)
+        = f.object.user.name
+    .col-md-1
+      - if !(f.object.nil? || f.object.user.nil? || f.object.user.id.nil?)
+        .text-center
+          = link_to 'Edit', edit_user_path(f.object.user.id), :target => "_blank"
+    .col-md-1
+      .text-center
+        = link_to_remove_association f, class: "btn btn-danger" do
+          %i.glyphicon.glyphicon-trash
+

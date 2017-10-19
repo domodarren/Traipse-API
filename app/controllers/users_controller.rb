@@ -112,7 +112,7 @@ class UsersController < ApplicationController
 
     def user_params
       if current_user.traipse_admin
-        params.require(:user).permit(:admin, :traipse_admin, :name, :email, :password, :password_confirmation)
+        params.require(:user).permit(:admin, :traipse_admin, :name, :email, :password, :password_confirmation, area_admins_attributes: [:area_id, :user_id, :_destroy, :id])
       else
         params.require(:user).permit(:name, :email, :password, :password_confirmation)
       end

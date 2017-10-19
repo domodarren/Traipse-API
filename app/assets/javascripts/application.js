@@ -21,3 +21,4 @@
 //= require_tree .
 //= require underscore
 //= require gmaps/google
+//= require select2
