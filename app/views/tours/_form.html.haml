@@ -82,44 +82,49 @@
         %h4.table-header Tour Sponsor
         .table-body
           .row
-            .col-md-3
+            .col-md-6
               .form-group
                 = f.label :sponsor_name
                 = f.text_field :sponsor_name, class: "form-control"
-            .col-md-2
+            .col-md-3
               .form-group
                 = f.label :background_color
                 .input-group.colorpicker.color#bg_color_picker{data: { color: if @tour.sponsor_bg_color then @tour.sponsor_bg_color else "" end, color_format: "rgba" }}
                   = f.text_field :sponsor_bg_color, class: "form-control input-small"
                   %span.input-group-addon.add-on
                     %i{ :style => "background-color: rgb(255, 146, 180)" }
-            .col-md-2
+            .col-md-3
               .form-group
                 = f.label :text_color
                 .input-group.colorpicker.color#text_color_picker{data: { color: if @tour.sponsor_text_color then @tour.sponsor_text_color else "" end, color_format: "rgba" }}
                   = f.text_field :sponsor_text_color, class: "form-control input-small"
                   %span.input-group-addon.add-on
                     %i{ :style => "background-color: rgb(255, 146, 180)" }
-            .col-md-5
+          .row 
+            .col-md-6
               .form-group
                 = f.label :text
                 = f.text_area :sponsor_text, class: "form-control", rows: 2
-          .row
             .col-md-3
-            .col-md-4
               .form-group
                 = f.label :sponsor_picture, style: "margin-bottom:10px"
                 %br
                 - if @tour.sponsor_picture?
                   = image_tag @tour.sponsor_picture.url(:thumb), class:"image_bg"
                 = f.file_field :sponsor_picture
-            .col-md-4
+            .col-md-3
               .form-group
                 = f.label :splash_picture, style: "margin-bottom:10px"
                 %br
                 - if @tour.sponsor_splash_picture?
                   = image_tag @tour.sponsor_splash_picture.url(:thumb), class:"image_bg"
                 = f.file_field :sponsor_splash_picture
+          .row
+            .col-md-6
+              .form-group
+                = f.label :sponsor_url
+                = f.text_field :sponsor_url, class: "form-control"
+            .col-md-5
             .col-md-1
               .form-group
                 = f.label :clear, style: "margin-bottom:10px"

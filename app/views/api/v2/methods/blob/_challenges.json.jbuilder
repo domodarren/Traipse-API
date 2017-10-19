@@ -4,6 +4,12 @@ json.hints link_challenge.challenge.hints, partial: 'api/v2/methods/blob/hints',
 if link_challenge.challenge.image?
   json.image mobile_url(link_challenge.challenge.image.url(:large))
 end
+if link_challenge.challenge.audio?
+  json.image mobile_url(link_challenge.challenge.audio.url())
+end
+if link_challenge.challenge.vimeo?
+  json.vimeo link_challenge.challenge.vimeo
+end
 if link_challenge.attributes['primary']
   json.primary link_challenge.primary
 end

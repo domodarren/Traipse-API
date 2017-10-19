@@ -49,6 +49,9 @@
           %th Name
           %th # of Locations
           %th # of Tours
+          %th Intro text
+          %th Intro image
+          %th Intro URL
           %th Actions
       %tbody
         - @areas.each do |area|
@@ -56,6 +59,25 @@
             %td= area.name
             %td= area.locations.count
             %td= area.tours.count
+            - if area.intro_text?
+              %td
+                %i.glyphicon.glyphicon-ok
+            - else
+              %td
+                %i.glyphicon.glyphicon-remove
+            - if area.intro_image?
+              %td
+                %i.glyphicon.glyphicon-ok
+            - else
+              %td
+                %i.glyphicon.glyphicon-remove
+            - if area.url?
+              %td
+                %i.glyphicon.glyphicon-ok
+            - else
+              %td
+                %i.glyphicon.glyphicon-remove
+            
             %td
               = link_to 'View', area
               = link_to 'Edit', edit_area_path(area)

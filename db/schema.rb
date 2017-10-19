@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170921100301) do
+ActiveRecord::Schema.define(version: 20171018224800) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -46,6 +46,12 @@ ActiveRecord::Schema.define(version: 20170921100301) do
     t.float "lng"
     t.float "radius_miles"
     t.integer "last_edit", default: 0
+    t.string "intro_image_file_name"
+    t.string "intro_image_content_type"
+    t.integer "intro_image_file_size"
+    t.datetime "intro_image_updated_at"
+    t.string "url"
+    t.text "intro_text"
   end
 
   create_table "availabilities", id: :serial, force: :cascade do |t|
@@ -69,6 +75,11 @@ ActiveRecord::Schema.define(version: 20170921100301) do
     t.string "image_file_name"
     t.string "image_content_type"
     t.integer "image_file_size"
+    t.string "audio_file_name"
+    t.string "audio_content_type"
+    t.integer "audio_file_size"
+    t.datetime "audio_updated_at"
+    t.string "vimeo"
     t.index ["disabled"], name: "index_challenges_on_disabled"
   end
 
@@ -142,6 +153,11 @@ ActiveRecord::Schema.define(version: 20170921100301) do
     t.boolean "disabled", default: false, null: false
     t.integer "reward_points", default: 0
     t.integer "geofence", default: 0
+    t.string "audio_file_name"
+    t.string "audio_content_type"
+    t.integer "audio_file_size"
+    t.datetime "audio_updated_at"
+    t.string "vimeo"
     t.index ["approved"], name: "index_locations_on_approved"
     t.index ["disabled"], name: "index_locations_on_disabled"
     t.index ["lat"], name: "index_locations_on_lat"
@@ -228,6 +244,7 @@ ActiveRecord::Schema.define(version: 20170921100301) do
     t.string "sponsor_name", limit: 255
     t.string "sponsor_text_color", limit: 255
     t.integer "reward_points", default: 0
+    t.string "sponsor_url"
     t.index ["active"], name: "index_tours_on_active"
   end
 

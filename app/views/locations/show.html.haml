@@ -98,7 +98,6 @@
                 %td= image_tag @location.completed_picture.url(:medium)
               - else
                 %td= "<none set>"
-        
         %h5.table-header Additional gallery images
         .table-body
           %table.table
@@ -106,6 +105,23 @@
               - if @location.gallery_images.count > 0
                 - @location.gallery_images.each do |gimage|
                   %td= image_tag gimage.image.url(:medium)
+              - else
+                %td= "<none set>"
+        %h5.table-header Narration
+        .table-body
+          %table.table
+            %thead
+              %tr  
+                %th Audio
+                %th Vimeo
+            %tbody
+              - if @location.audio?
+                %td 
+                  audio_tag location.audio.url()
+              - else
+                %td= "<none set>"
+              - if  @location.vimeo?
+                %td= @location.vimeo
               - else
                 %td= "<none set>"
                 

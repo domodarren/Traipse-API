@@ -5,6 +5,9 @@ class Area < ApplicationRecord
   has_many :user_areas
   has_many :users, through: :user_areas
   
+  has_attached_file :intro_image, :styles => { :medium => "400x300>", :large => "1024x768>", :thumb => "70x94>" }, :default_url => ":style/missing.png"
+  validates_attachment_content_type :intro_image, :content_type => /\Aimage\/.*\Z/
+  
   reverse_geocoded_by :lat, :lng
   
   validates :name, presence: true
