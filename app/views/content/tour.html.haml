@@ -1,0 +1,139 @@
+- content_for :javascripts do
+  = javascript_include_tag "//maps.google.com/maps/api/js?key=" + ENV['GOOGLE_MAPS_KEY'], 'data-turbolinks-track' => true, 'charset' => 'utf-8'
+  = javascript_include_tag "//cdn.rawgit.com/mahnunchik/markerclustererplus/master/dist/markerclusterer.min.js", 'data-turbolinks-track' => true, 'charset' => 'utf-8'
+
+:javascript
+  $( document ).ready(function() {
+    var handler = Gmaps.build('Google');
+    handler.buildMap({ internal: {id: 'tour_map'}}, function(){
+      
+      var markers = handler.addMarkers([
+        #{ tour_map_markers(@tour.locations) }
+      ]);
+      handler.bounds.extendWith(markers);
+      
+      var polylines = handler.addPolylines(
+        [[
+          #{ tour_map_polylines(@tour.locations) }
+        ]],
+        { strokeColor: '#FF0000'}
+      ); 
+      handler.bounds.extendWith(polylines);
+
+      handler.fitMapToBounds();
+    });
+  });
+
+.main-header
+  .container
+    .row
+      .col-md-8.col-md-offset-2
+        %h5 Tour
+        %h3= @tour.name
+
+.main-content
+  .container
+
+    .row
+      .table-container
+        %h4.table-header Tour Map
+        .table-body
+          %div#tour_map
+    %br
+    %br      
+    .row
+      .table-container
+        %h4.table-header Tour Details
+        .table-body
+          %table.table
+            %thead
+              %tr
+                %th Description
+                %th Duration
+                %th Active
+                %th Reward Points
+                - if @tour.picture?
+                  %th Picture
+            %tbody
+              %tr
+                %td= raw(@tour.description)
+                %td= @tour.duration
+                %td= @tour.active
+                %td= @tour.reward_points
+                - if @tour.picture?
+                  %td= image_tag @tour.picture.url(:medium)
+    
+    - if @tour.sponsor_text && (@tour.sponsor_text != "")
+      %br
+      %br
+      .row
+        .table-container
+          %h4.table-header Tour Sponsor
+          .table-body
+            %table.table
+              %thead
+                %tr
+                  %th Sponsor name
+                  %th Sponsor text
+                  %th Sponsor url
+                  %th Colors
+                  %th Splash image
+                  %th Sponsor image
+              %tbody
+                %tr
+                  %td= @tour.sponsor_name
+                  %td= @tour.sponsor_text
+                  %td= link_to @tour.sponsor_url, @tour.sponsor_url
+                  %td.image_bg
+                    - if @tour.sponsor_text_color?
+                      %span{ :style => "color: "+@tour.sponsor_text_color+";" }
+                        Text color
+                  %td.image_bg= image_tag @tour.sponsor_splash_picture.url(:thumb)
+                  %td.image_bg= image_tag @tour.sponsor_picture.url(:thumb)
+
+    - if @tour.locations.count > 0
+      %br
+      %br
+      .row
+        .table-container
+          %h4.table-header Tour Locations
+          .table-body
+            %table.table
+              %thead
+                %tr
+                  %th Name
+                  %th Address
+                  %th Difficulty
+                  %th Latitude
+                  %th Longitude
+                  %th Disabled
+                  %th Notes
+                  %th Order
+                  %th
+                  %th
+              %tbody
+                - @tour.tour_locations.each do |tour_location|
+                  %tr
+                    %td= tour_location.location.name
+                    %td= tour_location.location.address
+                    %td= "#{tour_location.location.difficulty}/5"
+                    %td= tour_location.location.lat
+                    %td= tour_location.location.lng
+                    - if tour_location.location.disabled
+                      %td
+                        %i.glyphicon.glyphicon-remove
+                    - else
+                      %td
+                    %td= tour_location.location.notes
+                    %td= tour_location.order
+                    %td= link_to 'Show', tour_location.location
+                    %td= link_to 'Edit', edit_location_path(tour_location.location)
+
+:javascript
+  
+  var change_bg_color = function(color) {
+    $('.image_bg').css('background-color', color);
+  };
+  
+  $(document).ready( function() {change_bg_color('#{@tour.sponsor_bg_color}');} );
+  

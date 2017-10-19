@@ -1,0 +1,134 @@
+- content_for :javascripts do
+  = javascript_include_tag "//maps.google.com/maps/api/js?key=" + ENV['GOOGLE_MAPS_KEY'], 'data-turbolinks-track' => true, 'charset' => 'utf-8'
+  = javascript_include_tag "//cdn.rawgit.com/mahnunchik/markerclustererplus/master/dist/markerclusterer.min.js", 'data-turbolinks-track' => true, 'charset' => 'utf-8'
+
+:javascript
+  $( document ).ready(function() {
+    var handler = Gmaps.build('Google');
+    handler.buildMap({ internal: {id: 'area_map'}}, function(){
+      var circles = handler.addCircles(
+        [{ lat: #{@area.lat}, lng: #{@area.lng}, radius: #{@area.radius_miles * 1609.34}}],
+        { strokeColor: '#FF0000',
+          strokeOpacity: 0.8,
+          strokeWeight: 2,
+          fillColor: '#FF0000',
+          fillOpacity: 0.1
+        }
+      );
+    
+      handler.bounds.extendWith(circles);
+      
+      var markers = handler.addMarkers([
+        #{ area_map_markers(@locations) }
+      ]);
+      
+      handler.bounds.extendWith(markers);
+      handler.fitMapToBounds();
+    });
+  });
+    
+
+.main-header
+  .container
+    .row
+      .col-md-8.col-md-offset-2
+        %h5 Area
+        %h3= @area.name
+
+.main-content
+  .container
+
+    .row
+      .table-container
+        %h4.table-header Area Map
+        .table-body
+          %div#area_map
+
+    %br
+    %br
+    .row
+      .table-container
+        %h4.table-header Area Introduction
+        .table-body
+          %table.table
+            %thead
+              %tr
+                %th Intro text
+                %th Intro URL
+                %th Intro Image
+            %tbody
+              %tr
+                - if @area.intro_text?
+                  %td= @area.intro_text
+                - else
+                  %td= "<none set>"
+                - if @area.url?
+                  %td= link_to "Intro link", @area.url
+                - else
+                  %td= "<none set>"
+                - if @area.intro_image?
+                  %td= image_tag @area.intro_image.url(:medium)
+                - else
+                  %td= "<none set>"
+                  
+                
+    - if @tours.count > 0
+      %br
+      %br
+      .row
+        .table-container
+          %h4.table-header Area Tours
+          .table-body
+            %table.table
+              %thead
+                %tr
+                  %th Name
+                  %th Description
+                  %th Has Challenge?
+                  %th Duration
+                  %th Active
+                  %th
+                  %th
+              %tbody
+                - @tours.each do |tour|
+                  %tr
+                    %td= tour.name
+                    %td= tour.description
+                    - if tour.challenge == 0
+                      %td No
+                    - else
+                      %td Yes
+                    %td= tour.duration
+                    %td= tour.active
+
+    - if @locations.count > 0
+      %br
+      %br
+      .row
+        .table-container
+          %h4.table-header Area Locations
+          .table-body
+            %table.table
+              %thead
+                %tr
+                  %th Name
+                  %th Description
+                  %th Address
+                  %th Difficulty
+                  %th Approved?
+                  %th Notes
+              %tbody
+                - @locations.each do |location|
+                  %tr
+                    %td= location.name
+                    %td= location.description
+                    %td= location.address
+                    %td= "#{location.difficulty}/5"
+                    - if location.approved
+                      %td
+                        %i.glyphicon.glyphicon-ok
+                    - else
+                      %td
+                        %i.glyphicon.glyphicon-remove
+                    %td= location.notes
+

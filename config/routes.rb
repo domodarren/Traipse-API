@@ -73,6 +73,7 @@ Rails.application.routes.draw do
 
   get 'pages/index'
   root to: 'pages#index'
+  
   get 'pages/privacy_policy'
 
   resources :areas do
@@ -84,6 +85,10 @@ Rails.application.routes.draw do
   end
 
   get 'leaderboards' => 'users#leaderboards'
+  
+  get 'content/location/:id' => 'content#location'
+  get 'content/tour/:id' => 'content#tour'
+  get 'content/area/:id' => 'content#area'
 
   resources :locations do
     collection do
