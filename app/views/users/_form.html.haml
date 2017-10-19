@@ -19,15 +19,24 @@
     /   .form-group
     /     = f.label :password_confirmation
     /     = f.password_field :password_confirmation, autocomplete: "off", class: "form-control"
-    .col-md-2
+    .col-md-12
       - if current_user.traipse_admin
         .form-group
-          = f.label :admin, 'Admin?'
-          = f.check_box :admin, class: "form-control"
-
-          .form-group
           = f.label :traipse_admin, 'Traipse admin?'
           = f.check_box :traipse_admin, class: "form-control"
+        %br
+        .table-container
+          %h4.table-header Administrated areas
+          %table.table
+            .table-body
+              #area-admins
+                .row
+                  .col-md-6
+                    = f.label :area, class: 'col-form-label'
+                = f.fields_for :area_admins do |aa|
+                  = render 'area_admin_fields', f: aa    
+                .links
+                  = link_to_add_association 'Add administrated area', f, :area_admins, force_non_association_create: true, class: "btn btn-primary"
 
     .col-md-12
       .actions

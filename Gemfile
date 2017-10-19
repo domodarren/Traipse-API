@@ -32,6 +32,8 @@ gem 'gmaps4rails'
 gem 'underscore-rails'
 ## Dynamic nested forms
 gem "cocoon"
+## client-side autocomplete
+gem "select2-rails"
 
 # wysihtml5 for rich text editor
 gem "bootstrap-wysihtml5-rails"

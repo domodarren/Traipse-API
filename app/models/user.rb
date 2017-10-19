@@ -9,6 +9,11 @@ class User < ApplicationRecord
   has_many :answers
   has_many :user_areas
   has_many :areas, through: :user_areas
+  has_many :area_admins
+  has_many :administrated_areas, :through => :area_admins, :source => :area
+  
+  accepts_nested_attributes_for :area_admins, :reject_if => :all_blank, :allow_destroy => true
+  accepts_nested_attributes_for :administrated_areas
 
   has_many :challenges, through: :answers
 

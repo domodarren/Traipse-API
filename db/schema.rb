@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20171018224800) do
+ActiveRecord::Schema.define(version: 20171019110000) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -27,6 +27,13 @@ ActiveRecord::Schema.define(version: 20171018224800) do
     t.index ["correct"], name: "index_answers_on_correct"
     t.index ["solution_id"], name: "index_answers_on_solution_id"
     t.index ["user_id"], name: "index_answers_on_user_id"
+  end
+
+  create_table "area_admins", force: :cascade do |t|
+    t.bigint "user_id"
+    t.bigint "area_id"
+    t.index ["area_id"], name: "index_area_admins_on_area_id"
+    t.index ["user_id"], name: "index_area_admins_on_user_id"
   end
 
   create_table "area_locations", id: :serial, force: :cascade do |t|
