@@ -1,0 +1,20 @@
+#footer
+  .container
+    .row
+      .col-md-4.col-sm-4
+        %p.text-left © 2015 Traipse LLC. All rights reserved.
+      .col-md-4.col-sm-4{style:"text-align:center"}
+        = link_to "Privacy Policy", pages_privacy_policy_path
+        = link_to 'Contact Us', 'mailto:go.traipse@gmail.com', style:"margin-left:6px"
+      .col-md-4.col-sm-4
+        .text-right
+          = link_to 'https://www.facebook.com/go.traipse?_rdr' do
+            = image_tag 'facebook-48.png'
+          = link_to 'https://twitter.com/traipseapp' do
+            = image_tag 'twitter-48.png'
+
+:javascript
+  setTimeout(function(){var a=document.createElement("script");
+  var b=document.getElementsByTagName("script")[0];
+  a.src=document.location.protocol+"//script.crazyegg.com/pages/scripts/0034/4483.js?"+Math.floor(new Date().getTime()/3600000);
+  a.async=true;a.type="text/javascript";b.parentNode.insertBefore(a,b)}, 1);
