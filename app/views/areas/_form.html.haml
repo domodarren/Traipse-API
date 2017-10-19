@@ -26,8 +26,14 @@
       handler.fitMapToBounds();
     });
     
-    $( ".auto_select" ).select2({
+    $(".auto_select" ).select2({
       theme: "bootstrap"
+    });
+    
+    $('form').on('cocoon:after-insert', function() {
+      $(".auto_select" ).select2({
+        theme: "bootstrap"
+      });
     });
   });
 
