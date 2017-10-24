@@ -5,25 +5,41 @@
 :javascript
   $( document ).ready(function() {
     var handler = Gmaps.build('Google');
-    handler.buildMap({ internal: {id: 'area_map'}}, function(){
-      var circles = handler.addCircles(
-        [#{area_map_circle(@area)}],
-        { strokeColor: '#FF0000',
-          strokeOpacity: 0.8,
-          strokeWeight: 2,
-          fillColor: '#FF0000',
-          fillOpacity: 0.1
-        }
-      );
+    handler.buildMap({
+        internal: {id: 'area_map'},
+        provider: {zoom: #{@area.lat ? 12 : 6 }, center: { lat: #{@area.lat ? @area.lat : 38.14852469}, lng: #{@area.lng ? @area.lng : -79.0724707}}},
+      
+      }, function(){
+      var someData = false;
+      if (#{@area.lat & @area.lng}) {
+        var circles = handler.addCircles(
+          [#{area_map_circle(@area)}],
+          { strokeColor: '#FF0000',
+            strokeOpacity: 0.8,
+            strokeWeight: 2,
+            fillColor: '#FF0000',
+            fillOpacity: 0.1
+          }
+        );
     
-      handler.bounds.extendWith(circles);
+        handler.bounds.extendWith(circles);
+        someData = true;
+      }
       
-      var markers = handler.addMarkers([
-        #{ area_map_markers(@locations) }
-      ]);
-      
-      handler.bounds.extendWith(markers);
-      handler.fitMapToBounds();
+      if (#{!@locations.blank?}) {
+        var markers = handler.addMarkers([
+          #{ area_map_markers(@locations) }
+        ]);
+        
+        handler.bounds.extendWith(markers);
+        
+        someData = true;
+      }
+      if (someData) {
+        handler.fitMapToBounds();
+      } else {
+        handler.map.centerOn({ lat: 38.14852469, lng: -79.0724707 });
+      }
     });
     
     $(".auto_select" ).select2({
@@ -86,14 +102,13 @@
                   %br
                   = f.file_field :intro_image
                   
-
+      %br
+      .table-container
+        %h4.table-header Area Map
+        .table-body
+          %div#area_map
+          
       - if@area.lat && @area.lng
-        %br
-        .table-container
-          %h4.table-header Area Map
-          .table-body
-            %div#area_map
-      
         %br
         .table-container
           %h4.table-header Add an existing tour
@@ -120,21 +135,21 @@
                         = n.check_box(class: "check_box")
                         = n.object.name
 
-        %br
-        .table-container
-          %h4.table-header Add an area administrator
-          %table.table
-            .table-body
-              #area-admins
-                .row
-                  .col-md-6
-                    = f.label :user, class: 'col-form-label'
-                  .col-md-3
-                    = f.label :name, class: 'col-form-label'
-                = f.fields_for :area_admins do |aa|
-                  = render 'area_admin_fields', f: aa    
-                .links
-                  = link_to_add_association 'Add Administrator', f, :area_admins, force_non_association_create: true, class: "btn btn-primary"
+      %br
+      .table-container
+        %h4.table-header Add an area administrator
+        %table.table
+          .table-body
+            #area-admins
+              .row
+                .col-md-6
+                  = f.label :user, class: 'col-form-label'
+                .col-md-3
+                  = f.label :name, class: 'col-form-label'
+              = f.fields_for :area_admins do |aa|
+                = render 'area_admin_fields', f: aa    
+              .links
+                = link_to_add_association 'Add Administrator', f, :area_admins, force_non_association_create: true, class: "btn btn-primary"
 
 
       %br
