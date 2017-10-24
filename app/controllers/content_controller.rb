@@ -5,7 +5,8 @@ class ContentController < ApplicationController
     @location = Location.includes(:location_challenges, :challenges, :availabilities).find(params[:id])
     
     @og_type = "place:location"
-    @og_url = "https://content.traipse.co/content/location/" + @location.id.to_s
+    
+    @og_url = request.base_url + "/content/location/" + @location.id.to_s
     @og_title = @location.name
     @og_description = @location.description
     @og_image = @location.picture.url(:large)
@@ -19,7 +20,7 @@ class ContentController < ApplicationController
     @tours = Tour.where('area_id =?', params[:id]).order(name: :asc)
     
     @og_type = "place:location"
-    @og_url = "https://content.traipse.co/content/area/" + @area.id.to_s
+    @og_url = request.base_url + "/content/area/" + @area.id.to_s
     @og_title = @area.name
     @og_description = @area.intro_text
     @og_image = @area.intro_image.url(:large)
@@ -31,7 +32,7 @@ class ContentController < ApplicationController
     @tour = Tour.includes({:tour_locations => :location}).order('tour_locations.order ASC').find(params[:id])
     
     @og_type = "place:location"
-    @og_url = "https://content.traipse.co/content/tour/" + @tour.id.to_s
+    @og_url = request.base_url + "/content/tour/" + @tour.id.to_s
     @og_title = @tour.name
     @og_description = @tour.description
     @og_image = @tour.picture.url(:large)
