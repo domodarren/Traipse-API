@@ -1,5 +1,5 @@
 json.ignore_nil!
-json.(tour, :id, :name, :duration, :description, :twitter, :active, :start)
+json.(tour, :id, :name, :duration, :description, :twitter, :approved, :disabled, :start)
 if !tour.sponsor_name.blank?
   json.(tour, :sponsor_name, :sponsor_text, :sponsor_bg_color, :sponsor_text_color)
 end

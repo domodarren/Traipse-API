@@ -24,7 +24,8 @@
             %th # Of Locations
             %th= sortable "duration", "Duration"
             %th= sortable "reward_points", "Reward points"
-            %th= sortable "active", "Active"
+            %th= sortable "approved", "Approved"
+            %th= sortable "disabled", "Disabled"
             %th Sponsored
             %th Actions
         %tbody
@@ -41,12 +42,19 @@
               %td= tour.locations.size
               %td= tour.duration
               %td= tour.reward_points
-              - if tour.active?
+              - if tour.approved?
                 %td
                   %i.glyphicon.glyphicon-ok
               - else
                 %td
                   %i.glyphicon.glyphicon-remove
+                  
+              - if tour.disabled?
+                %td
+                  %i.glyphicon.glyphicon-remove
+              - else
+                %td
+                  
               - if tour.sponsor_text?
                 %td
                   %i.glyphicon.glyphicon-ok

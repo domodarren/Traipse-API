@@ -53,7 +53,8 @@
               %tr
                 %th Description
                 %th Duration
-                %th Active
+                %th Approved
+                %th Disabled
                 %th Reward Points
                 - if @tour.picture?
                   %th Picture
@@ -61,7 +62,18 @@
               %tr
                 %td= raw(@tour.description)
                 %td= @tour.duration
-                %td= @tour.active
+                - if @tour.approved?
+                  %td
+                    %i.glyphicon.glyphicon-ok
+                - else
+                  %td
+                    %i.glyphicon.glyphicon-remove
+                - if @tour.disabled?
+                  %td
+                    %i.glyphicon.glyphicon-remove
+                - else
+                  %td
+                    
                 %td= @tour.reward_points
                 - if @tour.picture?
                   %td= image_tag @tour.picture.url(:medium)
