@@ -41,12 +41,15 @@ class Api::V2::MethodsController < ApplicationController
   def admin_blob
     if params[:id]
       @area = Area.find(params[:id])
-      if user_signed_in? && current_user.traipse_admin?
+      if user_signed_in? && (current_user.traipse_admin? || current_user.administrated_area_ids.exists?(params[:id]))
         #return unapproved stuff for admins
         @locations = Location.includes(:availabilities, :gallery_images, :area_locations, :tour_locations, location_challenges: {challenge: [:hints, :solutions]}).where(area_locations: {area_id: params[:id]}) #.order(position: :asc)
         @tours = Tour.includes({tour_locations: :location}, :area, tour_challenge: {challenge: [:hints, :solutions]}).where(area_id: params[:id])
-      else
-        custom_error(["Sorry only Traipse admins can view this data"])
+      else 
+        loc_scope = Location.includes(:availabilities, :gallery_images, :area_locations, :tour_locations, location_challenges: {challenge: [:hints, :solutions]})
+        @locations = loc_scope.where(area_locations: {area_id: params[:id]}, approved: true, disabled: false).or(loc_scope.where(area_locations: {area_id: params[:id]}, user_id: current_user.id)).order('hints.order ASC', 'solutions.order ASC') #.order(position: :asc)
+        tour_scope = Tour.includes({tour_locations: :location}, :area, tour_challenge: {challenge: [:hints, :solutions]})
+        @tours = tour_scope.where(area_id: params[:id], 'tours.disabled': false, 'tours.approved': true, 'locations.disabled': false, 'locations.approved': true).or(tour_scope.where(area_id: params[:id], 'tours.user_id': current_user.id, 'locations.user_id': current_user.id)).order('tour_locations.order ASC', 'hints.order ASC', 'solutions.order ASC')
       end
     else
       custom_error(["No area id passed to request blob for - ensure that the request contains an id parameter"])
