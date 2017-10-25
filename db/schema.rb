@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20171019110000) do
+ActiveRecord::Schema.define(version: 20171025141635) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -234,7 +234,6 @@ ActiveRecord::Schema.define(version: 20171019110000) do
     t.string "picture_content_type", limit: 255
     t.integer "picture_file_size"
     t.datetime "picture_updated_at"
-    t.boolean "active", default: true
     t.integer "start"
     t.integer "area_id"
     t.string "twitter", limit: 255
@@ -252,7 +251,10 @@ ActiveRecord::Schema.define(version: 20171019110000) do
     t.string "sponsor_text_color", limit: 255
     t.integer "reward_points", default: 0
     t.string "sponsor_url"
-    t.index ["active"], name: "index_tours_on_active"
+    t.bigint "user_id"
+    t.boolean "approved", default: false
+    t.boolean "disabled", default: false
+    t.index ["user_id"], name: "index_tours_on_user_id"
   end
 
   create_table "tours_users", id: :serial, force: :cascade do |t|
@@ -307,4 +309,5 @@ ActiveRecord::Schema.define(version: 20171019110000) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "tours", "users"
 end

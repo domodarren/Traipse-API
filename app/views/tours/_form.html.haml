@@ -64,10 +64,14 @@
               .form-group
                 = f.label :reward_points
                 = f.number_field :reward_points, class: "form-control", step: 1
-            .col-md-2
+            .col-md-1
               .form-group
-                = f.label :tour_active
-                = f.check_box :active, class: "form-control"
+                = f.label :approved
+                = f.check_box :approved, class: "form-control"
+            .col-md-1
+              .form-group
+                = f.label :disabled
+                = f.check_box :disabled, class: "form-control"
           .row
             .col-md-8
               .form-group

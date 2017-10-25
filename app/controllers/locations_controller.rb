@@ -1,7 +1,7 @@
 class LocationsController < ApplicationController
   helper_method :sort_column, :sort_direction, :the_query
   before_action :set_location, only: [:show, :edit, :update, :destroy]
-  before_action :require_admin_locations, only: [:show, :edit, :update, :destroy]
+  before_action :check_admin_rights, only: [:show, :edit, :update, :destroy] #TODO: owning user should be able to show/edit/update/destroy
 
   def sort_column
     Location.column_names.include?(params[:sort]) ? params[:sort] : "name"
@@ -52,7 +52,11 @@ class LocationsController < ApplicationController
   end
 
   def show
-    @location = Location.includes(:location_challenges, :challenges, :availabilities).find(params[:id])
+    if @admin_rights
+      @location = Location.includes(:location_challenges, :challenges, :availabilities).find(params[:id])
+    else
+      redirect_to request.base_url + "/content/location/" + params[:id].to_s
+    end
   end
 
   def new
@@ -60,13 +64,18 @@ class LocationsController < ApplicationController
   end
 
   def edit
+    if @admin_rights
+      @location = Location.includes(:location_challenges, :challenges, :availabilities).find(params[:id])
+    else
+      redirect_to request.base_url + "/content/location/" + params[:id].to_s
+    end
   end
 
   def create
     @location = Location.new(location_params)
     @location.user_id = current_user.id
 
-    if current_user.admin
+    if @admin_rights == "area_admin" ||  @admin_rights == "traipse_admin"
       @location.approved = true
     end
 
@@ -82,22 +91,30 @@ class LocationsController < ApplicationController
   end
 
   def update
-    respond_to do |format|
-      if @location.update(location_params)
-        format.html { redirect_to @location, notice: 'Location was successfully updated.' }
-        format.json { render :show, status: :ok, location: @location }
-      else
-        format.html { render :edit }
-        format.json { render json: @location.errors, status: :unprocessable_entity }
+    if @admin_rights
+      respond_to do |format|
+        if @location.update(location_params)
+          format.html { redirect_to @location, notice: 'Location was successfully updated.' }
+          format.json { render :show, status: :ok, location: @location }
+        else
+          format.html { render :edit }
+          format.json { render json: @location.errors, status: :unprocessable_entity }
+        end
       end
+    else
+      redirect_to request.base_url + "/content/location/" + params[:id].to_s
     end
   end
 
   def destroy
-    @location.destroy
-    respond_to do |format|
-      format.html { redirect_to locations_url, notice: 'Location was successfully destroyed.' }
-      format.json { head :no_content }
+    if @admin_rights
+      @location.destroy
+      respond_to do |format|
+        format.html { redirect_to locations_url, notice: 'Location was successfully destroyed.' }
+        format.json { head :no_content }
+      end
+    else
+      redirect_to request.base_url + "/content/location/" + params[:id].to_s
     end
   end
 
@@ -110,9 +127,24 @@ class LocationsController < ApplicationController
       params.require(:location).permit!
     end
 
-    def require_admin_locations
-      if !current_user.admin || !current_user.traipse_admin
-        redirect_to locations_path
+    #def require_admin_locations #TODO: owning user should be able to show/edit/update/destroy so need to up
+    #  if !current_user.admin || !current_user.traipse_admin
+    #    redirect_to locations_path
+    #  end
+    #end
+    
+    def check_admin_rights() #
+      if current_user.traipse_admin
+        @admin_rights = "traipse_admin"
+      elsif current_user.id == @location.user_id
+        @admin_rights = "owner"
+      else
+        #rails intersection of two arrays using &
+        if (current_user.administrated_area_ids & @location.area_ids).any?
+          @admin_rights = "area_admin"
+        else
+          @admin_rights = false
+        end
       end
     end
 end
