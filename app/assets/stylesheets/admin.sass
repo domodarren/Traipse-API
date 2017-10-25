@@ -25,7 +25,7 @@
     .table-header, .table-body
       padding: 10px 20px
     .table-header
-      background-color: #CCE8FF
+      background-color: #cccccc
       margin: 0
       border-bottom: 1px solid #eee
     .table-body
@@ -125,9 +125,10 @@ input[type='checkbox']
 .form-group
   margin-bottom: 6px
   
+//height used to be 26px
 .form-control
-  height: 26px
-  padding: 2px 8px
+  height: auto
+  padding: 8px 8px
   margin-bottom: 2px
   
 .label
@@ -135,7 +136,12 @@ input[type='checkbox']
   
 .main-content .table-container .table-header, .main-content .table-container .table-body .card-header
   padding: 4px 8px
-  
+
+.main-content
+  .table
+    thead
+      background-color: #cccccc
+
 // Buttons
 .btn
   padding: 2px 8px

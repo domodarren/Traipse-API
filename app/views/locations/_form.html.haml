@@ -7,14 +7,17 @@
     var handler = Gmaps.build('Google');
     handler.buildMap({
       internal: {id: 'location_map'},
-      provider: {zoom:  17, center: { lat: #{@location.lat}, lng: #{@location.lng }}}},
-      function(){
-        var markers = handler.addMarkers([
-          #{ location_map_marker(@location) }
-        ]);
-  
-        handler.bounds.extendWith(markers);
-      });
+      provider: {zoom: #{@location.lat ? 17 : 6 }, center: { lat: #{@location.lat ? @location.lat : 38.14852469}, lng: #{@location.lng ? @location.lng : -79.0724707}}},
+      function() {
+        if ( #{!@location.lat.blank?} ) {
+          var markers = handler.addMarkers([
+            #{ location_map_marker(@location) }
+          ]);
+    
+          handler.bounds.extendWith(markers);
+        }
+      }
+    });
   });
   
 

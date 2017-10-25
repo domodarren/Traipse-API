@@ -5,22 +5,31 @@
 :javascript
   $( document ).ready(function() {
     var handler = Gmaps.build('Google');
-    handler.buildMap({ internal: {id: 'tour_map'}}, function(){
+    handler.buildMap({
+        internal: {id: 'tour_map'},
+        provider: {zoom: #{@tour.locations.blank? ? 6 : 12 }}
+    
+    }, function(){
+      var someData = false;
       
-      var markers = handler.addMarkers([
-        #{ tour_map_markers(@tour.locations) }
-      ]);
-      handler.bounds.extendWith(markers);
-      
-      var polylines = handler.addPolylines(
-        [[
-          #{ tour_map_polylines(@tour.locations) }
-        ]],
-        { strokeColor: '#FF0000'}
-      ); 
-      handler.bounds.extendWith(polylines);
-
-      handler.fitMapToBounds();
+      if (#{!@tour.locations.blank?}) {
+        var markers = handler.addMarkers([
+          #{ tour_map_markers(@tour.locations) }
+        ]);
+        handler.bounds.extendWith(markers);
+        
+        var polylines = handler.addPolylines(
+          [[
+            #{ tour_map_polylines(@tour.locations) }
+          ]],
+          { strokeColor: '#FF0000'}
+        ); 
+        handler.bounds.extendWith(polylines);
+  
+        handler.fitMapToBounds();
+      } else {
+        handler.map.centerOn({ lat: 38.14852469, lng: -79.0724707 });
+      }
     });
   });
 
