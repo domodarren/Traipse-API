@@ -1,4 +1,4 @@
-json.(location, :id, :name, :description, :address, :lat, :lng, :difficulty, :start, :twitter, :position)
+json.(location, :id, :name, :description, :address, :lat, :lng, :twitter, :position)
 json.image location.picture.url(:large)
 json.completed_image location.completed_picture.url(:large)
 

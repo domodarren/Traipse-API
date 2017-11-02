@@ -1,9 +1,7 @@
-json.(location, :id, :name, :description, :address, :lat, :lng, :difficulty, :start, :twitter, :position, :reward_points, :geofence, :disabled)
+json.(location, :id, :name, :description, :address, :lat, :lng, :twitter, :position, :reward_points, :geofence, :disabled)
+json.approved location.area_locations[0].approved?
 json.image mobile_url(location.picture.url(:large))
 json.completed_image mobile_url(location.completed_picture.url(:large))
-json.approved location.approved?
-json.(location, :id, :name, :description, :address, :lat, :lng, :difficulty, :start, :twitter, :position, :reward_points, :geofence, :disabled)
-json.image mobile_url(location.picture.url(:large))
 
 if location.audio?
   json.audio = mobile_url(location.audio.url())
@@ -51,6 +49,3 @@ if location.gallery_images.loaded? && location.gallery_images.length > 0
   end
 end
 
-if !location.approved
-  json.approved location.approved?
-end

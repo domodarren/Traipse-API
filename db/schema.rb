@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20171102100952) do
+ActiveRecord::Schema.define(version: 20171102121946) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -169,7 +169,6 @@ ActiveRecord::Schema.define(version: 20171102100952) do
     t.string "picture_content_type", limit: 255
     t.integer "picture_file_size"
     t.datetime "picture_updated_at"
-    t.boolean "start", default: false
     t.integer "position"
     t.string "twitter", limit: 255
     t.string "completed_picture_file_name", limit: 255
@@ -188,7 +187,6 @@ ActiveRecord::Schema.define(version: 20171102100952) do
     t.index ["disabled"], name: "index_locations_on_disabled"
     t.index ["lat"], name: "index_locations_on_lat"
     t.index ["lng"], name: "index_locations_on_lng"
-    t.index ["start"], name: "index_locations_on_start"
     t.index ["tour_id"], name: "index_locations_on_tour_id"
     t.index ["user_id"], name: "index_locations_on_user_id"
   end
