@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20171025141635) do
+ActiveRecord::Schema.define(version: 20171101164330) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -41,6 +41,8 @@ ActiveRecord::Schema.define(version: 20171025141635) do
     t.integer "location_id"
     t.datetime "created_at"
     t.datetime "updated_at"
+    t.boolean "approved", default: false
+    t.boolean "included", default: true
     t.index ["area_id"], name: "index_area_locations_on_area_id"
     t.index ["location_id"], name: "index_area_locations_on_location_id"
   end
@@ -140,7 +142,6 @@ ActiveRecord::Schema.define(version: 20171025141635) do
     t.string "name", limit: 255
     t.text "description"
     t.text "notes"
-    t.integer "difficulty"
     t.integer "tour_id"
     t.datetime "created_at"
     t.datetime "updated_at"
@@ -156,7 +157,6 @@ ActiveRecord::Schema.define(version: 20171025141635) do
     t.integer "completed_picture_file_size"
     t.datetime "completed_picture_updated_at"
     t.integer "user_id"
-    t.boolean "approved", default: false
     t.boolean "disabled", default: false, null: false
     t.integer "reward_points", default: 0
     t.integer "geofence", default: 0
@@ -165,7 +165,6 @@ ActiveRecord::Schema.define(version: 20171025141635) do
     t.integer "audio_file_size"
     t.datetime "audio_updated_at"
     t.string "vimeo"
-    t.index ["approved"], name: "index_locations_on_approved"
     t.index ["disabled"], name: "index_locations_on_disabled"
     t.index ["lat"], name: "index_locations_on_lat"
     t.index ["lng"], name: "index_locations_on_lng"
@@ -234,7 +233,6 @@ ActiveRecord::Schema.define(version: 20171025141635) do
     t.string "picture_content_type", limit: 255
     t.integer "picture_file_size"
     t.datetime "picture_updated_at"
-    t.integer "start"
     t.integer "area_id"
     t.string "twitter", limit: 255
     t.string "sponsor_splash_picture_file_name", limit: 255

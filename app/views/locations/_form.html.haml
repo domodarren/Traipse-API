@@ -35,133 +35,122 @@
 
       .table-container
         %h4.table-header Location Details
-        %table.table
-          .table-body
-            .row
-              .col-md-6
-                .form-group
-                  = f.label :name
-                  = f.text_field :name, class: "form-control"
-              .col-md-2
-                .form-group
-                  = f.label :lat
-                  = f.number_field :lat, class: "form-control", step: 'any'
-              .col-md-2
-                .form-group
-                  = f.label :lng
-                  = f.number_field :lng, class: "form-control", step: 'any'
-              - if current_user.admin && current_user.traipse_admin
-                .col-md-1
-                  .form-group
-                    = f.label :approved
-                    %br
-                    = f.check_box :approved
-                .col-md-1
-                  .form-group
-                    = f.label :disabled
-                    %br
-                    = f.check_box :disabled
-              - else
-                .col-md-1
-                  .form-group
-                    = f.label :approved
-                    %br
-                    = f.check_box :approved, :disabled => true
-                .col-md-1
-                  .form-group
-                    = f.label :disabled
-                    %br
-                    = f.check_box :disabled, :disabled => true
-
-            .row
-              .col-md-6
-                .form-group
-                  = f.label :address
-                  = f.text_field :address, class: "form-control"
-              .col-md-2
-                .form-group
-                  = f.label :geofence_meters
-                  = f.number_field :geofence, class: "form-control"
-              .col-md-2
-                .form-group
-                  = f.label :difficulty
-                  = f.number_field :difficulty, class: "form-control"
-              .col-md-2
-                .form-group
-                  = f.label :Reward_points
-                  = f.number_field :reward_points, class: "form-control", step: 1
-            .row
-              .col-md-6
-                .form-group
-                  = f.label :description
-                  = f.text_area :description, class: "form-control textarea", rows: 4
-              .col-md-6
-                .form-group
-                  = f.label :notes
-                  = f.text_area :notes, class: "form-control textarea", rows: 4
-            .row  
-              .col-md-2
-                .form-group
-                  = f.label :picture, style: "margin-bottom:10px"
-                  %br
-                  - if @location.picture?
-                    = image_tag @location.picture.url(:thumb)
-                  %br
-                  = f.file_field :picture
-              .col-md-2
-                .form-group
-                  = f.label :completed_picture, style: "margin-bottom:10px"
-                  %br
-                  - if @location.completed_picture?
-                    = image_tag @location.completed_picture.url(:thumb)
-                  %br
-                  = f.file_field :completed_picture
-              .col-md-2
-                .form-group
-                  = f.label :Narration_audio, style: "margin-bottom:10px"
-                  %br
-                  - if @location.audio?
-                    = audio_tag @location.audio.url()
-                  %br
-                  = f.file_field :audio
-              .col-md-2
-                .form-group
-                  = f.label 'Narration Vimeo ID'
-                  = f.text_field :vimeo, class: "form-control"
-              .col-md-4
-                .form-group
-                  = f.label :tweet
-                  = f.text_field :twitter, class: "form-control"
+        .table-body
+          .row
+            .col-md-6
+              .form-group
+                = f.label :name
+                = f.text_field :name, class: "form-control"
+            .col-md-2
+              .form-group
+                = f.label :lat
+                = f.number_field :lat, class: "form-control", step: 'any'
+            .col-md-2
+              .form-group
+                = f.label :lng
+                = f.number_field :lng, class: "form-control", step: 'any'
+            .col-md-2
+              .form-group
+                = f.label :disabled
+                %br
+                = f.check_box :disabled
+          .row
+            .col-md-6
+              .form-group
+                = f.label :address
+                = f.text_field :address, class: "form-control"
+            .col-md-2
+              .form-group
+                = f.label :geofence_meters
+                = f.number_field :geofence, class: "form-control"
+            .col-md-2
+              .form-group
+                = f.label :Reward_points
+                = f.number_field :reward_points, class: "form-control", step: 1
             
+          .row
+            .col-md-6
+              .form-group
+                = f.label :description
+                = f.text_area :description, class: "form-control textarea", rows: 4
+            .col-md-6
+              .form-group
+                = f.label :notes
+                = f.text_area :notes, class: "form-control textarea", rows: 4
+          .row  
+            .col-md-2
+              .form-group
+                = f.label :picture, style: "margin-bottom:10px"
+                %br
+                - if @location.picture?
+                  = image_tag @location.picture.url(:medium), class: "form-image"
+                %br
+                = f.file_field :picture
+            .col-md-2
+              .form-group
+                = f.label :completed_picture, style: "margin-bottom:10px"
+                %br
+                - if @location.completed_picture?
+                  = image_tag @location.completed_picture.url(:medium), class: "form-image"
+                %br
+                = f.file_field :completed_picture
+            .col-md-2
+              .form-group
+                = f.label :Narration_audio, style: "margin-bottom:10px"
+                %br
+                - if @location.audio?
+                  = audio_tag @location.audio.url()
+                %br
+                = f.file_field :audio
+            .col-md-2
+              .form-group
+                = f.label 'Narration Vimeo ID'
+                = f.text_field :vimeo, class: "form-control"
+            .col-md-4
+              .form-group
+                = f.label :tweet
+                = f.text_field :twitter, class: "form-control"
+          - if f.object.lat && f.object.lng
+            %br
             .row
               .col-md-12
-                %br
                 #location_map
-
-      
+      %br
+      %br
+      .table-container{ id: "traipse_areas"}      
+        %h4.table-header Traipse Areas
+        .table-body
+          #traipse-areas
+            - if @location.area_ids.length > 0
+              = f.fields_for :area_locations, f.object.area_locations do |aloc|
+                = render 'area_location_fields', f: aloc
+            - else
+              .row
+                .nested-fields
+                  .col-md-10
+                    = "<none found>"
+  
       %br
       %br
       .table-container{ id: "gallery_form"}
         %h4.table-header Location Image Gallery
-        %table.table
-          .table-body
-            #location-gallery
-              = f.fields_for :gallery_images, f.object.gallery_images do |gimage|
-                = render 'gallery_image_fields', f: gimage
-              .links
-                = link_to_add_association 'Add Gallery Image', f, :gallery_images, class: "btn btn-primary"
+        .table-body
+          #location-gallery
+            = f.fields_for :gallery_images, f.object.gallery_images do |gimage|
+              = render 'gallery_image_fields', f: gimage
+            .links
+              = link_to_add_association 'Add Gallery Image', f, :gallery_images, class: "btn btn-primary"
 
       %br
       %br
       .table-container{ id: "avail_form"}
         %h4.table-header Location Availability
-        %table.table
-          .table-body
-            #location-availability
-              = f.fields_for :availabilities, f.object.availabilities.order(:week_day, :start_time) do |availability|
-                = render 'availability_fields', f: availability
-              .links
-                = link_to_add_association 'Add Availability', f, :availabilities, class: "btn btn-primary"
+        .table-body
+          #location-availability
+            = f.fields_for :availabilities, f.object.availabilities.order(:week_day, :start_time) do |availability|
+              = render 'availability_fields', f: availability
+            .links
+              = link_to_add_association 'Add Availability', f, :availabilities, class: "btn btn-primary"
 
 
       :javascript
@@ -189,13 +178,12 @@
       %br
       .table-container
         %h4.table-header Location Challenges
-        %table.table
-          .table-body
-            #location-challenges
-              = f.fields_for :location_challenges do |challenge|
-                = render 'location_challenge_fields', f: challenge
-              .links
-                = link_to_add_association 'Add Challenge', f, :location_challenges, class: "btn btn-primary"
+        .table-body
+          #location-challenges
+            = f.fields_for :location_challenges do |challenge|
+              = render 'location_challenge_fields', f: challenge
+            .links
+              = link_to_add_association 'Add Challenge', f, :location_challenges, class: "btn btn-primary"
 
 
       %br

@@ -12,29 +12,10 @@
       .form-group
         = f.label :lng
         = f.number_field :lng, class: "form-control", step: 'any'
-    - if current_user.admin && current_user.traipse_admin
-      .col-md-1
-        .form-group
-          = f.label :approved
-          %br
-          = f.check_box :approved
-      .col-md-1
-        .form-group
-          = f.label :disabled
-          %br
-          = f.check_box :disabled
-    - else
-      .col-md-1
-        .form-group
-          = f.label :approved
-          %br
-          = f.check_box :approved, :disabled => true
-      .col-md-1
-        .form-group
-          = f.label :disabled
-          %br
-          = f.check_box :disabled, :disabled => true
-
+    .col-md-2
+      .form-group
+        = f.label :disabled
+        = f.check_box :disabled, :disabled => true, class: "form-control"
     .col-md-6
       .form-group
         = f.label :address
@@ -45,12 +26,10 @@
         = f.number_field :geofence, class: "form-control"
     .col-md-2
       .form-group
-        = f.label :difficulty
-        = f.number_field :difficulty, class: "form-control"
-    .col-md-2
-      .form-group
         = f.label :Reward_points
         = f.number_field :reward_points, class: "form-control", step: 1
+    .col-md-2
+
 
     .col-md-6
       .form-group
@@ -66,7 +45,7 @@
         = f.label :picture, style: "margin-bottom:10px"
         %br
         - if f.object.picture?
-          = image_tag f.object.picture.url(:thumb)
+          = image_tag f.object.picture.url(:thumb), class: "form-image"
         %br
         = f.file_field :picture
     .col-md-2
@@ -74,7 +53,7 @@
         = f.label :completed_picture, style: "margin-bottom:10px"
         %br
         - if f.object.completed_picture?
-          = image_tag f.object.completed_picture.url(:thumb)
+          = image_tag f.object.completed_picture.url(:thumb), class: "form-image"
         %br
         = f.file_field :completed_picture
     .col-md-2

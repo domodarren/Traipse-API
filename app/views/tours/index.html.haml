@@ -19,6 +19,7 @@
         %thead
           %tr
             %th= sortable "name", "Name"
+            %th= sortable "areas.name", "Area"
             %th Description
             %th Challenge?
             %th # Of Locations
@@ -32,6 +33,10 @@
           - @tours.each do |tour|
             %tr
               %td= tour.name
+              - if tour.area
+                %td= tour.area.name
+              - else
+                %td= "<not set>"
               %td= raw(tour.description)
               - if tour.challenge == 0
                 %td

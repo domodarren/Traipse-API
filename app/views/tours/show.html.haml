@@ -37,13 +37,23 @@
 .main-content
   .container
 
+   
     .row
       .table-container
         %h4.table-header Tour Map
         .table-body
+          - if @tour.area
+            %p
+              %strong= "Area: "
+              = @tour.area.name
+          - else
+            %p
+              %strong= "Area: "
+              = "<no area set>"
           %div#tour_map
     %br
-    %br      
+    %br  
+    
     .row
       .table-container
         %h4.table-header Tour Details
@@ -143,7 +153,6 @@
                 %tr
                   %th Name
                   %th Address
-                  %th Difficulty
                   %th Latitude
                   %th Longitude
                   %th Disabled
@@ -156,7 +165,6 @@
                   %tr
                     %td= tour_location.location.name
                     %td= tour_location.location.address
-                    %td= "#{tour_location.location.difficulty}/5"
                     %td= tour_location.location.lat
                     %td= tour_location.location.lng
                     - if tour_location.location.disabled

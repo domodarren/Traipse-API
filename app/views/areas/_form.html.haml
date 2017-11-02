@@ -11,7 +11,7 @@
       
       }, function(){
       var someData = false;
-      if (#{@area.lat & @area.lng}) {
+      if (#{@area.lat && @area.lng}) {
         var circles = handler.addCircles(
           [#{area_map_circle(@area)}],
           { strokeColor: '#FF0000',
@@ -26,9 +26,9 @@
         someData = true;
       }
       
-      if (#{!@locations.blank?}) {
+      if (#{!@area.locations.blank?}) {
         var markers = handler.addMarkers([
-          #{ area_map_markers(@locations) }
+          #{ area_map_markers(@area.locations) }
         ]);
         
         handler.bounds.extendWith(markers);
@@ -108,32 +108,44 @@
         .table-body
           %div#area_map
           
-      - if@area.lat && @area.lng
+      - if @area.lat && @area.lng
         %br
         .table-container
-          %h4.table-header Add an existing tour
+          %h4.table-header Area Tours
           %table.table
             .table-body
               #area-tours
-                .col-md-12
-                  = collection_check_boxes :area, :tour_ids, @tours, :id, :name do |b|
-                    .col-md-4
-                      = b.label(class: "check_box") do
-                        = b.check_box(class: "check_box")
-                        = b.object.name
+                .row
+                  .col-md-6
+                    = f.label :tour, class: 'col-form-label'                  
+                  .col-md-1
+                    = f.label :num_locations, class: 'col-form-label'
+                  .col-md-1
+                    = f.label :duration, class: 'col-form-label'
+                  .col-md-1
+                    = f.label :approved, class: 'col-form-label'
+                  .col-md-1
+                    = f.label :disabled, class: 'col-form-label'
+                = f.fields_for :tours do |t|
+                  = render 'area_tour_fields', f: t    
   
         %br
         .table-container
-          %h4.table-header Add an existing location
+          %h4.table-header Area Locations 
           %table.table
             .table-body
               #area-locations
-                .col-md-12
-                  = collection_check_boxes :area, :location_ids, @locations, :id, :name do |n|
-                    .col-md-4
-                      = n.label(class: "check_box") do
-                        = n.check_box(class: "check_box")
-                        = n.object.name
+                .row
+                  .col-md-4
+                    = f.label :location, class: 'col-form-label'
+                  .col-md-4
+                    = f.label :address, class: 'col-form-label'
+                  .col-md-1
+                    = f.label :approved, class: 'col-form-label'
+                  .col-md-1
+                    = f.label :disabled, class: 'col-form-label'
+                = f.fields_for :area_locations do |al|
+                  = render 'area_location_fields', f: al    
 
       %br
       .table-container

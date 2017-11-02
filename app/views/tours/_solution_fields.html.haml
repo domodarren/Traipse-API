@@ -12,7 +12,7 @@
     .col-md-4
       .form-group
         - if f.object.image?
-          = image_tag f.object.image.url(:thumb)
+          = image_tag f.object.image.url(:thumb), class: "form-image"
         = f.file_field :image
 
     .col-md-1

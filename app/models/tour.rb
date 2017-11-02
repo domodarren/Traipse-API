@@ -13,8 +13,6 @@ class Tour < ApplicationRecord
   accepts_nested_attributes_for :tour_challenge, :reject_if => :all_blank, :allow_destroy => true
   accepts_nested_attributes_for :challenge
   
-
-  after_create :assign_tour_start
   after_save :updateAreaTimestamp
 
   has_attached_file :picture, :styles => { :medium => "400x300>", :large => "1024x768>", :thumb => "70x94>" }, :default_url => ":style/missing.png"
@@ -34,16 +32,6 @@ class Tour < ApplicationRecord
 
   private
 
-    # give the tour a start if not assigned
-    def assign_tour_start
-      if self.start.nil?
-        if self.locations.any?
-          self.start = self.locations.first.id
-          self.save
-        end
-      end
-    end
-    
     def updateAreaTimestamp
       Area.where(:id => self.area_id).update_all(last_edit: Time.now.getutc.to_i)
     end

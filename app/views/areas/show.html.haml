@@ -113,7 +113,8 @@
                   %th Description
                   %th Has Challenge?
                   %th Duration
-                  %th Active
+                  %th Approved
+                  %th Disabled
                   %th
                   %th
               %tbody
@@ -126,7 +127,14 @@
                     - else
                       %td Yes
                     %td= tour.duration
-                    %td= tour.active
+                    %td
+                      - if tour.approved
+                        %i.glyphicon.glyphicon-ok
+                      - else
+                        %i.glyphicon.glyphicon-remove
+                    %td
+                      - if tour.disabled
+                        %i.glyphicon.glyphicon-remove
                     %td= link_to 'Show', tour
                     %td= link_to 'Edit', edit_tour_path(tour)
 
@@ -143,8 +151,8 @@
                   %th Name
                   %th Description
                   %th Address
-                  %th Difficulty
                   %th Approved?
+                  %th Disabled?
                   %th Notes
                   %th
                   %th
@@ -154,12 +162,14 @@
                     %td= location.name
                     %td= location.description
                     %td= location.address
-                    %td= "#{location.difficulty}/5"
-                    - if location.approved
+                    - if location.area_locations[0].approved
                       %td
                         %i.glyphicon.glyphicon-ok
                     - else
                       %td
+                        %i.glyphicon.glyphicon-remove
+                    %td
+                      - if location.disabled
                         %i.glyphicon.glyphicon-remove
                     %td= location.notes
                     %td= link_to 'Show', location

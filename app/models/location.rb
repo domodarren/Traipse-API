@@ -1,5 +1,5 @@
 class Location < ApplicationRecord
-  after_save :updateAreaTimestamp
+  after_save :updateAreaAssociationsAndTimestamp
 
   has_many :ratings, as: :rateable
   has_many :tour_locations
@@ -18,6 +18,7 @@ class Location < ApplicationRecord
   accepts_nested_attributes_for :challenges, allow_destroy: true
   accepts_nested_attributes_for :availabilities, allow_destroy: true
   accepts_nested_attributes_for :tour_locations
+  accepts_nested_attributes_for :area_locations
   accepts_nested_attributes_for :tours
   accepts_nested_attributes_for :gallery_images
   has_and_belongs_to_many :users
@@ -51,7 +52,26 @@ class Location < ApplicationRecord
 
   private
   
-    def updateAreaTimestamp
+    def updateAreaAssociationsAndTimestamp
+      valid = []
+      #add location to all relevant areas
+      @near_areas = Area.near([self.lat, self.lng], 100)
+      @near_areas.each do |a|
+        if a.radius_miles >= a.distance
+          valid.push(a.id);
+          if !a.locations.exists?(self.id)
+            a.locations << self
+            a.save
+          end
+        end
+      end
+      
+      #remove location from irrelevant areas
+      reduced_area_ids = self.area_ids.delete_if { |x| !valid.include? x }
+      if (self.area_ids-reduced_area_ids).any?
+        self.area_ids(reduced_area_ids)
+      end
+      
       areas = AreaLocation.where(location_id: self.id).pluck(:area_id).uniq
       if areas && areas.length > 0
         Area.where(:id => areas).update_all(last_edit: Time.now.getutc.to_i)

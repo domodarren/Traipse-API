@@ -1,0 +1,12 @@
+.row
+  .nested-fields
+    .col-md-3
+      = f.label "Area:"
+      = f.object.area.name
+    .col-md-3
+      .form-group
+        = "approved: "
+        = f.check_box :approved, class: "form-control-inline"
+      
+    
+

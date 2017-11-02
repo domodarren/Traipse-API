@@ -8,6 +8,8 @@ class Area < ApplicationRecord
   has_many :admins, :through => :area_admins, :source => :user
   
   accepts_nested_attributes_for :area_admins, :reject_if => :all_blank, :allow_destroy => true
+  accepts_nested_attributes_for :area_locations, :reject_if => :all_blank
+  accepts_nested_attributes_for :tours
   accepts_nested_attributes_for :admins
   
   has_attached_file :intro_image, :styles => { :medium => "400x300>", :large => "1024x768>", :thumb => "70x94>" }, :default_url => ":style/missing.png"
