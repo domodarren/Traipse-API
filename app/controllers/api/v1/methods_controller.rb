@@ -4,15 +4,15 @@ class Api::V1::MethodsController < ApplicationController
 
   def blob
     if params[:lat] && params[:lng]
-      @locations = Location.near([params[:lat], params[:lng]], 75).where(approved: true, disabled: false).order(position: :asc).eager_load(:challenges, :tours, :users, :availabilities, :gallery_images, :areas)
+      @locations = Location.near([params[:lat], params[:lng]], 75).where(disabled: false).order(position: :asc).eager_load(:challenges, :tours, :users, :availabilities, :gallery_images, :areas)
 
       if @locations.any?
-        @tours = Tour.joins(:tour_locations => :location).where(tours: {approved: true, disabled: false}, tour_locations: {location_id: @locations.map(&:id)}, locations: {approved: true, disabled: false}).distinct.includes(:challenge, :tour_locations, :area).order('tour_locations.order ASC')
+        @tours = Tour.joins(:tour_locations => :location).where(tours: {approved: true, disabled: false}, tour_locations: {location_id: @locations.map(&:id)}, locations: {disabled: false}).distinct.includes(:challenge, :tour_locations, :area).order('tour_locations.order ASC')
       else
         @tours = []
       end
     else
-      @locations = Location.includes(:challenges, :tours, :users, :availabilities, :gallery_images, :areas).where({approved: true, disabled: false, 'challenges.disabled': false}).order(position: :asc)
+      @locations = Location.includes(:challenges, :tours, :users, :availabilities, :gallery_images, :areas).where({disabled: false, 'challenges.disabled': false}).order(position: :asc)
       @tours = Tour.joins(:tour_locations => :location).where({tours: {approved: true, disabled: false}, tour_locations: {location_id: @locations.map(&:id)}, locations: {disabled: false}, 'challenges.disabled': false}).distinct.includes(:challenge, :tour_locations, :area).order('tour_locations.order ASC')
     end
     

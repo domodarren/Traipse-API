@@ -17,7 +17,7 @@
       .form-group
         = f.label :challenge_image, style: "margin-bottom:10px"
         - if f.object.image?
-          = image_tag f.object.image.url(:thumb)
+          = image_tag f.object.image.url(:thumb), class: "form-image"
         = f.file_field :image
     .col-md-3
       .form-group

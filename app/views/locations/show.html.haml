@@ -33,6 +33,13 @@
       .table-container
         %h4.table-header Location Map
         .table-body
+          %p
+            %strong= "Traipse Area: "
+            - if @location.area_location_ids.length > 0
+              - @location.area_locations.each do |al|
+                = al.area.name + " (" + (al.approved ? "approved)  " : "not-approved)  ") 
+            - else
+              = "<none found>"
           #location_map
     %br
     %br
@@ -44,14 +51,12 @@
             %thead
               %tr
                 %th Description
-                %th Difficulty
                 %th Notes
                 %th Tweet
                 %th Reward points
                 %th Disabled
             %tbody
               %td= raw(@location.description)
-              %td= "#{@location.difficulty}/5"
               %td= raw(@location.notes)
               %td= raw(@location.twitter)
               %td= @location.reward_points

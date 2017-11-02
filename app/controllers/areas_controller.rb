@@ -16,8 +16,9 @@ class AreasController < ApplicationController
   def show
     #ids = Location.near([@area.lat, @area.lng], @area.radius_miles).map(&:id) + AreaLocation.where('area_id = ?', @area.id).pluck(:location_id)
     #@locations = Location.where(id: ids.uniq).order(name: :asc)
-    @locations = Location.joins(:area_locations).where('area_locations.area_id = ?', @area.id).order(name: :asc)
+    @locations = Location.joins(:area_locations).includes(:area_locations).where('area_locations.area_id = ?', @area.id).order(name: :asc)
     @tours = Tour.where('area_id =?', @area.id).order(name: :asc)
+    @geofenced_notifications = GeofencedNotification.includes(:location).where('area_id =?', @area.id)
   end
 
   def new
@@ -26,9 +27,12 @@ class AreasController < ApplicationController
   end
 
   def edit
-    ids = Location.near([@area.lat, @area.lng], @area.radius_miles).map(&:id) + AreaLocation.where('area_id = ?', @area.id).pluck(:location_id)
-    @locations = Location.where(id: ids.uniq).order(name: :asc)
-    @tours = Tour.joins(:tour_locations).where(tour_locations: {location_id: ids}).distinct.order(name: :asc)
+    #ids = Location.near([@area.lat, @area.lng], @area.radius_miles).map(&:id) + AreaLocation.where('area_id = ?', @area.id).pluck(:location_id)
+    #@locations = Location.where(id: ids.uniq).order(name: :asc)
+    #@tours = Tour.joins(:tour_locations).where(tour_locations: {location_id: ids}).distinct.order(name: :asc)
+    @area = Area.joins({:area_locations => :location}, :tours).where(id: @area.id).find(params[:id])
+    #@area_locations = AreaLocation.include(:location).where(area_id: @area.id, included: true)
+    #@tours = Tour.where(area_id: @area.id).order(name: :asc)
   end
 
   def create

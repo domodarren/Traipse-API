@@ -1,12 +1,12 @@
 class ToursController < ApplicationController
   before_action :set_tour, only: [:show, :edit, :update, :destroy]
   #before_action :require_admin, only: [:destroy]
-  before_action :check_admin_rights, only: [:show, :edit, :update, :destroy]
+  before_action :check_admin_rights, only: [:new, :show, :edit, :update, :destroy]
   
   helper_method :sort_column, :sort_direction, :the_query
 
   def sort_column
-    Tour.column_names.include?(params[:sort]) ? params[:sort] : "name"
+    Tour.column_names.include?(params[:sort]) || params[:sort] == "areas.name"  ? params[:sort] : "name"
   end
   
   def sort_direction
@@ -18,7 +18,7 @@ class ToursController < ApplicationController
   end
   
   def index
-    @tours = Tour.includes({:tour_locations => :location}).all.order(sort_column + " " + sort_direction).paginate(:page => params[:page], :per_page => 50);
+    @tours = Tour.includes({:tour_locations => :location}, :area).all.order(sort_column + " " + sort_direction).paginate(:page => params[:page], :per_page => 50);
   end
 
   def show
@@ -37,7 +37,7 @@ class ToursController < ApplicationController
 
   def edit
     if @admin_rights
-      @tour = Tour.includes({:tour_locations => :location}).order('tour_locations.order ASC').find(params[:id])
+      @tour = Tour.includes({:tour_locations => :location}, :area).order('tour_locations.order ASC').find(params[:id])
     else
       redirect_to request.base_url + "/content/tour/" + params[:id].to_s
     end
@@ -49,9 +49,9 @@ class ToursController < ApplicationController
     #WHERE to_tsvector('english', (name || ' ' || description || ' ' || sponsor_text)) @@ plainto_tsquery('english','families downtown');
 
     if (!the_query.nil?)
-      @tours = Tour.all.where('to_tsvector(\'english\', (COALESCE(tours.name, \'\') || \' \' || COALESCE(tours.description, \'\') || \' \' || COALESCE(tours.sponsor_text, \'\'))) @@ plainto_tsquery(\'english\',?)', params[:search]).order(sort_column + " " + sort_direction).paginate(:page => params[:page], :per_page => 50);
+      @tours = Tour.all.includes({:tour_locations => :location}, :area).where('to_tsvector(\'english\', (COALESCE(tours.name, \'\') || \' \' || COALESCE(tours.description, \'\') || \' \' || COALESCE(tours.sponsor_text, \'\'))) @@ plainto_tsquery(\'english\',?)', params[:search]).order(sort_column + " " + sort_direction).paginate(:page => params[:page], :per_page => 50);
     else 
-      @tours = Tour.all.paginate(:page => params[:page]);
+      @tours = Tour.all.includes({:tour_locations => :location}, :area).paginate(:page => params[:page]);
     end
 
     render template: 'tours/index'
@@ -60,6 +60,14 @@ class ToursController < ApplicationController
   def create
     @tour = Tour.new(tour_params)
     @tour.user_id = current_user.id
+
+    #add tour to all relevant areas... will need to figure out using locations, so isn't going to work on create...
+    #@near_areas = Area.near([@location.lat, @location.lng], 100)
+    #@near_areas.each do |a|
+    #  if a.radius_miles >= a.distance
+    #    a.locations<<@location
+    #  end
+    #end
 
     respond_to do |format|
       if @tour.save
@@ -121,7 +129,7 @@ class ToursController < ApplicationController
         @admin_rights = "traipse_admin"
       elsif current_user.id == @tour.user_id
         @admin_rights = "owner"
-      elsif current_user.administrated_areas.exists?(@tour.area_id)
+      elsif @tour.area_id && current_user.administrated_areas.exists?(@tour.area_id)
         @admin_rights = "area_admin"
       else
         @admin_rights = false

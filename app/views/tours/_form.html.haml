@@ -45,17 +45,27 @@
               %li= msg
 
       .table-container
+        %h4.table-header Area
+        .table-body
+          .row
+            .col-md-6
+              .form-group
+                = f.label :Area
+                = f.collection_select :area_id, Area.all.order(name: :asc), :id, :name, {prompt: 'Please select an area for the tour'}, {class: 'form-control, auto_select'}
+              .col-md-6
+          .row
+            .col-md-12
+              %p= "All tours belong to a single area, from which all their locations are drawn. Please select an appropriate area from the list above."
+      %br
+
+      .table-container
         %h4.table-header Tour Details
         .table-body
           .row
-            .col-md-3
+            .col-md-6
               .form-group
                 = f.label :tour_name
                 = f.text_field :name, class: "form-control"
-            .col-md-3
-              .form-group
-                = f.label :starting_location
-                = collection_select :tour, :start, @tour.locations, :id, :name, {}, {class: "form-control"}
             .col-md-2
               .form-group
                 = f.label :tour_duration
@@ -73,7 +83,7 @@
                 = f.label :disabled
                 = f.check_box :disabled, class: "form-control"
           .row
-            .col-md-8
+            .col-md-6
               .form-group
                 .form-group
                   = f.label :tour_description
@@ -81,12 +91,12 @@
                 .form-group
                   = f.label :tweet
                   = f.text_field :twitter, class: "form-control"  
-            .col-md-4
+            .col-md-6
               .form-group
                 = f.label :picture, style: "margin-bottom:10px"
                 %br
                 - if @tour.picture?
-                  = image_tag @tour.picture.url(:medium)
+                  = image_tag @tour.picture.url(:medium), class: "form-image"
                 = f.file_field :picture
               
       %br
@@ -151,24 +161,29 @@
       .table-container
         %h4.table-header Tour Locations
         .table-body
-          #tour_map
-          %br
-          %br
-          #tour-locations
+          - if @tour.area_id
+            #tour_map
+            %br
+            %br
+            #tour-locations
+              .row
+                .col-md-2
+                  = f.label :order, class: 'col-form-label'
+                .col-md-6
+                  = f.label :location, class: 'col-form-label'
+                .col-md-1
+                  = f.label :disabled, class: 'col-form-label'
+                .col-md-3
+              = f.fields_for :tour_locations do |tl|
+                = render 'tour_location_fields', f: tl
+              .links
+                = link_to_add_association 'Add Existing Location', f, :tour_locations, force_non_association_create: true, class: "btn btn-primary"
+                = link_to_add_association 'Add New Location', f, :tour_locations, force_non_association_create: true, wrap_object: Proc.new {|tour_location| tour_location.build_location; tour_location }, render_options: {locals: { form_tour_id: @tour.id} }, partial: 'tour_location_full_fields', class: "btn btn-primary"
+          - else
             .row
-              .col-md-2
-                = f.label :order, class: 'col-form-label'
-              .col-md-6
-                = f.label :location, class: 'col-form-label'
-              .col-md-1
-                = f.label :disabled, class: 'col-form-label'
-              .col-md-3
-            = f.fields_for :tour_locations do |tl|
-              = render 'tour_location_fields', f: tl
-            .links
-              = link_to_add_association 'Add Existing Location', f, :tour_locations, force_non_association_create: true, class: "btn btn-primary"
-              = link_to_add_association 'Add New Location', f, :tour_locations, force_non_association_create: true, wrap_object: Proc.new {|tour_location| tour_location.build_location; tour_location }, render_options: {locals: { form_tour_id: @tour.id} }, partial: 'tour_location_full_fields', class: "btn btn-primary"
-
+              .col-md-12
+                %p= "To add locations to this tour, please select an area and save the record first."
+              
       %br
 
       .table-container

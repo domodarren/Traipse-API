@@ -6,9 +6,13 @@ class Area < ApplicationRecord
   has_many :users, through: :user_areas
   has_many :area_admins
   has_many :admins, :through => :area_admins, :source => :user
-  
+  has_many :geofenced_notifications
+    
   accepts_nested_attributes_for :area_admins, :reject_if => :all_blank, :allow_destroy => true
+  accepts_nested_attributes_for :area_locations, :reject_if => :all_blank, allow_destroy: true
+  accepts_nested_attributes_for :tours
   accepts_nested_attributes_for :admins
+  accepts_nested_attributes_for :geofenced_notifications, :reject_if => :all_blank, allow_destroy: true
   
   has_attached_file :intro_image, :styles => { :medium => "400x300>", :large => "1024x768>", :thumb => "70x94>" }, :default_url => ":style/missing.png"
   validates_attachment_content_type :intro_image, :content_type => /\Aimage\/.*\Z/

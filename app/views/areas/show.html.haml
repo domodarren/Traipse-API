@@ -74,6 +74,124 @@
                 - else
                   %td= "<none set>"
                   
+    
+    - if @tours.count > 0
+      %br
+      %br
+      .row
+        .table-container
+          %h4.table-header Area Tours
+          .table-body
+            %table.table
+              %thead
+                %tr
+                  %th Name
+                  %th Description
+                  %th Has Challenge?
+                  %th Duration
+                  %th Approved
+                  %th Disabled
+                  %th
+                  %th
+              %tbody
+                - @tours.each do |tour|
+                  %tr
+                    %td= tour.name
+                    %td= tour.description
+                    - if tour.challenge == 0
+                      %td No
+                    - else
+                      %td Yes
+                    %td= tour.duration
+                    %td
+                      - if tour.approved
+                        %i.glyphicon.glyphicon-ok
+                      - else
+                        %i.glyphicon.glyphicon-remove
+                    %td
+                      - if tour.disabled
+                        %i.glyphicon.glyphicon-remove
+                    %td= link_to 'Show', tour
+                    %td= link_to 'Edit', edit_tour_path(tour)
+
+
+
+    - if @locations.count > 0
+      %br
+      %br
+      .row
+        .table-container
+          %h4.table-header Area Locations
+          .table-body
+            %table.table
+              %thead
+                %tr
+                  %th Name
+                  %th Description
+                  %th Address
+                  %th Approved?
+                  %th Disabled?
+                  %th Notes
+                  %th
+                  %th
+              %tbody
+                - @locations.each do |location|
+                  %tr
+                    %td= location.name
+                    %td= location.description
+                    %td= location.address
+                    - if location.area_locations[0].approved
+                      %td
+                        %i.glyphicon.glyphicon-ok
+                    - else
+                      %td
+                        %i.glyphicon.glyphicon-remove
+                    %td
+                      - if location.disabled
+                        %i.glyphicon.glyphicon-remove
+                    %td= location.notes
+                    %td= link_to 'Show', location
+                    %td= link_to 'Edit', edit_location_path(location)
+                    
+    - if @geofenced_notifications.count > 0
+      %br
+      %br
+      .row
+        .table-container
+          %h4.table-header Geofenced Notifications
+          .table-body
+            %table.table
+              %thead
+                %tr
+                  %th Location
+                  %th Radius
+                  %th Title
+                  %th Body
+                  %th URL
+                  %th Has image?
+                  %th Start date
+                  %th End date
+                  %th Disabled?
+              %tbody
+                - @geofenced_notifications.each do |gn|
+                  %tr
+                    %td= gn.location.name
+                    %td= gn.geofence.to_s + "m"
+                    %td= gn.title
+                    %td= gn.body
+                    %td= gn.url
+                    - if gn.image?
+                      %td
+                        %i.glyphicon.glyphicon-ok
+                    - else
+                      %td
+                        %i.glyphicon.glyphicon-remove
+                    %td= gn.start
+                    %td= gn.end
+                    %td
+                      - if gn.disabled
+                        %i.glyphicon.glyphicon-remove
+                        
     %br
     %br
     .row
@@ -99,68 +217,3 @@
                   %td 
                   %td
                 
-    - if @tours.count > 0
-      %br
-      %br
-      .row
-        .table-container
-          %h4.table-header Area Tours
-          .table-body
-            %table.table
-              %thead
-                %tr
-                  %th Name
-                  %th Description
-                  %th Has Challenge?
-                  %th Duration
-                  %th Active
-                  %th
-                  %th
-              %tbody
-                - @tours.each do |tour|
-                  %tr
-                    %td= tour.name
-                    %td= tour.description
-                    - if tour.challenge == 0
-                      %td No
-                    - else
-                      %td Yes
-                    %td= tour.duration
-                    %td= tour.active
-                    %td= link_to 'Show', tour
-                    %td= link_to 'Edit', edit_tour_path(tour)
-
-    - if @locations.count > 0
-      %br
-      %br
-      .row
-        .table-container
-          %h4.table-header Area Locations
-          .table-body
-            %table.table
-              %thead
-                %tr
-                  %th Name
-                  %th Description
-                  %th Address
-                  %th Difficulty
-                  %th Approved?
-                  %th Notes
-                  %th
-                  %th
-              %tbody
-                - @locations.each do |location|
-                  %tr
-                    %td= location.name
-                    %td= location.description
-                    %td= location.address
-                    %td= "#{location.difficulty}/5"
-                    - if location.approved
-                      %td
-                        %i.glyphicon.glyphicon-ok
-                    - else
-                      %td
-                        %i.glyphicon.glyphicon-remove
-                    %td= location.notes
-                    %td= link_to 'Show', location
-                    %td= link_to 'Edit', edit_location_path(location)

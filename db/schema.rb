@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20171025141635) do
+ActiveRecord::Schema.define(version: 20171102121946) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -41,6 +41,8 @@ ActiveRecord::Schema.define(version: 20171025141635) do
     t.integer "location_id"
     t.datetime "created_at"
     t.datetime "updated_at"
+    t.boolean "approved", default: false
+    t.boolean "included", default: true
     t.index ["area_id"], name: "index_area_locations_on_area_id"
     t.index ["location_id"], name: "index_area_locations_on_location_id"
   end
@@ -100,6 +102,26 @@ ActiveRecord::Schema.define(version: 20171025141635) do
     t.index ["location_id"], name: "index_gallery_images_on_location_id"
   end
 
+  create_table "geofenced_notifications", force: :cascade do |t|
+    t.bigint "area_id"
+    t.bigint "location_id"
+    t.string "title"
+    t.string "body"
+    t.string "url"
+    t.integer "geofence", default: 75, null: false
+    t.boolean "disabled", default: false
+    t.datetime "start"
+    t.datetime "end"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "image_file_name"
+    t.string "image_content_type"
+    t.integer "image_file_size"
+    t.datetime "image_updated_at"
+    t.index ["area_id"], name: "index_geofenced_notifications_on_area_id"
+    t.index ["location_id"], name: "index_geofenced_notifications_on_location_id"
+  end
+
   create_table "hints", id: :serial, force: :cascade do |t|
     t.integer "challenge_id"
     t.text "body"
@@ -140,7 +162,6 @@ ActiveRecord::Schema.define(version: 20171025141635) do
     t.string "name", limit: 255
     t.text "description"
     t.text "notes"
-    t.integer "difficulty"
     t.integer "tour_id"
     t.datetime "created_at"
     t.datetime "updated_at"
@@ -148,7 +169,6 @@ ActiveRecord::Schema.define(version: 20171025141635) do
     t.string "picture_content_type", limit: 255
     t.integer "picture_file_size"
     t.datetime "picture_updated_at"
-    t.boolean "start", default: false
     t.integer "position"
     t.string "twitter", limit: 255
     t.string "completed_picture_file_name", limit: 255
@@ -156,7 +176,6 @@ ActiveRecord::Schema.define(version: 20171025141635) do
     t.integer "completed_picture_file_size"
     t.datetime "completed_picture_updated_at"
     t.integer "user_id"
-    t.boolean "approved", default: false
     t.boolean "disabled", default: false, null: false
     t.integer "reward_points", default: 0
     t.integer "geofence", default: 0
@@ -165,11 +184,9 @@ ActiveRecord::Schema.define(version: 20171025141635) do
     t.integer "audio_file_size"
     t.datetime "audio_updated_at"
     t.string "vimeo"
-    t.index ["approved"], name: "index_locations_on_approved"
     t.index ["disabled"], name: "index_locations_on_disabled"
     t.index ["lat"], name: "index_locations_on_lat"
     t.index ["lng"], name: "index_locations_on_lng"
-    t.index ["start"], name: "index_locations_on_start"
     t.index ["tour_id"], name: "index_locations_on_tour_id"
     t.index ["user_id"], name: "index_locations_on_user_id"
   end
@@ -234,7 +251,6 @@ ActiveRecord::Schema.define(version: 20171025141635) do
     t.string "picture_content_type", limit: 255
     t.integer "picture_file_size"
     t.datetime "picture_updated_at"
-    t.integer "start"
     t.integer "area_id"
     t.string "twitter", limit: 255
     t.string "sponsor_splash_picture_file_name", limit: 255
@@ -309,5 +325,7 @@ ActiveRecord::Schema.define(version: 20171025141635) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "geofenced_notifications", "areas"
+  add_foreign_key "geofenced_notifications", "locations"
   add_foreign_key "tours", "users"
 end

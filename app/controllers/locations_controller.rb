@@ -75,9 +75,18 @@ class LocationsController < ApplicationController
     @location = Location.new(location_params)
     @location.user_id = current_user.id
 
-    if @admin_rights == "area_admin" ||  @admin_rights == "traipse_admin"
-      @location.approved = true
-    end
+    #if @admin_rights == "area_admin" ||  @admin_rights == "traipse_admin"
+    #  @location.approved = true
+    #end
+    
+    ##add location to all relevant areas
+    #@near_areas = Area.near([@location.lat, @location.lng], 100)
+    #@near_areas.each do |a|
+    #  if a.radius_miles >= a.distance
+    #    a.locations<<@location
+    #  end
+    #end
+
 
     respond_to do |format|
       if @location.save
