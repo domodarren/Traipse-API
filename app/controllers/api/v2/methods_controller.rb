@@ -64,7 +64,7 @@ class Api::V2::MethodsController < ApplicationController
     @locations = current_user.locations
     @hints = current_user.hints
     @challenges = current_user.challenges_completed
-    @points = current_user.points
+    @points = current_user.total_points
     @user_areas = current_user.user_areas
   end
 
