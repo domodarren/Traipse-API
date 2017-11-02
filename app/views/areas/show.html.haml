@@ -74,31 +74,7 @@
                 - else
                   %td= "<none set>"
                   
-    %br
-    %br
-    .row
-      .table-container
-        %h4.table-header Area Admins
-        .table-body
-          %table.table
-            %thead
-              %tr
-                %th ID
-                %th Name
-                %th Email
-            %tbody
-              - if @area.admins.length > 0
-                - @area.admins.each do |admin|
-                  %tr
-                    %td= admin.id
-                    %td= admin.name
-                    %td= mail_to admin.email
-              - else
-                %tr
-                  %td= "<none set>" 
-                  %td 
-                  %td
-                
+    
     - if @tours.count > 0
       %br
       %br
@@ -138,6 +114,8 @@
                     %td= link_to 'Show', tour
                     %td= link_to 'Edit', edit_tour_path(tour)
 
+
+
     - if @locations.count > 0
       %br
       %br
@@ -174,3 +152,68 @@
                     %td= location.notes
                     %td= link_to 'Show', location
                     %td= link_to 'Edit', edit_location_path(location)
+                    
+    - if @geofenced_notifications.count > 0
+      %br
+      %br
+      .row
+        .table-container
+          %h4.table-header Geofenced Notifications
+          .table-body
+            %table.table
+              %thead
+                %tr
+                  %th Location
+                  %th Radius
+                  %th Title
+                  %th Body
+                  %th URL
+                  %th Has image?
+                  %th Start date
+                  %th End date
+                  %th Disabled?
+              %tbody
+                - @geofenced_notifications.each do |gn|
+                  %tr
+                    %td= gn.location.name
+                    %td= gn.geofence.to_s + "m"
+                    %td= gn.title
+                    %td= gn.body
+                    %td= gn.url
+                    - if gn.image?
+                      %td
+                        %i.glyphicon.glyphicon-ok
+                    - else
+                      %td
+                        %i.glyphicon.glyphicon-remove
+                    %td= gn.start
+                    %td= gn.end
+                    %td
+                      - if gn.disabled
+                        %i.glyphicon.glyphicon-remove
+                        
+    %br
+    %br
+    .row
+      .table-container
+        %h4.table-header Area Admins
+        .table-body
+          %table.table
+            %thead
+              %tr
+                %th ID
+                %th Name
+                %th Email
+            %tbody
+              - if @area.admins.length > 0
+                - @area.admins.each do |admin|
+                  %tr
+                    %td= admin.id
+                    %td= admin.name
+                    %td= mail_to admin.email
+              - else
+                %tr
+                  %td= "<none set>" 
+                  %td 
+                  %td
+                

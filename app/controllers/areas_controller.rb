@@ -18,6 +18,7 @@ class AreasController < ApplicationController
     #@locations = Location.where(id: ids.uniq).order(name: :asc)
     @locations = Location.joins(:area_locations).includes(:area_locations).where('area_locations.area_id = ?', @area.id).order(name: :asc)
     @tours = Tour.where('area_id =?', @area.id).order(name: :asc)
+    @geofenced_notifications = GeofencedNotification.includes(:location).where('area_id =?', @area.id)
   end
 
   def new

@@ -4,5 +4,5 @@ json.traipseData do
   json.(@area, :id, :name, :last_edit)
   json.tours @tours, partial: 'api/v2/methods/blob/tours', as: :tour
   json.locations @locations, partial: 'api/v2/methods/blob/locations', as: :location
-  #json.challenges @challenges, partial: 'api/v2/methods/blob/challenges', as: :challenge
+  json.geofenced_notifications @geofenced_notifications, partial: 'api/v2/methods/blob/geofenced_notification', as: :geofenced_notification
 end

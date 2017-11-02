@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20171101164330) do
+ActiveRecord::Schema.define(version: 20171102100952) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -100,6 +100,26 @@ ActiveRecord::Schema.define(version: 20171101164330) do
     t.datetime "created_at"
     t.datetime "updated_at"
     t.index ["location_id"], name: "index_gallery_images_on_location_id"
+  end
+
+  create_table "geofenced_notifications", force: :cascade do |t|
+    t.bigint "area_id"
+    t.bigint "location_id"
+    t.string "title"
+    t.string "body"
+    t.string "url"
+    t.integer "geofence", default: 75, null: false
+    t.boolean "disabled", default: false
+    t.datetime "start"
+    t.datetime "end"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "image_file_name"
+    t.string "image_content_type"
+    t.integer "image_file_size"
+    t.datetime "image_updated_at"
+    t.index ["area_id"], name: "index_geofenced_notifications_on_area_id"
+    t.index ["location_id"], name: "index_geofenced_notifications_on_location_id"
   end
 
   create_table "hints", id: :serial, force: :cascade do |t|
@@ -307,5 +327,7 @@ ActiveRecord::Schema.define(version: 20171101164330) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "geofenced_notifications", "areas"
+  add_foreign_key "geofenced_notifications", "locations"
   add_foreign_key "tours", "users"
 end

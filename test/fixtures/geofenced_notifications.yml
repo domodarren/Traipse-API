@@ -1,0 +1,23 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  area: one
+  location: one
+  title: MyString
+  body: MyString
+  url: MyString
+  radius: 1
+  disabled: false
+  start: 2017-11-02 09:37:08
+  end: 2017-11-02 09:37:08
+
+two:
+  area: two
+  location: two
+  title: MyString
+  body: MyString
+  url: MyString
+  radius: 1
+  disabled: false
+  start: 2017-11-02 09:37:08
+  end: 2017-11-02 09:37:08
