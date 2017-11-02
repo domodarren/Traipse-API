@@ -20,7 +20,7 @@ class Api::V2::MethodsController < ApplicationController
       @area = Area.find(params[:id])
       @locations = Location.includes(:availabilities, :gallery_images, :area_locations, :tour_locations, location_challenges: {challenge: [:hints, :solutions]}).where(area_locations: {area_id: params[:id], approved: true}, disabled: false).order('hints.order ASC', 'solutions.order ASC') #.order(position: :asc)
       @tours = Tour.includes({tour_locations: {location: :area_locations}}, :area, {tour_challenge: {challenge: [:hints, :solutions]}}).where(tours: {area_id: params[:id], disabled: false, approved: true}, area_locations: {area_id: params[:id], approved: true}, locations: {disabled: false}).order('tour_locations.order ASC', 'hints.order ASC', 'solutions.order ASC')
-      @geofenced_notifications = GeofencedNotification.where(area_id: params[:id], disabled: false)
+      @geofenced_notifications = GeofencedNotification.includes(:location).where(area_id: params[:id], disabled: false)
     else
       custom_error(["No area id passed to request blob for - ensure that the request contains an id parameter"])
     end
@@ -52,7 +52,7 @@ class Api::V2::MethodsController < ApplicationController
         @locations = loc_scope.where(area_locations: {area_id: params[:id]}, approved: true, disabled: false).or(loc_scope.where(area_locations: {area_id: params[:id]}, user_id: current_user.id)).order('hints.order ASC', 'solutions.order ASC') #.order(position: :asc)
         tour_scope = Tour.includes({tour_locations: :location}, :area, tour_challenge: {challenge: [:hints, :solutions]})
         @tours = tour_scope.where(area_id: params[:id], 'tours.disabled': false, 'tours.approved': true, 'locations.disabled': false, 'tour_locations.approved': true).or(tour_scope.where(area_id: params[:id], 'tours.user_id': current_user.id, 'locations.user_id': current_user.id)).order('tour_locations.order ASC', 'hints.order ASC', 'solutions.order ASC')
-        @geofenced_notifications = GeofencedNotification.where(area_id: params[:id], disabled: false)
+        @geofenced_notifications = GeofencedNotification.includes(:location).where(area_id: params[:id], disabled: false)
       end
     else
       custom_error(["No area id passed to request blob for - ensure that the request contains an id parameter"])
