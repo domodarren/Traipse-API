@@ -74,7 +74,7 @@ class User < ApplicationRecord
 
     correct_solutions = 0
     self.answers.joins(challenge: {location_challenges: :location}).where(correct: true).each do |answer|
-      correct_solutions += (answer.challenge.locations[0].difficulty || 0) * 2
+      correct_solutions += (answer.challenge..difficulty || 0) * 2
     end
 
     bonuses_completed = 0
@@ -107,7 +107,7 @@ class User < ApplicationRecord
       solution_challenge = Challenge.find(answer.challenge_id)
 
       if area_locations.include?(solution_challenge.location)
-        correct_solutions += (answer.challenge.location.difficulty || 0) * 2
+        correct_solutions += (answer.challenge.difficulty || 0) * 2
       end
     end
 
