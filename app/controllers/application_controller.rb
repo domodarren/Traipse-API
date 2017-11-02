@@ -33,7 +33,13 @@ class ApplicationController < ActionController::Base
   end
   
   def require_admin
-    if !current_user.admin || !current_user.traipse_admin
+    if !current_user.traipse_admin
+      redirect_to root_path
+    end
+  end
+  
+  def require_admin_or_area_admin
+    if !(current_user.traipse_admin || current_user.administrated_areas.exists?(@area.id))
       redirect_to root_path
     end
   end

@@ -1,12 +1,11 @@
 .nested-fields
   .row
-    .col-md-3
+    .col-md-4
       = f.label :location
       = f.collection_select :location_id, @area.locations.order(name: :asc), :id, :name, {prompt: 'Please select a location'}, {class: 'form-control, auto_select'}
     .col-md-2
       = f.label "radius_(metres)"
       = f.number_field :geofence, class: "form-control"
-    .col-md-1
     .col-md-3
       = f.label :start_date
       .input-group.datetimepicker
