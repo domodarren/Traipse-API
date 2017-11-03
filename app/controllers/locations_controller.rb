@@ -131,9 +131,63 @@ class LocationsController < ApplicationController
     def set_location
       @location = Location.includes(:location_challenges, :challenges, :availabilities).find(params[:id])
     end
-
+    
     def location_params
-      params.require(:location).permit!
+      rights = check_admin_rights
+
+      if rights == "owner"
+        out = params.require(:location).permit(
+          :_destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :position, :twitter, :completed_picture, :disabled, :geofence, :audio, :vimeo, 
+          availabilities_attributes:
+            [:id, :week_day, :start_time, :end_time, :_destroy],
+          location_challenges_attributes:
+            [:id, :primary, :tour_id, :_destroy,
+              challenge_attributes:
+                [ :id,
+                  :question,
+                  :success_text,
+                  :difficulty,
+                  :disabled,
+                  :challenge_type,
+                  :image,
+                  :audio,
+                  :vimeo,
+                  :_destroy,
+                  solutions_attributes:
+                    [:id, :correct, :order, :text, :image, :_destroy],
+                  hint_attributes:
+                    [:id, :body, :bonus, :image, :order, :_destroy]
+                ]])
+      elsif (rights)
+        out = params.require(:location).permit(
+          :_destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :position, :twitter, :completed_picture, :disabled, :reward_points, :geofence, :audio, :vimeo,
+          area_locations_attributes:
+            [:id, :approved, :_destroy],
+          availabilities_attributes:
+            [:id, :week_day, :start_time, :end_time, :_destroy],
+          location_challenges_attributes:
+            [:id, :primary, :tour_id, :_destroy,
+              challenge_attributes:
+                [
+                  :id,
+                  :question,
+                  :success_text,
+                  :difficulty,
+                  :disabled,
+                  :challenge_type,
+                  :image,
+                  :audio,
+                  :vimeo,
+                  :_destroy,
+                  solutions_attributes:
+                    [:id, :correct, :order, :text, :image, :_destroy],
+                  hint_attributes:
+                    [:id, :body, :bonus, :image, :order, :_destroy]
+                ]])
+      else
+        out.reject!
+      end
+      out
     end
 
     #def require_admin_locations #TODO: owning user should be able to show/edit/update/destroy so need to up

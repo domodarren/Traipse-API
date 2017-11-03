@@ -37,7 +37,7 @@ class ContentController < ApplicationController
     @og_description = @tour.description
     @og_image = @tour.picture.url(:large)
     
-    @start_loc = Location.find(@tour.start)
+    @start_loc = @tour.tour_locations.order(:order).first.location
     
     @og_lat = @start_loc.lat
     @og_lng = @start_loc.lng
