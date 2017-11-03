@@ -64,9 +64,14 @@
                 = f.label :geofence_meters
                 = f.number_field :geofence, class: "form-control"
             .col-md-2
-              .form-group
-                = f.label :Reward_points
-                = f.number_field :reward_points, class: "form-control", step: 1
+              - if @admin_rights == "traipse_admin" || @admin_rights == "area_admin" 
+                .form-group
+                  = f.label :reward_points
+                  = f.number_field :reward_points, class: "form-control", step: 1
+              - else
+                .form-group
+                  = f.label :reward_points
+                  = f.number_field :reward_points, class: "form-control", step: 1, disabled: true
             
           .row
             .col-md-6

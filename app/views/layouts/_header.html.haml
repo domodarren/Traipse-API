@@ -29,7 +29,11 @@
           %li
             = link_to "Submit a Stop", new_location_path
           %li
-            = link_to "View Your Stops", locations_path
+            = link_to "Your Stops", locations_path
+          %li
+            = link_to "Create a Tour", new_tour_path
+          %li
+            = link_to "Your Tours", tours_path
         - else
           %li
             = link_to "Sign In", new_user_session_path

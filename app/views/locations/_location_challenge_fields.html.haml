@@ -3,17 +3,17 @@
     .card-header.challenge
       %h4 Challenge
     .card-body
-
-      .row
-        .col-md-2
-          .form-group
-            = f.label :primary_challenge
-            %br
-            = f.check_box :primary
-        .col-md-4
-          .form-group
-            = f.label :optional_tour_relationship
-            = f.collection_select :tour_id, Tour.all.order(name: :asc), :id, :name, {prompt: '<Select tour to relate challenge to>', include_blank: '<none>'}, {class: 'form-control'}
+      - if @admin_rights == "traipse_admin" || @admin_rights == "area_admin"
+        .row
+          .col-md-2
+            .form-group
+              = f.label :primary_challenge
+              %br
+              = f.check_box :primary
+          .col-md-4
+            .form-group
+              = f.label :optional_tour_relationship
+              = f.collection_select :tour_id, Tour.all.order(name: :asc), :id, :name, {prompt: '<Select tour to relate challenge to>', include_blank: '<none>'}, {class: 'form-control'}
 
       - if !f.object.challenge
         - f.object.build_challenge 

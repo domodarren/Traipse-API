@@ -6,7 +6,12 @@
     .col-md-3
       .form-group
         = "approved: "
-        = f.check_box :approved, class: "form-control-inline"
+        - if @admin_rights == "traipse_admin" || @admin_rights == "area_admin" 
+          = f.check_box :approved, class: "form-control-inline"
+        - elsif f.object.approved
+          %i.glyphicon.glyphicon-ok
+        - else
+          %i.glyphicon.glyphicon-remove
       
     
 

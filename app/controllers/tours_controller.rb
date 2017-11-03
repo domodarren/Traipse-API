@@ -124,13 +124,13 @@ class ToursController < ApplicationController
       params.require(:tour).permit!
     end
     
-    def check_admin_rights() #
+    def check_admin_rights #
       if current_user.traipse_admin
         @admin_rights = "traipse_admin"
-      elsif current_user.id == @tour.user_id
-        @admin_rights = "owner"
-      elsif @tour.area_id && current_user.administrated_areas.exists?(@tour.area_id)
+      elsif @tour && @tour.area_id && current_user.administrated_areas.exists?(@tour.area_id)
         @admin_rights = "area_admin"
+      elsif !@tour || current_user.id == @tour.user_id
+        @admin_rights = "owner"
       else
         @admin_rights = false
       end
