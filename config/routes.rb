@@ -51,6 +51,8 @@ Rails.application.routes.draw do
       post 'methods/add_hints'
       post 'methods/answer'
       get 'methods/player_data'
+      
+      post 'methods/social'
 
       # ratings
       post 'methods/rate'

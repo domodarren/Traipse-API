@@ -129,7 +129,7 @@ class ToursController < ApplicationController
           :disabled,
           tour_locations_attributes: [:id,:tour_id, :locaiton_id, :order,
             location_attributes: [
-              _destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :position, :twitter, :completed_picture, :disabled, :geofence, :audio, :vimeo,
+              :_destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :position, :twitter, :completed_picture, :disabled, :geofence, :audio, :vimeo,
               availabilities_attributes:
                 [:id, :week_day, :start_time, :end_time, :_destroy],
               location_challenges_attributes:
@@ -180,7 +180,7 @@ class ToursController < ApplicationController
           :reward_points, :approved, :disabled,
           tour_locations_attributes: [:id,:tour_id, :locaiton_id, :order,
             location_attributes: [
-              _destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :position, :twitter, :completed_picture, :disabled, :reward_points, :geofence, :audio, :vimeo,
+              :_destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :position, :twitter, :completed_picture, :disabled, :reward_points, :geofence, :audio, :vimeo,
               area_locations_attributes:
                 [:id, :approved, :_destroy],
               availabilities_attributes:
