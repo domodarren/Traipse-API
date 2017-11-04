@@ -2,7 +2,10 @@
   .nested-fields
     .col-md-3
       = f.label "Area:"
-      = f.object.area.name
+      - if f.object.area_id
+        = f.object.area.name
+      - else
+        = "<null>"
     .col-md-3
       .form-group
         = "approved: "

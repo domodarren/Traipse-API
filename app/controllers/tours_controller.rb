@@ -121,7 +121,115 @@ class ToursController < ApplicationController
     end
 
     def tour_params
-      params.require(:tour).permit!
+      rights = check_admin_rights
+
+      if rights == "owner"
+        out = params.require(:tour).permit([
+          :_destroy, :id, :name, :description, :duration, :picture, :area_id, :twitter,
+          :disabled,
+          tour_locations_attributes: [:id,:tour_id, :locaiton_id, :order,
+            location_attributes: [
+              :_destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :position, :twitter, :completed_picture, :disabled, :geofence, :audio, :vimeo,
+              availabilities_attributes:
+                [:id, :week_day, :start_time, :end_time, :_destroy],
+              location_challenges_attributes:
+                [:id, :primary, :tour_id, :_destroy,
+                  challenge_attributes:  [
+                    :id,
+                    :question,
+                    :success_text,
+                    :difficulty,
+                    :disabled,
+                    :challenge_type,
+                    :image,
+                    :audio,
+                    :vimeo,
+                    :_destroy,
+                    solutions_attributes:
+                      [:id, :correct, :order, :text, :image, :_destroy],
+                    hint_attributes:
+                      [:id, :body, :bonus, :image, :order, :_destroy]
+                  ]
+                ]                                                                
+              ]
+            ],
+          tour_challenges:
+            [:id, :tour_id, :challenge_id, challenge_attributes:
+              [ :id,
+                :question,
+                :success_text,
+                :difficulty,
+                :disabled,
+                :challenge_type,
+                :image,
+                :audio,
+                :vimeo,
+                :_destroy,
+                solutions_attributes:
+                  [:id, :correct, :order, :text, :image, :_destroy],
+                hint_attributes:
+                  [:id, :body, :bonus, :image, :order, :_destroy]
+              ]
+            ]
+        ]
+      )
+      elsif (rights)
+        out = params.require(:tour).permit([
+          :_destroy, :id, :name, :description, :duration, :picture, :area_id, :twitter,
+          :sponsor_splash_picture, :sponsor_picture, :sponsor_text, :sponsor_bg_color, :sponsor_name, :sponsor_text_color, :sponsor_url,
+          :reward_points, :approved, :disabled,
+          tour_locations_attributes: [:id,:tour_id, :locaiton_id, :order,
+            location_attributes: [
+              :_destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :position, :twitter, :completed_picture, :disabled, :reward_points, :geofence, :audio, :vimeo,
+              area_locations_attributes:
+                [:id, :approved, :_destroy],
+              availabilities_attributes:
+                [:id, :week_day, :start_time, :end_time, :_destroy],
+              location_challenges_attributes:
+                [:id, :primary, :tour_id, :_destroy,
+                  challenge_attributes:  [
+                    :id,
+                    :question,
+                    :success_text,
+                    :difficulty,
+                    :disabled,
+                    :challenge_type,
+                    :image,
+                    :audio,
+                    :vimeo,
+                    :_destroy,
+                    solutions_attributes:
+                      [:id, :correct, :order, :text, :image, :_destroy],
+                    hint_attributes:
+                      [:id, :body, :bonus, :image, :order, :_destroy]
+                  ]
+                ]                                                                
+              ]
+            ],
+          tour_challenges:
+            [:id, :tour_id, :challenge_id, challenge_attributes:
+              [ :id,
+                :question,
+                :success_text,
+                :difficulty,
+                :disabled,
+                :challenge_type,
+                :image,
+                :audio,
+                :vimeo,
+                :_destroy,
+                solutions_attributes:
+                  [:id, :correct, :order, :text, :image, :_destroy],
+                hint_attributes:
+                  [:id, :body, :bonus, :image, :order, :_destroy]
+              ]
+            ]
+          ]
+        )
+      else
+        out.reject!
+      end
+      out
     end
     
     def check_admin_rights #

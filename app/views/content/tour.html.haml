@@ -105,7 +105,6 @@
                 %tr
                   %th Name
                   %th Address
-                  %th Difficulty
                   %th Latitude
                   %th Longitude
                   %th Disabled
@@ -118,7 +117,6 @@
                   %tr
                     %td= tour_location.location.name
                     %td= tour_location.location.address
-                    %td= "#{tour_location.location.difficulty}/5"
                     %td= tour_location.location.lat
                     %td= tour_location.location.lng
                     - if tour_location.location.disabled
