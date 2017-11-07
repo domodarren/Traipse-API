@@ -42,17 +42,17 @@
   .container
 
     .row
-      .table-container
-        %h4.table-header Area Map
-        .table-body
+      #area_map_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#area_map_container", "href" => "#area_map_collapse"} Area Map
+        #area_map_collapse.table-body.collapse.in
           %div#area_map
 
-    %br
-    %br
     .row
-      .table-container
-        %h4.table-header Area Introduction
-        .table-body
+      #area_intro_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#area_intro_container", "href" => "#area_intro_collapse"} Introduction
+        #area_intro_collapse.table-body.collapse.in
           %table.table
             %thead
               %tr
@@ -76,12 +76,11 @@
                   
     
     - if @tours.count > 0
-      %br
-      %br
       .row
-        .table-container
-          %h4.table-header Area Tours
-          .table-body
+        #area_tours_container.table-container
+          %h4.table-header 
+            %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#area_tours_container", "href" => "#area_tours_collapse"} Tours
+          #area_tours_collapse.table-body.collapse
             %table.table
               %thead
                 %tr
@@ -117,12 +116,11 @@
 
 
     - if @locations.count > 0
-      %br
-      %br
       .row
-        .table-container
-          %h4.table-header Area Locations
-          .table-body
+        #area_locations_container.table-container
+          %h4.table-header
+            %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#area_locations_container", "href" => "#area_locations_collapse"}Locations
+          #area_locations_collapse.table-body.collapse
             %table.table
               %thead
                 %tr
@@ -154,12 +152,11 @@
                     %td= link_to 'Edit', edit_location_path(location)
                     
     - if @geofenced_notifications.count > 0
-      %br
-      %br
       .row
-        .table-container
-          %h4.table-header Geofenced Notifications
-          .table-body
+        #geofenced_notifications_container.table-container
+          %h4.table-header
+            %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#geofenced_notifications_container", "href" => "#geofenced_notifications_collapse"}Geofenced Notifications
+          #geofenced_notifications_collapse.table-body.collapse
             %table.table
               %thead
                 %tr
@@ -192,12 +189,48 @@
                       - if gn.disabled
                         %i.glyphicon.glyphicon-remove
                         
-    %br
-    %br
+    - if @push_notifications.count > 0
+      .row
+        #push_notifications_container.table-container
+          %h4.table-header
+            %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#push_notifications_container", "href" => "#push_notifications_collapse"}Push Notifications
+          #push_notifications_collapse.table-body.collapse
+            %table.table
+              %thead
+                %tr
+                  %th Title
+                  %th Body
+                  %th URL
+                  %th Has image?
+                  %th Send at
+                  %th Days since active
+                  %th Disabled?
+                  %th Times Sent
+              %tbody
+                - @push_notifications.each do |pn|
+                  %tr
+                    %td= pn.title
+                    %td= pn.body
+                    %td= pn.url
+                    - if pn.image?
+                      %td
+                        %i.glyphicon.glyphicon-ok
+                    - else
+                      %td
+                        %i.glyphicon.glyphicon-remove
+                    %td= pn.sendat
+                    %td= pn.activity_threshold_days
+                    %td
+                      - if pn.disabled
+                        %i.glyphicon.glyphicon-remove
+                    %td #{pn.push_notification_instances.size}
+                        
+
     .row
-      .table-container
-        %h4.table-header Area Admins
-        .table-body
+      #area_admins_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#area_admins_container", "href" => "#area_admins_collapse"}Admins
+        #area_admins_collapse.table-body.collapse
           %table.table
             %thead
               %tr

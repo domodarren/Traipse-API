@@ -23,7 +23,7 @@ class UsersController < ApplicationController
   end
 
   def index
-    @users = User.order(sort_column + " " + sort_direction).paginate(:page => params[:page], :per_page => 50)
+    @users = User.select('users.*', 'count(answers.correct) as num_challenges').joins(:answers).group('users.id').order(sort_column + " " + sort_direction).paginate(:page => params[:page], :per_page => 50)
   end
 
   def set_admin_role

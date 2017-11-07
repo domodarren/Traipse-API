@@ -44,7 +44,8 @@ gem 'bootstrap3-datetimepicker-rails'
 gem 'bootstrap-timepicker-rails-addon'
 
 gem "bootstrap-colorpicker-rails"
-
+gem "httparty"
+gem "googleauth"
 
 # rails update
 gem 'responders'

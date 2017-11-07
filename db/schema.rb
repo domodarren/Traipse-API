@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20171102121946) do
+ActiveRecord::Schema.define(version: 20171107024250) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -198,6 +198,32 @@ ActiveRecord::Schema.define(version: 20171102121946) do
     t.index ["user_id"], name: "index_locations_users_on_user_id"
   end
 
+  create_table "push_notification_instances", force: :cascade do |t|
+    t.bigint "push_notification_id"
+    t.bigint "user_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["push_notification_id"], name: "index_push_notification_instances_on_push_notification_id"
+    t.index ["user_id"], name: "index_push_notification_instances_on_user_id"
+  end
+
+  create_table "push_notifications", force: :cascade do |t|
+    t.bigint "area_id"
+    t.string "title"
+    t.string "body"
+    t.string "url"
+    t.integer "activity_threshold_days"
+    t.boolean "disabled"
+    t.datetime "sendat"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "image_file_name"
+    t.string "image_content_type"
+    t.integer "image_file_size"
+    t.datetime "image_updated_at"
+    t.index ["area_id"], name: "index_push_notifications_on_area_id"
+  end
+
   create_table "ratings", id: :serial, force: :cascade do |t|
     t.integer "rateable_id"
     t.string "rateable_type", limit: 255
@@ -207,6 +233,20 @@ ActiveRecord::Schema.define(version: 20171102121946) do
     t.datetime "updated_at"
     t.index ["rateable_id", "rateable_type"], name: "index_ratings_on_rateable_id_and_rateable_type"
     t.index ["user_id"], name: "index_ratings_on_user_id"
+  end
+
+  create_table "social_shares", force: :cascade do |t|
+    t.bigint "area_id"
+    t.bigint "location_id"
+    t.bigint "user_id"
+    t.bigint "tour_id"
+    t.integer "reward_points"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["area_id"], name: "index_social_shares_on_area_id"
+    t.index ["location_id"], name: "index_social_shares_on_location_id"
+    t.index ["tour_id"], name: "index_social_shares_on_tour_id"
+    t.index ["user_id"], name: "index_social_shares_on_user_id"
   end
 
   create_table "solutions", id: :serial, force: :cascade do |t|
@@ -321,11 +361,19 @@ ActiveRecord::Schema.define(version: 20171102121946) do
     t.integer "total_points", default: 0
     t.string "provider", limit: 255
     t.string "uid", limit: 255
+    t.string "device_token"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
   add_foreign_key "geofenced_notifications", "areas"
   add_foreign_key "geofenced_notifications", "locations"
+  add_foreign_key "push_notification_instances", "push_notifications"
+  add_foreign_key "push_notification_instances", "users"
+  add_foreign_key "push_notifications", "areas"
+  add_foreign_key "social_shares", "areas"
+  add_foreign_key "social_shares", "locations"
+  add_foreign_key "social_shares", "tours"
+  add_foreign_key "social_shares", "users"
   add_foreign_key "tours", "users"
 end

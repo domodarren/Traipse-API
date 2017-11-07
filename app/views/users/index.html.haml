@@ -19,7 +19,7 @@
         %tr
           %th= sortable "name", "Name"
           %th= sortable "email", "Email"
-          %th # of Completed Stops
+          %th # of Challenges completed
           %th= sortable "created_at", "Sign-up date"
           %th= sortable "updated_at", "Last activity"
           %th= sortable "admin", "Admin?"
@@ -30,7 +30,7 @@
           %tr
             %td= user.name
             %td= user.email
-            %td= user.locations.where(approved: true).count
+            %td= user.num_challenges
             %td= user.created_at.strftime('%F')
             %td= user.updated_at.strftime('%F')
             %td
