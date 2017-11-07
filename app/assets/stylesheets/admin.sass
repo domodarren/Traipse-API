@@ -17,6 +17,29 @@
     font-size: 1.4em
     line-height: 72px
 
+//collapsible tables
+.table-header .collapse-toggle:before 
+    /* symbol for "opening" panels */
+    font-family: 'Glyphicons Halflings'  /* essential for enabling glyphicon */
+    content: "\e114"   
+    float: left        
+    color: white      
+    padding-right: 9px
+    padding-top: 4px
+    font-size: 16px
+
+.table-header .collapse-toggle.collapsed:before 
+    /* symbol for "collapsed" panels */
+    content: "\e080"    /* adjust as needed, taken from bootstrap.css */
+
+.table-header a.collapse-toggle, a.collapse-toggle:focus, a.collapse-toggle:active
+    text-decoration: none
+    color: white
+    
+.table-header a.collapse-toggle:hover
+    text-decoration: none
+    color: #4cb48a
+
 // Page content sections
 .main-content
   @include padding

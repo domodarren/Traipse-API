@@ -59,10 +59,11 @@ class User < ApplicationRecord
     user
   end
 
+
   # TODO: use caching for this
   def challenges_completed
     Challenge.joins(:answers).where(answers: { user_id: self.id, correct: true }).distinct
-  end
+  end                                             
 
   def challenges_attempted
     Challenge.joins(:answers).where(answers: { user_id: self.id, correct: false }).distinct
@@ -74,7 +75,7 @@ class User < ApplicationRecord
 
     correct_solutions = 0
     self.answers.joins(challenge: {location_challenges: :location}).where(correct: true).each do |answer|
-      correct_solutions += (answer.challenge..difficulty || 0) * 2
+      correct_solutions += (answer.challenge.difficulty || 0) * 2
     end
 
     bonuses_completed = 0

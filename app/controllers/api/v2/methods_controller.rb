@@ -68,6 +68,20 @@ class Api::V2::MethodsController < ApplicationController
     @user_areas = current_user.user_areas
   end
 
+  def register_device
+    params.permit!
+    if !params[:token].blank?
+      custom_error(["No token passed to save"])
+    else
+      current_user.device_token = params[:token]
+      if current_user.save
+        ok
+      else
+        failed_transaction
+      end
+    end
+  end
+
   # Methods below could but in their own controllers, but keeping them here since it's pretty simple for now.
   def add_tours
     params.permit!

@@ -51,6 +51,7 @@
         theme: "bootstrap"
       });
     });
+    
   });
 
 .main-content
@@ -63,114 +64,129 @@
             - @area.errors.full_messages.each do |msg|
               %li= msg
 
-      .table-container
-        %h4.table-header Area Details
-        %table.table
-          .table-body
-            .row
-              .col-md-6
-                .form-group
-                  = f.label :area_name
-                  = f.text_field :name, class: "form-control"
-              .col-md-2
-                .form-group
-                  = f.label :lat
-                  = f.number_field :lat, class: "form-control", step: 'any'
-              .col-md-2
-                .form-group
-                  = f.label :lng
-                  = f.number_field :lng, class: "form-control", step: 'any'
-              .col-md-2
-                .form-group
-                  = f.label :radius_miles
-                  = f.number_field :radius_miles, class: "form-control", step: 'any'
-            .row
-              .col-md-6
-                .form-group
-                  = f.label :intro_text
-                  = f.text_area :intro_text, class: "form-control textarea", rows: 5
-              .col-md-6
-                .form-group
-                  = f.label :intro_url
-                  = f.text_field :url, class: "form-control"
-              .col-md-6
-                .form-group
-                  = f.label :Intro_picture, style: "margin-bottom:10px"
-                  %br
-                  - if @area.intro_image?
-                    = image_tag @area.intro_image.url(:thumb)
-                  %br
-                  = f.file_field :intro_image
-                  
-      %br
-      .table-container
-        %h4.table-header Area Map
-        .table-body
+      
+      #area_map_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#area_map_container", "href" => "#area_map_collapse"} Area Map
+        #area_map_collapse.table-body.collapse.in
           %div#area_map
+
+      #area_details.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#area_details", "href" => "#area_detail_collapse"} Area Details
+
+        #area_detail_collapse.table-body.collapse.in
+          .row
+            .col-md-6
+              .form-group
+                = f.label :area_name
+                = f.text_field :name, class: "form-control"
+            .col-md-2
+              .form-group
+                = f.label :lat
+                = f.number_field :lat, class: "form-control", step: 'any'
+            .col-md-2
+              .form-group
+                = f.label :lng
+                = f.number_field :lng, class: "form-control", step: 'any'
+            .col-md-2
+              .form-group
+                = f.label :radius_miles
+                = f.number_field :radius_miles, class: "form-control", step: 'any'
+          .row
+            .col-md-6
+              .form-group
+                = f.label :intro_text
+                = f.text_area :intro_text, class: "form-control textarea", rows: 5
+            .col-md-6
+              .form-group
+                = f.label :intro_url
+                = f.text_field :url, class: "form-control"
+            .col-md-6
+              .form-group
+                = f.label :Intro_picture, style: "margin-bottom:10px"
+                %br
+                - if @area.intro_image?
+                  = image_tag @area.intro_image.url(:thumb)
+                %br
+                = f.file_field :intro_image
+                
+      
           
       - if @area.lat && @area.lng
-        %br
-        .table-container
-          %h4.table-header Area Tours
-          %table.table
-            .table-body
-              #area-tours
-                .row
-                  .col-md-6
-                    = f.label :tour, class: 'col-form-label'                  
-                  .col-md-1
-                    = f.label :num_locations, class: 'col-form-label'
-                  .col-md-1
-                    = f.label :duration, class: 'col-form-label'
-                  .col-md-1
-                    = f.label :approved, class: 'col-form-label'
-                  .col-md-1
-                    = f.label :disabled, class: 'col-form-label'
-                = f.fields_for :tours do |t|
-                  = render 'area_tour_fields', f: t    
-  
-        %br
-        .table-container
-          %h4.table-header Area Locations 
-          %table.table
-            .table-body
-              #area-locations
-                .row
-                  .col-md-4
-                    = f.label :location, class: 'col-form-label'
-                  .col-md-4
-                    = f.label :address, class: 'col-form-label'
-                  .col-md-1
-                    = f.label :approved, class: 'col-form-label'
-                  .col-md-1
-                    = f.label :disabled, class: 'col-form-label'
-                = f.fields_for :area_locations do |al|
-                  = render 'area_location_fields', f: al
-        %br
-        .table-container
-          %h4.table-header Geofenced notifications
-          %table.table
-            .table-body
-              #area-locations
-                = f.fields_for :geofenced_notifications do |al|
-                  = render 'geofenced_notification_fields', f: al
-                .links
-                  = link_to_add_association 'Add notification', f, :geofenced_notifications, force_non_association_create: true, class: "btn btn-primary"  
-      %br
-      .table-container
-        %h4.table-header Add an area administrator
-        %table.table
-          .table-body
-            #area-admins
+        #area_tours_container.table-container
+          %h4.table-header
+            %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#area_tours_container", "href" => "#area_tours_collapse"} Area Tours
+
+          #area_tours_collapse.table-body.collapse.in
+            #area-tours
               .row
                 .col-md-6
-                  = f.label :user, class: 'col-form-label'
-                .col-md-3
-                  = f.label :name, class: 'col-form-label'
-              = f.fields_for :area_admins do |aa|
-                = render 'area_admin_fields', f: aa    
+                  = f.label :tour, class: 'col-form-label'                  
+                .col-md-1
+                  = f.label :num_locations, class: 'col-form-label'
+                .col-md-1
+                  = f.label :duration, class: 'col-form-label'
+                .col-md-1
+                  = f.label :approved, class: 'col-form-label'
+                .col-md-1
+                  = f.label :disabled, class: 'col-form-label'
+              = f.fields_for :tours do |t|
+                = render 'area_tour_fields', f: t    
+  
+
+        #area_locations_container.table-container
+          %h4.table-header
+            %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#area_locations_container", "href" => "#area_locations_collapse"} Area Locations 
+          #area_locations_collapse.table-body.collapse.in
+            #area-locations
+              .row
+                .col-md-4
+                  = f.label :location, class: 'col-form-label'
+                .col-md-4
+                  = f.label :address, class: 'col-form-label'
+                .col-md-1
+                  = f.label :approved, class: 'col-form-label'
+                .col-md-1
+                  = f.label :disabled, class: 'col-form-label'
+              = f.fields_for :area_locations do |al|
+                = render 'area_location_fields', f: al
+
+        #area_geo_notifications_container.table-container
+          %h4.table-header
+            %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#area_geo_notifications_container", "href" => "#area_geo_notifications_collapse"} Geofenced notifications
+          #area_geo_notifications_collapse.table-body.collapse.in
+            #area-geo-notifications
+              = f.fields_for :geofenced_notifications do |al|
+                = render 'geofenced_notification_fields', f: al
               .links
-                = link_to_add_association 'Add Administrator', f, :area_admins, force_non_association_create: true, class: "btn btn-primary"
+                = link_to_add_association 'Add notification', f, :geofenced_notifications, force_non_association_create: true, class: "btn btn-primary"  
+      
+
+        #area_push_notifications_container.table-container
+          %h4.table-header
+            %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#area_push_notifications_container", "href" => "#area_push_notifications_collapse"} Push notifications
+          #area_push_notifications_collapse.table-body.collapse.in
+            #area-push-notifications
+              = f.fields_for :push_notifications do |al|
+                = render 'push_notification_fields', f: al
+              .links
+                = link_to_add_association 'Add notification', f, :push_notifications, force_non_association_create: true, class: "btn btn-primary"  
+
+      #area_admins_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#area_admins_container", "href" => "#area_admins_collapse"} Add an area administrator
+        #area_admins_collapse.table-body.collapse.in
+          #area-admins
+            .row
+              .col-md-6
+                = f.label :user, class: 'col-form-label'
+              .col-md-3
+                = f.label :name, class: 'col-form-label'
+            = f.fields_for :area_admins do |aa|
+              = render 'area_admin_fields', f: aa    
+            .links
+              = link_to_add_association 'Add Administrator', f, :area_admins, force_non_association_create: true, class: "btn btn-primary"
 
 
       %br

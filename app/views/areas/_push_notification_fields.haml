@@ -1,0 +1,45 @@
+.nested-fields
+  .row
+    .col-md-3
+      = f.label :send_at
+      .input-group.datetimepicker
+        = f.text_field :sendat, class: "form-control datetimepicker input-small", value: f.object.sendat ? f.object.sendat.strftime('%Y-%m-%d %H:%M:%S') : ""#, data: { provide: "timepicker" }, ignore_date: true
+        %span.input-group-addon
+          %i.glyphicon.glyphicon-time
+    .col-md-3
+      = f.label :send_to_users_active_in_last_N_days
+      .input-group.datetimepicker
+        = f.number_field :activity_threshold_days, class: "form-control"
+    .col-md-5
+      - if f.object.push_notification_instances.size > 0
+        = f.label "sent " + f.object.push_notification_instances.size.to_s + " copies"
+    .col-md-1
+      = f.label :delete
+      = link_to_remove_association f, class: "btn btn-danger" do
+        %i.glyphicon.glyphicon-trash
+  .row
+    .col-md-6
+      = f.label :title
+      = f.text_field :title, class: "form-control"
+    .col-md-6
+      = f.label :url
+      = f.text_field :url, class: "form-control"
+  .row    
+    .col-md-6
+      = f.label :body
+      = f.text_area :body, class: "form-control textarea", rows: 4
+    .col-md-4
+      = f.label :image
+      %br
+      - if f.object.image?
+        = image_tag f.object.image.url(:medium), class: "form-image"
+      %br
+      = f.file_field :image
+    .col-md-2
+      = f.label :disabled
+      = f.check_box :disabled
+    
+  %hr
+  
+:javascript
+  $('.datetimepicker').datetimepicker({format: 'YYYY-MM-DD HH:mm'});
