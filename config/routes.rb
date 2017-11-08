@@ -38,21 +38,19 @@ Rails.application.routes.draw do
     namespace :v2 do
     #scope "(v:api_version)" do
 
-      # Pre-load all data
       get 'methods/areas'
-      get 'methods/blob'
-      
+      get 'methods/blob'   
       get 'methods/admin_areas'
       get 'methods/admin_blob'
-
-      # Update user's data
+      get 'methods/player_data'
+      
       post 'methods/add_tours'
       post 'methods/add_locations'
       post 'methods/add_hints'
       post 'methods/answer'
-      get 'methods/player_data'
-      
       post 'methods/social'
+      post 'methods/register_device'
+      get 'methods/notification'
 
       # ratings
       post 'methods/rate'

@@ -1,18 +1,41 @@
 .nested-fields
   .row
-    .col-md-3
-      = f.label :send_at
-      .input-group.datetimepicker
-        = f.text_field :sendat, class: "form-control datetimepicker input-small", value: f.object.sendat ? f.object.sendat.strftime('%Y-%m-%d %H:%M:%S') : ""#, data: { provide: "timepicker" }, ignore_date: true
-        %span.input-group-addon
-          %i.glyphicon.glyphicon-time
-    .col-md-3
-      = f.label :send_to_users_active_in_last_N_days
-      .input-group.datetimepicker
-        = f.number_field :activity_threshold_days, class: "form-control"
-    .col-md-5
-      - if f.object.push_notification_instances.size > 0
-        = f.label "sent " + f.object.push_notification_instances.size.to_s + " copies"
+    - if f.object.pushedat
+      .col-md-3
+        = f.label :was_sent_at
+        .form-control{disabled: :disabled}
+          = f.object.pushedat.strftime('%Y-%m-%d %H:%M:%S')
+      .col-md-3
+        = f.label :send_to_users_active_in_last_N_days
+        - if f.object.pushedat
+          = f.number_field :activity_threshold_days, class: "form-control", disabled: true
+        - else
+          = f.number_field :activity_threshold_days, class: "form-control"
+      .col-md-2
+        = f.label :sent_to
+        .form-control{disabled: :disabled}
+          = f.object.push_notification_instances.size.to_s + " users"
+      .col-md-2
+        = f.label :read_by
+        .form-control{disabled: :disabled}
+          = f.object.push_notification_instances.count{ |inst| inst.read}.to_s + " users"
+    - else
+      .col-md-3
+        = f.label :send_at
+        .input-group.datetimepicker
+          = f.text_field :sendat, class: "form-control datetimepicker input-small", value: f.object.sendat ? f.object.sendat.strftime('%Y-%m-%d %H:%M:%S') : ""#, data: { provide: "timepicker" }, ignore_date: true
+          %span.input-group-addon
+            %i.glyphicon.glyphicon-time
+      .col-md-3
+        = f.label :send_to_users_active_in_last_N_days
+        - if f.object.pushedat
+          = f.number_field :activity_threshold_days, class: "form-control", disabled: true
+        - else
+          = f.number_field :activity_threshold_days, class: "form-control"
+      .col-md-4
+    .col-md-1
+      = f.label :disabled
+      = f.check_box :disabled, class: "form-control"
     .col-md-1
       = f.label :delete
       = link_to_remove_association f, class: "btn btn-danger" do
@@ -20,24 +43,31 @@
   .row
     .col-md-6
       = f.label :title
-      = f.text_field :title, class: "form-control"
+      - if f.object.pushedat
+        = f.text_field :title, class: "form-control", disabled: true
+      - else
+        = f.text_field :title, class: "form-control"
     .col-md-6
       = f.label :url
-      = f.text_field :url, class: "form-control"
+      - if f.object.pushedat
+        = f.text_field :url, class: "form-control", disabled: true
+      - else
+        = f.text_field :url, class: "form-control"
   .row    
     .col-md-6
       = f.label :body
-      = f.text_area :body, class: "form-control textarea", rows: 4
+      - if f.object.pushedat
+        = f.text_area :body, class: "form-control textarea", rows: 4, disabled: true
+      - else
+        = f.text_area :body, class: "form-control textarea", rows: 4
     .col-md-4
       = f.label :image
       %br
       - if f.object.image?
         = image_tag f.object.image.url(:medium), class: "form-image"
       %br
-      = f.file_field :image
-    .col-md-2
-      = f.label :disabled
-      = f.check_box :disabled
+      - if !f.object.pushedat
+        = f.file_field :image
     
   %hr
   

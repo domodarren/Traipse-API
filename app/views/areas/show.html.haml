@@ -74,12 +74,31 @@
                 - else
                   %td= "<none set>"
                   
+    .row
+      #area_activity_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#area_activity_container", "href" => "#area_activity_collapse"} Active users
+        #area_activity_collapse.table-body.collapse.in
+          %table.table
+            %thead
+              %tr
+                %th today
+                %th this week
+                %th this month
+                %th this year
+            %tbody
+              %tr
+                %td= @active_day
+                %td= @active_week
+                %td= @active_month
+                %td= @active_year
+                  
     
     - if @tours.count > 0
       .row
         #area_tours_container.table-container
           %h4.table-header 
-            %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#area_tours_container", "href" => "#area_tours_collapse"} Tours
+            %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#area_tours_container", "href" => "#area_tours_collapse"} Tours (#{@tours.size})
           #area_tours_collapse.table-body.collapse
             %table.table
               %thead
@@ -119,7 +138,7 @@
       .row
         #area_locations_container.table-container
           %h4.table-header
-            %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#area_locations_container", "href" => "#area_locations_collapse"}Locations
+            %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#area_locations_container", "href" => "#area_locations_collapse"}Locations  (#{@locations.size})
           #area_locations_collapse.table-body.collapse
             %table.table
               %thead
@@ -155,7 +174,7 @@
       .row
         #geofenced_notifications_container.table-container
           %h4.table-header
-            %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#geofenced_notifications_container", "href" => "#geofenced_notifications_collapse"}Geofenced Notifications
+            %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#geofenced_notifications_container", "href" => "#geofenced_notifications_collapse"}Geofenced Notifications  (#{@geofenced_notifications.size})
           #geofenced_notifications_collapse.table-body.collapse
             %table.table
               %thead
@@ -193,7 +212,7 @@
       .row
         #push_notifications_container.table-container
           %h4.table-header
-            %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#push_notifications_container", "href" => "#push_notifications_collapse"}Push Notifications
+            %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#push_notifications_container", "href" => "#push_notifications_collapse"}Push Notifications  (#{@push_notifications.size})
           #push_notifications_collapse.table-body.collapse
             %table.table
               %thead
@@ -229,7 +248,7 @@
     .row
       #area_admins_container.table-container
         %h4.table-header
-          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#area_admins_container", "href" => "#area_admins_collapse"}Admins
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#area_admins_container", "href" => "#area_admins_collapse"}Admins (#{@area.admins.size})
         #area_admins_collapse.table-body.collapse
           %table.table
             %thead
@@ -238,7 +257,7 @@
                 %th Name
                 %th Email
             %tbody
-              - if @area.admins.length > 0
+              - if @area.admins.size > 0
                 - @area.admins.each do |admin|
                   %tr
                     %td= admin.id
