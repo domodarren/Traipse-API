@@ -1,0 +1,35 @@
+require 'task_helpers/fcm_helper'
+
+namespace :push_notify do
+  desc "Sends all due push notifications"
+  task :send => :environment do 
+    to_send = PushNotification.all.where("sendat <= ? AND pushedat is NULL AND disabled = false", DateTime.now).order(:sendat)
+
+    now = DateTime.now
+    
+    #TODO: need to be setting a flag marking this as sent...
+    to_send.each do |notification|
+      active_users = User.joins(:answers =>{:challenge => {:location_challenges => {:location => :area_locations}}})
+        .where("area_locations.area_id = ? AND answers.updated_at > ? AND users.device_token IS NOT NULL", notification.area_id, (now - notification.activity_threshold_days)).distinct
+      
+      notified = 0
+      skipped = 0
+      active_users.each do |aUser|
+        if aUser.device_token.blank?
+          skipped += 1
+        else
+          instance = PushNotificationInstance.new({push_notification_id: notification.id, user_id: aUser.id, read: false})
+          instance.save
+          FcmHelper.send_notification(aUser.device_token, instance.id, notification.title, notification.body)
+          instance.save
+          notified += 1
+        end
+      end    
+        
+      logger.info "Sent notification id: " + notification.id + ", title: " + notification.title + ", to " + notified + " users, skipped " + skipped + " users with no device token"
+      
+      notification.pushedat = now
+      notification.save   
+    end
+  end
+end

@@ -21,6 +21,20 @@ class AreasController < ApplicationController
     @tours = Tour.where('area_id =?', @area.id).order(name: :asc)
     @geofenced_notifications = GeofencedNotification.includes(:location).where('area_id =?', @area.id)
     @push_notifications = PushNotification.includes(:push_notification_instances).where('area_id =?', @area.id)
+    
+    active_scope = Answer.joins(:challenge => {:location_challenges => {:location => :area_locations}}).where("area_locations.area_id = ?", @area.id)
+    now = Date.today
+    @active_year = active_scope.where("answers.updated_at > ?", (now - 365)).count("DISTINCT answers.user_id")
+    @active_month = active_scope.where("answers.updated_at > ?", (now - 30)).count("DISTINCT answers.user_id")
+    @active_week = active_scope.where("answers.updated_at > ?", (now - 7)).count("DISTINCT answers.user_id")
+    @active_day = active_scope.where("answers.updated_at > ?", (now - 1)).count("DISTINCT answers.user_id")
+    
+    #    SELECT DISTINCT a.user_id AS user_id 
+#		FROM answers a 
+#		JOIN challenges c ON a.challenge_id=c.id
+#		JOIN location_challenges lc ON c.id=lc.challenge_id
+#		JOIN area_locations al ON al.location_id=lc.location_id
+#		WHERE al.area_id=1 AND a.updated_at >= '2017-01-01'
   end
 
   def new
@@ -35,6 +49,15 @@ class AreasController < ApplicationController
     @area = Area.joins({:area_locations => :location}, :tours).where(id: @area.id).find(params[:id])
     #@area_locations = AreaLocation.include(:location).where(area_id: @area.id, included: true)
     #@tours = Tour.where(area_id: @area.id).order(name: :asc)
+    
+    
+    active_scope = Answer.joins(:challenge => {:location_challenges => {:location => :area_locations}}).where("area_locations.area_id = ?", @area.id)
+    now = Date.today
+    @active_year = active_scope.where("answers.updated_at > ?", (now - 365)).count("DISTINCT answers.user_id")
+    @active_month = active_scope.where("answers.updated_at > ?", (now - 30)).count("DISTINCT answers.user_id")
+    @active_week = active_scope.where("answers.updated_at > ?", (now - 7)).count("DISTINCT answers.user_id")
+    @active_day = active_scope.where("answers.updated_at > ?", (now - 1)).count("DISTINCT answers.user_id")
+    
   end
 
   def create

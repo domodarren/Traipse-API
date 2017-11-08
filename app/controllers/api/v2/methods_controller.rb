@@ -328,6 +328,26 @@ class Api::V2::MethodsController < ApplicationController
       failed_transaction
     end
   end
+  
+  def notification
+    params.permit!
+    if params[:id]
+      @instance = PushNotificationInstance.find_by_id(params[:id])
+      if @instance
+        if @instance.user_id == current_user.id
+          @notification = PushNotification.find(@instance.push_notification_id)
+          @instance.read = true
+          @instance.save
+        else
+          custom_error(["Notification instance id " + params[:id].to_s + " does not belong to your user"])
+        end
+      else
+        custom_error(["Notification instance id " + params[:id].to_s + " not found!"])
+      end
+    else
+      custom_error(["No notification instance id passed to retrieve - ensure that the request contains an id parameter"])
+    end
+  end
 
   private
 

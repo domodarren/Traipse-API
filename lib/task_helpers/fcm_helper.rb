@@ -1,5 +1,4 @@
 module FcmHelper
-
   def fcm_access_token
       scope = 'https://www.googleapis.com/auth/firebase.messaging'
 
@@ -10,29 +9,21 @@ module FcmHelper
       authorizer.fetch_access_token!
   end
     
-  def send_notification(headers = {},params = {},notification, device_token)
-    #this is our header we will place our server api key
+  def send_notification(device_token, message_id, title, body)
     headers.merge!({"Authorization" => "key=#{fcm_access_token}", "Content-Type" => "application/json"})
 
-    params = notification_params(notification, device_token)
-    body = JSON.generate(params)
-    HTTParty.post(config.fcm.notification_url,
-      :body => body,
-      :headers => headers)
-       
-  end
-
-  def notification_params(device_token, message_id, title, body)
     params = {}
     params[:token] = device_token
     params[:name] = message_id
     params[:notification] = [title: title, body: body]
-    
     params[:android] = [priority: "normal", restricted_package_name: "co.traipse.app"]
     params[:apns] = {:headers => ["apns-priority": 5, "apns-topic": "co.traipse.app"] }
     
-    #params[:data] = data
-    params
-  end
+    body = JSON.generate(params)
     
+    HTTParty.post(config.fcm.notification_url,
+      :body => body,
+      :headers => headers)
+  end
+
 end
