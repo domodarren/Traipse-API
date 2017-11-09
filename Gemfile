@@ -46,6 +46,7 @@ gem 'bootstrap-timepicker-rails-addon'
 gem "bootstrap-colorpicker-rails"
 gem "httparty"
 gem "googleauth"
+gem "non-stupid-digest-assets"
 
 # rails update
 gem 'responders'
