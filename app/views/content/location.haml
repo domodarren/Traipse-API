@@ -18,7 +18,8 @@
       %address
         %i.icon.icon-location
         = @location.address
-    #map.map.map_large
+    #map.map
+      = @location.lat + " :: " + @location.lng
     .description
       = @location.description
 
