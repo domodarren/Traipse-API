@@ -70,7 +70,7 @@ class Api::V2::MethodsController < ApplicationController
 
   def register_device
     params.permit!
-    if !params[:token].blank?
+    if params[:token].blank?
       custom_error(["No token passed to save"])
     else
       current_user.device_token = params[:token]
