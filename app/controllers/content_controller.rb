@@ -34,10 +34,11 @@ class ContentController < ApplicationController
   def tour
     @tour = Tour.includes({:tour_locations => :location}, :area).order('tour_locations.order ASC').find(params[:id])
     
-    - if @tour.area?
+    if @tour.area?
       @title = @tour.area.name + " - " + @tour.name
     else
       @title = @tour.name
+    end
     @area_url = "/content/area/" + @tour.area_id.to_s
     
     @og_type = "place"
