@@ -25,10 +25,11 @@
         %i.icon-facebook
         Share on facebook
     
-    .label Traipse Area
-    .area
-      %a{href: "#{'/content/area/' + @tour.area_id.to_s}"}
-        = @tour.area.name
+    - if @tour.area?
+      .label Traipse Area
+      .area
+        %a{href: "#{'/content/area/' + @tour.area_id.to_s}"}
+          = @tour.area.name
   
     - if @tour.locations.count > 0
       .list.locations
