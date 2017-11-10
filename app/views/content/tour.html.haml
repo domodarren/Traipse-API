@@ -25,7 +25,7 @@
         %i.icon-facebook
         Share on facebook
     
-    - if @tour.area?
+    - if @tour.area_id?
       .label Traipse Area
       .area
         %a{href: "#{'/content/area/' + @tour.area_id.to_s}"}
