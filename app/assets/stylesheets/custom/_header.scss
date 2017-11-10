@@ -1,0 +1,289 @@
+/**************** header ******************/
+
+$header_height: 100px;
+$header_height_condensed: 55px;
+$header_height_mobile: 65px;
+
+$logo_height: 78px / 2; //logo image height
+//$logo_height_condensed: $header_height_condensed - ($padding);
+
+$nav_icon_width: 24px;
+$nav_icon_height: 4px;
+$nav_icon_padding: 4px;
+$nav_icon_height_full: ($nav_icon_height * 3) + ($nav_icon_padding * 2);
+
+@mixin header($font_size:100%) {
+//	color: lighten(get_color(text), 50%);
+
+	margin: {
+		top: $padding;
+	}
+
+	font: {
+		family: $font_family_header;
+		size: $font_size;
+//		weight: bold;
+	}
+	text: {
+//		transform: uppercase;
+	}
+	line: {
+		height: 110%;
+	}
+/*
+	& + h2,
+	& + h3,
+	& + h4,
+	& + h5 {
+		margin: {
+			top: $padding_small;
+		}
+	}
+*/
+}
+
+@mixin header_padding() {
+	margin: {
+		top: -$padding;
+	}
+	padding: {
+		top: $header_height;
+	}
+}
+
+/**************** css ******************/
+
+#header {
+	background: {
+		color: rgba(get_color(menu), 1);
+	}
+
+	#logo {
+		cursor: pointer;
+		position: relative;
+
+		height: $logo_height;
+
+		img {
+			max: {
+				height: 77px;
+			}
+
+			width: auto;
+			height: 100%;
+		}
+	}
+
+	#nav_icon {
+		cursor: pointer;
+		position: absolute;
+		right: 0px;
+		top: 0px;
+		z-index: 100;
+
+		width: $header_height_mobile;
+		height: $header_height_mobile;
+
+		.icon {
+			position: absolute;
+			left: 50%;
+			top: 50%;
+			z-index: 100;
+
+			margin: {
+				top: -($nav_icon_height_full / 2);
+				left: -($nav_icon_width / 2);
+			}
+		}
+
+		.bar {
+			width: $nav_icon_width;
+			height: $nav_icon_height;
+
+			background: {
+				color: #fff;
+			}
+
+			& + .bar {
+				margin: {
+					top: $nav_icon_padding;
+				}
+			}
+		}
+	}
+
+	@include on_desktop() {
+		position: fixed;
+		left: 0px;
+		right: 0px;
+		top: 0px;
+		z-index: get_index(interface);
+
+		background: {
+			color: rgba(get_color(menu), .23);
+		}
+
+		@include transition(#{background-color .3s ease-in-out});
+/*
+		&:before { //faded block
+			content: '';
+			position: fixed;
+			left: 0px;
+			right: 0px;
+			top: 0px;
+			bottom: 0px;
+			z-index: 10;
+
+			background: {
+				color: #000;
+			}
+
+			pointer-events: none; //to allow clicks to go through
+
+			@include transition(#{opacity .3s ease-in-out});
+			@include opacity(0); //this may not be a good idea to leave this over everything all the time
+		}
+
+		&.active {
+			&:before {
+				@include opacity(75);
+			}
+		}
+*/
+/*
+		.container {
+			height: $header_height;
+
+			@include transition(#{height .3s ease-in-out});
+		}
+*/
+		#nav_icon {
+			display: none;
+		}
+
+		#logo {
+			position: absolute;
+			left: $padding;
+			top: 50%;
+			z-index: 100;
+
+			margin: {
+				top: -($logo_height / 2);
+			}
+
+			img {
+				@include opacity(100);
+				@include transition(#{opacity .3s ease-in-out});
+			}
+
+			&:after {
+				content: '';
+				position: absolute;
+				left: 0px;
+				top: 0px;
+				z-index: 100;
+
+				width: $logo_height;
+				height: $logo_height;
+
+				background: transparent image-url('logo_icon.png') no-repeat 0px 0px;
+				background: {
+					size: $logo_height $logo_height;
+				}
+
+				@include opacity(0);
+				@include transition(#{opacity .3s ease-in-out});
+			}
+		}
+
+		#nav_block {
+/*
+			padding: {
+				top: $header_height - $header_height_condensed;
+			}
+
+			@include transition(#{padding .3s ease-in-out});
+*/
+			position: absolute;
+			right: 0px;
+			bottom: 0px;
+			z-index: get_index(interface);
+		}
+
+		& + div {
+			@include header_padding();
+		}
+
+		&.condensed {
+			background: {
+				color: rgba(get_color(menu), 1);
+			}
+
+/*
+			.container {
+				height: $header_height_condensed;
+			}
+*/
+			#nav_block {
+				padding: {
+//					top: 0px;
+				}
+			}
+
+			#logo {
+				img {
+					@include opacity(0);
+				}
+
+				&:after {
+					@include opacity(100);
+				}
+			}
+		}
+	}
+
+	@include not_desktop() {
+		margin: {
+			top: -$padding;
+			right: -$padding;
+			left: -$padding;
+		}
+/*
+		.container {
+			min: {
+				height: $header_height_mobile;
+			}
+			padding: {
+				right: 0px;
+				left: 0px;
+			}
+		}
+*/
+		#nav_block {
+			overflow: hidden;
+
+			max: {
+				height: 0px;
+			}
+		}
+
+		#logo {
+			padding: {
+				top: $padding * .75;
+				left: $padding / 2;
+			}
+
+			text: {
+				align: left;
+			}
+		}
+	}
+}
+
+.header_padding {
+	@include header_padding();
+
+	margin: {
+		top: 0px;
+	}
+}

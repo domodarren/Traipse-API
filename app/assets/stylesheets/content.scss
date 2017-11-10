@@ -1,0 +1,113 @@
+/**************** config ******************/
+
+$site_path: '../';
+
+
+/**************** colors ******************/
+
+$colors: (
+	//ionic defaults
+	primary: #4cb48a, //#40b4a8,
+	secondary: #be1e2d, //#f85c60,
+	danger: #f85c60,
+	light: #273236,
+	dark: #13191b,
+
+	default: #4cb48a, //same as primary, but used as a backup if no color was specified
+
+	//custom
+	text: #fff,
+	faded: darken(#fff, 60%),
+	selected: lighten(#216598, 20%), //#55bcf9,
+	grey: #828c8b,
+	background: #273236,
+	attention: #faef55, //yellow
+
+	footer: darken(#273236, 10%),
+
+	primary_light: lighten(#4cb48a, 30%),
+	primary_dark: #3d906e, //#30958b,
+	primary_darkest: #1e7169,
+	secondary_light: lighten(#be1e2d, 30%),
+	secondary_dark: #981824, //#bf4145,
+
+	stops_list_color: #30958b,
+	stops_list_background: #1e7169,
+
+	form_background: #3c987f, //#36988e,
+
+	//social
+	facebook: #4469b0,
+	google: #fda629,
+	twitter: #45cbfd,
+
+	svg: #fff //default svg color
+);
+
+/**************** font ******************/
+
+$font_family: 'montserrat', Times, sans-serif;
+$font_family_header: 'averia serif libre', Arial, sans-serif; //serif
+
+
+/**************** indexes ******************/
+
+$indexes: (
+	default: 1000,
+
+	wrapper: 4500,
+
+	loading: 5100,
+	modal: 5000,
+	notification: 4900
+);
+
+
+/**************** sizes ******************/
+
+$padding: 20px;
+$padding_small: 2px;
+
+$base_height: 22px; //buttons and input boxes
+$page_width: 960px; // - ($padding);
+
+$tablet: 767px;
+$mobile: 479px;
+$desktop: $tablet + 1; //to provide simple shortcut for media queries
+
+$border_radius: 4px;
+$icon_size: 24px;
+
+$logo_width: 212px;
+$logo_height: 43px;
+
+$landing_padding_left: 300px; //for desktop offset layouts
+$landing_padding_right: 120px;
+
+/**************** core ******************/
+
+@import 'core/functions';
+@import 'core/inline-svg-function';
+@import 'core/mixins';
+@import 'core/mixins_custom';
+@import 'core/responsive';
+
+@import 'core/reset';
+
+/**************** custom ******************/
+
+@import 'custom/svg';
+@import 'custom/grid';
+@import 'custom/btn';
+@import 'custom/header';
+
+@import 'custom/body';
+@import 'custom/container';
+@import 'custom/footer';
+@import 'custom/icons';
+@import 'custom/label';
+@import 'custom/photos';
+@import 'custom/slideshow';
+
+@import 'custom/page_error';
+@import 'custom/page_landing';

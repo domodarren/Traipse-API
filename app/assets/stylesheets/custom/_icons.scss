@@ -1,0 +1,77 @@
+/**************** icons ******************/
+
+i[class*="icon-"] {
+	display: inline-block;
+
+	width: $icon_size;
+	height: $icon_size;
+
+	background: {
+		color: currentColor;
+	}
+
+	margin: {
+		top: 0px;
+		right: 3px; //$padding / 5;
+	}
+
+	line: {
+		height: $icon_size;
+	}
+
+	vertical-align: middle;
+
+	mask: {
+		size: contain;
+		position: 50% 50%; //center center
+		repeat: no-repeat;
+	}
+
+	//****************
+	&.icon-huge {
+		width: $icon_size * 2;
+		height: $icon_size * 2;
+	}
+
+	&.icon-large {
+		width: $icon_size * 1.5;
+		height: $icon_size * 1.5;
+	}
+
+	&.icon-small {
+		width: 16px;
+		height: 16px;
+	}
+
+	//****************
+	//custom icons
+
+	//facebook
+	&.icon-facebook {
+		@include mask-image(inline-svg($svg_facebook));
+
+		margin: {
+			top: -4px;
+		}
+	}
+
+	//hours
+	&.icon-hours {
+		@include mask-image(inline-svg($svg_hours));
+	}
+
+	//leaderboard
+	&.icon-leaderboard {
+		@include mask-image(inline-svg($svg_leaderboard));
+	}
+
+	//location
+	&.icon-location {
+		@include mask-image(inline-svg($svg_location));
+	}
+
+	//tour
+	&.icon-tour {
+		@include mask-image(inline-svg($svg_tour));
+	}
+}

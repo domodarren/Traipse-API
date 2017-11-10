@@ -1,0 +1,18 @@
+/**************** container ******************/
+
+.container {
+//	position: relative;
+
+	max: {
+		width: $page_width;
+	}
+
+	margin: {
+		right: auto;
+		left: auto;
+	}
+	padding: {
+//		right: $padding;
+//		left: $padding;
+	}
+}

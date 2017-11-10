@@ -4,6 +4,8 @@ class ContentController < ApplicationController
   def location
     @location = Location.includes(:location_challenges, :challenges, :availabilities).find(params[:id])
     
+    @title = @location.name
+    
     @og_type = "place"
     
     @og_url = request.base_url + "/content/location/" + @location.id.to_s
@@ -18,6 +20,7 @@ class ContentController < ApplicationController
     @area = Area.find(params[:id])
     @locations = Location.joins(:area_locations).where('area_locations.area_id = ?', params[:id]).order(name: :asc)
     @tours = Tour.where('area_id =?', params[:id]).order(name: :asc)
+    @title = @area.name
     
     @og_type = "place"
     @og_url = request.base_url + "/content/area/" + @area.id.to_s
@@ -29,7 +32,11 @@ class ContentController < ApplicationController
   end
 
   def tour
-    @tour = Tour.includes({:tour_locations => :location}).order('tour_locations.order ASC').find(params[:id])
+    @tour = Tour.includes({:tour_locations => :location}, :area).order('tour_locations.order ASC').find(params[:id])
+    
+    @title = @tour.area.name + " - " + @tour.name
+    
+    @area_url = "/content/area/" + @tour.area_id.to_s
     
     @og_type = "place"
     @og_url = request.base_url + "/content/tour/" + @tour.id.to_s

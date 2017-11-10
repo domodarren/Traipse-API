@@ -1,0 +1,38 @@
+/**************** mixins custom ******************/
+
+@mixin on_mobile_height() {
+	@media (max-width: $mobile), (max-height: $mobile_height) {
+		@content;
+	}
+}
+
+@mixin not_mobile_height() {
+	@media (min-width: $mobile + 1) and (min-height: $mobile_height + 1) {
+		@content;
+	}
+}
+
+@mixin on_tablet_height() {
+	@media (max-width: $tablet), (max-height: $mobile_height) {
+		@content;
+	}
+}
+
+@mixin not_tablet_height() {
+	@media (min-width: $tablet + 1) and (min-height: $mobile_height + 1) {
+		@content;
+	}
+}
+
+//reverse the logic with this to make sure min-width is desktop size and min-height is mobile + 1
+@mixin on_desktop_height() {
+	@media (min-width: $desktop) and (min-height: $mobile_height + 1) {
+		@content;
+	}
+}
+
+@mixin not_desktop_height() {
+	@media (max-width: $desktop - 1), (max-height: $mobile_height) {
+		@content;
+	}
+}

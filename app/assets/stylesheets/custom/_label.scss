@@ -1,0 +1,32 @@
+/**************** label ******************/
+
+.label {
+	position: relative;
+
+	color: get_color(primary);
+
+	margin: {
+		top: $padding * 2;
+	}
+
+	font: {
+		family: $font_family;
+		size: 110%;
+	}
+	text: {
+		transform: uppercase;
+	}
+	line: {
+		height: 110%;
+	}
+
+	& + h1,
+	& + h2,
+	& + h3,
+	& + h4,
+	& + h5 {
+		margin: {
+			top: 0px; //$padding / 4;
+		}
+	}
+}
