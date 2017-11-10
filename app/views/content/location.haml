@@ -19,7 +19,7 @@
         %i.icon.icon-location
         = @location.address
     #map.map
-      = @location.lat + " :: " + @location.lng
+      = @location.lat.to_s + " :: " + @location.lng.to_s
     .description
       = @location.description
 
