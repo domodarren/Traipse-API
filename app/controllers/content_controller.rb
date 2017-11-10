@@ -60,4 +60,30 @@ class ContentController < ApplicationController
   #def show
   #end
 
+  def leaderboard
+    if params[:area_id]
+      @area = Area.find(params[:area_id])
+      @user_areas = UserArea.includes(:user).where({area_id: @area.id}).order(points: :desc).limit(50)
+    
+      @title = "Leaderboard: " + @area.name
+      @subtitle = @area.name
+      
+      #@og_type = "place" #don't pass a type so it gets website
+      @og_url = request.base_url + "/content/leaderboard/" + @area.id.to_s
+      @og_title = "Traipse " + @title
+      @og_description = @area.intro_text
+      @og_image = @area.intro_image.url(:large)
+      
+    else
+      @users = User.order(total_points: :desc).limit(50)
+      
+      @title = "Overall Leaderboard"
+      @subtitle = "Overall"
+      #@og_type = "place" #don't pass a type so it gets website
+      @og_url = request.base_url + "/content/leaderboard"
+      @og_title = "Traipse " + @title
+    end
+    
+  end
+
 end

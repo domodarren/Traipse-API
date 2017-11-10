@@ -89,6 +89,8 @@ Rails.application.routes.draw do
   get 'content/location/:id' => 'content#location'
   get 'content/tour/:id' => 'content#tour'
   get 'content/area/:id' => 'content#area'
+  get 'content/leaderboard' => 'content#leaderboard'
+  get 'content/leaderboard/:area_id' => 'content#leaderboard'
 
   resources :locations do
     collection do

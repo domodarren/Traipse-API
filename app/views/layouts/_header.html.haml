@@ -48,10 +48,10 @@
             %span.caret
           %ul.dropdown-menu
             %li
-              = link_to 'Overall', leaderboards_path
+              = link_to 'Overall', "/content/leaderboard"
             - Area.all.order(name: :asc).each do |area|
               %li
-                = link_to area.name, area_leaderboard_path(area_id: area.id)
+                = link_to area.name, ("/content/leaderboard/" + area.id.to_s)
 
         - if user_signed_in?
           %li
