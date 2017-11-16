@@ -12,19 +12,34 @@
         .col.span_6.points Points
       - if @users
         - @users.each do |user|
-          .row.leaderboard_header
+          - if user.highlight?
+            .row.highlight
+              .col.span_2.rank
+                .badge= user.rank
+              .col.span_16= user.name 
+              .col.span_6.points= user.total_points
+          - else
+            .row
             .col.span_2.rank
               .badge= user.rank
             .col.span_16= user.name 
             .col.span_6.points= user.total_points
+            
         
       - else
         - @user_areas.each do |user_area|
-          .row.leaderboard_header
-            .col.span_2.rank
-              .badge= user_area.rank
-            .col.span_16= user_area.user.name
-            .col.span_6.points= user_area.points
+          - if user_area.highlight?
+            .row.highlight
+              .col.span_2.rank
+                .badge= user_area.rank
+              .col.span_16= user_area.user.name
+              .col.span_6.points= user_area.points
+          - else
+            .row
+              .col.span_2.rank
+                .badge= user_area.rank
+              .col.span_16= user_area.user.name
+              .col.span_6.points= user_area.points
         
       
       

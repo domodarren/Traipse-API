@@ -61,13 +61,26 @@ class ContentController < ApplicationController
   #end
 
   def leaderboard
-    if params[:area_id]
-      @area = Area.find(params[:area_id])
-      @user_areas = UserArea.select(:user_id, :points, "users.name", "rank() OVER (ORDER BY points DESC) AS rank").joins(:user).where({area_id: @area.id}).order(points: :desc).limit(50)
     
+    if params[:area_id]
+      
+      @area = Area.find(params[:area_id])
+      @user_areas = UserArea.select(:user_id, :points, "users.name", "rank() OVER (ORDER BY points DESC) AS rank", "false AS highlight").joins(:user).where({area_id: @area.id}).order(points: :desc).limit(50)
+
+      if params[:user_id]
+        user_id = params[:user_id].to_i
+        @user_areas.each do |auserarea|
+          if auserarea.user_id == user_id
+            auserarea.highlight = true
+          end
+        end
+        
+      else
+        @user_areas[0].highlight = true
+      end
+      
       @title = "Leaderboard: " + @area.name
       @subtitle = @area.name
-      
       #@og_type = "place" #don't pass a type so it gets website
       @og_url = request.base_url + "/content/leaderboard/" + @area.id.to_s
       @og_title = "Traipse " + @title
@@ -75,7 +88,20 @@ class ContentController < ApplicationController
       @og_image = @area.intro_image.url(:large)
       
     else
-      @users = User.select(:id, :total_points, :name, "rank() OVER (ORDER BY total_points DESC) AS rank").order(total_points: :desc).limit(50)
+
+      @users = User.select(:id, :total_points, :name, "rank() OVER (ORDER BY total_points DESC) AS rank", "false AS highlight").order(total_points: :desc).limit(50)
+      if params[:user_id]
+        user_id = params[:user_id].to_i
+        @users.each do |auser|
+          if auser.id == user_id
+            auser.highlight = true
+          end
+        end
+      else
+        @users[0].highlight = true
+      end
+    
+      
       
       @title = "Overall Leaderboard"
       @subtitle = "Overall"
