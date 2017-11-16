@@ -71,8 +71,8 @@ Rails.application.routes.draw do
     post 'users/google_id_token', to: 'v2/users#google_id_token'
   end
 
-  get 'pages/index'
-  root to: 'pages#index'
+  get 'pages/index' => 'content#index'
+  root to: 'content#index'
   
   get 'pages/privacy_policy'
 

@@ -1,57 +1,59 @@
-.container
-  .content
-    .label Leaderboard
-    %h1.page_title
-      %i.icon.icon-leaderboard.icon-huge
-      = @subtitle
-    
-    .leaderboard
-      .row.leaderboard_header
-        .col.span_2.rank
-        .col.span_16 Traipser
-        .col.span_6.points Points
-      - if @users
-        - @users.each do |user|
-          - if user.highlight?
-            .row.highlight
+%body.page_landing
+  = render 'layouts/content_header'
+  .container
+    .content
+      .label Leaderboard
+      %h1.page_title
+        %i.icon.icon-leaderboard.icon-huge
+        = @subtitle
+      
+      .leaderboard
+        .row.leaderboard_header
+          .col.span_2.rank
+          .col.span_16 Traipser
+          .col.span_6.points Points
+        - if @users
+          - @users.each do |user|
+            - if user.highlight?
+              .row.highlight
+                .col.span_2.rank
+                  .badge= user.rank
+                .col.span_16= user.name 
+                .col.span_6.points= user.total_points
+            - else
+              .row
               .col.span_2.rank
                 .badge= user.rank
               .col.span_16= user.name 
               .col.span_6.points= user.total_points
-          - else
-            .row
-            .col.span_2.rank
-              .badge= user.rank
-            .col.span_16= user.name 
-            .col.span_6.points= user.total_points
-            
+              
+          
+        - else
+          - @user_areas.each do |user_area|
+            - if user_area.highlight?
+              .row.highlight
+                .col.span_2.rank
+                  .badge= user_area.rank
+                .col.span_16= user_area.user.name
+                .col.span_6.points= user_area.points
+            - else
+              .row
+                .col.span_2.rank
+                  .badge= user_area.rank
+                .col.span_16= user_area.user.name
+                .col.span_6.points= user_area.points
+          
         
-      - else
-        - @user_areas.each do |user_area|
-          - if user_area.highlight?
-            .row.highlight
-              .col.span_2.rank
-                .badge= user_area.rank
-              .col.span_16= user_area.user.name
-              .col.span_6.points= user_area.points
-          - else
-            .row
-              .col.span_2.rank
-                .badge= user_area.rank
-              .col.span_16= user_area.user.name
-              .col.span_6.points= user_area.points
         
-      
-      
-    .label Download the Traipse App
-    .button
-      %a{href: "#{Rails.configuration.appstore_itunes}", target: "_blank", class: "btn_app_store"}
-        = image_tag 'btn_app_store.png', {alt: 'Available on Apple App Store'}
-      %a{href: "#{Rails.configuration.appstore_play}", target: "_blank", class: "btn_google_play"}
-        = image_tag 'btn_google_play.png', {alt: 'Get it on Google Play'}
-      %a#shareBtn{class: "btn_facebook"}
-        %i.icon-facebook
-        Share on facebook
+      .label Download the Traipse App
+      .button
+        %a{href: "#{Rails.configuration.appstore_itunes}", target: "_blank", class: "btn_app_store"}
+          = image_tag 'btn_app_store.png', {alt: 'Available on Apple App Store'}
+        %a{href: "#{Rails.configuration.appstore_play}", target: "_blank", class: "btn_google_play"}
+          = image_tag 'btn_google_play.png', {alt: 'Get it on Google Play'}
+        %a#shareBtn{class: "btn_facebook"}
+          %i.icon-facebook
+          Share on facebook
 
         
     

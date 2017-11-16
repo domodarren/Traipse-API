@@ -1,66 +1,68 @@
-.container
-  .content
-    - if @location.picture? || @location.gallery_images.count > 0
-      .photos
-        %ul
-          - if @location.picture?
-            %li{style: "background-image:url(#{ @location.picture.url(:thumb) })", "data-photo": "#{@location.picture.url(:medium)}"}
-          - if @location.gallery_images.count > 0
-            - @location.gallery_images.each do |gimage|
-              %li{style: "background-image:url(#{ @gimage.url(:thumb) })", "data-photo": "#{@gimage.url(:medium)}"}
-
-    .logo
-      = image_tag 'logo_traipse_mark.png', alt: "Traipse"
-    .label Location
-    %h1.page_title
-      = @location.name
-    .label
-      %address
-        %i.icon.icon-location
-        = @location.address
-    #map.map
-      = @location.lat.to_s + " :: " + @location.lng.to_s
-    .description
-      = @location.description
-
-    .label Download the Traipse App
-    .button
-      %a{href: "#{Rails.configuration.appstore_itunes}", target: "_blank", class: "btn_app_store"}
-        = image_tag 'btn_app_store.png', {alt: 'Available on Apple App Store'}
-      %a{href: "#{Rails.configuration.appstore_play}", target: "_blank", class: "btn_google_play"}
-        = image_tag 'btn_google_play.png', {alt: 'Get it on Google Play'}
-      %a#shareBtn{class: "btn_facebook"}
-        %i.icon-facebook
-        Share on facebook
-
-    - if @location.availabilities.count > 0
-      .hours
-        .label
-          %i.icon.icon-hours
-          Hours          
-        %ul
-          - @location.availabilities.order(:week_day, :start_time).each do |availability|
-            %li
-              .hours_label= availability.week_day
-              .hours_time= format_time(availability.start_time) + " - " + format_time(availability.end_time)
-           
-    - if @location.areas.size > 0
-      - @location.areas.each do |area|
-        .label Traipse Area
-        .area
-          %a{href: "#{'/content/area/' + area.id.to_s}"}
-            = area.name
-            
-    - if @location.tours.size > 0
-      .list.tours
-        .label Join a Tour
-        %ul
-          - @location.tours.each do |tour|
-            %li
-              %a{href: "#{'/content/tour/' + tour.id.to_s}"}
-                .list_title
-                  %i.icon.icon-tour
-                  = tour.name
+%body.page_landing
+  = render 'layouts/content_header'
+  .container
+    .content
+      - if @location.picture? || @location.gallery_images.count > 0
+        .photos
+          %ul
+            - if @location.picture?
+              %li{style: "background-image:url(#{ @location.picture.url(:thumb) })", "data-photo": "#{@location.picture.url(:medium)}"}
+            - if @location.gallery_images.count > 0
+              - @location.gallery_images.each do |gimage|
+                %li{style: "background-image:url(#{ @gimage.url(:thumb) })", "data-photo": "#{@gimage.url(:medium)}"}
+  
+      .logo
+        = image_tag 'logo_traipse_mark.png', alt: "Traipse"
+      .label Location
+      %h1.page_title
+        = @location.name
+      .label
+        %address
+          %i.icon.icon-location
+          = @location.address
+      #map.map
+        = @location.lat.to_s + " :: " + @location.lng.to_s
+      .description
+        = @location.description
+  
+      .label Download the Traipse App
+      .button
+        %a{href: "#{Rails.configuration.appstore_itunes}", target: "_blank", class: "btn_app_store"}
+          = image_tag 'btn_app_store.png', {alt: 'Available on Apple App Store'}
+        %a{href: "#{Rails.configuration.appstore_play}", target: "_blank", class: "btn_google_play"}
+          = image_tag 'btn_google_play.png', {alt: 'Get it on Google Play'}
+        %a#shareBtn{class: "btn_facebook"}
+          %i.icon-facebook
+          Share on facebook
+  
+      - if @location.availabilities.count > 0
+        .hours
+          .label
+            %i.icon.icon-hours
+            Hours          
+          %ul
+            - @location.availabilities.order(:week_day, :start_time).each do |availability|
+              %li
+                .hours_label= availability.week_day
+                .hours_time= format_time(availability.start_time) + " - " + format_time(availability.end_time)
+             
+      - if @location.areas.size > 0
+        - @location.areas.each do |area|
+          .label Traipse Area
+          .area
+            %a{href: "#{'/content/area/' + area.id.to_s}"}
+              = area.name
+              
+      - if @location.tours.size > 0
+        .list.tours
+          .label Join a Tour
+          %ul
+            - @location.tours.each do |tour|
+              %li
+                %a{href: "#{'/content/tour/' + tour.id.to_s}"}
+                  .list_title
+                    %i.icon.icon-tour
+                    = tour.name
 
 
 

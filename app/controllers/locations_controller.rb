@@ -185,7 +185,7 @@ class LocationsController < ApplicationController
                     [:id, :body, :bonus, :image, :order, :_destroy]
                 ]])
       else
-        out.reject!
+        out = params.reject!
       end
       out
     end
@@ -199,11 +199,11 @@ class LocationsController < ApplicationController
     def check_admin_rights() #
       if current_user.traipse_admin
         @admin_rights = "traipse_admin"
-      elsif current_user.id == @location.user_id
+      elsif !@location || (@location && current_user.id == @location.user_id)
         @admin_rights = "owner"
       else
         #rails intersection of two arrays using &
-        if (current_user.administrated_area_ids & @location.area_ids).any?
+        if (@location && (current_user.administrated_area_ids & @location.area_ids).any?) || current_user.administrated_area_ids.count > 0
           @admin_rights = "area_admin"
         else
           @admin_rights = false

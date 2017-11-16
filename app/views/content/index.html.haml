@@ -1,0 +1,36 @@
+%body.page_default
+  = render 'layouts/content_header'
+  .container
+    .content
+      .logo= image_tag 'logo_traipse_mark.png', alt: "Traipse"
+      
+      %div{role: "text"}
+        .label Your Personal
+        %h1.page_title{role: "text"} Traipse Account
+        
+      %p Learn more paragraph Lore dionsectet, velit num nit prat verosto eu facin ullan ex ex ero enis at. Duisismod lesequamet eum delisim nisl exeriureet acing ercilla alissed tat. Lor ad te mincillan hendre feugiat praestio ea amet ip estrud dit in hendignis enim delenim ver sit velisi bla feugue delesequipit ulluptat alis nostrud doluptat.
+      
+      .links
+        - if current_user
+          %a.btn_outline.btn_large{href: "/locations/new", role: "button"} Submit a Stop
+          %a.btn_outline.btn_large{href: "/tours/new", role: "button"} Create a Tour
+        - else
+          %a.btn_outline.btn_large{href: "/user/sign_in", role: "button"} Login now
+          %a.btn_outline.btn_large{href: "/user/sign_up", role: "button"} Sign up
+        
+      %h4{role: "text"} If you’re looking for leaderboards, you can access those here.
+      .padded
+        %a.btn_outline.btn_padded{href: "/content/leaderboard", role: "button"} View Leaderboards
+        
+      %hr{"aria-hidden": true}
+      
+      %div{role: "text"}
+        %h2
+          We’re here to help
+          %span{"aria-label": "."}
+        %h4 Feel free to use the platform for FREE&mdash;but if you need assistance in generating content for your tours, we offer professional content creation.
+        
+      .padded
+        %a.btn_outline.btn_padded{href: "https://www.traipse.co/getintouch", target: "_blank", role: "button"}
+          Contact us for
+          %span.nowrap more details

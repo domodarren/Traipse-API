@@ -227,7 +227,7 @@ class ToursController < ApplicationController
           ]
         )
       else
-        out.reject!
+        out = params.reject!
       end
       out
     end

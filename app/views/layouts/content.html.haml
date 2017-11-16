@@ -51,7 +51,6 @@
       ga('create', 'UA-63535831-1', 'auto');
       ga('send', 'pageview');
     = yield(:javascripts)
-  %body.page_landing
-    = render 'layouts/content_header'
+    
     #{yield}
     = render 'layouts/content_footer'
