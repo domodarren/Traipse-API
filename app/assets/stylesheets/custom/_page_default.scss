@@ -1,7 +1,7 @@
 /**************** page_default ******************/
 
 .page_default {
-	background: get_color(background) url('#{$site_path}images/background_texture.png') repeat 0px 0px;
+	background: get_color(background) image-url('background_texture.png') repeat 0px 0px;
 
 	.container {
 		margin: {
