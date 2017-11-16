@@ -20,6 +20,9 @@ class UsersController < ApplicationController
 
   def leaderboards
     @users = User.order(total_points: :desc).limit(50)
+    
+    
+    
   end
 
   def index

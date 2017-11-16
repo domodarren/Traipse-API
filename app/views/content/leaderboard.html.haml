@@ -14,7 +14,7 @@
         - @users.each do |user|
           .row.leaderboard_header
             .col.span_2.rank
-              .badge {{rank}}
+              .badge= user.rank
             .col.span_16= user.name 
             .col.span_6.points= user.total_points
         
@@ -22,7 +22,7 @@
         - @user_areas.each do |user_area|
           .row.leaderboard_header
             .col.span_2.rank
-              .badge {{rank}}
+              .badge= user_area.rank
             .col.span_16= user_area.user.name
             .col.span_6.points= user_area.points
         

@@ -63,7 +63,7 @@ class ContentController < ApplicationController
   def leaderboard
     if params[:area_id]
       @area = Area.find(params[:area_id])
-      @user_areas = UserArea.includes(:user).where({area_id: @area.id}).order(points: :desc).limit(50)
+      @user_areas = UserArea.select(:user_id, :points, "users.name", "rank() OVER (ORDER BY points DESC) AS rank").joins(:user).where({area_id: @area.id}).order(points: :desc).limit(50)
     
       @title = "Leaderboard: " + @area.name
       @subtitle = @area.name
@@ -75,7 +75,7 @@ class ContentController < ApplicationController
       @og_image = @area.intro_image.url(:large)
       
     else
-      @users = User.order(total_points: :desc).limit(50)
+      @users = User.select(:id, :total_points, :name, "rank() OVER (ORDER BY total_points DESC) AS rank").order(total_points: :desc).limit(50)
       
       @title = "Overall Leaderboard"
       @subtitle = "Overall"
