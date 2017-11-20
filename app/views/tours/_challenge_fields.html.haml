@@ -4,6 +4,12 @@
       .form-group
         = f.label :type
         = f.select :challenge_type, Challenge.challenge_types.keys, {}, {class: "form-control"}
+    .col-md-2
+    .col-md-2
+      .form-group
+        = f.label :disabled
+        %br
+        = f.check_box :disabled
   .row
     .col-md-8
       .form-group
@@ -35,9 +41,17 @@
         = f.number_field :difficulty, class: "form-control"
     .col-md-2
       .form-group
-        = f.label :disabled
+        = f.label :interior
         %br
-        = f.check_box :disabled
+        = f.check_box :interior
+  .row
+    .col-md-8
+      .form-group
+        = f.label 'Challenge categories'
+        = f.fields_for :challenge_categories do |cc|
+          = render 'challenge_category_fields', f: cc
+        .links
+          = link_to_add_association 'Add Category', f, :challenge_categories, class: "btn btn-primary"
 
   .row
     .col-md-12

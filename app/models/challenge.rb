@@ -19,14 +19,19 @@ class Challenge < ApplicationRecord
   has_many :location_challenges
   has_many :locations, through: :location_challenges
   
+  has_many :challenge_categories, dependent: :destroy
+  has_many :categories, through: :challenge_categories
+  
   has_many :tour_challenges
   has_many :tours, through: :tour_challenges
   
   has_many :hints, -> { order('hints.order ASC') }, dependent: :destroy
   has_many :answers
   has_many :solutions, -> { order('solutions.order ASC') }, dependent: :destroy
+  
   accepts_nested_attributes_for :hints, allow_destroy: true
   accepts_nested_attributes_for :solutions, allow_destroy: true
+  accepts_nested_attributes_for :challenge_categories, allow_destroy: true
 
   after_save :updateAreaTimestamp
 

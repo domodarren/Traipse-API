@@ -25,6 +25,7 @@
             %th Hint?
             %th Success Text
             %th Difficulty
+            %th Categories
             %th Disabled
             %th Actions
         %tbody
@@ -41,6 +42,7 @@
                   %i.glyphicon.glyphicon-remove
               %td= raw(challenge.success_text)
               %td= "#{challenge.difficulty}/5"
+              %td= raw(challenge.categories_txt)
               - if challenge.disabled
                 %td
                   %i.glyphicon.glyphicon-remove

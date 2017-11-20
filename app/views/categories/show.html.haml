@@ -1,0 +1,27 @@
+.main-header
+  .container
+    .row
+      .col-md-8.col-md-offset-2
+        %h5 category
+        %h3= @category.name
+      .col-md-2
+        = link_to edit_category_path(@category) do
+          %i.glyphicon.glyphicon-pencil
+
+.main-content
+  .container
+    .row
+      .table-container
+        %h4.table-header category Details
+        .table-body
+          %table.table
+            %thead
+              %tr
+                %th Id
+                %th Name
+                %th Number of challenges
+            %tbody
+              %td= @category.id
+              %td= @category.name
+              %td= @category.challenges.size
+

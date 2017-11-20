@@ -116,4 +116,10 @@ Rails.application.routes.draw do
     end
   end
 
+  resources :categories do
+    collection do
+      get 'search'
+    end
+  end
+
 end

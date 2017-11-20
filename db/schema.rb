@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20171108140828) do
+ActiveRecord::Schema.define(version: 20171120152148) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -73,6 +73,21 @@ ActiveRecord::Schema.define(version: 20171108140828) do
     t.index ["location_id"], name: "index_availabilities_on_location_id"
   end
 
+  create_table "categories", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "challenge_categories", force: :cascade do |t|
+    t.bigint "challenge_id"
+    t.bigint "category_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["category_id"], name: "index_challenge_categories_on_category_id"
+    t.index ["challenge_id"], name: "index_challenge_categories_on_challenge_id"
+  end
+
   create_table "challenges", id: :serial, force: :cascade do |t|
     t.text "question"
     t.datetime "created_at"
@@ -89,7 +104,11 @@ ActiveRecord::Schema.define(version: 20171108140828) do
     t.integer "audio_file_size"
     t.datetime "audio_updated_at"
     t.string "vimeo"
+    t.boolean "custom", default: false
+    t.boolean "interior"
+    t.index ["custom"], name: "index_challenges_on_custom"
     t.index ["disabled"], name: "index_challenges_on_disabled"
+    t.index ["interior"], name: "index_challenges_on_interior"
   end
 
   create_table "gallery_images", id: :serial, force: :cascade do |t|
@@ -368,6 +387,8 @@ ActiveRecord::Schema.define(version: 20171108140828) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "challenge_categories", "categories"
+  add_foreign_key "challenge_categories", "challenges"
   add_foreign_key "geofenced_notifications", "areas"
   add_foreign_key "geofenced_notifications", "locations"
   add_foreign_key "push_notification_instances", "push_notifications"

@@ -22,6 +22,7 @@
                 %th Image
                 %th Success Text
                 %th Difficulty
+                %th Categories
                 %th Disabled
             %tbody
               %td= @challenge.challenge_type
@@ -29,6 +30,7 @@
               %td= image_tag @challenge.image.url(:medium)
               %td= raw(@challenge.success_text)
               %td= "#{@challenge.difficulty}/5"
+              %td= @challenge.categories_txt
               - if @challenge.disabled
                 %td
                   %i.glyphicon.glyphicon-remove
@@ -50,7 +52,7 @@
             - @challenge.solutions.each do |solution|
               %tbody
                 %td= solution.text
-                %td= image_tag solution.image.url(:medium)
+                %td= image_tag solution.image.url(:thumb)
                 - if solution.correct
                   %td
                     %i.glyphicon.glyphicon-ok

@@ -127,7 +127,7 @@ class ToursController < ApplicationController
         out = params.require(:tour).permit([
           :_destroy, :id, :name, :description, :duration, :picture, :area_id, :twitter,
           :disabled,
-          tour_locations_attributes: [:id,:tour_id, :locaiton_id, :order,
+          tour_locations_attributes: [:id, :tour_id, :location_id, :order, :_destroy,
             location_attributes: [
               :_destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :position, :twitter, :completed_picture, :disabled, :geofence, :audio, :vimeo,
               availabilities_attributes:
@@ -144,16 +144,19 @@ class ToursController < ApplicationController
                     :image,
                     :audio,
                     :vimeo,
+                    :interior,
                     :_destroy,
                     solutions_attributes:
                       [:id, :correct, :order, :text, :image, :_destroy],
-                    hint_attributes:
-                      [:id, :body, :bonus, :image, :order, :_destroy]
+                    hints_attributes:
+                      [:id, :body, :bonus, :image, :order, :_destroy],
+                    challenge_categories_attributes:
+                      [ :id, :category_id, :challenge_id, :_destroy]
                   ]
                 ]                                                                
               ]
             ],
-          tour_challenges:
+          tour_challenge_attributes:
             [:id, :tour_id, :challenge_id, challenge_attributes:
               [ :id,
                 :question,
@@ -164,11 +167,14 @@ class ToursController < ApplicationController
                 :image,
                 :audio,
                 :vimeo,
-                :_destroy,
+                :interior,
                 solutions_attributes:
                   [:id, :correct, :order, :text, :image, :_destroy],
-                hint_attributes:
-                  [:id, :body, :bonus, :image, :order, :_destroy]
+                hints_attributes:
+                  [:id, :body, :bonus, :image, :order, :_destroy],
+                challenge_categories_attributes:
+                  [ :id, :category_id, :challenge_id, :_destroy]
+                  
               ]
             ]
         ]
@@ -178,7 +184,7 @@ class ToursController < ApplicationController
           :_destroy, :id, :name, :description, :duration, :picture, :area_id, :twitter,
           :sponsor_splash_picture, :sponsor_picture, :sponsor_text, :sponsor_bg_color, :sponsor_name, :sponsor_text_color, :sponsor_url,
           :reward_points, :approved, :disabled,
-          tour_locations_attributes: [:id,:tour_id, :locaiton_id, :order,
+          tour_locations_attributes: [:id, :tour_id, :location_id, :order, :_destroy,
             location_attributes: [
               :_destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :position, :twitter, :completed_picture, :disabled, :reward_points, :geofence, :audio, :vimeo,
               area_locations_attributes:
@@ -197,16 +203,19 @@ class ToursController < ApplicationController
                     :image,
                     :audio,
                     :vimeo,
+                    :interior,
                     :_destroy,
                     solutions_attributes:
                       [:id, :correct, :order, :text, :image, :_destroy],
-                    hint_attributes:
-                      [:id, :body, :bonus, :image, :order, :_destroy]
+                    hints_attributes:
+                      [:id, :body, :bonus, :image, :order, :_destroy],
+                    challenge_categories_attributes:
+                      [ :id, :category_id, :challenge_id, :_destroy]
                   ]
                 ]                                                                
               ]
             ],
-          tour_challenges:
+          tour_challenge_attributes:
             [:id, :tour_id, :challenge_id, challenge_attributes:
               [ :id,
                 :question,
@@ -217,11 +226,13 @@ class ToursController < ApplicationController
                 :image,
                 :audio,
                 :vimeo,
-                :_destroy,
+                :interior,
                 solutions_attributes:
                   [:id, :correct, :order, :text, :image, :_destroy],
-                hint_attributes:
-                  [:id, :body, :bonus, :image, :order, :_destroy]
+                hints_attributes:
+                  [:id, :body, :bonus, :image, :order, :_destroy],
+                challenge_categories_attributes:
+                  [ :id, :category_id, :challenge_id, :_destroy]
               ]
             ]
           ]

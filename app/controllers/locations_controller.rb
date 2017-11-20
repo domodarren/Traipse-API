@@ -152,11 +152,14 @@ class LocationsController < ApplicationController
                   :image,
                   :audio,
                   :vimeo,
+                  :interior,
                   :_destroy,
                   solutions_attributes:
                     [:id, :correct, :order, :text, :image, :_destroy],
-                  hint_attributes:
-                    [:id, :body, :bonus, :image, :order, :_destroy]
+                  hints_attributes:
+                    [:id, :body, :bonus, :image, :order, :_destroy],
+                  challenge_categories_attributes:
+                    [ :id, :category_id, :challenge_id, :_destroy]
                 ]])
       elsif (rights)
         out = params.require(:location).permit(
@@ -178,11 +181,14 @@ class LocationsController < ApplicationController
                   :image,
                   :audio,
                   :vimeo,
+                  :interior,
                   :_destroy,
                   solutions_attributes:
                     [:id, :correct, :order, :text, :image, :_destroy],
-                  hint_attributes:
-                    [:id, :body, :bonus, :image, :order, :_destroy]
+                  hints_attributes:
+                    [:id, :body, :bonus, :image, :order, :_destroy],
+                  challenge_categories_attributes:
+                    [ :id, :category_id, :challenge_id, :_destroy]
                 ]])
       else
         out = params.reject!
