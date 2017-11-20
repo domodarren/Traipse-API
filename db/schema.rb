@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20171120152148) do
+ActiveRecord::Schema.define(version: 20171120180808) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -106,6 +106,8 @@ ActiveRecord::Schema.define(version: 20171120152148) do
     t.string "vimeo"
     t.boolean "custom", default: false
     t.boolean "interior"
+    t.bigint "area_id"
+    t.index ["area_id"], name: "index_challenges_on_area_id"
     t.index ["custom"], name: "index_challenges_on_custom"
     t.index ["disabled"], name: "index_challenges_on_disabled"
     t.index ["interior"], name: "index_challenges_on_interior"
@@ -389,6 +391,7 @@ ActiveRecord::Schema.define(version: 20171120152148) do
 
   add_foreign_key "challenge_categories", "categories"
   add_foreign_key "challenge_categories", "challenges"
+  add_foreign_key "challenges", "areas"
   add_foreign_key "geofenced_notifications", "areas"
   add_foreign_key "geofenced_notifications", "locations"
   add_foreign_key "push_notification_instances", "push_notifications"

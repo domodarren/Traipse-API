@@ -49,6 +49,7 @@
           %th Name
           %th # of Locations
           %th # of Tours
+          %th # of Custom Challenges
           %th Intro text
           %th Intro image
           %th Intro URL
@@ -57,8 +58,9 @@
         - @areas.each do |area|
           %tr
             %td= area.name
-            %td= area.locations.count
-            %td= area.tours.count
+            %td= area.locations.size
+            %td= area.tours.size
+            %td= area.challenges.size
             - if area.intro_text?
               %td
                 %i.glyphicon.glyphicon-ok

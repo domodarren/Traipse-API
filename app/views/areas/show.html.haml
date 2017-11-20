@@ -169,80 +169,103 @@
                     %td= location.notes
                     %td= link_to 'Show', location
                     %td= link_to 'Edit', edit_location_path(location)
+    
+    .row
+      #challenges_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#challenges_container", "href" => "#challenges_collapse"}Custom Traipse Challenges (#{@challenges.size})
+        #challenges_collapse.table-body.collapse
+          %table.table
+            %thead
+              %tr
+                %th Type
+                %th Question
+                %th Image
+                %th Difficulty
+                %th Categories
+                %th Success Text
+            - @challenges.each do |challenge|
+              %tbody
+                %td= challenge.challenge_type
+                %td= challenge.question
+                %td= image_tag challenge.image.url(:thumb)
+                %td= "#{challenge.difficulty}/5"
+                %td
+                  - challenge.categories.each do |cat|
+                    %span.badge.badge-secondary= cat.name
+                %td= challenge.success_text
+        
+    .row
+      #geofenced_notifications_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#geofenced_notifications_container", "href" => "#geofenced_notifications_collapse"}Geofenced Notifications  (#{@geofenced_notifications.size})
+        #geofenced_notifications_collapse.table-body.collapse
+          %table.table
+            %thead
+              %tr
+                %th Location
+                %th Radius
+                %th Title
+                %th Body
+                %th URL
+                %th Has image?
+                %th Start date
+                %th End date
+                %th Disabled?
+            %tbody
+              - @geofenced_notifications.each do |gn|
+                %tr
+                  %td= gn.location.name
+                  %td= gn.geofence.to_s + "m"
+                  %td= gn.title
+                  %td= gn.body
+                  %td= gn.url
+                  - if gn.image?
+                    %td
+                      %i.glyphicon.glyphicon-ok
+                  - else
+                    %td
+                      %i.glyphicon.glyphicon-remove
+                  %td= gn.start
+                  %td= gn.end
+                  %td
+                    - if gn.disabled
+                      %i.glyphicon.glyphicon-remove
                     
-    - if @geofenced_notifications.count > 0
-      .row
-        #geofenced_notifications_container.table-container
-          %h4.table-header
-            %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#geofenced_notifications_container", "href" => "#geofenced_notifications_collapse"}Geofenced Notifications  (#{@geofenced_notifications.size})
-          #geofenced_notifications_collapse.table-body.collapse
-            %table.table
-              %thead
+    .row
+      #push_notifications_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#push_notifications_container", "href" => "#push_notifications_collapse"}Push Notifications  (#{@push_notifications.size})
+        #push_notifications_collapse.table-body.collapse
+          %table.table
+            %thead
+              %tr
+                %th Title
+                %th Body
+                %th URL
+                %th Has image?
+                %th Send at
+                %th Days since active
+                %th Disabled?
+                %th Times Sent
+            %tbody
+              - @push_notifications.each do |pn|
                 %tr
-                  %th Location
-                  %th Radius
-                  %th Title
-                  %th Body
-                  %th URL
-                  %th Has image?
-                  %th Start date
-                  %th End date
-                  %th Disabled?
-              %tbody
-                - @geofenced_notifications.each do |gn|
-                  %tr
-                    %td= gn.location.name
-                    %td= gn.geofence.to_s + "m"
-                    %td= gn.title
-                    %td= gn.body
-                    %td= gn.url
-                    - if gn.image?
-                      %td
-                        %i.glyphicon.glyphicon-ok
-                    - else
-                      %td
-                        %i.glyphicon.glyphicon-remove
-                    %td= gn.start
-                    %td= gn.end
+                  %td= pn.title
+                  %td= pn.body
+                  %td= pn.url
+                  - if pn.image?
                     %td
-                      - if gn.disabled
-                        %i.glyphicon.glyphicon-remove
-                        
-    - if @push_notifications.count > 0
-      .row
-        #push_notifications_container.table-container
-          %h4.table-header
-            %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#push_notifications_container", "href" => "#push_notifications_collapse"}Push Notifications  (#{@push_notifications.size})
-          #push_notifications_collapse.table-body.collapse
-            %table.table
-              %thead
-                %tr
-                  %th Title
-                  %th Body
-                  %th URL
-                  %th Has image?
-                  %th Send at
-                  %th Days since active
-                  %th Disabled?
-                  %th Times Sent
-              %tbody
-                - @push_notifications.each do |pn|
-                  %tr
-                    %td= pn.title
-                    %td= pn.body
-                    %td= pn.url
-                    - if pn.image?
-                      %td
-                        %i.glyphicon.glyphicon-ok
-                    - else
-                      %td
-                        %i.glyphicon.glyphicon-remove
-                    %td= pn.sendat
-                    %td= pn.activity_threshold_days
+                      %i.glyphicon.glyphicon-ok
+                  - else
                     %td
-                      - if pn.disabled
-                        %i.glyphicon.glyphicon-remove
-                    %td #{pn.push_notification_instances.size}
+                      %i.glyphicon.glyphicon-remove
+                  %td= pn.sendat
+                  %td= pn.activity_threshold_days
+                  %td
+                    - if pn.disabled
+                      %i.glyphicon.glyphicon-remove
+                  %td #{pn.push_notification_instances.size}
                         
 
     .row

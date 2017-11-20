@@ -152,6 +152,16 @@
               = f.fields_for :area_locations do |al|
                 = render 'area_location_fields', f: al
 
+        #challenges_container.table-container
+          %h4.table-header
+            %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#challenges_container", "href" => "#challenges_collapse"} Custom Traipse Challenges (#{f.object.challenges.size})
+          #challenges_collapse.table-body.collapse.in
+            #challenges
+              = f.fields_for :challenges do |al|
+                = render 'challenge_fields', f: al
+              .links
+                = link_to_add_association 'Add challenge', f, :challenges, force_non_association_create: true, class: "btn btn-primary"  
+
         #area_geo_notifications_container.table-container
           %h4.table-header
             %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#area_geo_notifications_container", "href" => "#area_geo_notifications_collapse"} Geofenced notifications (#{f.object.geofenced_notifications.size})
@@ -160,8 +170,7 @@
               = f.fields_for :geofenced_notifications do |al|
                 = render 'geofenced_notification_fields', f: al
               .links
-                = link_to_add_association 'Add notification', f, :geofenced_notifications, force_non_association_create: true, class: "btn btn-primary"  
-      
+                = link_to_add_association 'Add notification', f, :geofenced_notifications, force_non_association_create: true, class: "btn btn-primary"       
 
         #area_push_notifications_container.table-container
           %h4.table-header

@@ -16,6 +16,8 @@ class Challenge < ApplicationRecord
   #belongs_to :tour, optional: true
   #belongs_to :location, optional: true
   
+  belongs_to :area, optional: true
+  
   has_many :location_challenges
   has_many :locations, through: :location_challenges
   

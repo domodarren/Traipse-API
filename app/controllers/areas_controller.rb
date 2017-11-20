@@ -17,10 +17,11 @@ class AreasController < ApplicationController
   def show
     #ids = Location.near([@area.lat, @area.lng], @area.radius_miles).map(&:id) + AreaLocation.where('area_id = ?', @area.id).pluck(:location_id)
     #@locations = Location.where(id: ids.uniq).order(name: :asc)
-    @locations = Location.joins(:area_locations).includes(:area_locations).where('area_locations.area_id = ?', @area.id).order(name: :asc)
+    @locations = Location.joins(:area_locations).includes(:area_locations).where('area_locations.area_id=?', @area.id).order(name: :asc)
     @tours = Tour.where('area_id =?', @area.id).order(name: :asc)
-    @geofenced_notifications = GeofencedNotification.includes(:location).where('area_id =?', @area.id)
-    @push_notifications = PushNotification.includes(:push_notification_instances).where('area_id =?', @area.id)
+    @geofenced_notifications = GeofencedNotification.includes(:location).where('area_id=?', @area.id)
+    @push_notifications = PushNotification.includes(:push_notification_instances).where('area_id=?', @area.id)
+    @challenges = Challenge.includes(:hints, :solutions).where('area_id=?', @area.id)
     
     active_scope = Answer.joins(:challenge => {:location_challenges => {:location => :area_locations}}).where("area_locations.area_id = ?", @area.id)
     now = Date.today
@@ -46,10 +47,9 @@ class AreasController < ApplicationController
     #ids = Location.near([@area.lat, @area.lng], @area.radius_miles).map(&:id) + AreaLocation.where('area_id = ?', @area.id).pluck(:location_id)
     #@locations = Location.where(id: ids.uniq).order(name: :asc)
     #@tours = Tour.joins(:tour_locations).where(tour_locations: {location_id: ids}).distinct.order(name: :asc)
-    @area = Area.joins({:area_locations => :location}, :tours).where(id: @area.id).find(params[:id])
+    @area = Area.includes({:area_locations => :location}, :tours, :challenges).where(id: @area.id).find(params[:id])
     #@area_locations = AreaLocation.include(:location).where(area_id: @area.id, included: true)
     #@tours = Tour.where(area_id: @area.id).order(name: :asc)
-    
     
     active_scope = Answer.joins(:challenge => {:location_challenges => {:location => :area_locations}}).where("area_locations.area_id = ?", @area.id)
     now = Date.today

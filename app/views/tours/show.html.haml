@@ -130,16 +130,12 @@
                   %th Image
                   %th Difficulty
                   %th Success Text
-                  %th
-                  %th
               %tbody
                 %tr
                   %td= @tour.challenge.question
                   %td= image_tag @tour.challenge.image.url(:thumb)
                   %td= "#{@tour.challenge.difficulty}/5"
                   %td= @tour.challenge.success_text
-                  %td= link_to 'Show', @tour.challenge
-                  %td= link_to 'Edit', edit_challenge_path(@tour.challenge)
 
     - if @tour.locations.count > 0
       %br

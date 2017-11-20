@@ -166,9 +166,7 @@
                   %th Difficulty
                   %th Success Text
                   %th Primary
-                  %th Tour
-                  %th
-                  %th
+                  %th Tour specific
               - @location.location_challenges.each do |location_challenge|
                 %tbody
                   %td= location_challenge.challenge.challenge_type
@@ -187,6 +185,5 @@
                   - else
                     %td
                       %i.glyphicon.glyphicon-remove
-                  %td= link_to 'Show', location_challenge.challenge
-                  %td= link_to 'Edit', edit_challenge_path(location_challenge.challenge)
+
 

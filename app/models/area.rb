@@ -8,9 +8,11 @@ class Area < ApplicationRecord
   has_many :admins, :through => :area_admins, :source => :user
   has_many :geofenced_notifications
   has_many :push_notifications
+  has_many :challenges, dependent: :destroy
     
   accepts_nested_attributes_for :area_admins, :reject_if => :all_blank, :allow_destroy => true
   accepts_nested_attributes_for :area_locations, :reject_if => :all_blank, allow_destroy: true
+  accepts_nested_attributes_for :challenges, :reject_if => :all_blank, :allow_destroy => true
   accepts_nested_attributes_for :tours
   accepts_nested_attributes_for :admins
   accepts_nested_attributes_for :geofenced_notifications, :reject_if => :all_blank, allow_destroy: true
