@@ -23,7 +23,7 @@ if !link_challenge.challenge.disabled
   json.disabled link_challenge.challenge.disabled?
 end
 if !link_challenge.challenge.challenge_categories.nil?
-  tmp = link_challenge.challenge.challenge_categories(&:categories_id)
+  tmp = link_challenge.challenge.categories.map(&:id)
   json.categories do
     json.array! tmp
   end
