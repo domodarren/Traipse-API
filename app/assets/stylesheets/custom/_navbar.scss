@@ -1,0 +1,30 @@
+/**************** navbar ******************/
+
+.navbar {
+	@include clearfix;
+
+	a {
+		@include button(mix(#fff, get_color(background), 35%), false);
+
+		display: block;
+		float: left;
+
+		margin: {
+			top: -1px; //hide top border if on the top row
+
+			right: $padding / 5;
+			bottom: $padding / 5;
+		}
+		padding: {
+			top: 8px !important;
+			bottom: 8px !important;
+		}
+
+		&:hover {
+			color: #fff;
+			border: {
+				color: #fff;
+			}
+		}
+	}
+}

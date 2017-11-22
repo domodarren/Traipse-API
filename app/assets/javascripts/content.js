@@ -11,6 +11,8 @@
 // about supported directives.
 //
 //= require jquery
+//= require jquery_ujs
 //= require moment
 //= require underscore
 //= require gmaps/google
+//= require_tree .

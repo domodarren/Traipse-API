@@ -75,7 +75,7 @@ $tablet: 767px;
 $mobile: 479px;
 $desktop: $tablet + 1; //to provide simple shortcut for media queries
 
-$border_radius: 4px;
+$border_radius: 4px; 
 $icon_size: 24px;
 
 $logo_width: 212px;
@@ -106,6 +106,8 @@ $landing_padding_right: 120px;
 @import 'custom/footer';
 @import 'custom/icons';
 @import 'custom/label';
+@import 'custom/list';
+@import 'custom/navbar';
 @import 'custom/photos';
 @import 'custom/slideshow';
 

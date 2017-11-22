@@ -65,12 +65,18 @@ class Location < ApplicationRecord
       end
       
       #remove location from irrelevant areas
-      reduced_area_ids = self.area_ids.delete_if { |x| !valid.include? x }
-      if (self.area_ids-reduced_area_ids).any?
-        self.area_ids(reduced_area_ids)
+      #reduced_area_ids = self.area_ids.delete_if { |x| !valid.include? x }
+      #if (self.area_ids-reduced_area_ids).any?
+      #  self.area_ids(reduced_area_ids)
+      #end
+      
+      area_locations = AreaLocation.where(location_id: self.id)
+      area_locations.each do |al|
+        if !valid.include? al.area_id
+          al.destroy
+        end
       end
       
-      areas = AreaLocation.where(location_id: self.id).pluck(:area_id).uniq
       if areas && areas.length > 0
         Area.where(:id => areas).update_all(last_edit: Time.now.getutc.to_i)
       end

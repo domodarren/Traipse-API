@@ -42,7 +42,27 @@
                   .badge= user_area.rank
                 .col.span_16= user_area.user.name
                 .col.span_6.points= user_area.points
+      
+      %hr{"aria-hidden": true}
+      
+        .list.leaderboards
+          .label View Leaderboard
           
+          %ul
+            %li
+              %a{href: "/content/leaderboard"}
+                .leaderboard_title
+                  %i.icon.icon-leaderboard
+                  Overall
+            - Area.all.order("name ASC").each do |area|
+              %li
+                %a{href: "/content/leaderboard/" + area.id.to_s}
+                  .leaderboard_title
+                    %i.icon.icon-leaderboard
+                    = area.name
+                    
+      %hr{"aria-hidden": true} 
+        
         
         
       .label Download the Traipse App

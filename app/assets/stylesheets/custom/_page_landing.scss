@@ -262,51 +262,6 @@
 		}
 	}
 
-	.list {
-		ul {
-			margin: {
-				top: $padding / 2;
-			}
-
-			li {
-				position: relative;
-
-				& + li {
-					margin: {
-						top: $padding / 2;
-					}
-				}
-			}
-		}
-
-		a {
-			display: block;
-			color: get_color(text);
-			font-size: 90%;
-
-			&:hover {
-				color: get_color(primary);
-			}
-		}
-
-		.list_title {
-			font: {
-				family: $font_family_header;
-				size: 130%;
-			}
-			line: {
-				height: 120%;
-			}
-		}
-
-		.list_info {
-			@include opacity(50);
-		}
-	}
-
-	.icon {
-	}
-
 	.duration2 {
 		width: 120px;
 		height: 120px;
@@ -478,27 +433,6 @@
 				left: -($padding);
 			}
 		}
-
-		.icon {
-			position: absolute;
-			left: -($icon_size + 8px);
-			top: 50%;
-			z-index: 100;
-
-			margin: {
-				top: -($icon_size / 2);
-			}
-		}
-
-		.locations {
-			.icon {
-				top: 2px;
-
-				margin: {
-					top: 0px;
-				}
-			}
-		}
 	}
 
 	@include not_desktop() {
@@ -556,33 +490,6 @@
 			margin: {
 				top: -3px;
 				right: 4px;
-			}
-		}
-
-		.list {
-			ul {
-				li {
-					margin: {
-						top: ($padding * .75) !important;
-					}
-				}
-			}
-		}
-
-		.locations,
-		.tours { //only these since they have icons
-			.list_title,
-			.list_info {
-				padding: {
-					left: 30px;
-				}
-
-				.icon {
-					margin: {
-						top: -1px;
-						left: -30px;
-					}
-				}
 			}
 		}
 	}

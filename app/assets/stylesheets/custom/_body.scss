@@ -162,6 +162,9 @@ hr {
 	margin: 0px;
 	margin: {
 		top: $padding;
+		right: -($padding / 2);
+		left: -($padding / 2);
+
 	}
 }
 
@@ -180,6 +183,12 @@ strong {
 
 .clip {
 	@include hide_overflow();
+}
+
+.clip_desktop {
+	@include on_desktop() {
+		@include hide_overflow();
+	}
 }
 
 .padded {

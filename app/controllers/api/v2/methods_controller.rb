@@ -131,7 +131,7 @@ class Api::V2::MethodsController < ApplicationController
 
   def answer
     params.permit!
-    if (params[:location_id] || params[:tour_id]) && params[:challenge_id]
+    if (params[:location_id] || params[:tour_id] || params[:custom_traipse_id]) && params[:challenge_id]
       
       if params[:created_at]
         c_at = Time.at(Integer(params[:created_at]) / 1000.0)
@@ -192,7 +192,9 @@ class Api::V2::MethodsController < ApplicationController
       
       #TODO: update to handle multiple tours per challenge (shouldn't happen but is possible in data model)
       #      would need to know which area they were answerng for OR update the output format to allow for multiple area 
-      if challenge.tours && challenge.tours.length > 0
+      if challenge.areas_id
+        area_id = challenge.area_id
+      elsif challenge.tours && challenge.tours.length > 0
         area_id = challenge.tours[0].area_id
       else
         #TODO: need to handle multiple areas per locaiton
@@ -207,7 +209,7 @@ class Api::V2::MethodsController < ApplicationController
           #new correct answer
           
           points = 0
-          if challenge.tours && challenge.tours[0]
+          if params[:custom_traipse_id] || challenge.tours && challenge.tours[0]
             points = 25 - (hints.size * 2)
           else
             points = (challenge.difficulty * 2) - (hints.size * 2)
@@ -313,7 +315,7 @@ class Api::V2::MethodsController < ApplicationController
       failed_transaction
     end
     
-    user_area = UserArea.find_or_create_by(user_id: user.id, area_id: area_id)
+    user_area = UserArea.find_or_create_by([user_id: user.id, area_id: area_id])
       
     #if social_share && social_share.reward_points > 0
       #points already granted for this
@@ -349,6 +351,173 @@ class Api::V2::MethodsController < ApplicationController
       end
     else
       custom_error(["No notification instance id passed to retrieve - ensure that the request contains an id parameter"])
+    end
+  end
+  
+  def custom_traipse
+    params.permit!
+    
+    if params[:custom_traipse_id]
+      #get custom traipse
+      
+      @custom_traipse = CustomTraipse.includes(:challenge, :locations).find(params[:custom_traipse_id])
+      
+      if(!@custom_traipse.nil?)
+        if @custom_traipse.user_id == current_user.id || @custom_traipse.shared?
+          @the_challenge = @custom_traipse.challenge
+          @locations = @custom_traipse.locations
+          
+        else
+          custom_error(["Sorry, you don't have permission to access custom traipse " + params[:custom_traipse_id] + "!"])
+        end
+      else
+        custom_error(["Custom traipse " + params[:custom_traipse_id] + " not found!"])
+      end
+    else
+      #create custom traipse
+              #filters to apply for challenge selection
+        # area
+        # num stops
+        # not done it yet
+        # categories
+        # !difficulty
+        
+      if params[:area_id]
+        if !Area.find(params[:area_id]).nil?
+          if params[:location_ids]
+            num_locations = params[:location_ids].size
+            @locations = Location.where("id IN (?)", params[:location_ids])
+            num_locations_found = @locations.size
+            if num_locations_found == num_locations
+              base_scope = Challenge.joins(:solutions).left_joins(:hints, :answers, :challenge_categories).where(area_id: params[:area_id])
+              #area_challenges_scope = base_scope.where('answers.user_id': current_user.id).or(base_scope.where('answers.user_id': nil)).group('challenges.id')
+              #long_enough_scope = area_challenges_scope.having('count(DISTINCT hints.id) <= ?', num_locations)
+              #not_done_it_scope = long_enough_scope.having('count(DISTINCT answers.id) = ?', 0)
+              
+              @the_challenge = nil
+              chosen_categories_scope = nil
+              
+              #TODO: add on difficulty filter
+              
+              if params[:category_ids]
+                begin
+                  chosen_categories_scope = base_scope.where('answers.user_id': current_user.id).or(base_scope.where('answers.user_id': nil)).where('challenge_categories.id IN (?)', params[:category_ids]).group('challenges.id').having('count(DISTINCT hints.id) <= ?', num_locations).having('count(DISTINCT answers.id) = ?', 0)
+                  
+                  #chosen_categories_scope = not_done_it_scope.where('challenge_categories.id IN (?)', params[:category_ids])
+                  @the_challenge = chosen_categories_scope.order("RANDOM()").first
+                rescue ActiveRecord::RecordNotFound
+                  @the_challenge = nil
+                end
+              end
+              
+              if @the_challenge.nil?
+                begin
+                  not_done_it_scope = base_scope.where('answers.user_id': current_user.id).or(base_scope.where('answers.user_id': nil)).group('challenges.id').having('count(DISTINCT hints.id) <= ?', num_locations).having('count(DISTINCT answers.id) = ?', 0)
+                  
+                  @the_challenge = not_done_it_scope.order("RANDOM()").first
+                rescue ActiveRecord::RecordNotFound
+                  @the_challenge = nil
+                end
+              end
+              if @the_challenge.nil?
+                begin
+                  long_enough_scope = base_scope.where('answers.user_id': current_user.id).or(base_scope.where('answers.user_id': nil)).group('challenges.id').having('count(DISTINCT hints.id) <= ?', num_locations)
+                  @the_challenge = long_enough_scope.first
+                rescue ActiveRecord::RecordNotFound
+                  @the_challenge = nil
+                end
+              end
+              if @the_challenge.nil?
+                begin
+                  area_challenges_scope = base_scope.where('answers.user_id': current_user.id).or(base_scope.where('answers.user_id': nil)).group('challenges.id')
+                  @the_challenge = area_challenges_scope.order("RANDOM()").first
+                rescue ActiveRecord::RecordNotFound
+                  @the_challenge = nil
+                end
+              end
+              
+              if !@the_challenge.nil?
+                #create the custom traipse
+                name = params[:name]
+                name = params[:description]
+                @custom_traipse = CustomTraipse.create(area_id: params[:area_id], user_id: current_user.id, challenge_id: @the_challenge.id, shared: false);
+                @custom_traipse.location_ids=params[:location_ids]
+              
+                #TODO apply ordering info to location ids when adding them
+                
+                if @custom_traipse.save
+                  @custom_traipse
+                  #@the_challenge
+                  #@locations
+                else
+                  failed_transaction
+                end
+              else
+                custom_error(["No suitable challenge could be found to create your custom Traipse with..."])
+              end
+            else
+              custom_error(["Only found " + num_locations_found + " of " + num_locations + " passed to create traipse with, aborting custom traipse creation!"])
+            end
+          else
+            custom_error(["No location IDs passed to create custom traipse with!"])
+          end
+        else
+          custom_error(["Area id " + params[:area_id] + " not found!"])
+        end
+      else
+        custom_error(["No area id passed to create custom traipse within!"])
+      end
+    end
+  end
+  
+  def share_custom_traipse
+    params.permit!
+    
+    if params[:custom_traipse_id]
+      #get custom traipse
+      @custom_traipse = CustomTraipse.find(params[:custom_traipse_id])
+      
+      if(!@custom_traipse.nil?)
+        if @custom_traipse.user_id == current_user.id
+          @custom_traipse.shared = true
+          if @custom_traipse.save
+            render json: {success: true, message: 'Marked custom traipse id ' + params[:custom_traipse_id] + " as shared so that it can be retrieved by other users."}
+          else
+            failed_transaction
+          end
+        else
+          custom_error(["Sorry, you don't have permission to access custom traipse " + params[:custom_traipse_id] + "!"])
+        end
+      else
+        custom_error(["Custom traipse " + params[:custom_traipse_id] + " not found!"])
+      end
+    else
+      custom_error(["No custom traipse id passed to share!"])
+    end
+  end
+  
+  def delete_custom_traipse
+    params.permit!
+    
+    if params[:custom_traipse_id]
+      #get custom traipse
+      @custom_traipse = CustomTraipse.find(params[:custom_traipse_id])
+      
+      if(!@custom_traipse.nil?)
+        if @custom_traipse.user_id == current_user.id
+          if @custom_traipse.destroy
+            render json: {success: false, message: 'Custom traipse id ' + params[:custom_traipse_id] + " deleted."}
+          else
+            failed_transaction
+          end
+        else
+          custom_error(["Sorry, you don't have permission to access custom traipse " + params[:custom_traipse_id] + "!"])
+        end
+      else
+        custom_error(["Custom traipse " + params[:custom_traipse_id] + " not found!"])
+      end
+    else
+      custom_error(["No custom traipse id passed to share!"])
     end
   end
 

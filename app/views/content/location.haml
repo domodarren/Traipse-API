@@ -53,17 +53,18 @@
             %a{href: "#{'/content/area/' + area.id.to_s}"}
               = area.name
               
-      - if @location.tours.size > 0
+      - if @tours.size > 0
         .list.tours
           .label Join a Tour
           %ul
-            - @location.tours.each do |tour|
+            - @tours.each do |tour|
               %li
                 %a{href: "#{'/content/tour/' + tour.id.to_s}"}
                   .list_title
                     %i.icon.icon-tour
                     = tour.name
-
+                  .list_info.clip
+                    = tour.description
 
 
 

@@ -4,6 +4,10 @@
     .content
       .logo= image_tag 'logo_traipse_mark.png', alt: "Traipse"
       
+      - if user_signed_in?
+        .navbar
+          = link_to "Log out", destroy_user_session_path, :method => :delete
+          
       %div{role: "text"}
         .label Your Personal
         %h1.page_title{role: "text"} Traipse Account
@@ -24,6 +28,47 @@
         
       %hr{"aria-hidden": true}
       
+      - if current_user
+        .row
+          .col.span_11
+            .list.locations
+              .label Your Locations
+              %ul
+                - if @locations && @locations.size > 0
+                  - @locations.each do |loc|
+                    %li
+                      %a{href: "#{'/locations/' + loc.id.to_s}"}
+                        .list_title
+                          %i.icon.icon-location
+                          = loc.name
+                        .list_info
+                          %address= loc.address
+                - else
+                  %li
+                    None yet!
+                    %a{href: "/locations/new"} Submit a stop
+          .col.span_2
+          .col.span_11
+            .list.tours
+              .label Your Tours
+              %ul
+                - if @tours && @tours.size > 0
+                  - @tours.each do |tou|
+                    %li
+                      %a{href: "#{'/tours/' + tou.id.to_s}"}
+                        .list_title
+                          %i.icon.icon-tour
+                          = tou.name
+                        .list_info.clip
+                          = tou.description
+                - else
+                  %li
+                    None yet!
+                    %a{href: "/tours/new"} Create a tour
+                      
+                        
+        %hr{"aria-hidden": true}
+          
       %div{role: "text"}
         %h2
           We’re here to help

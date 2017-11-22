@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20171120180808) do
+ActiveRecord::Schema.define(version: 20171120234631) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -111,6 +111,30 @@ ActiveRecord::Schema.define(version: 20171120180808) do
     t.index ["custom"], name: "index_challenges_on_custom"
     t.index ["disabled"], name: "index_challenges_on_disabled"
     t.index ["interior"], name: "index_challenges_on_interior"
+  end
+
+  create_table "custom_traipse_locations", force: :cascade do |t|
+    t.bigint "custom_traipse_id"
+    t.bigint "location_id"
+    t.integer "order"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["custom_traipse_id"], name: "index_custom_traipse_locations_on_custom_traipse_id"
+    t.index ["location_id"], name: "index_custom_traipse_locations_on_location_id"
+  end
+
+  create_table "custom_traipses", force: :cascade do |t|
+    t.string "name"
+    t.string "description"
+    t.bigint "area_id"
+    t.bigint "user_id"
+    t.boolean "shared"
+    t.bigint "challenge_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["area_id"], name: "index_custom_traipses_on_area_id"
+    t.index ["challenge_id"], name: "index_custom_traipses_on_challenge_id"
+    t.index ["user_id"], name: "index_custom_traipses_on_user_id"
   end
 
   create_table "gallery_images", id: :serial, force: :cascade do |t|
@@ -392,6 +416,11 @@ ActiveRecord::Schema.define(version: 20171120180808) do
   add_foreign_key "challenge_categories", "categories"
   add_foreign_key "challenge_categories", "challenges"
   add_foreign_key "challenges", "areas"
+  add_foreign_key "custom_traipse_locations", "custom_traipses"
+  add_foreign_key "custom_traipse_locations", "locations"
+  add_foreign_key "custom_traipses", "areas"
+  add_foreign_key "custom_traipses", "challenges"
+  add_foreign_key "custom_traipses", "users"
   add_foreign_key "geofenced_notifications", "areas"
   add_foreign_key "geofenced_notifications", "locations"
   add_foreign_key "push_notification_instances", "push_notifications"

@@ -6,8 +6,12 @@ class ContentController < ApplicationController
     if current_user
       if @admin_rights
         redirect_to '/areas'
+      else
+        @locations = Location.where('user_id = ?', current_user.id)
+        @tours = Tour.where('user_id = ?', current_user.id)
       end
     else
+      
       
     end
   end
@@ -16,7 +20,8 @@ class ContentController < ApplicationController
   
   
   def location
-    @location = Location.includes(:location_challenges, :challenges, :availabilities).find(params[:id])
+    @location = Location.includes(:location_challenges, :challenges, :availabilities).where(disabled: false).find(params[:id])
+    @tours = @location.tours.where(disabled: false, approved: true)
     
     @title = @location.name
     
@@ -32,8 +37,8 @@ class ContentController < ApplicationController
 
   def area
     @area = Area.find(params[:id])
-    @locations = Location.joins(:area_locations).where('area_locations.area_id = ?', params[:id]).order(name: :asc)
-    @tours = Tour.where('area_id =?', params[:id]).order(name: :asc)
+    @locations = Location.joins(:area_locations).where('area_locations.area_id': params[:id], 'area_locations.approved': true, disabled: false).order(name: :asc)
+    @tours = Tour.where(area_id: params[:id], disabled: false, approved: true).order(name: :asc)
     @title = @area.name
     
     @og_type = "place"
@@ -46,7 +51,7 @@ class ContentController < ApplicationController
   end
 
   def tour
-    @tour = Tour.includes({:tour_locations => :location}, :area).order('tour_locations.order ASC').find(params[:id])
+    @tour = Tour.includes({:tour_locations => :location}, :area).where('locations.disabled': false, disabled: false, approved: true).order('tour_locations.order ASC').find(params[:id])
     
     if @tour.area_id?
       @title = @tour.area.name + " - " + @tour.name
@@ -62,6 +67,27 @@ class ContentController < ApplicationController
     @og_image = @tour.picture.url(:large)
     
     @start_loc = @tour.tour_locations.order(:order).first.location
+    
+    @og_lat = @start_loc.lat
+    @og_lng = @start_loc.lng
+  end
+  
+  def custom_traipse
+    @custom_traipse = CustomTraipse.includes({:custom_traipse_locations => :location}, :area).where('locations.disabled': false).find(params[:id])
+    
+    if @custom_traipse.area_id?
+      @title = @custom_traipse.area.name + " - " + @custom_traipse.name
+    else
+      @title = @tour.name
+    end
+    @area_url = "/content/area/" + @custom_traipse.area_id.to_s
+    
+    @og_type = "place"
+    @og_url = request.base_url + "/content/custom_traipse/" + @custom_traipse.id.to_s
+    @og_title = @custom_traipse.name
+    @og_description = @custom_traipse.description
+    
+    @start_loc = @custom_traipse.custom_traipse_locations.order(:order).first.location
     
     @og_lat = @start_loc.lat
     @og_lng = @start_loc.lng
@@ -89,7 +115,7 @@ class ContentController < ApplicationController
           end
         end
         
-      else
+      elsif !@user_areas[0].nil?
         @user_areas[0].highlight = true
       end
       

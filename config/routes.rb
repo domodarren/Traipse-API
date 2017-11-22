@@ -64,6 +64,12 @@ Rails.application.routes.draw do
       post 'users/log_in'
       delete 'users/log_out'
       
+      #custom_traipse
+      post 'methods/custom_traipse', to: 'methods#custom_traipse'
+      get 'methods/custom_traipse', to: 'methods#custom_traipse'
+      delete 'methods/custom_traipse', to: 'methods#delete_custom_traipse'
+      post 'methods/share_custom_traipse', to: 'methods#share_custom_traipse'
+      get 'methods/share_custom_traipse', to: 'methods#share_custom_traipse'
     end
     
     #legacy app adapter
