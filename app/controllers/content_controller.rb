@@ -73,7 +73,7 @@ class ContentController < ApplicationController
   end
   
   def custom_traipse
-    @custom_traipse = CustomTraipse.includes({:custom_traipse_locations => :location}, :area).where('locations.disabled': false).find(params[:id])
+    @custom_traipse = CustomTraipse.includes({:custom_traipse_locations => :location}, :area).where('locations.disabled': false, shared: true).find(params[:id])
     
     if !@custom_traipse.area.nil?
       @title = @custom_traipse.area.name + " - " + @custom_traipse.name.to_s
