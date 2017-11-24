@@ -69,6 +69,7 @@ class Api::V2::MethodsController < ApplicationController
     @challenges = current_user.challenges_completed
     @points = current_user.total_points
     @user_areas = current_user.user_areas
+    @custom_traipses = current_user.custom_traipses
   end
 
   def register_device
@@ -386,7 +387,7 @@ class Api::V2::MethodsController < ApplicationController
         if !Area.find(params[:area_id]).nil?
           if params[:location_ids]
             num_locations = params[:location_ids].size
-            @locations = Location.where("id IN (?)", params[:location_ids])
+            @locations = Location.joins(:area_locations).where("id IN (?) AND area_locations.area_id = ?", params[:location_ids], params[:area_id])
             num_locations_found = @locations.size
             if num_locations_found == num_locations
               base_scope = Challenge.joins(:solutions).left_joins(:hints, :answers, :challenge_categories).where(area_id: params[:area_id])
