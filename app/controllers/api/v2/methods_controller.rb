@@ -473,7 +473,7 @@ class Api::V2::MethodsController < ApplicationController
                 #create the custom traipse
                 name = params[:name]
                 if name.blank?
-                  name = current_user.name + "'s custom Traipse"
+                  name = current_user.name.to_s + "'s Custom Traipse"
                 end
                 description = params[:description]
                 if description.blank?
