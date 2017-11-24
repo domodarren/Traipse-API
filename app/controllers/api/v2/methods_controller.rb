@@ -472,8 +472,14 @@ class Api::V2::MethodsController < ApplicationController
               if !@the_challenge.nil?
                 #create the custom traipse
                 name = params[:name]
-                name = params[:description]
-                @custom_traipse = CustomTraipse.create(area_id: params[:area_id], user_id: current_user.id, challenge_id: @the_challenge.id, shared: false);
+                if name.blank?
+                  name = current_user.name + "'s custom Traipse"
+                end
+                description = params[:description]
+                if description.blank?
+                  description = "generated on " + Time.now.strftime("%d %b %Y")
+                end
+                @custom_traipse = CustomTraipse.create(area_id: params[:area_id], user_id: current_user.id, challenge_id: @the_challenge.id, name: name, description: description, shared: false);
                 @custom_traipse.location_ids=params[:location_ids]
               
                 #TODO apply ordering info to location ids when adding them

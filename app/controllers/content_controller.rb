@@ -75,10 +75,10 @@ class ContentController < ApplicationController
   def custom_traipse
     @custom_traipse = CustomTraipse.includes({:custom_traipse_locations => :location}, :area).where('locations.disabled': false).find(params[:id])
     
-    if @custom_traipse.area_id?
-      @title = @custom_traipse.area.name + " - " + @custom_traipse.name
+    if !@custom_traipse.area.nil?
+      @title = @custom_traipse.area.name + " - " + @custom_traipse.name.to_s
     else
-      @title = @tour.name
+      @title = @custom_traipse.name
     end
     @area_url = "/content/area/" + @custom_traipse.area_id.to_s
     
