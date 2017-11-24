@@ -419,7 +419,7 @@ class Api::V2::MethodsController < ApplicationController
         if !Area.find(params[:area_id]).nil?
           if params[:location_ids]
             num_locations = params[:location_ids].size
-            @locations = Location.joins(:area_locations).where("id IN (?) AND area_locations.area_id = ?", params[:location_ids], params[:area_id])
+            @locations = Location.joins(:area_locations).where("locations.id IN (?) AND area_locations.area_id = ?", params[:location_ids], params[:area_id])
             num_locations_found = @locations.size
             if num_locations_found == num_locations
               base_scope = Challenge.joins(:solutions).left_joins(:hints, :answers, :challenge_categories).where(area_id: params[:area_id])
