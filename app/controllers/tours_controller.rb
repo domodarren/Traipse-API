@@ -23,7 +23,29 @@ class ToursController < ApplicationController
 
   def show
     if @admin_rights
-      @tour = Tour.includes({:tour_locations => :location}).order('tour_locations.order ASC').find(params[:id])
+      @tour = Tour.select("tours.*, count(DISTINCT answers_today.user_id) AS count_today, count(DISTINCT answers_this_week.user_id) AS count_this_week, count(DISTINCT answers_this_month.user_id) AS count_this_month, count(DISTINCT answers_this_year.user_id) AS count_this_year")
+      .joins('LEFT JOIN tour_locations ON tour_locations.tour_id=tours.id')
+      .joins('LEFT JOIN location_challenges on location_challenges.location_id=tour_locations.location_id')
+      .joins('LEFT JOIN answers AS answers_today ON answers_today.challenge_id=location_challenges.challenge_id AND answers_today.updated_at > (NOW()::timestamp - interval \'1 day\')')
+      .joins('LEFT JOIN answers AS answers_this_week ON answers_this_week.challenge_id=location_challenges.challenge_id AND answers_this_week.updated_at > (NOW()::timestamp - interval \'7 days\')')
+      .joins('LEFT JOIN answers AS answers_this_month ON answers_this_month.challenge_id=location_challenges.challenge_id AND answers_this_month.updated_at > (NOW()::timestamp - interval \'28 days\')')
+      .joins('LEFT JOIN answers AS answers_this_year ON answers_this_year.challenge_id=location_challenges.challenge_id AND answers_this_year.updated_at > (NOW()::timestamp - interval \'365 days\')')
+      .group('tours.id')
+      .find(params[:id])
+      
+      @tour_locations = TourLocation.select("tour_locations.*, locations.*, count(DISTINCT answers_today.user_id) AS count_today, count(DISTINCT answers_this_week.user_id) AS count_this_week, count(DISTINCT answers_this_month.user_id) AS count_this_month, count(DISTINCT answers_this_year.user_id) AS count_this_year")
+      .joins('JOIN locations on locations.id=tour_locations.location_id')
+      .joins('LEFT JOIN location_challenges on location_challenges.location_id=locations.id')
+      .joins('LEFT JOIN answers AS answers_today ON answers_today.challenge_id=location_challenges.challenge_id AND answers_today.updated_at > (NOW()::timestamp - interval \'1 day\')')
+      .joins('LEFT JOIN answers AS answers_this_week ON answers_this_week.challenge_id=location_challenges.challenge_id AND answers_this_week.updated_at > (NOW()::timestamp - interval \'7 days\')')
+      .joins('LEFT JOIN answers AS answers_this_month ON answers_this_month.challenge_id=location_challenges.challenge_id AND answers_this_month.updated_at > (NOW()::timestamp - interval \'28 days\')')
+      .joins('LEFT JOIN answers AS answers_this_year ON answers_this_year.challenge_id=location_challenges.challenge_id AND answers_this_year.updated_at > (NOW()::timestamp - interval \'365 days\')')
+      .includes(:location)
+      .where('tour_locations.tour_id=?', params[:id])
+      .group('tour_locations.id, locations.id')
+      .order('tour_locations.order ASC')
+      
+      
     else
       redirect_to request.base_url + "/content/tour/" + params[:id].to_s
     end

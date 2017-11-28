@@ -88,53 +88,62 @@
                 %th this year
             %tbody
               %tr
-                %td= @active_day
-                %td= @active_week
-                %td= @active_month
-                %td= @active_year
+                %td= @area.count_today
+                %td= @area.count_this_week
+                %td= @area.count_this_month
+                %td= @area.count_this_year
                   
     
-    - if @tours.count > 0
-      .row
-        #area_tours_container.table-container
-          %h4.table-header 
-            %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#area_tours_container", "href" => "#area_tours_collapse"} Tours (#{@tours.size})
-          #area_tours_collapse.table-body.collapse
-            %table.table
-              %thead
+
+    .row
+      #area_tours_container.table-container
+        %h4.table-header 
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#area_tours_container", "href" => "#area_tours_collapse"} Tours (#{@tours.length})
+        #area_tours_collapse.table-body.collapse
+          %table.table
+            %thead
+              %tr
+                %th Name
+                %th Description
+                %th Has Challenge?
+                %th Duration
+                %th Approved
+                %th Disabled
+                %th active 24hrs
+                %th active week
+                %th active month
+                %th active year
+                %th
+                %th
+            %tbody
+              - @tours.each do |tour|
                 %tr
-                  %th Name
-                  %th Description
-                  %th Has Challenge?
-                  %th Duration
-                  %th Approved
-                  %th Disabled
-                  %th
-                  %th
-              %tbody
-                - @tours.each do |tour|
-                  %tr
-                    %td= tour.name
-                    %td= tour.description
-                    - if tour.challenge == 0
-                      %td No
+                  %td= tour.name
+                  %td= tour.description
+                  - if tour.challenge == 0
+                    %td No
+                  - else
+                    %td Yes
+                  %td= tour.duration
+                  %td
+                    - if tour.approved
+                      %i.glyphicon.glyphicon-ok
                     - else
-                      %td Yes
-                    %td= tour.duration
-                    %td
-                      - if tour.approved
-                        %i.glyphicon.glyphicon-ok
-                      - else
-                        %i.glyphicon.glyphicon-remove
-                    %td
-                      - if tour.disabled
-                        %i.glyphicon.glyphicon-remove
-                    %td= link_to 'Show', tour
-                    %td= link_to 'Edit', edit_tour_path(tour)
+                      %i.glyphicon.glyphicon-remove
+                  %td
+                    - if tour.disabled
+                      %i.glyphicon.glyphicon-remove
+                  
+                  %td= tour.count_today
+                  %td= tour.count_this_week
+                  %td= tour.count_this_month
+                  %td= tour.count_this_year
+                  %td= link_to 'Show', tour
+                  %td= link_to 'Edit', edit_tour_path(tour)
 
 
 
-    - if @locations.count > 0
+    - if @locations.size > 0
       .row
         #area_locations_container.table-container
           %h4.table-header
@@ -149,6 +158,10 @@
                   %th Approved?
                   %th Disabled?
                   %th Notes
+                  %th active 24hrs
+                  %th active week
+                  %th active month
+                  %th active year
                   %th
                   %th
               %tbody
@@ -167,6 +180,10 @@
                       - if location.disabled
                         %i.glyphicon.glyphicon-remove
                     %td= location.notes
+                    %td= location.count_today
+                    %td= location.count_this_week
+                    %td= location.count_this_month
+                    %td= location.count_this_year
                     %td= link_to 'Show', location
                     %td= link_to 'Edit', edit_location_path(location)
     

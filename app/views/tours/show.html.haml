@@ -116,6 +116,25 @@
                   %td.image_bg= image_tag @tour.sponsor_splash_picture.url(:thumb)
                   %td.image_bg= image_tag @tour.sponsor_picture.url(:thumb)
 
+    %br
+    %br
+    .row
+      .table-container
+        %h4.table-header User Activity
+        .table-body
+          %table.table
+            %thead
+              %tr
+                %th Active 24hrs
+                %th Active week
+                %th Active month
+                %th Active year
+            %tbody
+              %td= @tour.count_today
+              %td= @tour.count_this_week
+              %td= @tour.count_this_month
+              %td= @tour.count_this_year
+
     - if @tour.challenge
       %br
       %br
@@ -137,41 +156,49 @@
                   %td= "#{@tour.challenge.difficulty}/5"
                   %td= @tour.challenge.success_text
 
-    - if @tour.locations.count > 0
-      %br
-      %br
-      .row
-        .table-container
-          %h4.table-header Tour Locations
-          .table-body
-            %table.table
-              %thead
+
+    %br
+    %br
+    .row
+      .table-container
+        %h4.table-header Tour Locations
+        .table-body
+          %table.table
+            %thead
+              %tr
+                %th Name
+                %th Address
+                %th Latitude
+                %th Longitude
+                %th Disabled
+                %th Notes
+                %th Active 24hrs
+                %th Active week
+                %th Active month
+                %th Active year
+                %th order
+                %th
+                %th
+            %tbody
+              - @tour_locations.each do |tour_location|
                 %tr
-                  %th Name
-                  %th Address
-                  %th Latitude
-                  %th Longitude
-                  %th Disabled
-                  %th Notes
-                  %th Order
-                  %th
-                  %th
-              %tbody
-                - @tour.tour_locations.each do |tour_location|
-                  %tr
-                    %td= tour_location.location.name
-                    %td= tour_location.location.address
-                    %td= tour_location.location.lat
-                    %td= tour_location.location.lng
-                    - if tour_location.location.disabled
-                      %td
-                        %i.glyphicon.glyphicon-remove
-                    - else
-                      %td
-                    %td= tour_location.location.notes
-                    %td= tour_location.order
-                    %td= link_to 'Show', tour_location.location
-                    %td= link_to 'Edit', edit_location_path(tour_location.location)
+                  %td= tour_location.location.name
+                  %td= tour_location.location.address
+                  %td= tour_location.location.lat
+                  %td= tour_location.location.lng
+                  - if tour_location.location.disabled
+                    %td
+                      %i.glyphicon.glyphicon-remove
+                  - else
+                    %td
+                  %td= tour_location.location.notes
+                  %td= tour_location.count_today
+                  %td= tour_location.count_this_week
+                  %td= tour_location.count_this_month
+                  %td= tour_location.count_this_year
+                  %td= tour_location.order
+                  %td= link_to 'Show', tour_location.location
+                  %td= link_to 'Edit', edit_location_path(tour_location.location)
 
 :javascript
   

@@ -47,38 +47,32 @@
       %thead
         %tr
           %th Name
-          %th # of Locations
-          %th # of Tours
-          %th # of Custom Challenges
           %th Intro text
-          %th Intro image
-          %th Intro URL
-          %th Actions
+          %th # Locations
+          %th # Tours
+          %th # Custom Challenges
+          %th active 24hrs
+          %th week
+          %th month
+          %th year
+          %th 
       %tbody
         - @areas.each do |area|
           %tr
             %td= area.name
-            %td= area.locations.size
-            %td= area.tours.size
-            %td= area.challenges.size
             - if area.intro_text?
               %td
                 %i.glyphicon.glyphicon-ok
             - else
               %td
                 %i.glyphicon.glyphicon-remove
-            - if area.intro_image?
-              %td
-                %i.glyphicon.glyphicon-ok
-            - else
-              %td
-                %i.glyphicon.glyphicon-remove
-            - if area.url?
-              %td
-                %i.glyphicon.glyphicon-ok
-            - else
-              %td
-                %i.glyphicon.glyphicon-remove
+            %td= area.locations.size
+            %td= area.tours.size
+            %td= area.challenges.size
+            %td= area.count_today
+            %td= area.count_this_week
+            %td= area.count_this_month
+            %td= area.count_this_year
             
             %td
               = link_to 'View', area

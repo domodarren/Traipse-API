@@ -11,31 +11,58 @@ class AreasController < ApplicationController
   end
 
   def index
-    @areas = Area.all
+    @areas = Area.all.select("areas.*, count(DISTINCT answers_today.user_id) AS count_today, count(DISTINCT answers_this_week.user_id) AS count_this_week, count(DISTINCT answers_this_month.user_id) AS count_this_month, count(DISTINCT answers_this_year.user_id) AS count_this_year")
+    .joins('LEFT JOIN area_locations ON area_locations.area_id=areas.id')
+    .joins('LEFT JOIN location_challenges on location_challenges.location_id=area_locations.location_id')
+    .joins('LEFT JOIN answers AS answers_today ON answers_today.challenge_id=location_challenges.challenge_id AND answers_today.updated_at > (NOW()::timestamp - interval \'1 day\')')
+    .joins('LEFT JOIN answers AS answers_this_week ON answers_this_week.challenge_id=location_challenges.challenge_id AND answers_this_week.updated_at > (NOW()::timestamp - interval \'7 days\')')
+    .joins('LEFT JOIN answers AS answers_this_month ON answers_this_month.challenge_id=location_challenges.challenge_id AND answers_this_month.updated_at > (NOW()::timestamp - interval \'28 days\')')
+    .joins('LEFT JOIN answers AS answers_this_year ON answers_this_year.challenge_id=location_challenges.challenge_id AND answers_this_year.updated_at > (NOW()::timestamp - interval \'365 days\')')
+    .order(name: :asc)
+    .group('areas.id')
   end
 
   def show
     #ids = Location.near([@area.lat, @area.lng], @area.radius_miles).map(&:id) + AreaLocation.where('area_id = ?', @area.id).pluck(:location_id)
     #@locations = Location.where(id: ids.uniq).order(name: :asc)
-    @locations = Location.joins(:area_locations).includes(:area_locations).where('area_locations.area_id=?', @area.id).order(name: :asc)
-    @tours = Tour.where('area_id =?', @area.id).order(name: :asc)
+    @locations = Location.select("count(DISTINCT answers_today.user_id) AS count_today, count(DISTINCT answers_this_week.user_id) AS count_this_week, count(DISTINCT answers_this_month.user_id) AS count_this_month, count(DISTINCT answers_this_year.user_id) AS count_this_year, locations.*")
+    .joins(:area_locations)
+    .joins('LEFT JOIN location_challenges on location_challenges.location_id=locations.id')
+    .joins('LEFT JOIN answers AS answers_today ON answers_today.challenge_id=location_challenges.challenge_id AND answers_today.updated_at > (NOW()::timestamp - interval \'1 day\')')
+    .joins('LEFT JOIN answers AS answers_this_week ON answers_this_week.challenge_id=location_challenges.challenge_id AND answers_this_week.updated_at > (NOW()::timestamp - interval \'7 days\')')
+    .joins('LEFT JOIN answers AS answers_this_month ON answers_this_month.challenge_id=location_challenges.challenge_id AND answers_this_month.updated_at > (NOW()::timestamp - interval \'28 days\')')
+    .joins('LEFT JOIN answers AS answers_this_year ON answers_this_year.challenge_id=location_challenges.challenge_id AND answers_this_year.updated_at > (NOW()::timestamp - interval \'365 days\')')
+    .where('area_locations.area_id=?', @area.id)
+    .group('locations.id')
+    .order(name: :asc)
+    
+    @tours = Tour.select("tours.*, count(DISTINCT answers_today.user_id) AS count_today, count(DISTINCT answers_this_week.user_id) AS count_this_week, count(DISTINCT answers_this_month.user_id) AS count_this_month, count(DISTINCT answers_this_year.user_id) AS count_this_year")
+    .joins('LEFT JOIN tour_locations ON tour_locations.tour_id=tours.id')
+    .joins('LEFT JOIN location_challenges on location_challenges.location_id=tour_locations.location_id')
+    .joins('LEFT JOIN answers AS answers_today ON answers_today.challenge_id=location_challenges.challenge_id AND answers_today.updated_at > (NOW()::timestamp - interval \'1 day\')')
+    .joins('LEFT JOIN answers AS answers_this_week ON answers_this_week.challenge_id=location_challenges.challenge_id AND answers_this_week.updated_at > (NOW()::timestamp - interval \'7 days\')')
+    .joins('LEFT JOIN answers AS answers_this_month ON answers_this_month.challenge_id=location_challenges.challenge_id AND answers_this_month.updated_at > (NOW()::timestamp - interval \'28 days\')')
+    .joins('LEFT JOIN answers AS answers_this_year ON answers_this_year.challenge_id=location_challenges.challenge_id AND answers_this_year.updated_at > (NOW()::timestamp - interval \'365 days\')')
+    .where('area_id=?', @area.id)
+    .order(name: :asc)
+    .group('tours.id')
+  
+    
     @geofenced_notifications = GeofencedNotification.includes(:location).where('area_id=?', @area.id)
     @push_notifications = PushNotification.includes(:push_notification_instances).where('area_id=?', @area.id)
     @challenges = Challenge.includes(:hints, :solutions).where('area_id=?', @area.id)
     
-    active_scope = Answer.joins(:challenge => {:location_challenges => {:location => :area_locations}}).where("area_locations.area_id = ?", @area.id)
-    now = Date.today
-    @active_year = active_scope.where("answers.updated_at > ?", (now - 365)).count("DISTINCT answers.user_id")
-    @active_month = active_scope.where("answers.updated_at > ?", (now - 30)).count("DISTINCT answers.user_id")
-    @active_week = active_scope.where("answers.updated_at > ?", (now - 7)).count("DISTINCT answers.user_id")
-    @active_day = active_scope.where("answers.updated_at > ?", (now - 1)).count("DISTINCT answers.user_id")
+    @area = Area.select("areas.*, count(DISTINCT answers_today.user_id) AS count_today, count(DISTINCT answers_this_week.user_id) AS count_this_week, count(DISTINCT answers_this_month.user_id) AS count_this_month, count(DISTINCT answers_this_year.user_id) AS count_this_year")
+    .joins('LEFT JOIN area_locations ON area_locations.area_id=areas.id')
+    .joins('LEFT JOIN location_challenges on location_challenges.location_id=area_locations.location_id')
+    .joins('LEFT JOIN answers AS answers_today ON answers_today.challenge_id=location_challenges.challenge_id AND answers_today.updated_at > (NOW()::timestamp - interval \'1 day\')')
+    .joins('LEFT JOIN answers AS answers_this_week ON answers_this_week.challenge_id=location_challenges.challenge_id AND answers_this_week.updated_at > (NOW()::timestamp - interval \'7 days\')')
+    .joins('LEFT JOIN answers AS answers_this_month ON answers_this_month.challenge_id=location_challenges.challenge_id AND answers_this_month.updated_at > (NOW()::timestamp - interval \'28 days\')')
+    .joins('LEFT JOIN answers AS answers_this_year ON answers_this_year.challenge_id=location_challenges.challenge_id AND answers_this_year.updated_at > (NOW()::timestamp - interval \'365 days\')')
+    .order(name: :asc)
+    .group('areas.id')
+    .find(params[:id])
     
-    #    SELECT DISTINCT a.user_id AS user_id 
-#		FROM answers a 
-#		JOIN challenges c ON a.challenge_id=c.id
-#		JOIN location_challenges lc ON c.id=lc.challenge_id
-#		JOIN area_locations al ON al.location_id=lc.location_id
-#		WHERE al.area_id=1 AND a.updated_at >= '2017-01-01'
   end
 
   def new

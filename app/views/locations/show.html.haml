@@ -70,6 +70,25 @@
     %br
     .row
       .table-container
+        %h4.table-header User Activity
+        .table-body
+          %table.table
+            %thead
+              %tr
+                %th Active 24hrs
+                %th Active week
+                %th Active month
+                %th Active year
+            %tbody
+              %td= @location.count_today
+              %td= @location.count_this_week
+              %td= @location.count_this_month
+              %td= @location.count_this_year
+              
+    %br
+    %br
+    .row
+      .table-container
         %h4.table-header Address Details
         .table-body
           %table.table
