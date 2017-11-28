@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20171120234631) do
+ActiveRecord::Schema.define(version: 20171128143841) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -290,7 +290,10 @@ ActiveRecord::Schema.define(version: 20171120234631) do
     t.integer "reward_points"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "custom_traipse_id"
+    t.string "type", default: "facebook"
     t.index ["area_id"], name: "index_social_shares_on_area_id"
+    t.index ["custom_traipse_id"], name: "index_social_shares_on_custom_traipse_id"
     t.index ["location_id"], name: "index_social_shares_on_location_id"
     t.index ["tour_id"], name: "index_social_shares_on_tour_id"
     t.index ["user_id"], name: "index_social_shares_on_user_id"
@@ -427,6 +430,7 @@ ActiveRecord::Schema.define(version: 20171120234631) do
   add_foreign_key "push_notification_instances", "users"
   add_foreign_key "push_notifications", "areas"
   add_foreign_key "social_shares", "areas"
+  add_foreign_key "social_shares", "custom_traipses"
   add_foreign_key "social_shares", "locations"
   add_foreign_key "social_shares", "tours"
   add_foreign_key "social_shares", "users"

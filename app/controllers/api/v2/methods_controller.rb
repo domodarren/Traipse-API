@@ -332,38 +332,49 @@ class Api::V2::MethodsController < ApplicationController
   
   def social
     params.permit!
-    
-    if (params[:location_id] && params[:area_id])
-      social_share = SocialShare.find_or_create_by([area_id: params[:area_id], location_id: params[:location_id], user_id: current_user.id])
-    elsif (params[:tour_id])
-      @tour = Tour.find(params[:tour_id])
-      if @tour
-        social_share = SocialShare.find_or_create_by([area_id: @tour.area_id, tour_id: params[:tour_id], user_id: current_user.id])
+    if (params[:type] == 'facebook' || params[:type] == 'twitter')
+      
+      if (params[:location_id] && params[:area_id])
+        social_share = SocialShare.find_or_create_by([area_id: params[:area_id], location_id: params[:location_id], user_id: current_user.id, type: params[:type]])
+      elsif (params[:tour_id])
+        @tour = Tour.find(params[:tour_id])
+        if @tour
+          social_share = SocialShare.find_or_create_by([area_id: @tour.area_id, tour_id: params[:tour_id], user_id: current_user.id, type: params[:type]])
+        else
+          failed_transaction
+        end
+      elsif (params[:custom_traipse_id])
+        @custom_traipse = CustomTraipse.find(params[:custom_traipse_id])
+        if @custom_traipse
+          social_share = SocialShare.find_or_create_by([area_id: @custom_traipse.area_id, custom_traipse_id: params[:tour_id], user_id: current_user.id, type: params[:type]])
+        else
+          failed_transaction
+        end
+      elsif (params[:area_id])
+        social_share = SocialShare.find_or_create_by([area_id: params[:area_id], user_id: current_user.id, type: params[:type]])
       else
         failed_transaction
       end
-    elsif (params[:area_id])
-      social_share = SocialShare.find_or_create_by([area_id: params[:area_id], user_id: current_user.id])
-    else
-      failed_transaction
-    end
+      
+      user_area = UserArea.find_or_create_by([user_id: user.id, area_id: area_id])
+        
+      #if social_share && social_share.reward_points > 0
+        #points already granted for this
+        
+      if social_share && social_share.reward_points == 0
+        #reward points not granted yet
+        user_area.reward_points += 5
+        user_area.save
+        social_share.reward_points = 5
+      end 
     
-    user_area = UserArea.find_or_create_by([user_id: user.id, area_id: area_id])
-      
-    #if social_share && social_share.reward_points > 0
-      #points already granted for this
-      
-    if social_share && social_share.reward_points == 0
-      #reward points not granted yet
-      user_area.reward_points += 5
-      user_area.save
-      social_share.reward_points = 5
-    end 
-  
-    if social_share.save
-      redirect_to request.base_url + "/api/v2/player_data" and return
+      if social_share.save
+        redirect_to request.base_url + "/api/v2/player_data" and return
+      else
+        failed_transaction
+      end
     else
-      failed_transaction
+      custom_error(["Unknown share type passed: " + params[:type]])
     end
   end
   
