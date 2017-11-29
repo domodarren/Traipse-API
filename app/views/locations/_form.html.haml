@@ -36,6 +36,8 @@
       #location_details_container.table-container
         %h4.table-header
           %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#location_details_container", "href" => "#location_details_collapse"} Location Details
+          = link_to "#", class: "edit-link", onclick: "$('#" + f.options[:html][:id] + "').submit()" do
+            %i.glyphicon.glyphicon-floppy-save
         #location_details_collapse.table-body.collapse.in
           .row
             .col-md-6
@@ -126,6 +128,8 @@
       #areas_copntainer.table-container{ id: "traipse_areas"}      
         %h4.table-header
           %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#areas_copntainer", "href" => "#areas_collapse"} Traipse Areas
+          = link_to "#", class: "edit-link", onclick: "$('#" + f.options[:html][:id] + "').submit()" do
+            %i.glyphicon.glyphicon-floppy-save
         #areas_collapse.table-body.collapse.in
           #traipse-areas
             - if @location.area_ids.length > 0
@@ -141,6 +145,8 @@
       #add_images_container.table-container{ id: "gallery_form"}
         %h4.table-header
           %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#add_images_container", "href" => "#add_images_collapse"} Additional gallery images
+          = link_to "#", class: "edit-link", onclick: "$('#" + f.options[:html][:id] + "').submit()" do
+            %i.glyphicon.glyphicon-floppy-save
         #add_images_collapse.table-body.collapse.in
           #location-gallery
             = f.fields_for :gallery_images, f.object.gallery_images do |gimage|
@@ -152,6 +158,8 @@
       #avail_container.table-container{ id: "avail_form"}
         %h4.table-header
           %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#avail_container", "href" => "#avail_collapse"} Location Availability
+          = link_to "#", class: "edit-link", onclick: "$('#" + f.options[:html][:id] + "').submit()" do
+            %i.glyphicon.glyphicon-floppy-save
         #avail_collapse.table-body.collapse.in
           #location-availability
             = f.fields_for :availabilities, f.object.availabilities.order(:week_day, :start_time) do |availability|
@@ -185,6 +193,8 @@
       #challenge_container.table-container
         %h4.table-header
           %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#challenge_container", "href" => "#challenge_collapse"} Location Challenges
+          = link_to "#", class: "edit-link", onclick: "$('#" + f.options[:html][:id] + "').submit()" do
+            %i.glyphicon.glyphicon-floppy-save
         #challenge_collapse.table-body.collapse.in
           #location-challenges
             = f.fields_for :location_challenges do |challenge|

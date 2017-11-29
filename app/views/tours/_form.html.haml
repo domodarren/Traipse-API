@@ -47,6 +47,8 @@
       #area_container.table-container
         %h4.table-header
           %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#area_container", "href" => "#area_collapse"} Traipse Area
+          = link_to "#", class: "edit-link", onclick: "$('#" + f.options[:html][:id] + "').submit()" do
+            %i.glyphicon.glyphicon-floppy-save
         #area_collapse.table-body.collapse.in
           .row
             .col-md-6
@@ -61,6 +63,8 @@
       #tour_details_container.table-container
         %h4.table-header
           %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#tour_details_container", "href" => "#tour_details_collapse"} Tour Details
+          = link_to "#", class: "edit-link", onclick: "$('#" + f.options[:html][:id] + "').submit()" do
+            %i.glyphicon.glyphicon-floppy-save
         #tour_details_collapse.table-body.collapse.in
           .row
             .col-md-6
@@ -109,6 +113,8 @@
         #tour_sponsor_container.table-container
           %h4.table-header
             %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#tour_sponsor_container", "href" => "#tour_sponsor_collapse"} Tour Sponsor
+            = link_to "#", class: "edit-link", onclick: "$('#" + f.options[:html][:id] + "').submit()" do
+              %i.glyphicon.glyphicon-floppy-save
           #tour_sponsor_collapse.table-body.collapse.in
             .row
               .col-md-6
@@ -165,7 +171,9 @@
       
       #tour_challenge_container.table-container
         %h4.table-header
-          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#tour_challenge_container", "href" => "#tour_challenge_collapse"} Tour Challenges
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#tour_challenge_container", "href" => "#tour_challenge_collapse"} Tour Challenge
+          = link_to "#", class: "edit-link", onclick: "$('#" + f.options[:html][:id] + "').submit()" do
+            %i.glyphicon.glyphicon-floppy-save
         #tour_challenge_collapse.table-body.collapse.in
           #tour-challenges
             = f.fields_for :tour_challenge do |tour_challenge|
@@ -177,6 +185,8 @@
       #tour_locations_container.table-container
         %h4.table-header
           %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#tour_locations_container", "href" => "#tour_locations_collapse"} Tour Locations
+          = link_to "#", class: "edit-link", onclick: "$('#" + f.options[:html][:id] + "').submit()" do
+            %i.glyphicon.glyphicon-floppy-save
         #tour_locations_collapse.table-body.collapse.in
           - if @tour.area_id
             #tour_map

@@ -41,6 +41,8 @@
       #tour_map_container.table-container
         %h4.table-header
           %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#tour_map_container", "href" => "#tour_map_collapse"} Tour Map
+          %a{:class => "edit-link", "href" => "/tours/"+@tour.id.to_s+"/edit"}
+            %i.glyphicon.glyphicon-pencil
         #tour_map_collapse.table-body.collapse.in
           - if @tour.area
             %p
@@ -57,6 +59,8 @@
       #tour_details_container.table-container
         %h4.table-header
           %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#tour_details_container", "href" => "#tour_details_collapse"} Tour Details
+          %a{:class => "edit-link", "href" => "/tours/"+@tour.id.to_s+"/edit#tour_details_container"}
+            %i.glyphicon.glyphicon-pencil
         #tour_details_collapse.table-body.collapse.in
           %table.table
             %thead
@@ -110,6 +114,8 @@
       #tour_sponsor_container.table-container
         %h4.table-header
           %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#tour_sponsor_container", "href" => "#tour_sponsor_collapse"} Tour Sponsor
+          %a{:class => "edit-link", "href" => "/tours/"+@tour.id.to_s+"/edit#tour_sponsor_container"}
+            %i.glyphicon.glyphicon-pencil
         #tour_sponsor_collapse.table-body.collapse
           %table.table
             %thead
@@ -138,6 +144,8 @@
       #tour_challenge_container.table-container
         %h4.table-header
           %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#tour_challenge_container", "href" => "#tour_challenge_collapse"} Tour Challenge
+          %a{:class => "edit-link", "href" => "/tours/"+@tour.id.to_s+"/edit#tour_challenge_container"}
+            %i.glyphicon.glyphicon-pencil
         #tour_challenge_collapse.table-body.collapse
           %table.table
             %thead
@@ -158,6 +166,8 @@
       #tour_locations_container.table-container
         %h4.table-header
           %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#tour_locations_container", "href" => "#tour_locations_collapse"} Tour Locations
+          %a{:class => "edit-link", "href" => "/tours/"+@tour.id.to_s+"/edit#tour_locations_container"}
+            %i.glyphicon.glyphicon-pencil
         #tour_locations_collapse.table-body.collapse
           %table.table
             %thead

@@ -32,14 +32,18 @@
     /* symbol for "collapsed" panels */
     content: "\e080"    /* adjust as needed, taken from bootstrap.css */
 
-.table-header a.collapse-toggle, a.collapse-toggle:focus, a.collapse-toggle:active
+.table-header a.collapse-toggle, a.collapse-toggle:focus, a.collapse-toggle:active, a.edit-link
     text-decoration: none
     color: white
     
-.table-header a.collapse-toggle:hover
+.table-header a.collapse-toggle:hover, a.edit-link:hover
     text-decoration: none
     color: #4cb48a
-
+    
+.table-header a.edit-link
+    float: right
+    font-size: 20px
+    
 // Page content sections
 .main-content
   @include padding
