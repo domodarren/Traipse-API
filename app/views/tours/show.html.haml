@@ -88,6 +88,23 @@
                 - if @tour.picture?
                   %td= image_tag @tour.picture.url(:medium)
     
+    .row
+      #user_activity_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#user_activity_container", "href" => "#user_activity_collapse"} User Activity
+        #user_activity_collapse.table-body.collapse.in
+          %table.table
+            %thead
+              %tr
+                %th Active 24hrs
+                %th Active week
+                %th Active month
+                %th Active year
+            %tbody
+              %td= @tour.count_today
+              %td= @tour.count_this_week
+              %td= @tour.count_this_month
+              %td= @tour.count_this_year
 
     .row
       #tour_sponsor_container.table-container
@@ -115,23 +132,7 @@
                 %td.image_bg= image_tag @tour.sponsor_splash_picture.url(:thumb)
                 %td.image_bg= image_tag @tour.sponsor_picture.url(:thumb)
 
-    .row
-      #user_activity_container.table-container
-        %h4.table-header
-          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#user_activity_container", "href" => "#user_activity_collapse"} User Activity
-        #user_activity_collapse.table-body.collapse
-          %table.table
-            %thead
-              %tr
-                %th Active 24hrs
-                %th Active week
-                %th Active month
-                %th Active year
-            %tbody
-              %td= @tour.count_today
-              %td= @tour.count_this_week
-              %td= @tour.count_this_month
-              %td= @tour.count_this_year
+    
 
     .row
       #tour_challenge_container.table-container
