@@ -30,9 +30,10 @@
 .main-content
   .container
     .row
-      .table-container
-        %h4.table-header Location Map
-        .table-body
+      #location_map_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#location_map_container", "href" => "#location_map_collapse"} Location Map
+        #location_map_collapse.table-body.collapse.in
           %p
             %strong= "Traipse Areas: "
             - if @location.area_location_ids.length > 0
@@ -41,12 +42,13 @@
             - else
               = "<none found>"
           #location_map
-    %br
-    %br
+
+
     .row
-      .table-container
-        %h4.table-header Location Details
-        .table-body
+      #location_details_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#location_details_container", "href" => "#location_details_collapse"} Location Details
+        #location_details_collapse.table-body.collapse.in
           %table.table
             %thead
               %tr
@@ -66,12 +68,11 @@
               - else
                 %td
 
-    %br
-    %br
     .row
-      .table-container
-        %h4.table-header User Activity
-        .table-body
+      #user_activity_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#user_activity_container", "href" => "#user_activity_collapse"} User Activity
+        #user_activity_collapse.table-body.collapse.in
           %table.table
             %thead
               %tr
@@ -85,12 +86,11 @@
               %td= @location.count_this_month
               %td= @location.count_this_year
               
-    %br
-    %br
     .row
-      .table-container
-        %h4.table-header Address Details
-        .table-body
+      #address_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#address_container", "href" => "#address_collapse"} Address Details
+        #address_collapse.table-body.collapse
           %table.table
             %thead
               %tr
@@ -102,12 +102,11 @@
               %td= @location.lat
               %td= @location.lng
     
-    %br
-    %br
     .row
-      .table-container
-        %h4.table-header Location Images
-        .table-body
+      #location_images_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#location_images_container", "href" => "#location_images_collapse"} Location Images
+        #location_images_collapse.table-body.collapse
           %table.table
             %thead
               %tr  
@@ -122,8 +121,12 @@
                 %td= image_tag @location.completed_picture.url(:medium)
               - else
                 %td= "<none set>"
-        %h5.table-header Additional gallery images
-        .table-body
+        
+    .row
+      #add_images_container.table-container  
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#add_images_container", "href" => "#add_images_collapse"} Additional gallery images
+        #add_images_collapse.table-body.collapse
           %table.table
             %tbody
               - if @location.gallery_images.count > 0
@@ -131,8 +134,12 @@
                   %td= image_tag gimage.image.url(:medium)
               - else
                 %td= "<none set>"
-        %h5.table-header Narration
-        .table-body
+                
+    .row
+      #narration_container.table-container      
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#narration_container", "href" => "#narration_collapse"} Narration
+        #narration_collapse.table-body.collapse
           %table.table
             %thead
               %tr  
@@ -149,60 +156,58 @@
               - else
                 %td= "<none set>"
                 
-    - if @location.availabilities.count > 0
-      %br
-      %br
-      .row
-        .table-container
-          %h4.table-header Location Availability
-          .table-body
-            %table.table
-              %thead
-                %tr
-                  %th Day
-                  %th Open
-                  %th Close
-              - @location.availabilities.order(:week_day, :start_time).each do |availability|
-                %tbody
-                  %td= availability.week_day
-                  %td= format_time(availability.start_time)
-                  %td= format_time(availability.end_time)
+
+    .row
+      #avail_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#avail_container", "href" => "#avail_collapse"} Location Availability
+        #avail_collapse.table-body.collapse
+          %table.table
+            %thead
+              %tr
+                %th Day
+                %th Open
+                %th Close
+            - @location.availabilities.order(:week_day, :start_time).each do |availability|
+              %tbody
+                %td= availability.week_day
+                %td= format_time(availability.start_time)
+                %td= format_time(availability.end_time)
 
 
-    - if @location.location_challenges.count > 0
-      %br
-      %br
-      .row
-        .table-container
-          %h4.table-header Location Challenges
-          .table-body
-            %table.table
-              %thead
-                %tr
-                  %th Type
-                  %th Question
-                  %th Image
-                  %th Difficulty
-                  %th Success Text
-                  %th Primary
-                  %th Tour specific
-              - @location.location_challenges.each do |location_challenge|
-                %tbody
-                  %td= location_challenge.challenge.challenge_type
-                  %td= location_challenge.challenge.question
-                  %td= image_tag location_challenge.challenge.image.url(:thumb)
-                  %td= "#{location_challenge.challenge.difficulty}/5"
-                  %td= location_challenge.challenge.success_text
-                  - if location_challenge.primary
-                    %td
-                      %i.glyphicon.glyphicon-ok
-                  - else
-                    %td
-                      %i.glyphicon.glyphicon-remove
-                  - if location_challenge.tour_id
-                    %td= location_challenge.tour_id
-                  - else
-                    %td
-                      %i.glyphicon.glyphicon-remove
+
+    .row
+      #challenge_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#challenge_container", "href" => "#challenge_collapse"} Location Challenges
+        #challenge_collapse.table-body.collapse
+          %table.table
+            %thead
+              %tr
+                %th Type
+                %th Question
+                %th Image
+                %th Difficulty
+                %th Success Text
+                %th Primary
+                %th Tour specific
+            - @location.location_challenges.each do |location_challenge|
+              %tbody
+                %td= location_challenge.challenge.challenge_type
+                %td= location_challenge.challenge.question
+                %td= image_tag location_challenge.challenge.image.url(:thumb)
+                %td= "#{location_challenge.challenge.difficulty}/5"
+                %td= location_challenge.challenge.success_text
+                - if location_challenge.primary
+                  %td
+                    %i.glyphicon.glyphicon-ok
+                - else
+                  %td
+                    %i.glyphicon.glyphicon-remove
+                - if location_challenge.tour_id
+                  %td= location_challenge.tour_id
+                - else
+                  %td
+                    %i.glyphicon.glyphicon-remove
 
 

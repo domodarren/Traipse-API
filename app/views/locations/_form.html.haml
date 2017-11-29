@@ -33,9 +33,10 @@
               - @location.errors.full_messages.each do |msg|
                 %li= msg
 
-      .table-container
-        %h4.table-header Location Details
-        .table-body
+      #location_details_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#location_details_container", "href" => "#location_details_collapse"} Location Details
+        #location_details_collapse.table-body.collapse.in
           .row
             .col-md-6
               .form-group
@@ -120,11 +121,12 @@
             .row
               .col-md-12
                 #location_map
-      %br
-      %br
-      .table-container{ id: "traipse_areas"}      
-        %h4.table-header Traipse Areas
-        .table-body
+
+
+      #areas_copntainer.table-container{ id: "traipse_areas"}      
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#areas_copntainer", "href" => "#areas_collapse"} Traipse Areas
+        #areas_collapse.table-body.collapse.in
           #traipse-areas
             - if @location.area_ids.length > 0
               = f.fields_for :area_locations, f.object.area_locations do |aloc|
@@ -135,22 +137,22 @@
                   .col-md-10
                     = "<none found>"
   
-      %br
-      %br
-      .table-container{ id: "gallery_form"}
-        %h4.table-header Location Image Gallery
-        .table-body
+
+      #add_images_container.table-container{ id: "gallery_form"}
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#add_images_container", "href" => "#add_images_collapse"} Additional gallery images
+        #add_images_collapse.table-body.collapse.in
           #location-gallery
             = f.fields_for :gallery_images, f.object.gallery_images do |gimage|
               = render 'gallery_image_fields', f: gimage
             .links
               = link_to_add_association 'Add Gallery Image', f, :gallery_images, class: "btn btn-primary"
 
-      %br
-      %br
-      .table-container{ id: "avail_form"}
-        %h4.table-header Location Availability
-        .table-body
+
+      #avail_container.table-container{ id: "avail_form"}
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#avail_container", "href" => "#avail_collapse"} Location Availability
+        #avail_collapse.table-body.collapse.in
           #location-availability
             = f.fields_for :availabilities, f.object.availabilities.order(:week_day, :start_time) do |availability|
               = render 'availability_fields', f: availability
@@ -179,11 +181,11 @@
           curr.find(".form-group:eq(2) input").val(prev_end);
         });
 
-      %br
-      %br
-      .table-container
-        %h4.table-header Location Challenges
-        .table-body
+
+      #challenge_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#challenge_container", "href" => "#challenge_collapse"} Location Challenges
+        #challenge_collapse.table-body.collapse.in
           #location-challenges
             = f.fields_for :location_challenges do |challenge|
               = render 'location_challenge_fields', f: challenge
@@ -191,8 +193,7 @@
               = link_to_add_association 'Add Challenge', f, :location_challenges, class: "btn btn-primary"
 
 
-      %br
-      %br
+
       .row
         .col-md-12
           .actions

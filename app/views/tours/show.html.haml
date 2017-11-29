@@ -37,11 +37,11 @@
 .main-content
   .container
 
-   
     .row
-      .table-container
-        %h4.table-header Tour Map
-        .table-body
+      #tour_map_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#tour_map_container", "href" => "#tour_map_collapse"} Tour Map
+        #tour_map_collapse.table-body.collapse.in
           - if @tour.area
             %p
               %strong= "Area: "
@@ -51,13 +51,13 @@
               %strong= "Area: "
               = "<no area set>"
           %div#tour_map
-    %br
-    %br  
+
     
     .row
-      .table-container
-        %h4.table-header Tour Details
-        .table-body
+      #tour_details_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#tour_details_container", "href" => "#tour_details_collapse"} Tour Details
+        #tour_details_collapse.table-body.collapse.in
           %table.table
             %thead
               %tr
@@ -88,40 +88,38 @@
                 - if @tour.picture?
                   %td= image_tag @tour.picture.url(:medium)
     
-    - if @tour.sponsor_text && (@tour.sponsor_text != "")
-      %br
-      %br
-      .row
-        .table-container
-          %h4.table-header Tour Sponsor
-          .table-body
-            %table.table
-              %thead
-                %tr
-                  %th Sponsor name
-                  %th Sponsor text
-                  %th Sponsor url
-                  %th Colors
-                  %th Splash image
-                  %th Sponsor image
-              %tbody
-                %tr
-                  %td= @tour.sponsor_name
-                  %td= @tour.sponsor_text
-                  %td= link_to @tour.sponsor_url, @tour.sponsor_url
-                  %td.image_bg
-                    - if @tour.sponsor_text_color?
-                      %span{ :style => "color: "+@tour.sponsor_text_color+";" }
-                        Text color
-                  %td.image_bg= image_tag @tour.sponsor_splash_picture.url(:thumb)
-                  %td.image_bg= image_tag @tour.sponsor_picture.url(:thumb)
 
-    %br
-    %br
     .row
-      .table-container
-        %h4.table-header User Activity
-        .table-body
+      #tour_sponsor_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#tour_sponsor_container", "href" => "#tour_sponsor_collapse"} Tour Sponsor
+        #tour_sponsor_collapse.table-body.collapse
+          %table.table
+            %thead
+              %tr
+                %th Sponsor name
+                %th Sponsor text
+                %th Sponsor url
+                %th Colors
+                %th Splash image
+                %th Sponsor image
+            %tbody
+              %tr
+                %td= @tour.sponsor_name
+                %td= @tour.sponsor_text
+                %td= link_to @tour.sponsor_url, @tour.sponsor_url
+                %td.image_bg
+                  - if @tour.sponsor_text_color?
+                    %span{ :style => "color: "+@tour.sponsor_text_color+";" }
+                      Text color
+                %td.image_bg= image_tag @tour.sponsor_splash_picture.url(:thumb)
+                %td.image_bg= image_tag @tour.sponsor_picture.url(:thumb)
+
+    .row
+      #user_activity_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#user_activity_container", "href" => "#user_activity_collapse"} User Activity
+        #user_activity_collapse.table-body.collapse
           %table.table
             %thead
               %tr
@@ -135,34 +133,31 @@
               %td= @tour.count_this_month
               %td= @tour.count_this_year
 
-    - if @tour.challenge
-      %br
-      %br
-      .row
-        .table-container
-          %h4.table-header Tour Challenge
-          .table-body
-            %table.table
-              %thead
-                %tr
-                  %th Question
-                  %th Image
-                  %th Difficulty
-                  %th Success Text
-              %tbody
-                %tr
-                  %td= @tour.challenge.question
-                  %td= image_tag @tour.challenge.image.url(:thumb)
-                  %td= "#{@tour.challenge.difficulty}/5"
-                  %td= @tour.challenge.success_text
-
-
-    %br
-    %br
     .row
-      .table-container
-        %h4.table-header Tour Locations
-        .table-body
+      #tour_challenge_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#tour_challenge_container", "href" => "#tour_challenge_collapse"} Tour Challenge
+        #tour_challenge_collapse.table-body.collapse
+          %table.table
+            %thead
+              %tr
+                %th Question
+                %th Image
+                %th Difficulty
+                %th Success Text
+            %tbody
+              %tr
+                %td= @tour.challenge.question
+                %td= image_tag @tour.challenge.image.url(:thumb)
+                %td= "#{@tour.challenge.difficulty}/5"
+                %td= @tour.challenge.success_text
+
+
+    .row
+      #tour_locations_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#tour_locations_container", "href" => "#tour_locations_collapse"} Tour Locations
+        #tour_locations_collapse.table-body.collapse
           %table.table
             %thead
               %tr
