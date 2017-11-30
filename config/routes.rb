@@ -49,6 +49,7 @@ Rails.application.routes.draw do
       post 'methods/add_hints'
       post 'methods/answer'
       post 'methods/social'
+      get 'methods/social'
       post 'methods/register_device'
       get 'methods/notification'
 

@@ -332,49 +332,52 @@ class Api::V2::MethodsController < ApplicationController
   
   def social
     params.permit!
-    if (params[:type] == 'facebook' || params[:type] == 'twitter')
+    if (params[:share_type] == 'facebook' || params[:share_type] == 'twitter')
+      
       
       if (params[:location_id] && params[:area_id])
-        social_share = SocialShare.find_or_create_by([area_id: params[:area_id], location_id: params[:location_id], user_id: current_user.id, type: params[:type]])
+        social_share = SocialShare.find_or_create_by(area_id: params[:area_id].to_i, location_id: params[:location_id].to_i, user_id: current_user.id, tour_id: nil, custom_traipse_id: nil, share_type: params[:share_type])
       elsif (params[:tour_id])
-        @tour = Tour.find(params[:tour_id])
+        @tour = Tour.find(params[:tour_id].to_i)
         if @tour
-          social_share = SocialShare.find_or_create_by([area_id: @tour.area_id, tour_id: params[:tour_id], user_id: current_user.id, type: params[:type]])
+          social_share = SocialShare.find_or_create_by(area_id: @tour.area_id, location_id: nil, user_id: current_user.id, tour_id: params[:tour_id].to_i, custom_traipse_id: nil, share_type: params[:share_type])
         else
           failed_transaction
         end
       elsif (params[:custom_traipse_id])
-        @custom_traipse = CustomTraipse.find(params[:custom_traipse_id])
+        @custom_traipse = CustomTraipse.find(params[:custom_traipse_id].to_i)
         if @custom_traipse
-          social_share = SocialShare.find_or_create_by([area_id: @custom_traipse.area_id, custom_traipse_id: params[:tour_id], user_id: current_user.id, type: params[:type]])
+          social_share = SocialShare.find_or_create_by(area_id: @custom_traipse.area_id, location_id: nil, user_id: current_user.id, tour_id: nil, custom_traipse_id: params[:tour_id].to_i, share_type: params[:share_type])
         else
           failed_transaction
         end
       elsif (params[:area_id])
-        social_share = SocialShare.find_or_create_by([area_id: params[:area_id], user_id: current_user.id, type: params[:type]])
+        social_share = SocialShare.find_or_create_by(area_id: params[:area_id].to_i, location_id: nil, user_id: current_user.id, tour_id: nil, custom_traipse_id: nil, share_type: params[:share_type])
       else
-        failed_transaction
+        custom_error(["Insufficient arguments. Shares must contain an area_id, location_id, tour_id or custom_traipse_id"])
+        return
       end
       
-      user_area = UserArea.find_or_create_by([user_id: user.id, area_id: area_id])
+      user_area = UserArea.find_or_create_by(user_id: current_user.id, area_id: params[:area_id].to_i)
         
       #if social_share && social_share.reward_points > 0
         #points already granted for this
-        
-      if social_share && social_share.reward_points == 0
+      earned = 0;
+      if social_share && (social_share.reward_points.nil? || social_share.reward_points == 0)
         #reward points not granted yet
-        user_area.reward_points += 5
+        user_area.reward_points = user_area.reward_points + 5
         user_area.save
+        earned += 5
         social_share.reward_points = 5
       end 
     
       if social_share.save
-        redirect_to request.base_url + "/api/v2/player_data" and return
+        render json: {success: true, area_id: social_share.area_id, reward_points_earned: earned, reward_points: user_area.reward_points, reward_points_spent: user_area.reward_points_spent, message: params[:share_type] + " share recorded. Reward points earned: " + earned.to_s + ", new balance: " + user_area.reward_points.to_s}
       else
         failed_transaction
       end
     else
-      custom_error(["Unknown share type passed: " + params[:type]])
+      custom_error(["Unknown share type passed: " + (params[:share_type].nil? ? "nil" : params[:share_type].to_s)])
     end
   end
   
@@ -387,6 +390,7 @@ class Api::V2::MethodsController < ApplicationController
           @notification = PushNotification.find(@instance.push_notification_id)
           @instance.read = true
           @instance.save
+          
         else
           custom_error(["Notification instance id " + params[:id].to_s + " does not belong to your user"])
         end
@@ -410,9 +414,8 @@ class Api::V2::MethodsController < ApplicationController
         if @custom_traipse.user_id == current_user.id || @custom_traipse.shared?
           @the_challenge = @custom_traipse.challenge
           @locations = @custom_traipse.locations
-          
         else
-          custom_error(["Sorry, you don't have permission to access custom traipse " + params[:custom_traipse_id] + "!"])
+          custom_error(["Sorry, you dont have permission to access custom traipse " + params[:custom_traipse_id] + "!"])
         end
       else
         custom_error(["Custom traipse " + params[:custom_traipse_id] + " not found!"])
