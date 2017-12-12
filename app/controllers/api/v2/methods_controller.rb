@@ -223,9 +223,7 @@ class Api::V2::MethodsController < ApplicationController
       user = current_user
       hints = Hint.where(id: user.hint_ids, challenge_id: challenge.id)
       
-      #TODO: update to handle multiple tours per challenge (shouldn't happen but is possible in data model)
-      #      would need to know which area they were answerng for OR update the output format to allow for multiple area 
-      if challenge.areas_id
+      if challenge.area_id
         area_id = challenge.area_id
       elsif challenge.tours && challenge.tours.length > 0
         area_id = challenge.tours[0].area_id
