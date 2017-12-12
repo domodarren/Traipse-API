@@ -472,14 +472,15 @@ class Api::V2::MethodsController < ApplicationController
                   @the_challenge = nil
                 end
               end
-              if @the_challenge.nil?
-                begin
-                  area_challenges_scope = base_scope.where('answers.user_id': current_user.id).or(base_scope.where('answers.user_id': nil)).group('challenges.id')
-                  @the_challenge = area_challenges_scope.order("RANDOM()").first
-                rescue ActiveRecord::RecordNotFound
-                  @the_challenge = nil
-                end
-              end
+              #Can't pick a challenge with more hints than custom traipse has locations
+              #if @the_challenge.nil?
+              #  begin
+              #    area_challenges_scope = base_scope.where('answers.user_id': current_user.id).or(base_scope.where('answers.user_id': nil)).group('challenges.id')
+              #    @the_challenge = area_challenges_scope.order("RANDOM()").first
+              #  rescue ActiveRecord::RecordNotFound
+              #    @the_challenge = nil
+              #  end
+              #end
               
               if !@the_challenge.nil?
                 #create the custom traipse
