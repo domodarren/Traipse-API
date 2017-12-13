@@ -53,6 +53,9 @@ gem 'responders'
 
 gem 'aws-sdk', '~> 2'
 
+gem 'axlsx', '2.1.0.pre'
+gem 'axlsx_rails'
+
 group :development do
   gem 'listen'
   gem 'pry-byebug'

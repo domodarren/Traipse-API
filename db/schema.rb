@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20171130172223) do
+ActiveRecord::Schema.define(version: 20171212191059) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -25,7 +25,9 @@ ActiveRecord::Schema.define(version: 20171130172223) do
     t.integer "solution_id"
     t.index ["challenge_id"], name: "index_answers_on_challenge_id"
     t.index ["correct"], name: "index_answers_on_correct"
+    t.index ["created_at"], name: "index_answers_on_created_at"
     t.index ["solution_id"], name: "index_answers_on_solution_id"
+    t.index ["updated_at"], name: "index_answers_on_updated_at"
     t.index ["user_id"], name: "index_answers_on_user_id"
   end
 

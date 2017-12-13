@@ -1,7 +1,7 @@
 class ToursController < ApplicationController
-  before_action :set_tour, only: [:show, :edit, :update, :destroy]
+  before_action :set_tour, only: [:edit, :update, :destroy]
   #before_action :require_admin, only: [:destroy]
-  before_action :check_admin_rights, only: [:new, :show, :edit, :update, :destroy]
+  before_action :check_admin_rights, only: [:new, :show, :edit, :update, :destroy, :report]
   
   helper_method :sort_column, :sort_direction, :the_query
 
@@ -19,6 +19,28 @@ class ToursController < ApplicationController
   
   def index
     @tours = Tour.includes({:tour_locations => :location}, :area).all.order(sort_column + " " + sort_direction).paginate(:page => params[:page], :per_page => 50);
+  end
+  
+  def report
+    if (params[:id].blank?)
+      redirect_to request.base_url + "/tours/", notice: 'No Tour id passed to report on!'
+    elsif (params[:start_date].blank?)
+      redirect_to request.base_url + "/tours/" + params[id], notice: 'No start date passed to report from!'
+    elsif (params[:end_date].blank?)
+      redirect_to request.base_url + "/tours/" + params[id], notice: 'No end date passed to report to!'
+    elsif @admin_rights
+      logger.debug "Getting tour data"
+      @tour = Tour.reportObject(params[:id], params[:start_date], params[:end_date])
+      logger.debug "Getting tour locations"
+      @tour_locations = TourLocation.reportObject(params[:id], params[:start_date], params[:end_date])
+      logger.debug "Generating report"
+      @report_data = generate_report(params)
+      logger.debug "Rendering"
+      render xlsx: 'tour_report_' + @report_data[:tour_id].to_s, template: 'tours/report', filename: 'tour_report_' + @report_data[:tour_id].to_s + ".xlsx", disposition: 'inline'
+      logger.debug "Done"
+    else
+      redirect_to request.base_url + "/content/tour/" + params[:id].to_s
+    end
   end
 
   def show
@@ -138,6 +160,42 @@ class ToursController < ApplicationController
   end
 
   private
+  
+    def generate_report(params)
+      @report_data = {
+        start_date: params[:start_date],
+        end_date: params[:end_date],
+        area_id: @tour.area_id,
+        area_name: @tour.area.name,
+        tour_id: @tour.id,
+        name: @tour.name,
+        
+        users_active: @tour.users_active,
+        users_attempted_locs: @tour.users_attempted_locs,
+        correct_locs: @tour.correct_locs,
+        attempted_tour_challenge: @tour.attempted_tour_challenge,
+        tour_challenge_correct: @tour.tour_challenge_correct,
+        
+        created_at: @tour.created_at,
+        updated_at: @tour.updated_at,
+        description: @tour.description,
+        duration: @tour.duration,
+        disabled: @tour.disabled,
+        image_url: @tour.picture.url(:large),
+        tweet: @tour.twitter,
+        sponsor: @tour.sponsor_name,
+        
+        challenge_type: @tour.challenge.challenge_type,
+        challenge_text: @tour.challenge.question,
+        challenge_difficulty: @tour.challenge.difficulty,
+        challenge_success_text: @tour.challenge.success_text,
+        challenge_success_text: @tour.challenge.success_text,
+        
+        num_stops: @tour_locations.pluck(:id).size
+
+      }
+    end
+    
     def set_tour
       @tour = Tour.find(params[:id])
     end
