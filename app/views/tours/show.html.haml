@@ -109,6 +109,37 @@
               %td= @tour.count_this_week
               %td= @tour.count_this_month
               %td= @tour.count_this_year
+          %hr
+          %table.table
+            %thead
+              %tr
+                %th
+                  Generate Activity Report
+            %tbody
+              %td
+                .col-md-4
+                  .form-group
+                    %label
+                      = "Report start date"
+                    #datetimepicker_start.input-group.date.datetimepicker
+                      %input.form-control.datetimepicker.input-small{type: :text}
+                      %span.input-group-addon
+                        %i.glyphicon.glyphicon-calendar
+                .col-md-4
+                  .form-group
+                    %label
+                      = "Report end date"
+                    #datetimepicker_end.input-group.date.datetimepicker
+                      %input.form-control.datetimepicker.input-small{type: :text}
+                      %span.input-group-addon
+                        %i.glyphicon.glyphicon-calendar
+                .col-md-2
+                  .form-group
+                    %br
+                    %a#generate_button.btn.btn-primary
+                      Generate Report
+          
+          
 
     .row
       #tour_sponsor_container.table-container
@@ -206,11 +237,46 @@
                   %td= link_to 'Show', tour_location.location
                   %td= link_to 'Edit', edit_location_path(tour_location.location)
 
-:javascript
-  
-  var change_bg_color = function(color) {
-    $('.image_bg').css('background-color', color);
-  };
-  
-  $(document).ready( function() {change_bg_color('#{@tour.sponsor_bg_color}');} );
-  
+                                 
+                 
+                 
+    :javascript
+       
+      var change_bg_color = function(color) {
+       $('.image_bg').css('background-color', color);
+      };
+       
+      $(document).ready( function() {
+          change_bg_color('#{@tour.sponsor_bg_color}');
+          $('#datetimepicker_start').datetimepicker({
+            format: "YYYY-MM-DD"
+          });
+          $('#datetimepicker_end').datetimepicker({
+            useCurrent: false,
+            format: "YYYY-MM-DD"
+          });
+          $("#generate_button").addClass("disabled");
+          $("#datetimepicker_start").on("dp.change", function (e) {
+            $('#datetimepicker_end').data("DateTimePicker").minDate(e.date);
+            if( $("#datetimepicker_start input").val() &&  $("#datetimepicker_end input").val()){
+              $("#generate_button").removeClass("disabled");
+            } else {
+              $("#generate_button").addClass("disabled");
+            }
+          });
+          $("#datetimepicker_end").on("dp.change", function (e) {
+            $('#datetimepicker_start').data("DateTimePicker").maxDate(e.date);
+            if( $("#datetimepicker_start input").val() &&  $("#datetimepicker_end input").val()){
+              $("#generate_button").removeClass("disabled");
+            } else {
+              $("#generate_button").addClass("disabled");
+            }
+          });
+          $("#generate_button").on("click", function (e) {
+            var url = "/tours/" + #{@tour.id} + "/report.xlsx?start_date=" + $("#datetimepicker_start input").val() + "&end_date=" + $("#datetimepicker_end input").val()
+            window.open(url, 'Tour report', '');
+            return false;
+          });
+      });
+         
+        
