@@ -190,7 +190,7 @@ class LocationsController < ApplicationController
         image_url: @location.picture.url(:large),
         
         num_challenges: @location_challenges.pluck(:id).size,
-        num_tourss: @location_tours.pluck(:id).size
+        num_tours: @location_tours.pluck(:id).size
       }
     end
     
