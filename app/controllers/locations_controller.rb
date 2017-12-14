@@ -1,7 +1,7 @@
 class LocationsController < ApplicationController
   helper_method :sort_column, :sort_direction, :the_query
   before_action :set_location, only: [:show, :edit, :update, :destroy]
-  before_action :check_admin_rights, only: [:show, :edit, :update, :destroy] #TODO: owning user should be able to show/edit/update/destroy
+  before_action :check_admin_rights, only: [:show, :edit, :update, :destroy, :report] #TODO: owning user should be able to show/edit/update/destroy
 
   def sort_column
     Location.column_names.include?(params[:sort]) ? params[:sort] : "name"
@@ -18,6 +18,29 @@ class LocationsController < ApplicationController
   def index
     @locations = Location.all.order(sort_column + " " + sort_direction).paginate(:page => params[:page], :per_page => 50)
     @user_locations = Location.where(:user_id => current_user.id).load
+  end
+  
+  def report
+    if (params[:id].blank?)
+      redirect_to request.base_url + "/locations/", notice: 'No Location id passed to report on!'
+    elsif (params[:start_date].blank?)
+      redirect_to request.base_url + "/locations/" + params[id], notice: 'No start date passed to report from!'
+    elsif (params[:end_date].blank?)
+      redirect_to request.base_url + "/locations/" + params[id], notice: 'No end date passed to report to!'
+    elsif @admin_rights
+      logger.debug "Getting location data"
+      @location = Location.reportObject(params[:id], params[:start_date], params[:end_date])
+      @location_challenges = LocationChallenge.reportObject(params[:id], params[:start_date], params[:end_date])
+      @location_tours = TourLocation.includes(:tour).where(location_id: params[:id])
+      logger.debug "Generating report"
+      @report_data = generate_report(params)
+      
+      logger.debug "Rendering"
+      render xlsx: 'location_report_' + @report_data[:location_id].to_s, template: 'locations/report', filename: 'location_report_' + @report_data[:location_id].to_s + ".xlsx", disposition: 'inline'
+      logger.debug "Done"
+    else
+      redirect_to request.base_url + "/content/location/" + params[:id].to_s
+    end
   end
 
   #def search
@@ -140,6 +163,37 @@ class LocationsController < ApplicationController
     def set_location
       @location = Location.includes(:location_challenges, :challenges, :availabilities).find(params[:id])
     end
+    
+    def generate_report(params)
+      @report_data = {
+        start_date: params[:start_date],
+        end_date: params[:end_date],
+        area_names: @location.areas.pluck(:name).to_sentence,
+        tour_names: @location.tours.pluck(:name).to_sentence,
+        location_id: @location.id,
+        name: @location.name,
+        address: @location.address,
+        lat: @location.lat,
+        lng: @location.lng,
+        
+        users_attempted_locs: @location.users_attempted_locs,
+        correct_locs: @location.correct_locs,
+        
+        created_at: @location.created_at,
+        updated_at: @location.updated_at,
+        description: @location.description,
+        
+        has_availability: (@location.availabilities.size() > 0),
+        disabled: @location.disabled,
+        notes: @location.notes,
+        tweet:  @location.twitter,
+        image_url: @location.picture.url(:large),
+        
+        num_challenges: @location_challenges.pluck(:id).size,
+        num_tourss: @location_tours.pluck(:id).size
+      }
+    end
+    
     
     def location_params
       rights = check_admin_rights

@@ -1,4 +1,4 @@
-- if user_signed_in? && !current_user.admin
+- if user_signed_in? && !current_user.traipse_admin
   .main-header
     .container
       .row
@@ -42,7 +42,7 @@
 
 
 
-- if user_signed_in? && current_user.admin
+- if user_signed_in? && current_user.traipse_admin
   .main-header
     .container
       .row

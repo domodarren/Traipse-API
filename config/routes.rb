@@ -83,14 +83,6 @@ Rails.application.routes.draw do
   
   get 'pages/privacy_policy'
 
-  resources :areas do
-    get 'leaderboard'
-
-    collection do
-      get 'search'
-    end
-  end
-
   get 'leaderboards' => 'users#leaderboards'
   
   get 'content/location/:id' => 'content#location'
@@ -100,9 +92,22 @@ Rails.application.routes.draw do
   get 'content/leaderboard' => 'content#leaderboard'
   get 'content/leaderboard/:area_id' => 'content#leaderboard'
 
+  resources :areas do
+    get 'leaderboard'
+    collection do
+      get 'search'
+    end
+    member do
+      get 'report'
+    end
+  end
+
   resources :locations do
     collection do
       get 'search'
+    end
+    member do
+      get 'report'
     end
   end
 

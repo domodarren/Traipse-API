@@ -54,16 +54,6 @@ class Tour < ApplicationRecord
     
     Tour.select("tours.*, " + users_active.to_s + " AS users_active, " + users_attempted_locs.to_s + " AS users_attempted_locs, " +  correct_locs.to_s + " AS correct_locs, " + attempted_tour_challenge.to_s + " AS attempted_tour_challenge, " + tour_challenge_correct.to_s + " AS tour_challenge_correct")
       .find(id)
-      #.joins('LEFT JOIN tour_challenges ON tour_challenges.tour_id=tours.id')
-      #.joins('LEFT JOIN tour_locations ON tour_locations.tour_id=tours.id')
-      #.joins('LEFT JOIN location_challenges on location_challenges.location_id=tour_locations.location_id')
-      #.joins(sanitize_sql(['LEFT JOIN answers AS attempts ON (attempts.challenge_id=location_challenges.challenge_id OR attempts.challenge_id=tour_challenges.challenge_id) AND attempts.updated_at >= ? AND attempts.updated_at <= ?',start_date,end_date]))
-      #.joins(sanitize_sql(['LEFT JOIN answers AS loc_attempts ON loc_attempts.challenge_id=location_challenges.challenge_id AND loc_attempts.updated_at >= ? AND loc_attempts.updated_at <= ?',start_date,end_date]))
-      #.joins(sanitize_sql(['LEFT JOIN answers AS correct ON correct.challenge_id=location_challenges.challenge_id AND correct.correct = true AND correct.updated_at >= ? AND correct.updated_at <= ?',start_date,end_date]))
-      #.joins(sanitize_sql(['LEFT JOIN answers AS tour_attempts ON tour_attempts.challenge_id=tour_challenges.challenge_id AND tour_attempts.updated_at >= ? AND tour_attempts.updated_at <= ?',start_date,end_date]))
-      #.joins(sanitize_sql(['LEFT JOIN answers AS tour_correct ON tour_correct.challenge_id=tour_challenges.challenge_id AND tour_correct.correct = true AND tour_correct.updated_at >= ? AND tour_correct.updated_at <= ?',start_date,end_date]))
-      #.group('tours.id')
-      #.find(id)
   end
   
   private

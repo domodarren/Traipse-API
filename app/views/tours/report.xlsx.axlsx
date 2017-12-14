@@ -9,8 +9,8 @@ wb.styles do |s|
   wrapped_cell  = s.add_style :bg_color => "FF", :fg_color => "00", :sz => 11, :alignment => { :horizontal => :left, :vertical => :center, :wrap_text => true}
   wb.add_worksheet(name: "Tour report") do |sheet|
     sheet.add_row ["TRAIPSE tour report", "", "", ""], :style => [big_title_cell, title_cell, big_title_cell, big_title_cell], :height => 40
-    sheet.add_row ["Tour name: " + @report_data[:name], "",                                       "",          "Tour id: " + @report_data[:tour_id].to_s], :style => [title_cell, title_cell, title_cell, title_cell], :height => 32
-    sheet.add_row ["Tour Stats",                        "",                                       "Tour content",     ""], :style => [header_cell, header_cell, header_cell, header_cell], :height => 32
+    sheet.add_row ["Tour name: " + @report_data[:name],  "",                                       "",          "Tour id: " + @report_data[:tour_id].to_s], :style => [title_cell, title_cell, title_cell, title_cell], :height => 32
+    sheet.add_row ["Stats",                              "",                                       "Content",     ""], :style => [header_cell, header_cell, header_cell, header_cell], :height => 32
     sheet.add_row ["Report start date:",                 @report_data[:start_date],                "Tour name:",       @report_data[:name]], :style => [label_cell, basic_cell, label_cell, label_cell]
     sheet.add_row ["Report end date:",                   @report_data[:end_date],                  "Tour created at:",  @report_data[:created_at].to_s(:date)], :style => [label_cell, basic_cell, label_cell, label_cell]
     sheet.add_row ["Area id:",                           @report_data[:area_id],                   "Tour updated at:",  @report_data[:updated_at].to_s(:date)], :style => [label_cell, basic_cell, label_cell, label_cell]

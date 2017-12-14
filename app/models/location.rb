@@ -48,6 +48,21 @@ class Location < ApplicationRecord
   #SELECT * FROM locations
   #WHERE to_tsvector('english', (address || ' ' || name || ' ' || description || ' ' || notes)) @@ plainto_tsquery('english','church sampson');
 
+  def self.reportObject(id, start_date, end_date)
+    #break this up - retrieve list of all relevant answers, location ansers and tour answers (concat loc and tour for all)
+    #then use the arrays of ids in the tour query
+    
+    loc_challenges = Challenge.joins('JOIN location_challenges on location_challenges.challenge_id=challenges.id')
+      .where('location_challenges.location_id = ?', id).pluck(:id)    
+    loc_answers = Answer.where(challenge_id: loc_challenges).where('answers.updated_at >= ? AND answers.updated_at <= ?',start_date, end_date)
+    users_attempted_locs = loc_answers.distinct.count('user_id')
+    loc_correct_answers = loc_answers.where('correct = true')
+    correct_locs = loc_correct_answers.distinct.count('user_id')
+    
+    Location.select("locations.*, " + users_attempted_locs.to_s + " AS users_attempted_locs, " +  correct_locs.to_s + " AS correct_locs")
+      .find(id)
+  end
+  
 
   private
   
