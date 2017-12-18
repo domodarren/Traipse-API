@@ -4,7 +4,7 @@ json.image mobile_url(location.picture.url(:large))
 json.completed_image mobile_url(location.completed_picture.url(:large))
 
 if location.audio?
-  json.audio = mobile_url(location.audio.url())
+  json.audio mobile_url(location.audio.url())
 end
 if location.vimeo?
   json.vimeo location.vimeo
