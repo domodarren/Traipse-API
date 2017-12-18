@@ -107,7 +107,7 @@
                 = f.label :Narration_audio, style: "margin-bottom:10px"
                 %br
                 - if @location.audio?
-                  = audio_tag @location.audio.url()
+                  = audio_tag(@location.audio.url(), autoplay: false, controls: true)
                 %br
                 = f.file_field :audio
             .col-md-2

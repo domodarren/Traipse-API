@@ -20,7 +20,6 @@ json.areas do
   json.array! tmp2
 end
 
-
 #if location.user_id && !User.find(location.user_id).admin
 #  json.user_created true
 #else
