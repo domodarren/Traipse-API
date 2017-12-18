@@ -8,7 +8,7 @@ if link_challenge.challenge.image?
   json.image mobile_url(link_challenge.challenge.image.url(:large))
 end
 if link_challenge.challenge.audio?
-  json.image mobile_url(link_challenge.challenge.audio.url())
+  json.audio mobile_url(link_challenge.challenge.audio.url())
 end
 if link_challenge.challenge.vimeo?
   json.vimeo link_challenge.challenge.vimeo
