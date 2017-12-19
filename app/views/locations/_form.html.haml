@@ -17,6 +17,7 @@
           handler.bounds.extendWith(markers);
         }
       }
+      
     });
   });
   
@@ -80,13 +81,11 @@
             .col-md-6
               .form-group
                 = f.label :description
-                = f.text_area :description, class: "form-control textarea", rows: 4
-            .col-md-6
+                = f.text_area :description, class: "form-control textarea", rows: 5
               .form-group
-                = f.label :notes
-                = f.text_area :notes, class: "form-control textarea", rows: 4
-          .row  
-            .col-md-2
+                = f.label :tweet
+                = f.text_field :twitter, class: "form-control"
+            .col-md-3
               .form-group
                 = f.label :picture, style: "margin-bottom:10px"
                 %br
@@ -94,7 +93,7 @@
                   = image_tag @location.picture.url(:medium), class: "form-image"
                 %br
                 = f.file_field :picture
-            .col-md-2
+            .col-md-3
               .form-group
                 = f.label :completed_picture, style: "margin-bottom:10px"
                 %br
@@ -102,22 +101,25 @@
                   = image_tag @location.completed_picture.url(:medium), class: "form-image"
                 %br
                 = f.file_field :completed_picture
-            .col-md-2
+          .row  
+            .col-md-6
+              .form-group
+                = f.label :notes
+                = f.text_area :notes, class: "form-control textarea", rows: 4
+            
+            .col-md-3
               .form-group
                 = f.label :Narration_audio, style: "margin-bottom:10px"
                 %br
                 - if @location.audio?
-                  = audio_tag(@location.audio.url(), autoplay: false, controls: true)
+                  = audio_tag(@location.audio.url(), autoplay: false, controls: true, class: "audio_player")
                 %br
                 = f.file_field :audio
-            .col-md-2
+            .col-md-3
               .form-group
                 = f.label 'Narration Vimeo ID'
                 = f.text_field :vimeo, class: "form-control"
-            .col-md-4
-              .form-group
-                = f.label :tweet
-                = f.text_field :twitter, class: "form-control"
+            
           - if f.object.lat && f.object.lng
             %br
             .row

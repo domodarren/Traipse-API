@@ -8,7 +8,14 @@ wb.styles do |s|
   basic_cell  = s.add_style :bg_color => "FF", :fg_color => "00", :sz => 11, :alignment => { :horizontal=> :center, :vertical => :top  }
   wrapped_cell  = s.add_style :bg_color => "FF", :fg_color => "00", :sz => 11, :alignment => { :horizontal => :left, :vertical => :center, :wrap_text => true}
   wb.add_worksheet(name: "Tour report") do |sheet|
-    sheet.add_row ["TRAIPSE tour report", "", "", ""], :style => [big_title_cell, title_cell, big_title_cell, big_title_cell], :height => 40
+        
+    sheet.add_row ["", "", "", "Tour Report"], :style => [big_title_cell, title_cell, big_title_cell, big_title_cell], :height => 45
+    img = File.expand_path('../../../assets/images/logo_traipse.png', __FILE__)
+    sheet.add_image(:image_src => img, :noSelect => true, :noMove => true) do |image|
+      image.width=212
+      image.height=43
+      image.start_at 0, 0
+    end
     sheet.add_row ["Tour name: " + @report_data[:name],  "",                                       "",          "Tour id: " + @report_data[:tour_id].to_s], :style => [title_cell, title_cell, title_cell, title_cell], :height => 32
     sheet.add_row ["Stats",                              "",                                       "Content",     ""], :style => [header_cell, header_cell, header_cell, header_cell], :height => 32
     sheet.add_row ["Report start date:",                 @report_data[:start_date],                "Tour name:",       @report_data[:name]], :style => [label_cell, basic_cell, label_cell, label_cell]

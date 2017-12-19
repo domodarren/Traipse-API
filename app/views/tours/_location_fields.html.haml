@@ -1,77 +1,82 @@
 .row
-  .nested-fields
-    .col-md-6
+  .col-md-6
+    .form-group
+      = f.label :name
+      = f.text_field :name, class: "form-control"
+  .col-md-2
+    .form-group
+      = f.label :lat
+      = f.number_field :lat, class: "form-control", step: 'any'
+  .col-md-2
+    .form-group
+      = f.label :lng
+      = f.number_field :lng, class: "form-control", step: 'any'
+  .col-md-2
+    .form-group
+      = f.label :disabled
+      %br
+      = f.check_box :disabled
+.row
+  .col-md-6
+    .form-group
+      = f.label :address
+      = f.text_field :address, class: "form-control"
+  .col-md-2
+    .form-group
+      = f.label :geofence_meters
+      = f.number_field :geofence, class: "form-control"
+  .col-md-2
+    - if @admin_rights == "traipse_admin" || @admin_rights == "area_admin" 
       .form-group
-        = f.label :name
-        = f.text_field :name, class: "form-control"
-    .col-md-2
-      .form-group
-        = f.label :lat
-        = f.number_field :lat, class: "form-control", step: 'any'
-    .col-md-2
-      .form-group
-        = f.label :lng
-        = f.number_field :lng, class: "form-control", step: 'any'
-    .col-md-2
-      .form-group
-        = f.label :disabled
-        = f.check_box :disabled, :disabled => true, class: "form-control"
-    .col-md-6
-      .form-group
-        = f.label :address
-        = f.text_field :address, class: "form-control"
-    .col-md-2
-      .form-group
-        = f.label :geofence_meters
-        = f.number_field :geofence, class: "form-control"
-    .col-md-2
-      .form-group
-        = f.label :Reward_points
+        = f.label :reward_points
         = f.number_field :reward_points, class: "form-control", step: 1
-    .col-md-2
-
-
-    .col-md-6
+    - else
       .form-group
-        = f.label :description
-        = f.text_area :description, class: "form-control textarea", rows: 4
-    .col-md-6
-      .form-group
-        = f.label :notes
-        = f.text_area :notes, class: "form-control textarea", rows: 4
- 
-    .col-md-2
-      .form-group
-        = f.label :picture, style: "margin-bottom:10px"
-        %br
-        - if f.object.picture?
-          = image_tag f.object.picture.url(:thumb), class: "form-image"
-        %br
-        = f.file_field :picture
-    .col-md-2
-      .form-group
-        = f.label :completed_picture, style: "margin-bottom:10px"
-        %br
-        - if f.object.completed_picture?
-          = image_tag f.object.completed_picture.url(:thumb), class: "form-image"
-        %br
-        = f.file_field :completed_picture
-    .col-md-2
-      .form-group
-        = f.label :Narration_audio, style: "margin-bottom:10px"
-        %br
-        - if f.object.audio?
-          = audio_tag f.object.audio.url()
-        %br
-        = f.file_field :audio
-    .col-md-2
-      .form-group
-        = f.label 'Narration Vimeo ID'
-        = f.text_field :vimeo, class: "form-control"
-    .col-md-4
-      .form-group
-        = f.label :tweet
-        = f.text_field :twitter, class: "form-control"
+        = f.label :reward_points
+        = f.number_field :reward_points, class: "form-control", step: 1, disabled: true
+  
+.row
+  .col-md-6
+    .form-group
+      = f.label :description
+      = f.text_area :description, class: "form-control textarea", rows: 5
+    .form-group
+      = f.label :tweet
+      = f.text_field :twitter, class: "form-control"
+  .col-md-3
+    .form-group
+      = f.label :picture, style: "margin-bottom:10px"
+      %br
+      - if f.object.picture?
+        = image_tag f.object.picture.url(:medium), class: "form-image"
+      %br
+      = f.file_field :picture
+  .col-md-3
+    .form-group
+      = f.label :completed_picture, style: "margin-bottom:10px"
+      %br
+      - if f.object.completed_picture?
+        = image_tag f.object.completed_picture.url(:medium), class: "form-image"
+      %br
+      = f.file_field :completed_picture
+.row  
+  .col-md-6
+    .form-group
+      = f.label :notes
+      = f.text_area :notes, class: "form-control textarea", rows: 4
+  
+  .col-md-3
+    .form-group
+      = f.label :Narration_audio, style: "margin-bottom:10px"
+      %br
+      - if f.object.audio?
+        = audio_tag(f.object.audio.url(), autoplay: false, controls: true, class: "audio_player")
+      %br
+      = f.file_field :audio
+  .col-md-3
+    .form-group
+      = f.label 'Narration Vimeo ID'
+      = f.text_field :vimeo, class: "form-control"
 .row{style: "margin:0 10px"}
   #location-challenges
     = f.fields_for :challenges do |challenge|
