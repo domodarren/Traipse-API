@@ -50,6 +50,33 @@ class Area < ApplicationRecord
     end
   end
   
+  def self.reportObject(id, start_date, end_date)
+    #break this up - retrieve list of all relevant answers, location ansers and tour answers (concat loc and tour for all)
+    #then use the arrays of ids in the tour query
+    
+    loc_challenges = Challenge.joins('JOIN location_challenges on location_challenges.challenge_id=challenges.id')
+      .joins('JOIN area_locations ON area_locations.location_id=location_challenges.location_id')
+      .where('area_locations.area_id = ?', id).pluck(:id)    
+    loc_answers = Answer.where(challenge_id: loc_challenges).where('answers.updated_at >= ? AND answers.updated_at <= ?',start_date, end_date)
+    users_attempted_locs = loc_answers.count()
+    loc_correct_answers = loc_answers.where('correct = true')
+    correct_locs = loc_correct_answers.count()
+    
+    tour_challenges = Challenge.joins('JOIN tour_challenges on tour_challenges.challenge_id=challenges.id')
+      .joins('JOIN tours on tours.id=tour_challenges.tour_id')
+      .where('tours.area_id = ?', id).pluck(:id)
+    tour_answers = Answer.where(challenge_id: tour_challenges).where('answers.updated_at >= ? AND answers.updated_at <= ?',start_date, end_date)
+    attempted_tour_challenge = tour_answers.count()
+    tour_correct_answers = tour_answers.where('correct = true')
+    tour_challenge_correct = tour_correct_answers.count()
+    
+    all_answers = Answer.where(id: (loc_answers.pluck(:id) + tour_answers.pluck(:id)))
+    users_active = all_answers.distinct.count('user_id')
+    
+    Area.select("areas.*, " + users_active.to_s + " AS users_active, " + users_attempted_locs.to_s + " AS users_attempted_locs, " +  correct_locs.to_s + " AS correct_locs, " + attempted_tour_challenge.to_s + " AS attempted_tour_challenge, " + tour_challenge_correct.to_s + " AS tour_challenge_correct")
+      .find(id)
+  end
+  
   private
     def updateAreaTimestamp
       self.last_edit = Time.now.getutc.to_i

@@ -100,7 +100,35 @@
                 %td= @area.count_this_month
                 %td= @area.count_this_year
                   
-    
+          %hr
+          %table.table
+            %thead
+              %tr
+                %th
+                  Generate Activity Report
+            %tbody
+              %td
+                .col-md-4
+                  .form-group
+                    %label
+                      = "Report start date"
+                    #datetimepicker_start.input-group.date.datetimepicker
+                      %input.form-control.datetimepicker.input-small{type: :text}
+                      %span.input-group-addon
+                        %i.glyphicon.glyphicon-calendar
+                .col-md-4
+                  .form-group
+                    %label
+                      = "Report end date"
+                    #datetimepicker_end.input-group.date.datetimepicker
+                      %input.form-control.datetimepicker.input-small{type: :text}
+                      %span.input-group-addon
+                        %i.glyphicon.glyphicon-calendar
+                .col-md-2
+                  .form-group
+                    %br
+                    %a#generate_button.btn.btn-primary
+                      Generate Report
 
     .row
       #area_tours_container.table-container
@@ -330,3 +358,36 @@
                   %td 
                   %td
                 
+    :javascript
+      $(document).ready( function() {
+          $('#datetimepicker_start').datetimepicker({
+            format: "YYYY-MM-DD"
+          });
+          $('#datetimepicker_end').datetimepicker({
+            useCurrent: false,
+            format: "YYYY-MM-DD"
+          });
+          $("#generate_button").addClass("disabled");
+          $("#datetimepicker_start").on("dp.change", function (e) {
+            $('#datetimepicker_end').data("DateTimePicker").minDate(e.date);
+            if( $("#datetimepicker_start input").val() &&  $("#datetimepicker_end input").val()){
+              $("#generate_button").removeClass("disabled");
+            } else {
+              $("#generate_button").addClass("disabled");
+            }
+          });
+          $("#datetimepicker_end").on("dp.change", function (e) {
+            $('#datetimepicker_start').data("DateTimePicker").maxDate(e.date);
+            if( $("#datetimepicker_start input").val() &&  $("#datetimepicker_end input").val()){
+              $("#generate_button").removeClass("disabled");
+            } else {
+              $("#generate_button").addClass("disabled");
+            }
+          });
+          $("#generate_button").on("click", function (e) {
+            var url = "/areas/" + #{@area.id} + "/report.xlsx?start_date=" + $("#datetimepicker_start input").val() + "&end_date=" + $("#datetimepicker_end input").val()
+            window.open(url, 'Area report', '');
+            return false;
+          });
+      });
+         

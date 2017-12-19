@@ -1,6 +1,6 @@
 class AreasController < ApplicationController
   before_action :set_area, only: [:show, :edit, :update, :destroy]
-  before_action :require_admin_or_area_admin, only: [:edit, :update]
+  before_action :require_admin_or_area_admin, only: [:edit, :update, :report]
   before_action :require_admin, only: [:create, :destroy]
   
   skip_before_action :authenticate_user!, only: [:leaderboard]
@@ -20,6 +20,28 @@ class AreasController < ApplicationController
     .joins('LEFT JOIN answers AS answers_this_year ON answers_this_year.challenge_id=location_challenges.challenge_id AND answers_this_year.updated_at > (NOW()::timestamp - interval \'365 days\')')
     .order(name: :asc)
     .group('areas.id')
+  end
+    
+  def report
+    if (params[:id].blank?)
+      redirect_to request.base_url + "/areas/", notice: 'No Area id passed to report on!'
+    elsif (params[:start_date].blank?)
+      redirect_to request.base_url + "/areas/" + params[id], notice: 'No start date passed to report from!'
+    elsif (params[:end_date].blank?)
+      redirect_to request.base_url + "/areas/" + params[id], notice: 'No end date passed to report to!'
+    else
+      logger.debug "Getting area data"
+      @area = Area.reportObject(params[:id], params[:start_date], params[:end_date])
+      logger.debug "Getting tours"
+      @tours = Tour.areaReportObject(params[:id], params[:start_date], params[:end_date])
+      logger.debug "Getting locations"
+      @area_locations = AreaLocation.reportObject(params[:id], params[:start_date], params[:end_date])
+      logger.debug "Generating report"
+      @report_data = generate_report(params)
+      logger.debug "Rendering"
+      render xlsx: 'area_report_' + @report_data[:area_id].to_s, template: 'areas/report', filename: 'area_report_' + @report_data[:area_id].to_s + ".xlsx", disposition: 'inline'
+      logger.debug "Done"
+    end
   end
 
   def show
@@ -128,5 +150,34 @@ class AreasController < ApplicationController
 
     def area_params
       params.require(:area).permit!
+    end
+    
+    def generate_report(params)
+      @report_data = {
+        start_date: params[:start_date],
+        end_date: params[:end_date],
+        area_id: params[:id],
+        name: @area.name,
+        
+        users_active: @area.users_active,
+        users_attempted_locs: @area.users_attempted_locs,
+        correct_locs: @area.correct_locs,
+        attempted_tour_challenge: @area.attempted_tour_challenge,
+        tour_challenge_correct: @area.tour_challenge_correct,
+        
+        created_at: @area.created_at,
+        updated_at: @area.updated_at,
+        
+        intro_text: @area.intro_text,
+        intro_image: @area.intro_image.url(:large),
+        intro_url: @area.url,
+        
+        lat: @area.lat,
+        lng: @area.lng,
+        radius_miles: @area.radius_miles,
+        
+        num_tours: @tours.pluck(:id).size,
+        num_stops: @area_locations.pluck(:id).size
+      }
     end
 end

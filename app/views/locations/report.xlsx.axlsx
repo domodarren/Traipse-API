@@ -9,39 +9,39 @@ wb.styles do |s|
   wrapped_cell  = s.add_style :bg_color => "FF", :fg_color => "00", :sz => 11, :alignment => { :horizontal => :left, :vertical => :center, :wrap_text => true}
   wb.add_worksheet(name: "Location report") do |sheet|
     
-    sheet.add_row ["", "", "", "Location Report"], :style => [big_title_cell, title_cell, big_title_cell, big_title_cell], :height => 45
+    sheet.add_row ["", "", "", "Location Report", ""], :style => [big_title_cell, title_cell, big_title_cell, big_title_cell, big_title_cell], :height => 45
     img = File.expand_path('../../../assets/images/logo_traipse.png', __FILE__)
     sheet.add_image(:image_src => img, :noSelect => true, :noMove => true) do |image|
       image.width=212
       image.height=43
       image.start_at 0, 0
     end
-    sheet.add_row ["Location: " + @report_data[:name],   "",                                       "",                  "Location id: " + @report_data[:location_id].to_s], :style => [title_cell, title_cell, title_cell, title_cell], :height => 32
-    sheet.add_row ["Location Stats",                     "",                                       "Content",           ""],                                    :style => [header_cell, header_cell, header_cell, header_cell], :height => 32
-    sheet.add_row ["Report start date:",                 @report_data[:start_date],                "Created at:",       @report_data[:created_at].to_s(:date)], :style => [label_cell, label_cell, label_cell, label_cell]
-    sheet.add_row ["Report end date:",                   @report_data[:end_date],                  "Updated at:",       @report_data[:updated_at].to_s(:date)], :style => [label_cell, wrapped_cell, label_cell, label_cell]
-    sheet.add_row ["Area(s):",                           @report_data[:area_names],                "Description:",      @report_data[:description]],            :style => [label_cell, wrapped_cell, label_cell, wrapped_cell]                                
-    sheet.add_row ["# Users: attempted  challenge:",     @report_data[:users_attempted_locs],      "Address",           @report_data[:address]],                :style => [label_cell, label_cell, label_cell, wrapped_cell]
-    sheet.add_row ["# Users: challenge correct:",        @report_data[:correct_locs],              "Latitude:",         @report_data[:lat]],                    :style => [label_cell, label_cell, label_cell, label_cell]
-    sheet.add_row ["",                                   "",                                       "Longitude:",        @report_data[:lng]],                    :style => [label_cell, basic_cell, label_cell, label_cell]
-    sheet.add_row ["",                                   "",                                       "Tweet:",            @report_data[:twitter]],                :style => [label_cell, basic_cell, label_cell, label_cell]
-    sheet.add_row ["",                                   "",                                       "Image URL:",        @report_data[:image_url]],              :style => [label_cell, basic_cell, label_cell, label_cell]
-    sheet.add_hyperlink :location => @report_data[:image_url], :ref => "D12"
-    sheet.add_row ["",                                   "",                                       "Disabled?",         @report_data[:disabled]],               :style => [label_cell, basic_cell, label_cell, label_cell]
-    sheet.add_row ["",                                   "",                                       "Has accessibility times:", @report_data[:has_availability]], :style => [label_cell, basic_cell, label_cell, label_cell]
-    sheet.add_row ["",                                   "",                                       "Notes:",            @report_data[:notes]],                  :style => [label_cell, basic_cell, label_cell, wrapped_cell]
-    sheet.add_row ["",                                   "",                                       "Number of challenges:",  @report_data[:num_challenges]],    :style => [label_cell, basic_cell, label_cell, label_cell]
-    sheet.add_row ["",                                   "",                                       "Number of tours:",  @report_data[:num_challenges]],    :style => [label_cell, basic_cell, label_cell, label_cell]
-    sheet.add_row ["",                                   "",                                       "",                  ""],                                    :style => [label_cell, basic_cell, label_cell, label_cell]
-    sheet.add_row ["Location Challenges",                "# Users attempted",                      "# User correct",    "Question"],                            :style => [header_cell, header_cell, header_cell, header_center_cell], :height => 32
+    sheet.add_row ["Location: " + @report_data[:name],   "",                                       "",                  "Location id: " + @report_data[:location_id].to_s, ""], :style => [title_cell, title_cell, title_cell, title_cell, title_cell], :height => 32
+    sheet.add_row ["Location Stats",                     "",                                       "Content",           "", ""],                                    :style => [header_cell, header_cell, header_cell, header_cell, header_cell], :height => 32
+    sheet.add_row ["Report start date:",                 @report_data[:start_date],                "Created at:",       @report_data[:created_at].to_s(:date), ""], :style => [label_cell, label_cell, label_cell, label_cell, label_cell]
+    sheet.add_row ["Report end date:",                   @report_data[:end_date],                  "Updated at:",       @report_data[:updated_at].to_s(:date), ""], :style => [label_cell, wrapped_cell, label_cell, label_cell, label_cell]
+    sheet.add_row ["Area(s):",                           @report_data[:area_names],                "Description:",      @report_data[:description], ""],            :style => [label_cell, wrapped_cell, label_cell, wrapped_cell, label_cell]                                
+    sheet.add_row ["# Users: attempted  challenge:",     @report_data[:users_attempted_locs],      "Address",           @report_data[:address], ""],                :style => [label_cell, label_cell, label_cell, wrapped_cell, label_cell]
+    sheet.add_row ["# Users: challenge correct:",        @report_data[:correct_locs],              "Latitude:",         @report_data[:lat], ""],                    :style => [label_cell, label_cell, label_cell, label_cell, label_cell]
+    sheet.add_row ["",                                   "",                                       "Longitude:",        @report_data[:lng], ""],                    :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
+    sheet.add_row ["",                                   "",                                       "Tweet:",            @report_data[:twitter], ""],                :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
+    sheet.add_row ["",                                   "",                                       "Image URL:",        @report_data[:image_url].to_s, ""],              :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
+    sheet.add_hyperlink :location => @report_data[:image_url].to_s, :ref => "D12"
+    sheet.add_row ["",                                   "",                                       "Disabled?",         @report_data[:disabled], ""],               :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
+    sheet.add_row ["",                                   "",                                       "Has accessibility times:", @report_data[:has_availability], ""], :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
+    sheet.add_row ["",                                   "",                                       "Notes:",            @report_data[:notes], ""],                  :style => [label_cell, basic_cell, label_cell, wrapped_cell, label_cell]
+    sheet.add_row ["",                                   "",                                       "Number of challenges:",  @report_data[:num_challenges], ""],    :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
+    sheet.add_row ["",                                   "",                                       "Number of tours:",  @report_data[:num_challenges], ""],    :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
+    sheet.add_row ["",                                   "",                                       "",                  "", ""],                                    :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
+    sheet.add_row ["Location Challenges",                "# Users attempted",                      "# User correct",    "Question", ""],                            :style => [header_cell, header_cell, header_cell, header_center_cell, header_cell], :height => 32
     @location_challenges.each do |loc_chall|
-      sheet.add_row [(loc_chall.primary ? "primary" : (loc_chall.tour_id ? "tour specific" : secondary)), loc_chall.user_attempted, loc_chall.user_correct, loc_chall.challenge.question],  :style => [label_cell, label_cell, label_cell, wrapped_cell]
+      sheet.add_row [(loc_chall.primary ? "primary" : (loc_chall.tour_id ? "tour specific" : secondary)), loc_chall.user_attempted, loc_chall.user_correct, loc_chall.challenge.question, ""],  :style => [label_cell, label_cell, label_cell, wrapped_cell, label_cell]
     end
     
-    sheet.add_row ["",                                   "",                                       "",                  ""],                                    :style => [label_cell, basic_cell, label_cell, label_cell]
-    sheet.add_row ["Tours",                              "Tour id",                                "Duration",          "Description"],                         :style => [header_cell, header_cell, header_cell, header_center_cell], :height => 32
+    sheet.add_row ["",                                   "",                                       "",                  "", ""],                                    :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
+    sheet.add_row ["Tours",                              "Tour id",                                "Duration",          "Description", ""],                         :style => [header_cell, header_cell, header_cell, header_center_cell, header_cell], :height => 32
     @location_tours.each do |tour_loc|
-      sheet.add_row [tour_loc.tour.name,                 tour_loc.tour.id,                         tour_loc.tour.duration, tour_loc.tour.description],          :style => [label_cell, label_cell, label_cell, wrapped_cell]
+      sheet.add_row [tour_loc.tour.name,                 tour_loc.tour.id,                         tour_loc.tour.duration, tour_loc.tour.description, ""],          :style => [label_cell, label_cell, label_cell, wrapped_cell, label_cell]
     end
     
     
