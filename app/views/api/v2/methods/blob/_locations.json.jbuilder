@@ -6,8 +6,8 @@ json.completed_image mobile_url(location.completed_picture.url(:large))
 if location.audio?
   json.audio mobile_url(location.audio.url())
 end
-if location.vimeo?
-  json.vimeo location.vimeo
+if location.youtube?
+  json.youtube location.youtube
 end
 
 tmp = location.tour_locations.map(&:tour_id)

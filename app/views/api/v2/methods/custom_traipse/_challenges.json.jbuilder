@@ -10,8 +10,8 @@ end
 if challenge.audio?
   json.image mobile_url(challenge.audio.url())
 end
-if challenge.vimeo?
-  json.vimeo challenge.vimeo
+if challenge.youtube?
+  json.youtube challenge.youtube
 end
 if !challenge.disabled
   json.disabled challenge.disabled?

@@ -117,8 +117,8 @@
                 = f.file_field :audio
             .col-md-3
               .form-group
-                = f.label 'Narration Vimeo ID'
-                = f.text_field :vimeo, class: "form-control"
+                = f.label 'Narration Youtube ID'
+                = f.text_field :youtube, class: "form-control"
             
           - if f.object.lat && f.object.lng
             %br

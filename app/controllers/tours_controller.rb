@@ -209,7 +209,7 @@ class ToursController < ApplicationController
           :disabled,
           tour_locations_attributes: [:id, :tour_id, :location_id, :order, :_destroy,
             location_attributes: [
-              :_destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :position, :twitter, :completed_picture, :disabled, :geofence, :audio, :vimeo,
+              :_destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :position, :twitter, :completed_picture, :disabled, :geofence, :audio, :youtube,
               availabilities_attributes:
                 [:id, :week_day, :start_time, :end_time, :_destroy],
               location_challenges_attributes:
@@ -223,7 +223,7 @@ class ToursController < ApplicationController
                     :challenge_type,
                     :image,
                     :audio,
-                    :vimeo,
+                    :youtube,
                     :interior,
                     :_destroy,
                     solutions_attributes:
@@ -246,7 +246,7 @@ class ToursController < ApplicationController
                 :challenge_type,
                 :image,
                 :audio,
-                :vimeo,
+                :youtube,
                 :interior,
                 solutions_attributes:
                   [:id, :correct, :order, :text, :image, :_destroy],
@@ -266,7 +266,7 @@ class ToursController < ApplicationController
           :reward_points, :approved, :disabled,
           tour_locations_attributes: [:id, :tour_id, :location_id, :order, :_destroy,
             location_attributes: [
-              :_destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :position, :twitter, :completed_picture, :disabled, :reward_points, :geofence, :audio, :vimeo,
+              :_destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :position, :twitter, :completed_picture, :disabled, :reward_points, :geofence, :audio, :youtube,
               area_locations_attributes:
                 [:id, :approved, :_destroy],
               availabilities_attributes:
@@ -282,7 +282,7 @@ class ToursController < ApplicationController
                     :challenge_type,
                     :image,
                     :audio,
-                    :vimeo,
+                    :youtube,
                     :interior,
                     :_destroy,
                     solutions_attributes:
@@ -305,7 +305,7 @@ class ToursController < ApplicationController
                 :challenge_type,
                 :image,
                 :audio,
-                :vimeo,
+                :youtube,
                 :interior,
                 solutions_attributes:
                   [:id, :correct, :order, :text, :image, :_destroy],

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20171212191059) do
+ActiveRecord::Schema.define(version: 20171220165152) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -105,7 +105,7 @@ ActiveRecord::Schema.define(version: 20171212191059) do
     t.string "audio_content_type"
     t.integer "audio_file_size"
     t.datetime "audio_updated_at"
-    t.string "vimeo"
+    t.string "youtube"
     t.boolean "custom", default: false
     t.boolean "interior"
     t.bigint "area_id"
@@ -230,7 +230,7 @@ ActiveRecord::Schema.define(version: 20171212191059) do
     t.string "audio_content_type"
     t.integer "audio_file_size"
     t.datetime "audio_updated_at"
-    t.string "vimeo"
+    t.string "youtube"
     t.index ["disabled"], name: "index_locations_on_disabled"
     t.index ["lat"], name: "index_locations_on_lat"
     t.index ["lng"], name: "index_locations_on_lng"

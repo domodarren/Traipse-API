@@ -200,7 +200,7 @@ class LocationsController < ApplicationController
 
       if rights == "owner"
         out = params.require(:location).permit(
-          :_destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :position, :twitter, :completed_picture, :disabled, :geofence, :audio, :vimeo, 
+          :_destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :position, :twitter, :completed_picture, :disabled, :geofence, :audio, :youtube, 
           availabilities_attributes:
             [:id, :week_day, :start_time, :end_time, :_destroy],
           location_challenges_attributes:
@@ -214,7 +214,7 @@ class LocationsController < ApplicationController
                   :challenge_type,
                   :image,
                   :audio,
-                  :vimeo,
+                  :youtube,
                   :interior,
                   :_destroy,
                   solutions_attributes:
@@ -226,7 +226,7 @@ class LocationsController < ApplicationController
                 ]])
       elsif (rights)
         out = params.require(:location).permit(
-          :_destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :position, :twitter, :completed_picture, :disabled, :reward_points, :geofence, :audio, :vimeo,
+          :_destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :position, :twitter, :completed_picture, :disabled, :reward_points, :geofence, :audio, :youtube,
           area_locations_attributes:
             [:id, :approved, :_destroy],
           availabilities_attributes:
@@ -243,7 +243,7 @@ class LocationsController < ApplicationController
                   :challenge_type,
                   :image,
                   :audio,
-                  :vimeo,
+                  :youtube,
                   :interior,
                   :_destroy,
                   solutions_attributes:

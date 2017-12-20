@@ -184,15 +184,15 @@
             %thead
               %tr  
                 %th Audio
-                %th Vimeo
+                %th Youtube
             %tbody
               - if @location.audio?
                 %td 
                   audio_tag location.audio.url()
               - else
                 %td= "<none set>"
-              - if  @location.vimeo?
-                %td= @location.vimeo
+              - if  @location.youtube?
+                %td= @location.youtube
               - else
                 %td= "<none set>"
                 

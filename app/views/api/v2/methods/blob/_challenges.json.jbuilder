@@ -10,8 +10,8 @@ end
 if link_challenge.challenge.audio?
   json.audio mobile_url(link_challenge.challenge.audio.url())
 end
-if link_challenge.challenge.vimeo?
-  json.vimeo link_challenge.challenge.vimeo
+if link_challenge.challenge.youtube?
+  json.youtube link_challenge.challenge.youtube
 end
 if link_challenge.attributes['primary']
   json.primary link_challenge.primary
