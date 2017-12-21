@@ -106,6 +106,7 @@ class Api::V2::MethodsController < ApplicationController
     @points = current_user.total_points
     @user_areas = current_user.user_areas
     @custom_traipses = current_user.custom_traipses
+    @leaderboard_positions = current_user.leaderboard_positions
   end
 
   def register_device
@@ -248,6 +249,9 @@ class Api::V2::MethodsController < ApplicationController
             points = 25 - (hints.size * 2)
           else
             points = (challenge.difficulty * 2) - (hints.size * 2)
+          end
+          if points < 0
+            points = 0
           end
           user.total_points += points
           
