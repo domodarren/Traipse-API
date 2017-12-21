@@ -253,7 +253,7 @@ class LocationsController < ApplicationController
                   solutions_attributes:
                     [:id, :correct, :order, :text, :image, :remove_image, :_destroy],
                   hints_attributes:
-                    [:id, :body, :bonus, :image, :remove_image, :audio, :remove_audio, :order, :_destroy],
+                    [:id, :body, :bonus, :image, :remove_image, :audio, :remove_audio, :youtube, :order, :_destroy],
                   challenge_categories_attributes:
                     [ :id, :category_id, :challenge_id, :_destroy]
                 ]])
