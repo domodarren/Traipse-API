@@ -188,11 +188,11 @@
             %tbody
               - if @location.audio?
                 %td 
-                  audio_tag location.audio.url()
+                  = audio_tag(@location.audio.url(), autoplay: false, controls: true, class: "audio_player")
               - else
                 %td= "<none set>"
               - if  @location.youtube?
-                %td= @location.youtube
+                %td= link_to "view on youtube", ("https://www.youtube.com/watch?v=" + @location.youtube), target: "_blank"
               - else
                 %td= "<none set>"
                 

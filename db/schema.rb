@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20171220165152) do
+ActiveRecord::Schema.define(version: 20171221002547) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -179,6 +179,11 @@ ActiveRecord::Schema.define(version: 20171220165152) do
     t.string "image_content_type"
     t.integer "image_file_size"
     t.integer "order", default: 99999
+    t.string "audio_file_name"
+    t.string "audio_content_type"
+    t.integer "audio_file_size"
+    t.datetime "audio_updated_at"
+    t.string "youtube"
     t.index ["bonus"], name: "index_hints_on_bonus"
     t.index ["challenge_id"], name: "index_hints_on_challenge_id"
   end

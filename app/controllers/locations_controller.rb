@@ -200,7 +200,7 @@ class LocationsController < ApplicationController
 
       if rights == "owner"
         out = params.require(:location).permit(
-          :_destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :position, :twitter, :completed_picture, :disabled, :geofence, :audio, :youtube, 
+          :_destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :remove_picture, :position, :twitter, :completed_picture, :remove_completed_picture, :disabled, :geofence, :audio, :remove_audio, :youtube, 
           availabilities_attributes:
             [:id, :week_day, :start_time, :end_time, :_destroy],
           location_challenges_attributes:
@@ -213,20 +213,22 @@ class LocationsController < ApplicationController
                   :disabled,
                   :challenge_type,
                   :image,
+                  :remove_image,
                   :audio,
+                  :remove_audio,
                   :youtube,
                   :interior,
                   :_destroy,
                   solutions_attributes:
-                    [:id, :correct, :order, :text, :image, :_destroy],
+                    [:id, :correct, :order, :text, :image, :remove_image, :_destroy],
                   hints_attributes:
-                    [:id, :body, :bonus, :image, :order, :_destroy],
+                    [:id, :body, :bonus, :image, :remove_image, :audio, :remove_audio, :youtube, :order, :_destroy],
                   challenge_categories_attributes:
                     [ :id, :category_id, :challenge_id, :_destroy]
                 ]])
       elsif (rights)
         out = params.require(:location).permit(
-          :_destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :position, :twitter, :completed_picture, :disabled, :reward_points, :geofence, :audio, :youtube,
+          :_destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :remove_picture, :position, :twitter, :completed_picture, :remove_completed_picture, :disabled, :reward_points, :geofence, :audio, :remove_audio, :youtube,
           area_locations_attributes:
             [:id, :approved, :_destroy],
           availabilities_attributes:
@@ -242,14 +244,16 @@ class LocationsController < ApplicationController
                   :disabled,
                   :challenge_type,
                   :image,
+                  :remove_image,
                   :audio,
+                  :remove_audio,
                   :youtube,
                   :interior,
                   :_destroy,
                   solutions_attributes:
-                    [:id, :correct, :order, :text, :image, :_destroy],
+                    [:id, :correct, :order, :text, :image, :remove_image, :_destroy],
                   hints_attributes:
-                    [:id, :body, :bonus, :image, :order, :_destroy],
+                    [:id, :body, :bonus, :image, :remove_image, :audio, :remove_audio, :order, :_destroy],
                   challenge_categories_attributes:
                     [ :id, :category_id, :challenge_id, :_destroy]
                 ]])

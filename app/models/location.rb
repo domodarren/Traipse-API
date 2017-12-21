@@ -1,5 +1,9 @@
 class Location < ApplicationRecord
   after_save :updateAreaAssociationsAndTimestamp
+  before_save :delete_picture, if: ->{ remove_picture == '1' && !picture_updated_at_changed? }
+  before_save :delete_completed_picture, if: ->{ remove_completed_picture == '1' && !completed_picture_updated_at_changed? }
+  before_save :delete_audio, if: ->{ remove_audio == '1' && !audio_updated_at_changed? }
+  
 
   has_many :ratings, as: :rateable
   has_many :tour_locations
@@ -27,13 +31,16 @@ class Location < ApplicationRecord
   # TODO: put missing pngs in place
   has_attached_file :picture, :styles => { :medium => "400x300>", :large => "1024x768>", :thumb => "70x94>" }, :default_url => ":style/missing.png"
   validates_attachment_content_type :picture, :content_type => /\Aimage\/.*\Z/
+  attr_accessor :remove_picture
 
   # Completed picture file attachment
   has_attached_file :completed_picture, :styles => { :medium => "400x300>", :large => "1024x768>", :thumb => "70x94>" }, :default_url => ":style/missing.png"
   validates_attachment_content_type :completed_picture, :content_type => /\Aimage\/.*\Z/
+  attr_accessor :remove_completed_picture
 
   has_attached_file :audio
   validates_attachment_content_type :audio, :content_type => ['audio/mpeg', 'audio/x-mpeg', 'audio/mp3', 'audio/x-mp3', 'audio/mpeg3', 'audio/x-mpeg3', 'audio/mpg', 'audio/x-mpg', 'audio/x-mpegaudio']
+  attr_accessor :remove_audio
 
 
   reverse_geocoded_by :lat, :lng
@@ -65,6 +72,18 @@ class Location < ApplicationRecord
   
 
   private
+  
+    def delete_picture
+      self.picture = nil
+    end
+  
+    def delete_completed_picture
+      self.completed_picture = nil
+    end
+  
+    def delete_audio
+      self.audio = nil
+    end
   
     def updateAreaAssociationsAndTimestamp
       valid = []

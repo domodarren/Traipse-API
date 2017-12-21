@@ -107,7 +107,11 @@
                 %br
                 - if @tour.picture?
                   = image_tag @tour.picture.url(:medium), class: "form-image"
-                = f.file_field :picture
+                  .form-group
+                    = f.label :remove_picture
+                    = f.check_box :remove_picture
+                - else
+                  = f.file_field :picture
        
       - if @admin_rights == "traipse_admin" || @admin_rights == "area_admin"
         #tour_sponsor_container.table-container
@@ -146,14 +150,22 @@
                   %br
                   - if @tour.sponsor_picture?
                     = image_tag @tour.sponsor_picture.url(:thumb), class:"image_bg"
-                  = f.file_field :sponsor_picture
+                    .form-group
+                      = f.label :remove_sponsor_picture
+                      = f.check_box :remove_sponsor_picture
+                  - else
+                    = f.file_field :sponsor_picture
               .col-md-3
                 .form-group
                   = f.label :splash_picture, style: "margin-bottom:10px"
                   %br
                   - if @tour.sponsor_splash_picture?
                     = image_tag @tour.sponsor_splash_picture.url(:thumb), class:"image_bg"
-                  = f.file_field :sponsor_splash_picture
+                    .form-group
+                      = f.label :remove_sponsor_splash_picture
+                      = f.check_box :remove_sponsor_splash_picture
+                  - else
+                    = f.file_field :sponsor_splash_picture
             .row
               .col-md-6
                 .form-group

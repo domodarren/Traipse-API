@@ -28,13 +28,21 @@
             = f.label :challenge_image, style: "margin-bottom:10px"
             - if f.object.image?
               = image_tag f.object.image.url(:thumb)
-            = f.file_field :image
+              .form-group
+                = f.label :remove_image
+                = f.check_box :remove_image
+            - else
+              = f.file_field :image
         .col-md-3
           .form-group
             = f.label :Narration_audio, style: "margin-bottom:10px"
             - if f.object.audio?
               = audio_tag f.object.audio.url()
-            = f.file_field :audio
+              .form-group
+                = f.label :remove_audio
+                = f.check_box :remove_audio
+            - else
+              = f.file_field :audio
         .col-md-2
           .form-group
             = f.label 'Narration Youtube ID'

@@ -13,6 +13,9 @@ class Challenge < ApplicationRecord
     order_vertical:         'order_vertical'
   }
 
+  before_save :delete_image, if: ->{ remove_image == '1' && !image_updated_at_changed? }
+  before_save :delete_audio, if: ->{ remove_audio == '1' && !audio_updated_at_changed? }
+
   #belongs_to :tour, optional: true
   #belongs_to :location, optional: true
   
@@ -41,10 +44,11 @@ class Challenge < ApplicationRecord
   
   has_attached_file :image, :styles => { :medium => "400x300>", :large => "1024x768>", :thumb => "70x94>" }, :default_url => ":style/missing.png"
   validates_attachment_content_type :image, :content_type => /\Aimage\/.*\Z/
+  attr_accessor :remove_image
 
   has_attached_file :audio
   validates_attachment_content_type :audio, :content_type => ['audio/mpeg', 'audio/x-mpeg', 'audio/mp3', 'audio/x-mp3', 'audio/mpeg3', 'audio/x-mpeg3', 'audio/mpg', 'audio/x-mpg', 'audio/x-mpegaudio']
-
+  attr_accessor :remove_audio
 
   #CREATE INDEX challenge_txt_idx ON challenges USING GIN (to_tsvector('english', (question || ' ' || success_text)));
   #SELECT * FROM challenges WHERE to_tsvector('english', (question || ' ' || success_text)) @@ plainto_tsquery('city baltimore');
@@ -54,6 +58,14 @@ class Challenge < ApplicationRecord
   end
 
   private
+  
+    def delete_image
+      self.image = nil
+    end
+  
+    def delete_audio
+      self.audio = nil
+    end
   
     def updateAreaTimestamp
       if !(self.tours.nil? || self.tours.empty?)

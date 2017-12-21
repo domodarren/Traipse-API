@@ -81,9 +81,9 @@ class ChallengesController < ApplicationController
     end
 
     def challenge_params
-      params.require(:challenge).permit(:tour_id, :location_id, :question, :solutions, :success_text, :difficulty, :disabled, :challenge_type, :interior, :youtube, :image, :audio,
-      hints_attributes: [ :id, :challenge_id, :order, :body, :bonus, :image, :_destroy],
-      solutions_attributes: [ :id, :challenge_id, :order, :text, :correct, :image, :_destroy],
+      params.require(:challenge).permit(:tour_id, :location_id, :question, :solutions, :success_text, :difficulty, :disabled, :challenge_type, :interior, :youtube, :image, :remove_image, :audio, :remove_audio, 
+      hints_attributes: [ :id, :challenge_id, :order, :body, :bonus, :image, :remove_image, :audio, :remove_audio, :youtube, :_destroy],
+      solutions_attributes: [ :id, :challenge_id, :order, :text, :correct, :image, :remove_image, :_destroy],
       challenge_categories_attributes: [ :id, :category_id, :challenge_id, :_destroy])
     end
 end

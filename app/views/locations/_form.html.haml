@@ -88,19 +88,24 @@
             .col-md-3
               .form-group
                 = f.label :picture, style: "margin-bottom:10px"
-                %br
                 - if @location.picture?
                   = image_tag @location.picture.url(:medium), class: "form-image"
-                %br
-                = f.file_field :picture
+                  .form-group
+                    = f.label :remove_picture
+                    = f.check_box :remove_picture
+                - else
+                  = f.file_field :picture
             .col-md-3
               .form-group
                 = f.label :completed_picture, style: "margin-bottom:10px"
                 %br
                 - if @location.completed_picture?
                   = image_tag @location.completed_picture.url(:medium), class: "form-image"
-                %br
-                = f.file_field :completed_picture
+                  .form-group
+                    = f.label :remove_completed_picture
+                    = f.check_box :remove_completed_picture
+                - else
+                  = f.file_field :completed_picture
           .row  
             .col-md-6
               .form-group
@@ -113,8 +118,11 @@
                 %br
                 - if @location.audio?
                   = audio_tag(@location.audio.url(), autoplay: false, controls: true, class: "audio_player")
-                %br
-                = f.file_field :audio
+                  .form-group
+                    = f.label :remove_audio
+                    = f.check_box :remove_audio
+                - else
+                  = f.file_field :audio
             .col-md-3
               .form-group
                 = f.label 'Narration Youtube ID'

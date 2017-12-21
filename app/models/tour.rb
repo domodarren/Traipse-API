@@ -14,16 +14,23 @@ class Tour < ApplicationRecord
   accepts_nested_attributes_for :challenge
   
   after_save :updateAreaTimestamp
-
+  
+  before_save :delete_picture, if: ->{ remove_picture == '1' && !picture_updated_at_changed? }
+  before_save :delete_sponsor_splash_picture, if: ->{ remove_sponsor_splash_picture == '1' && !sponsor_splash_picture_updated_at_changed? }
+  before_save :delete_sponsor_picture, if: ->{ remove_sponsor_picture == '1' && !sponsor_picture_updated_at_changed? }
+  
   has_attached_file :picture, :styles => { :medium => "400x300>", :large => "1024x768>", :thumb => "70x94>" }, :default_url => ":style/missing.png"
   validates_attachment_content_type :picture, :content_type => /\Aimage\/.*\Z/
+  attr_accessor :remove_picture
 
   has_attached_file :sponsor_splash_picture, :styles => { :large => "1024x1024>", :thumb => "128x128>" }, :default_url => ""
   validates_attachment_content_type :sponsor_splash_picture, :content_type => /\Aimage\/.*\Z/
-
+  attr_accessor :remove_sponsor_splash_picture
+  
   has_attached_file :sponsor_picture, :styles => { :large => "512x128>", :thumb => "128x32>" }, :default_url => ""
   validates_attachment_content_type :sponsor_picture, :content_type => /\Aimage\/.*\Z/
-
+  attr_accessor :remove_sponsor_picture
+  
   validates :name, presence: true
 
   #CREATE INDEX tour_txt_idx ON tours USING GIN (to_tsvector('english', (name || ' ' || description || ' ' || sponsor_text)));
@@ -66,9 +73,18 @@ class Tour < ApplicationRecord
       .group('tours.id')
   end
   
-  
-  
   private
+    def delete_picture
+      self.picture = nil
+    end
+  
+    def delete_sponsor_splash_picture
+      self.sponsor_splash_picture = nil
+    end
+  
+    def delete_sponsor_picture
+      self.sponsor_picture = nil
+    end
 
     def updateAreaTimestamp
       Area.where(:id => self.area_id).update_all(last_edit: Time.now.getutc.to_i)

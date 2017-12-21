@@ -205,11 +205,12 @@ class ToursController < ApplicationController
 
       if rights == "owner"
         out = params.require(:tour).permit([
-          :_destroy, :id, :name, :description, :duration, :picture, :area_id, :twitter,
+          :_destroy, :id, :name, :description, :duration, :picture, :remove_picture, :area_id, :twitter,
+          :approved,
           :disabled,
           tour_locations_attributes: [:id, :tour_id, :location_id, :order, :_destroy,
             location_attributes: [
-              :_destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :position, :twitter, :completed_picture, :disabled, :geofence, :audio, :youtube,
+              :_destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :remove_picture, :position, :twitter, :completed_picture, :remove_completed_picture, :disabled, :geofence, :audio, :remove_audio, :youtube,
               availabilities_attributes:
                 [:id, :week_day, :start_time, :end_time, :_destroy],
               location_challenges_attributes:
@@ -222,14 +223,16 @@ class ToursController < ApplicationController
                     :disabled,
                     :challenge_type,
                     :image,
+                    :remove_image,
                     :audio,
+                    :remove_audio,
                     :youtube,
                     :interior,
                     :_destroy,
                     solutions_attributes:
-                      [:id, :correct, :order, :text, :image, :_destroy],
+                      [:id, :correct, :order, :text, :image, :remove_image, :_destroy],
                     hints_attributes:
-                      [:id, :body, :bonus, :image, :order, :_destroy],
+                      [:id, :body, :bonus, :image, :audio, :remove_audio, :youtube, :order, :_destroy],
                     challenge_categories_attributes:
                       [ :id, :category_id, :challenge_id, :_destroy]
                   ]
@@ -245,13 +248,15 @@ class ToursController < ApplicationController
                 :disabled,
                 :challenge_type,
                 :image,
+                :remove_image,
                 :audio,
+                :remove_audio,
                 :youtube,
                 :interior,
                 solutions_attributes:
-                  [:id, :correct, :order, :text, :image, :_destroy],
+                  [:id, :correct, :order, :text, :image, :remove_image, :_destroy],
                 hints_attributes:
-                  [:id, :body, :bonus, :image, :order, :_destroy],
+                  [:id, :body, :bonus, :image, :audio, :remove_audio, :youtube, :order, :_destroy],
                 challenge_categories_attributes:
                   [ :id, :category_id, :challenge_id, :_destroy]
                   
@@ -261,12 +266,13 @@ class ToursController < ApplicationController
       )
       elsif (rights)
         out = params.require(:tour).permit([
-          :_destroy, :id, :name, :description, :duration, :picture, :area_id, :twitter,
-          :sponsor_splash_picture, :sponsor_picture, :sponsor_text, :sponsor_bg_color, :sponsor_name, :sponsor_text_color, :sponsor_url,
-          :reward_points, :approved, :disabled,
+          :_destroy, :id, :name, :description, :duration, :picture, :remove_picture, :area_id, :twitter,
+          :sponsor_splash_picture, :remove_sponsor_splash_picture, :sponsor_picture, :remove_sponsor_picture,
+          :sponsor_text, :sponsor_bg_color, :sponsor_name, :sponsor_text_color, :reward_points, :sponsor_url, :approved,
+          :disabled,
           tour_locations_attributes: [:id, :tour_id, :location_id, :order, :_destroy,
             location_attributes: [
-              :_destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :position, :twitter, :completed_picture, :disabled, :reward_points, :geofence, :audio, :youtube,
+              :_destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :remove_picture, :position, :twitter, :completed_picture, :remove_completed_picture, :disabled, :reward_points, :geofence, :audio, :remove_audio, :youtube,
               area_locations_attributes:
                 [:id, :approved, :_destroy],
               availabilities_attributes:
@@ -281,14 +287,16 @@ class ToursController < ApplicationController
                     :disabled,
                     :challenge_type,
                     :image,
+                    :remove_image,
                     :audio,
+                    :remove_audio,
                     :youtube,
                     :interior,
                     :_destroy,
                     solutions_attributes:
-                      [:id, :correct, :order, :text, :image, :_destroy],
+                      [:id, :correct, :order, :text, :image, :remove_image, :_destroy],
                     hints_attributes:
-                      [:id, :body, :bonus, :image, :order, :_destroy],
+                      [:id, :body, :bonus, :image, :remove_image, :audio, :remove_audio, :youtube, :order, :_destroy],
                     challenge_categories_attributes:
                       [ :id, :category_id, :challenge_id, :_destroy]
                   ]
@@ -304,13 +312,15 @@ class ToursController < ApplicationController
                 :disabled,
                 :challenge_type,
                 :image,
+                :remove_image,
                 :audio,
+                :remove_audio,
                 :youtube,
                 :interior,
                 solutions_attributes:
-                  [:id, :correct, :order, :text, :image, :_destroy],
+                  [:id, :correct, :order, :text, :image, :remove_image, :_destroy],
                 hints_attributes:
-                  [:id, :body, :bonus, :image, :order, :_destroy],
+                  [:id, :body, :bonus, :image, :remove_image, :audio, :remove_audio, :youtube, :order, :_destroy],
                 challenge_categories_attributes:
                   [ :id, :category_id, :challenge_id, :_destroy]
               ]
