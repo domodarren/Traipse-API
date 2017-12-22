@@ -29,6 +29,8 @@ Rails.application.routes.draw do
       post 'users/google_id_token'
       post 'users/register'
       post 'users/change_password'
+      post 'users/change_name'
+      post 'users/change_email'
       post 'users/reset_password'
       post 'users/reset_password.json', to: 'users#reset_password'
       post 'users/log_in'

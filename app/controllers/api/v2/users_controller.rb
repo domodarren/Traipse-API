@@ -119,8 +119,41 @@ class Api::V2::UsersController < ApplicationController
   def change_password
     params.permit!
     if current_user?
-      curent_user.password = params[:password]
-      curent_user.confirm_password = params[:password] 
+      current_user.password = params[:password]
+      if params[:confirm_password]
+        curernt_user.confirm_password = params[:confirm_password]
+      else
+        curernt_user.confirm_password = params[:password] 
+      end
+      
+      if current_user.save
+        ok
+      else
+        failed_transaction
+      end
+    else
+      unauthorized
+    end
+  end
+  
+  def change_name
+    params.permit!
+    if current_user?
+      curernt_user.name = params[:name]
+      if current_user.save
+        ok
+      else
+        failed_transaction
+      end
+    else
+      unauthorized
+    end
+  end
+  
+  def change_email
+    params.permit!
+    if current_user?
+      current_user.email = params[:email]
       if current_user.save
         ok
       else
