@@ -1,7 +1,7 @@
 # This could be more RESTful
 
 Rails.application.routes.draw do
-  devise_for :user, :controllers => { :omniauth_callbacks => "api/v2/users" }
+  devise_for :user, :controllers => { :omniauth_callbacks => "api/v2/users", :registrations => "registrations" }
 
   scope '/administrator' do
     resources :users
