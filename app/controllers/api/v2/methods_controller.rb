@@ -99,6 +99,7 @@ class Api::V2::MethodsController < ApplicationController
   end
 
   def player_data
+    @user = current_user
     @tours = current_user.tours
     @locations = current_user.locations
     @hints = current_user.hints

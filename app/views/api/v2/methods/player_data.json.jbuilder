@@ -1,6 +1,13 @@
 json.prettify! if %w(1 yes true).include?(params["pretty"])
 
 json.myData do
+  json.name @user.name
+  json.email @user.email
+  json.last_sign_in_at @user.last_sign_in_at
+  json.current_sign_in_at @user.current_sign_in_at
+  if @user.traipse_admin
+    json.traipse_admin @user.traipse_admin
+  end
   json.tours @tours.pluck(:id)
   json.locations @locations.pluck(:id)
   json.hints @hints.pluck(:id)
