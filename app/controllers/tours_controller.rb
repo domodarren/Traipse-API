@@ -105,13 +105,11 @@ class ToursController < ApplicationController
     @tour = Tour.new(tour_params)
     @tour.user_id = current_user.id
 
-    #add tour to all relevant areas... will need to figure out using locations, so isn't going to work on create...
-    #@near_areas = Area.near([@location.lat, @location.lng], 100)
-    #@near_areas.each do |a|
-    #  if a.radius_miles >= a.distance
-    #    a.locations<<@location
-    #  end
-    #end
+    if @admin_rights == "area_admin" ||  @admin_rights == "traipse_admin"
+      @tour.user_created = false
+    else
+      @tour.user_created = true
+    end
 
     respond_to do |format|
       if @tour.save
