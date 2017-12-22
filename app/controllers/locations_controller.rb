@@ -106,10 +106,11 @@ class LocationsController < ApplicationController
   def create
     @location = Location.new(location_params)
     @location.user_id = current_user.id
-
-    #if @admin_rights == "area_admin" ||  @admin_rights == "traipse_admin"
-    #  @location.approved = true
-    #end
+    if @admin_rights == "area_admin" ||  @admin_rights == "traipse_admin"
+      @location.user_created = false
+    else
+      @location.user_created = true
+    end
     
     ##add location to all relevant areas
     #@near_areas = Area.near([@location.lat, @location.lng], 100)

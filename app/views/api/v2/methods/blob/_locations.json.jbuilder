@@ -1,4 +1,4 @@
-json.(location, :id, :name, :description, :address, :lat, :lng, :twitter, :position, :reward_points, :geofence, :disabled)
+json.(location, :id, :name, :description, :address, :lat, :lng, :twitter, :position, :reward_points, :geofence, :user_created, :disabled)
 json.approved location.area_locations[0].approved?
 json.image mobile_url(location.picture.url(:large))
 json.completed_image mobile_url(location.completed_picture.url(:large))
@@ -20,7 +20,7 @@ json.areas do
   json.array! tmp2
 end
 
-#if location.user_id && !User.find(location.user_id).admin
+#if location.user_id && !User.find(location.user_id).traipse_admin
 #  json.user_created true
 #else
 #  json.user_created false
