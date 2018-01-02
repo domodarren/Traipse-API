@@ -71,6 +71,7 @@ class Api::V2::MethodsController < ApplicationController
                          .group('areas.id')
                          .order('areas.id ASC'))
     end
+    render :areas
   end
 
   def admin_blob
