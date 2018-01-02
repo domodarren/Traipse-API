@@ -121,7 +121,7 @@ class Api::V2::UsersController < ApplicationController
     if !current_user.nil?
       current_user.password = params[:password]
       if params[:confirm_password]
-        curernt_user.confirm_password = params[:confirm_password]
+        current_user.confirm_password = params[:confirm_password]
       else
         curernt_user.confirm_password = params[:password] 
       end
@@ -139,7 +139,7 @@ class Api::V2::UsersController < ApplicationController
   def change_name
     params.permit!
     if !current_user.nil?
-      curernt_user.name = params[:name]
+      current_user.name = params[:name]
       if current_user.save
         ok
       else
