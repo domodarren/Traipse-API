@@ -56,7 +56,7 @@ class Tour < ApplicationRecord
     tour_correct_answers = tour_answers.where('correct = true')
     tour_challenge_correct = tour_correct_answers.count()
     
-    all_answers = Answer.where(id: (loc_correct_answers.pluck(:id) + tour_correct_answers.pluck(:id)))
+    all_answers = Answer.where(id: (loc_answers.pluck(:id) + tour_answers.pluck(:id)))
     users_active = all_answers.distinct.count('user_id')
     
     Tour.select("tours.*, " + users_active.to_s + " AS users_active, " + users_attempted_locs.to_s + " AS users_attempted_locs, " +  correct_locs.to_s + " AS correct_locs, " + attempted_tour_challenge.to_s + " AS attempted_tour_challenge, " + tour_challenge_correct.to_s + " AS tour_challenge_correct")

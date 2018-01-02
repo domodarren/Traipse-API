@@ -23,8 +23,8 @@ wb.styles do |s|
     sheet.add_row ["Area id:",                           @report_data[:area_id],                   "Tour updated at:",  @report_data[:updated_at].to_s(:date), ""], :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
     sheet.add_row ["Area name:",                         @report_data[:area_name],                 "Description:",     @report_data[:description], ""], :style => [label_cell, basic_cell, label_cell, wrapped_cell, label_cell]
     sheet.add_row ["# Users: attempted any challenge:",  @report_data[:users_active],              "Duration:",        @report_data[:duration], ""], :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
-    sheet.add_row ["# Users: attempted loc challenge:",  @report_data[:users_attempted_locs],      "Disabled?",         @report_data[:disabled], ""], :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
-    sheet.add_row ["# Users: loc challenge correct:",    @report_data[:correct_locs],              "Image URL:",       @report_data[:image_url].to_s, ""], :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
+    sheet.add_row ["# Users: attempted a loc challenge:",@report_data[:users_attempted_locs],      "Disabled?",         @report_data[:disabled], ""], :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
+    sheet.add_row ["# Users: loc challenge correct total:",    @report_data[:correct_locs],              "Image URL:",       @report_data[:image_url].to_s, ""], :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
     sheet.add_hyperlink :location => @report_data[:image_url].to_s, :ref => "D10"
     sheet.add_row ["# Users: attempted tour challenge:", @report_data[:attempted_tour_challenge],  "Tweet:",           @report_data[:twitter], ""], :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
     sheet.add_row ["# Users: tour challenge correct:",   @report_data[:tour_challenge_correct],    "Has sponsor?",     @report_data[:sponsor] || "No", ""], :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
