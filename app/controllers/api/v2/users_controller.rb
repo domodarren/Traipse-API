@@ -123,7 +123,7 @@ class Api::V2::UsersController < ApplicationController
       if params[:confirm_password]
         current_user.confirm_password = params[:confirm_password]
       else
-        curernt_user.confirm_password = params[:password] 
+        current_user.confirm_password = params[:password] 
       end
       
       if current_user.save
