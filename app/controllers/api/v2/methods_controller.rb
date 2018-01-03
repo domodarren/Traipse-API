@@ -34,8 +34,8 @@ class Api::V2::MethodsController < ApplicationController
   def blob
     if params[:id]
       @area = Area.find(params[:id])
-      @locations = Location.includes(:availabilities, :gallery_images, :area_locations, :tour_locations, location_challenges: {challenge: [:hints, :solutions, {challenge_categories: [:category]}]}).where(area_locations: {area_id: params[:id], approved: true}, disabled: false).order('hints.order ASC', 'solutions.order ASC') #.order(position: :asc)
-      @tours = Tour.includes({tour_locations: {location: :area_locations}}, :area, {tour_challenge: {challenge: [:hints, :solutions, {challenge_categories: [:category]}]}}).where(tours: {area_id: params[:id], disabled: false, approved: true}, area_locations: {area_id: params[:id], approved: true}, locations: {disabled: false}).order('tour_locations.order ASC', 'hints.order ASC', 'solutions.order ASCsolutions')
+      @locations = Location.includes(:availabilities, :gallery_images, :area_locations, :tour_locations, location_challenges: {challenge: [:hints, :solutions, :categories]}).where(area_locations: {area_id: params[:id], approved: true}, disabled: false).order('hints.order ASC', 'solutions.order ASC') #.order(position: :asc)
+      @tours = Tour.includes({tour_locations: {location: :area_locations}}, :area, {tour_challenge: {challenge: [:hints, :solutions, :categories]}}).where(tours: {area_id: params[:id], disabled: false, approved: true}, area_locations: {area_id: params[:id], approved: true}, locations: {disabled: false}).order('tour_locations.order ASC', 'hints.order ASC', 'solutions.order ASC')
       @geofenced_notifications = GeofencedNotification.includes(:location).where(area_id: params[:id], disabled: false)
       @categories = Category.all.order('name ASC')
     else
@@ -79,15 +79,15 @@ class Api::V2::MethodsController < ApplicationController
       @area = Area.find(params[:id])
       if user_signed_in? && (current_user.traipse_admin? || (!current_user.administrated_area_ids.blank? && current_user.administrated_area_ids.exists?(params[:id])))
         #return unapproved stuff for admins
-        @locations = Location.includes(:availabilities, :gallery_images, :area_locations, :tour_locations, location_challenges: {challenge: [:hints, :solutions, {challenge_categories: [:category]}]}).where(area_locations: {area_id: params[:id]}) #.order(position: :asc)
-        @tours = Tour.includes({tour_locations: :location}, :area, tour_challenge: {challenge: [:hints, :solutions, {challenge_categories: [:categories]}]}).where(area_id: params[:id])
+        @locations = Location.includes(:availabilities, :gallery_images, :area_locations, :tour_locations, location_challenges: {challenge: [:hints, :solutions, :categories]}).where(area_locations: {area_id: params[:id]}) #.order(position: :asc)
+        @tours = Tour.includes({tour_locations: :location}, :area, tour_challenge: {challenge: [:hints, :solutions, :categories]}).where(area_id: params[:id])
         @geofenced_notifications = GeofencedNotification.where(area_id: params[:id])
         @categories = Category.all.order('name ASC') 
       else 
-        loc_scope = Location.includes(:availabilities, :gallery_images, :area_locations, :tour_locations, location_challenges: {challenge: [:hints, :solutions, {challenge_categories: [:category]}]})
+        loc_scope = Location.includes(:availabilities, :gallery_images, :area_locations, :tour_locations, location_challenges: {challenge: [:hints, :solutions, :categories]})
         @locations = loc_scope.where(area_locations: {area_id: params[:id], approved: true}, disabled: false).or(loc_scope.where(area_locations: {area_id: params[:id]}, user_id: current_user.id)).order('hints.order ASC', 'solutions.order ASC') #.order(position: :asc)
       
-        tour_scope = Tour.includes({tour_locations: :location}, :area, tour_challenge: {challenge: [:hints, :solutions, {challenge_categories: [:category]}]}).where(area_id: params[:id])
+        tour_scope = Tour.includes({tour_locations: :location}, :area, tour_challenge: {challenge: [:hints, :solutions, :categories]}).where(area_id: params[:id])
         filtered_locations = tour_scope.where('locations.disabled': false).or(tour_scope.where('locations.user_id': current_user.id))
         @tours = filtered_locations.where('tours.disabled': false, 'tours.approved': true).or(filtered_locations.where('tours.user_id': current_user.id)).order('tour_locations.order ASC', 'hints.order ASC', 'solutions.order ASC')
         @geofenced_notifications = GeofencedNotification.includes(:location).where(area_id: params[:id], disabled: false)
