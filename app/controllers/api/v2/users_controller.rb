@@ -182,6 +182,8 @@ class Api::V2::UsersController < ApplicationController
 
   def log_out
     if current_user
+      current_user.authentication_token = nil
+      current_user.save
       sign_out current_user
       ok
     else
