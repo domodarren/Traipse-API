@@ -1,13 +1,18 @@
-.row
-  = form_for @user do |f|
+= form_for @user do |f|
+  .row
     .col-md-6
       .form-group
         = f.label :name
         = f.text_field :name, autofocus: true, class: "form-control"
-    .col-md-6
+    .col-md-3
       .form-group
-        = f.label :email
-        = f.email_field :email, class: "form-control"
+        = f.label :created
+        .form-control= @user.created_at
+    .col-md-3
+      .form-group
+        = f.label :last_login
+        .form-control= @user.current_sign_in_at
+    / .row  
     / .col-md-6
     /   .form-group
     /     = f.label :password
@@ -19,15 +24,49 @@
     /   .form-group
     /     = f.label :password_confirmation
     /     = f.password_field :password_confirmation, autocomplete: "off", class: "form-control"
-    .col-md-12
+  .row
+    .col-md-6
+      .form-group
+        = f.label :email
+        = f.email_field :email, class: "form-control"
+    .col-md-6    
+      .table-container
+        %h4.table-header Locations
+        %table
+          .table-body
+            #locations
+              .row
+                .col-md-4
+                  = @user.num_locs_attempted.to_s + " attempted"
+                .col-md-4
+                  = @user.num_locs_correct.to_s + " correct"
+                .col-md-4
+                  = @user.num_user_locations.to_s + " created"
+  .row
+    .col-md-6
       - if current_user.traipse_admin
         .form-group
           = f.label :traipse_admin, 'Traipse admin?'
           = f.check_box :traipse_admin, class: "form-control"
-        %br
+    .col-md-6    
+      .table-container
+        %h4.table-header Tours
+        %table
+          .table-body
+            #tours
+              .row
+                .col-md-4
+                  = @user.num_tours_attempted.to_s + " attempted"
+                .col-md-4
+                  = @user.num_tours_correct.to_s + " correct"
+                .col-md-4
+                  = @user.num_user_tours.to_s + " created"   
+  .row
+    .col-md-6
+      - if current_user.traipse_admin
         .table-container
           %h4.table-header Administrated areas
-          %table.table
+          %table
             .table-body
               #area-admins
                 .row
@@ -37,7 +76,44 @@
                   = render 'area_admin_fields', f: aa    
                 .links
                   = link_to_add_association 'Add administrated area', f, :area_admins, force_non_association_create: true, class: "btn btn-primary"
-
-    .col-md-12
+    .col-md-6
+      .table-container
+        %h4.table-header Points by Area
+        %table
+          .table-body
+            #points-by-area
+              - @user_areas.each do |ua|
+                .row
+                  .col-md-12
+                    = f.label ua.area.name, class: 'col-form-label'
+                .row
+                  .col-md-4
+                    = ua.points.to_s + " points"
+                  .col-md-4
+                    = ua.reward_points.to_s + " reward points "
+                  .col-md-4
+                    = ua.reward_points_spent.to_s + " reward points spent"
+  .row
+    .col-md-6
       .actions
         = f.submit "Save Changes", class: "btn btn-primary"
+    .col-md-6  
+      .table-container
+        %h4.table-header Challenge log
+        %table
+          .table-body
+            #activity
+              - @answers.each do |ans|
+                .row
+                  .col-md-4.small= ans.updated_at
+                  - if !ans.location_name.blank?
+                    .col-md-6.small= "Location: " + ans.location_name
+                  - else
+                    .col-md-6.small= "Tour: " + ans.tour_name
+                  - if ans.correct
+                    .col-md-1
+                      %i.glyphicon.glyphicon-ok
+                  - else
+                    .col-md-1
+                      %i.glyphicon.glyphicon-cancel
+  

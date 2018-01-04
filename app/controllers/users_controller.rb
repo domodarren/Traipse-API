@@ -1,7 +1,7 @@
 class UsersController < ApplicationController
   helper_method :sort_column, :sort_direction, :the_query
   
-  before_action :set_user, only: [:show, :edit, :update, :update_user, :destroy]
+  before_action :set_user, only: [:show, :update, :update_user, :destroy]
   before_action :set_admin_role, except: [:leaderboards]
 
   skip_before_action :authenticate_user!, only: [:leaderboards]
@@ -20,13 +20,16 @@ class UsersController < ApplicationController
 
   def leaderboards
     @users = User.order(total_points: :desc).limit(50)
-    
-    
-    
   end
 
   def index
-    @users = User.select('users.*', 'count(answers.correct) as num_challenges').joins(:answers).group('users.id').order(sort_column + " " + sort_direction).paginate(:page => params[:page], :per_page => 50)
+    @users = User.all.select('users.*, count(answers.correct) AS num_challenges, string_agg(area_admins.area_id::text, \', \') AS areas_administrated, string_agg(areas.name, \'; \') AS areas_administrated_names')
+      .left_joins(:answers)
+      .joins('LEFT OUTER JOIN area_admins ON users.id=area_admins.user_id')
+      .joins('LEFT OUTER JOIN areas ON areas.id=area_admins.area_id')
+      .group('users.id')
+      .order(sort_column + " " + sort_direction)
+      .paginate(:page => params[:page], :per_page => 50)
   end
 
   def set_admin_role
@@ -45,10 +48,23 @@ class UsersController < ApplicationController
 
     if (!the_query.nil?)
       #users = User.all.where('to_tsvector(\'english\', (email || \' \' || name)) @@ plainto_tsquery(\'english\',?)', params[:search]).paginate(:page => params[:page], :per_page => 50);
-      @users = User.all.where('email ILIKE ? OR name ILIKE ?', "%#{the_query}%", "%#{the_query}%").order(sort_column + " " + sort_direction).paginate(:page => params[:page], :per_page => 50);
+      @users = User.all.select('users.*, count(answers.correct) AS num_challenges, string_agg(area_admins.area_id::text, \', \') AS areas_administrated, string_agg(areas.name, \'; \') AS areas_administrated_names')
+      .left_joins(:answers)
+      .joins('LEFT OUTER JOIN area_admins ON users.id=area_admins.user_id')
+      .joins('LEFT OUTER JOIN areas ON areas.id=area_admins.area_id')
+      .where('users.email ILIKE ? OR users.name ILIKE ?', "%#{the_query}%", "%#{the_query}%")
+      .group('users.id')
+      .order(sort_column + " " + sort_direction)
+      .paginate(:page => params[:page], :per_page => 50);
     
     else 
-      @users = User.all.paginate(:page => params[:page]);
+      @users = User.all.select('users.*, count(answers.correct) AS num_challenges, string_agg(area_admins.area_id::text, \', \') AS areas_administrated, string_agg(areas.name, \'; \') AS areas_administrated_names')
+      .left_joins(:answers)
+      .joins('LEFT OUTER JOIN area_admins ON users.id=area_admins.user_id')
+      .joins('LEFT OUTER JOIN areas ON areas.id=area_admins.area_id')
+      .group('users.id')
+      .order(sort_column + " " + sort_direction)
+      .paginate(:page => params[:page], :per_page => 50);
     end
 
     render template: 'users/index'
@@ -73,6 +89,28 @@ class UsersController < ApplicationController
   end
 
   def edit
+    @user = User.select('users.*, count(DISTINCT locations.id) AS num_user_locations, count(DISTINCT tours.id) AS num_user_tours, count(DISTINCT location_challenges.location_id) AS num_locs_attempted, count(DISTINCT location_challenges_correct.location_id) AS num_locs_correct, count(DISTINCT tour_challenges.tour_id) AS num_tours_attempted, count(DISTINCT tour_challenges_correct.tour_id) AS num_tours_correct')
+      .joins('LEFT OUTER JOIN locations ON locations.user_id=users.id')
+      .joins('LEFT OUTER JOIN tours ON tours.user_id=users.id')
+      .joins('LEFT OUTER JOIN answers ON answers.user_id=users.id')
+      .joins('LEFT OUTER JOIN answers AS correct_answers ON correct_answers.user_id=users.id AND answers.correct=true')
+      .joins('LEFT OUTER JOIN location_challenges ON location_challenges.challenge_id=answers.challenge_id')
+      .joins('LEFT OUTER JOIN location_challenges AS location_challenges_correct ON location_challenges_correct.challenge_id=correct_answers.challenge_id')
+      .joins('LEFT OUTER JOIN tour_challenges ON tour_challenges.challenge_id=answers.challenge_id')
+      .joins('LEFT OUTER JOIN tour_challenges AS tour_challenges_correct ON tour_challenges_correct.challenge_id=correct_answers.challenge_id')
+      .group('users.id')
+      .find(params[:id])
+    @user_areas = UserArea.includes(:area).where('user_areas.user_id=?',params[:id])
+    @answers = Answer.select('answers.*, string_agg(DISTINCT locations.id::text, \', \') AS location_id, string_agg(DISTINCT locations.name, \', \') AS location_name, string_agg(DISTINCT tours.id::text, \', \') AS tour_id, string_agg(DISTINCT tours.name, \', \') AS tour_name')
+      .joins('JOIN challenges on answers.challenge_id=challenges.id')
+      .joins('LEFT OUTER JOIN location_challenges on location_challenges.challenge_id=challenges.id')
+      .joins('LEFT OUTER JOIN locations on location_challenges.location_id=locations.id')
+      .joins('LEFT OUTER JOIN tour_challenges on tour_challenges.challenge_id=challenges.id')
+      .joins('LEFT OUTER JOIN tours on tour_challenges.tour_id=tours.id')
+      .where('answers.user_id=?',params[:id])
+      .group('answers.id')
+      .order('answers.updated_at DESC')
+      .limit(100)
   end
 
   def update
