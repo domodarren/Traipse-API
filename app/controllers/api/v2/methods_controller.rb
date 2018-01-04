@@ -89,7 +89,7 @@ class Api::V2::MethodsController < ApplicationController
   def admin_blob
     if params[:id]
       @area = Area.find(params[:id])
-      if user_signed_in? && (current_user.traipse_admin? || (!current_user.administrated_area_ids.blank? && current_user.administrated_area_ids.exists?(params[:id])))
+      if user_signed_in? && (current_user.traipse_admin? || (!current_user.administrated_area_ids.blank? && current_user.administrated_area_ids.include?(params[:id])))
         #return unapproved stuff for admins
         @locations = Location.includes(:availabilities, :gallery_images, :area_locations, :tour_locations, location_challenges: {challenge: [:hints, :solutions, :categories]}).where(area_locations: {area_id: params[:id]}) #.order(position: :asc)
         @tours = Tour.includes({tour_locations: :location}, :area, tour_challenge: {challenge: [:hints, :solutions, :categories]}).where(area_id: params[:id])
