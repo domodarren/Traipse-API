@@ -16,4 +16,7 @@ json.myData do
   json.user_areas @user_areas, partial: 'api/v2/methods/player_data/user_area', as: :user_area
   json.custom_traipses @custom_traipses, partial: 'api/v2/methods/player_data/custom_traipse', as: :custom_traipse
   json.leaderboard_positions @leaderboard_positions
+  if @area_admins.any?
+    json.administrated_areas @area_admins
+  end
 end
