@@ -2,6 +2,8 @@ class Api::V2::MethodsController < ApplicationController
   skip_before_action :authenticate_user!, only: [:blob, :areas]
   before_action :handle_different_param_encodings, only: [:tours, :locations, :hints, :areas]
 
+  
+
   def areas
     if params[:lat] && params[:lng]
       @near_areas = Area.select('areas.*, count(DISTINCT tours.id) AS num_tours, count(DISTINCT tmp.challenges_id) AS num_custom_challenges, min(tmp.hint_count) AS min_custom_traipse_locations')
@@ -43,45 +45,36 @@ class Api::V2::MethodsController < ApplicationController
     end
   end
   
+  def filter_areas(array)
+    out = []
+    array.each do |a|
+      if a.num_active_tours > 0 || current_user.traipse_admin || current_user.administrated_area_ids.include?(a.id) 
+        out.push(a)
+      end
+    end
+    out
+  end
+  
   #primarily releases the requirment that tours must exist in the area and be approved for it to show up
   def admin_areas
-    if params[:lat] && params[:lng]
-      @near_areas = Area.select('areas.*, count(DISTINCT tours.id) AS num_tours, count(DISTINCT user_tours.id) AS num_user_tours, count(DISTINCT user_locations.id) AS num_user_locations, count(DISTINCT tmp.challenges_id) AS num_custom_challenges, min(tmp.hint_count) AS min_custom_traipse_locations')
+    area_scope = Area.select('areas.*, count(DISTINCT tours.id) AS num_tours, count(DISTINCT active_tours.id) AS num_active_tours, count(DISTINCT user_tours.id) AS num_user_tours, count(DISTINCT user_locations.id) AS num_user_locations, count(DISTINCT tmp.challenges_id) AS num_custom_challenges, min(tmp.hint_count) AS min_custom_traipse_locations')
       .joins('LEFT OUTER JOIN tours ON tours.area_id=areas.id')
       .joins('LEFT OUTER JOIN tours AS user_tours ON user_tours.area_id=areas.id AND user_tours.user_id=' + current_user.id.to_s)
+      .joins('LEFT OUTER JOIN tours AS active_tours ON active_tours.area_id=areas.id AND active_tours.approved=true AND active_tours.disabled=false')
       .joins('LEFT OUTER JOIN area_locations ON area_locations.area_id=areas.id')
       .joins('LEFT OUTER JOIN locations AS user_locations ON area_locations.location_id=user_locations.id AND user_locations.user_id=' + current_user.id.to_s)
       .joins('LEFT OUTER JOIN (SELECT area_id, challenges.id AS challenges_id, count(DISTINCT hints.id) AS hint_count FROM challenges JOIN hints ON hints.challenge_id = challenges.id GROUP BY challenges.id) AS tmp ON tmp.area_id=areas.id')
       .group('areas.id')
-      .near([params[:lat], params[:lng]], 75)
+      
+    if params[:lat] && params[:lng]
+      @near_areas = filter_areas(Array(area_scope.near([params[:lat], params[:lng]], 75)))
     end
     if(params[:id])
-      @requested = Array(Area.select('areas.*, count(DISTINCT tours.id) AS num_tours, count(DISTINCT user_tours.id) AS num_user_tours, count(DISTINCT user_locations.id) AS num_user_locations, count(DISTINCT tmp.challenges_id) AS num_custom_challenges, min(tmp.hint_count) AS min_custom_traipse_locations')
-        .joins('LEFT OUTER JOIN tours ON tours.area_id=areas.id')
-        .joins('LEFT OUTER JOIN tours AS user_tours ON user_tours.area_id=areas.id AND user_tours.user_id=' + current_user.id.to_s)
-        .joins('LEFT OUTER JOIN area_locations ON area_locations.area_id=areas.id')
-        .joins('LEFT OUTER JOIN locations AS user_locations ON area_locations.location_id=user_locations.id AND user_locations.user_id=' + current_user.id.to_s)  
-        .joins('LEFT OUTER JOIN (SELECT area_id, challenges.id AS challenges_id, count(DISTINCT hints.id) AS hint_count FROM challenges JOIN hints ON hints.challenge_id = challenges.id GROUP BY challenges.id) AS tmp ON tmp.area_id=areas.id')
-        .group('areas.id')
-        .find(params[:id]))
+      @requested = filter_areas(Array(area_scope.find(params[:id])))
     elsif params[:ids]# && params[:ids].length > 0
-      @requested = Array(Area.select('areas.*, count(DISTINCT tours.id) AS num_tours, count(DISTINCT user_tours.id) AS num_user_tours, count(DISTINCT user_locations.id) AS num_user_locations, count(DISTINCT tmp.challenges_id) AS num_custom_challenges, min(tmp.hint_count) AS min_custom_traipse_locations')
-        .joins('LEFT OUTER JOIN tours ON tours.area_id=areas.id')
-        .joins('LEFT OUTER JOIN tours AS user_tours ON user_tours.area_id=areas.id AND user_tours.user_id=' + current_user.id.to_s)
-        .joins('LEFT OUTER JOIN area_locations ON area_locations.area_id=areas.id')
-        .joins('LEFT OUTER JOIN locations AS user_locations ON area_locations.location_id=user_locations.id AND user_locations.user_id=' + current_user.id.to_s)  
-        .joins('LEFT OUTER JOIN (SELECT area_id, challenges.id AS challenges_id, count(DISTINCT hints.id) AS hint_count FROM challenges JOIN hints ON hints.challenge_id = challenges.id GROUP BY challenges.id) AS tmp ON tmp.area_id=areas.id')
-        .group('areas.id')
-        .find(params[:ids].split(',')))
+      @requested = filter_areas(Array(area_scope.find(params[:ids].split(','))))
     else
-      @all_areas = Array(Area.all.select('areas.*, count(DISTINCT tours.id) AS num_tours, count(DISTINCT user_tours.id) AS num_user_tours, count(DISTINCT user_locations.id) AS num_user_locations, count(DISTINCT tmp.challenges_id) AS num_custom_challenges, min(tmp.hint_count) AS min_custom_traipse_locations')
-        .joins('LEFT OUTER JOIN tours ON tours.area_id=areas.id')
-        .joins('LEFT OUTER JOIN tours AS user_tours ON user_tours.area_id=areas.id AND user_tours.user_id=' + current_user.id.to_s)
-        .joins('LEFT OUTER JOIN area_locations ON area_locations.area_id=areas.id')
-        .joins('LEFT OUTER JOIN locations AS user_locations ON area_locations.location_id=user_locations.id AND user_locations.user_id=' + current_user.id.to_s)  
-        .joins('LEFT OUTER JOIN (SELECT area_id, challenges.id AS challenges_id, count(DISTINCT hints.id) AS hint_count FROM challenges JOIN hints ON hints.challenge_id = challenges.id GROUP BY challenges.id) AS tmp ON tmp.area_id=areas.id')
-        .group('areas.id')
-        .order('areas.id ASC'))
+      @all_areas = filter_areas(Array(area_scope.order('areas.id ASC')))
     end
     render :areas
   end

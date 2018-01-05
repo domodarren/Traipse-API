@@ -1,5 +1,8 @@
 json.(area, :id, :name, :last_edit, :lat, :lng, :radius_miles, :intro_text, :url)
 json.num_tours area.num_tours
+if area[:num_active_tours]
+  json.num_active_tours area.num_active_tours
+end
 if area[:num_user_tours]
   json.num_user_tours area.num_user_tours
 end

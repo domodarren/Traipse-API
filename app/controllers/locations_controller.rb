@@ -1,7 +1,7 @@
 class LocationsController < ApplicationController
   helper_method :sort_column, :sort_direction, :the_query
   before_action :set_location, only: [:show, :edit, :update, :destroy]
-  before_action :check_admin_rights, only: [:show, :edit, :update, :destroy, :report] #TODO: owning user should be able to show/edit/update/destroy
+  before_action :check_location_admin_rights, only: [:show, :edit, :update, :destroy, :report] #TODO: owning user should be able to show/edit/update/destroy
 
   def sort_column
     Location.column_names.include?(params[:sort]) ? params[:sort] : "name"
@@ -270,7 +270,7 @@ class LocationsController < ApplicationController
     #  end
     #end
     
-    def check_admin_rights() #
+    def check_location_admin_rights() #
       if current_user.traipse_admin
         @admin_rights = "traipse_admin"
       elsif !@location || (@location && current_user.id == @location.user_id)

@@ -1,7 +1,7 @@
 class ToursController < ApplicationController
   before_action :set_tour, only: [:edit, :update, :destroy]
   #before_action :require_admin, only: [:destroy]
-  before_action :check_admin_rights, only: [:new, :show, :edit, :update, :destroy, :report]
+  before_action :check_tour_admin_rights, only: [:new, :show, :edit, :update, :destroy, :report]
   
   helper_method :sort_column, :sort_direction, :the_query
 
@@ -331,7 +331,7 @@ class ToursController < ApplicationController
       out
     end
     
-    def check_admin_rights #
+    def check_tour_admin_rights #
       if current_user.traipse_admin
         @admin_rights = "traipse_admin"
       elsif @tour && @tour.area_id && current_user.administrated_areas.exists?(@tour.area_id)
