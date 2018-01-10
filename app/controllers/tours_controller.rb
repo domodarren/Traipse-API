@@ -199,7 +199,7 @@ class ToursController < ApplicationController
     end
 
     def tour_params
-      rights = check_admin_rights
+      rights = check_tour_admin_rights
 
       if rights == "owner"
         out = params.require(:tour).permit([

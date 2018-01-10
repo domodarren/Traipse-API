@@ -197,7 +197,7 @@ class LocationsController < ApplicationController
     
     
     def location_params
-      rights = check_admin_rights
+      rights = check_location_admin_rights
 
       if rights == "owner"
         out = params.require(:location).permit(
