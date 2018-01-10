@@ -112,10 +112,12 @@
                 = f.label :Intro_picture, style: "margin-bottom:10px"
                 %br
                 - if @area.intro_image?
-                  = image_tag @area.intro_image.url(:thumb)
-                %br
-                = f.file_field :intro_image
-                
+                  = image_tag @area.intro_image.url(:medium), class: "form-image"
+                  .form-group
+                    = f.label :remove_intro_image
+                    = f.check_box :remove_intro_image
+                - else
+                  = f.file_field :intro_image
       
           
       - if @area.lat && @area.lng
