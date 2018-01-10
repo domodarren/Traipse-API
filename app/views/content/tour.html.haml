@@ -35,7 +35,7 @@
     
       - if @tour.locations.count > 0
         .list.locations
-          .label Locations on this tour
+          .label Stops on this tour
           %ul
             - @tour.tour_locations.each do |tour_location|
               - if tour_location.location_id

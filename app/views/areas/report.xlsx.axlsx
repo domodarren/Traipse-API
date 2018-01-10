@@ -22,8 +22,8 @@ wb.styles do |s|
     sheet.add_row ["Report end date:",                   @report_data[:end_date],                  "Updated at:",      @report_data[:updated_at].to_s(:date),     ""], :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
     sheet.add_row ["",                                   "",                                       "Lat:",             @report_data[:lat].to_s,                   ""], :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
     sheet.add_row ["# Users: attempted any challenge:",  @report_data[:users_active],              "Lng:",             @report_data[:lng].to_s,                   ""], :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
-    sheet.add_row ["# Location challenges attempted:",   @report_data[:users_attempted_locs],      "Radius (miles):",  @report_data[:radius_miles].to_s,          ""], :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
-    sheet.add_row ["# Location challenges correct:",     @report_data[:correct_locs],              "Intro image:",     @report_data[:intro_image].to_s,           ""], :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
+    sheet.add_row ["# Stop challenges attempted:",       @report_data[:users_attempted_locs],      "Radius (miles):",  @report_data[:radius_miles].to_s,          ""], :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
+    sheet.add_row ["# Stop challenges correct:",         @report_data[:correct_locs],              "Intro image:",     @report_data[:intro_image].to_s,           ""], :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
     sheet.add_hyperlink :location => @report_data[:intro_image].to_s, :ref => "D9"
     sheet.add_row ["# Tour challenges attempted:",       @report_data[:attempted_tour_challenge],  "Intro url:",       @report_data[:intro_url].to_s,             ""], :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
     sheet.add_hyperlink :location => @report_data[:intro_url].to_s, :ref => "D10"
@@ -32,14 +32,14 @@ wb.styles do |s|
     sheet.add_row ["",                                   "",                                       "",                 "",                                        ""], :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
     
     
-    sheet.add_row ["Area tours",                         "Users attempted",                        "Correct",          "",                                        ""], :style => [header_cell, header_center_cell, header_center_cell, header_cell, header_cell], :height => 32
+    sheet.add_row ["Tours",                              "Users attempted",                        "Correct",          "",                                        ""], :style => [header_cell, header_center_cell, header_center_cell, header_cell, header_cell], :height => 32
     @tours.each do |tour|
       sheet.add_row [tour.name,                          tour.user_attempted,                      tour.user_correct,  "",                                        ""], :style => [wrapped_cell, basic_cell, basic_cell, basic_cell, label_cell]
     end
     
     sheet.add_row ["",                                   "",                                       "",                 "",                                        ""], :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
     
-    sheet.add_row ["Area locations",                     "Users attempted",                        "Correct",          "",                                        ""], :style => [header_cell, header_center_cell, header_center_cell, header_cell, header_cell], :height => 32
+    sheet.add_row ["Stops",                              "Users attempted",                        "Correct",          "",                                        ""], :style => [header_cell, header_center_cell, header_center_cell, header_cell, header_cell], :height => 32
     @area_locations.each do |area_loc|
       sheet.add_row [area_loc.location.name,             area_loc.user_attempted,                  area_loc.user_correct, "",                                     ""], :style => [wrapped_cell, basic_cell, basic_cell, basic_cell, label_cell]
     end

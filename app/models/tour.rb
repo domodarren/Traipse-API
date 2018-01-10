@@ -71,6 +71,7 @@ class Tour < ApplicationRecord
       .joins(sanitize_sql(['LEFT JOIN answers AS correct ON correct.challenge_id=tour_challenges.challenge_id AND correct.correct = true AND correct.updated_at >= ? AND correct.updated_at <= ?',start_date,end_date]))
       .where('tours.area_id=?', id)
       .group('tours.id')
+      .order('tours.name ASC')
   end
   
   private

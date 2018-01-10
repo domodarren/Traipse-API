@@ -184,7 +184,7 @@
       .row
         #area_locations_container.table-container
           %h4.table-header
-            %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#area_locations_container", "href" => "#area_locations_collapse"}Locations  (#{@locations.size})
+            %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#area_locations_container", "href" => "#area_locations_collapse"}Stops  (#{@locations.size})
             %a{:class => "edit-link", "href" => "/areas/"+@area.id.to_s+"/edit#area_locations_container"}
               %i.glyphicon.glyphicon-pencil
           #area_locations_collapse.table-body.collapse
@@ -192,7 +192,6 @@
               %thead
                 %tr
                   %th Name
-                  %th Description
                   %th Address
                   %th Approved?
                   %th Disabled?
@@ -207,7 +206,6 @@
                 - @locations.each do |location|
                   %tr
                     %td= location.name
-                    %td= location.description
                     %td= location.address
                     - if location.area_locations[0].approved
                       %td
@@ -265,7 +263,7 @@
           %table.table
             %thead
               %tr
-                %th Location
+                %th Stop
                 %th Radius
                 %th Title
                 %th Body
