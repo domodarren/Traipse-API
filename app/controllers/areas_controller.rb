@@ -66,9 +66,9 @@ class AreasController < ApplicationController
     .joins('LEFT JOIN answers AS answers_this_month ON answers_this_month.challenge_id=location_challenges.challenge_id AND answers_this_month.updated_at > (NOW()::timestamp - interval \'28 days\')')
     .joins('LEFT JOIN answers AS answers_this_year ON answers_this_year.challenge_id=location_challenges.challenge_id AND answers_this_year.updated_at > (NOW()::timestamp - interval \'365 days\')')
     .where('area_id=?', @area.id)
-    .order(name: :asc)
     .group('tours.id')
-  
+    .order(name: :asc)
+    
     
     @geofenced_notifications = GeofencedNotification.includes(:location).where('area_id=?', @area.id)
     @push_notifications = PushNotification.includes(:push_notification_instances).where('area_id=?', @area.id)
@@ -81,8 +81,8 @@ class AreasController < ApplicationController
     .joins('LEFT JOIN answers AS answers_this_week ON answers_this_week.challenge_id=location_challenges.challenge_id AND answers_this_week.updated_at > (NOW()::timestamp - interval \'7 days\')')
     .joins('LEFT JOIN answers AS answers_this_month ON answers_this_month.challenge_id=location_challenges.challenge_id AND answers_this_month.updated_at > (NOW()::timestamp - interval \'28 days\')')
     .joins('LEFT JOIN answers AS answers_this_year ON answers_this_year.challenge_id=location_challenges.challenge_id AND answers_this_year.updated_at > (NOW()::timestamp - interval \'365 days\')')
-    .order(name: :asc)
     .group('areas.id')
+    .order(name: :asc)
     .find(params[:id])
     
   end
@@ -96,7 +96,7 @@ class AreasController < ApplicationController
     #ids = Location.near([@area.lat, @area.lng], @area.radius_miles).map(&:id) + AreaLocation.where('area_id = ?', @area.id).pluck(:location_id)
     #@locations = Location.where(id: ids.uniq).order(name: :asc)
     #@tours = Tour.joins(:tour_locations).where(tour_locations: {location_id: ids}).distinct.order(name: :asc)
-    @area = Area.includes({:area_locations => :location}, :tours, :challenges).where(id: @area.id).find(params[:id])
+    @area = Area.includes({:area_locations => :location}, :tours, :challenges).where(id: @area.id).order('tours.name ASC, locations.name ASC').find(params[:id])
     #@area_locations = AreaLocation.include(:location).where(area_id: @area.id, included: true)
     #@tours = Tour.where(area_id: @area.id).order(name: :asc)
     
