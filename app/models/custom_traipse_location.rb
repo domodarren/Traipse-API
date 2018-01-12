@@ -1,6 +1,6 @@
 class CustomTraipseLocation < ApplicationRecord
-  belongs_to :custom_traipse, dependent: :destroy
-  belongs_to :location, dependent: :destroy
+  belongs_to :custom_traipse
+  belongs_to :location
   
   validates_associated :custom_traipse
   validates_associated :location

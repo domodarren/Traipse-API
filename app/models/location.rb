@@ -15,7 +15,7 @@ class Location < ApplicationRecord
   has_many :challenges, through: :location_challenges, dependent: :destroy
   has_many :geofenced_notifications
   has_many :gallery_images, dependent: :destroy
-  has_and_belongs_to_many :users
+  has_and_belongs_to_many :users, dependent: :nullify
   
   accepts_nested_attributes_for :location_challenges, allow_destroy: true
   accepts_nested_attributes_for :challenges, allow_destroy: true
