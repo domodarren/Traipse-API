@@ -4,6 +4,7 @@ class Tour < ApplicationRecord
   has_many :tour_locations, -> { order(order: :asc) }
   has_many :locations, -> { order('tour_locations.order ASC') }, through: :tour_locations
   belongs_to :area
+  has_many :tours, dependent: :nullify
   
   has_one :tour_challenge, dependent: :destroy
   has_one :challenge, through: :tour_challenge, dependent: :destroy
