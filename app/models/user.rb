@@ -12,7 +12,7 @@ class User < ApplicationRecord
   has_many :areas, through: :user_areas
   has_many :area_admins
   has_many :administrated_areas, :through => :area_admins, :source => :area
-  has_many :custom_traipses
+  has_many :custom_traipses, dependent: :destroy
   has_one :tour, dependent: :nullify
   
   accepts_nested_attributes_for :area_admins, :reject_if => :all_blank, :allow_destroy => true
