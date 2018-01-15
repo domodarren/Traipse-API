@@ -37,7 +37,7 @@
           .form-group
             = f.label :Narration_audio, style: "margin-bottom:10px"
             - if f.object.audio?
-              = audio_tag f.object.audio.url()
+              = audio_tag(f.object.audio.url(), autoplay: false, controls: true, class: "audio_player")
               .form-group
                 = f.label :remove_audio
                 = f.check_box :remove_audio
