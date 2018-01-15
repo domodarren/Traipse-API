@@ -13,7 +13,7 @@ class Challenge < ApplicationRecord
     order_vertical:         'order_vertical'
   }
 
-  before_save :delete_image, if: ->{ remove_image == '1' && !image_updated_at_changed? }
+  before_save :delete_image, if: ->{ remove_image == '1' }
   before_save :delete_audio, if: ->{ remove_audio == '1' && !audio_updated_at_changed? }
 
   #belongs_to :tour, optional: true
