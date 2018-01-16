@@ -9,15 +9,15 @@ wb.styles do |s|
   wrapped_cell  = s.add_style :bg_color => "FF", :fg_color => "00", :sz => 11, :alignment => { :horizontal => :left, :vertical => :center, :wrap_text => true}
   wb.add_worksheet(name: "Location report") do |sheet|
     
-    sheet.add_row ["", "", "", "Location Report", ""], :style => [big_title_cell, title_cell, big_title_cell, big_title_cell, big_title_cell], :height => 45
+    sheet.add_row ["", "", "", "Stop Report", ""], :style => [big_title_cell, title_cell, big_title_cell, big_title_cell, big_title_cell], :height => 45
     img = File.expand_path('../../../assets/images/logo_traipse.png', __FILE__)
     sheet.add_image(:image_src => img, :noSelect => true, :noMove => true) do |image|
       image.width=212
       image.height=43
       image.start_at 0, 0
     end
-    sheet.add_row ["Location: " + @report_data[:name],   "",                                       "",                  "Location id: " + @report_data[:location_id].to_s, ""], :style => [title_cell, title_cell, title_cell, title_cell, title_cell], :height => 32
-    sheet.add_row ["Location Stats",                     "",                                       "Content",           "", ""],                                    :style => [header_cell, header_cell, header_cell, header_cell, header_cell], :height => 32
+    sheet.add_row ["Stop: " + @report_data[:name],       "",                                       "",                  "Stop id: " + @report_data[:location_id].to_s, ""], :style => [title_cell, title_cell, title_cell, title_cell, title_cell], :height => 32
+    sheet.add_row ["Stop Stats",                         "",                                       "Content",           "", ""],                                    :style => [header_cell, header_cell, header_cell, header_cell, header_cell], :height => 32
     sheet.add_row ["Report start date:",                 @report_data[:start_date],                "Created at:",       @report_data[:created_at].to_s(:date), ""], :style => [label_cell, label_cell, label_cell, label_cell, label_cell]
     sheet.add_row ["Report end date:",                   @report_data[:end_date],                  "Updated at:",       @report_data[:updated_at].to_s(:date), ""], :style => [label_cell, wrapped_cell, label_cell, label_cell, label_cell]
     sheet.add_row ["Area(s):",                           @report_data[:area_names],                "Description:",      @report_data[:description], ""],            :style => [label_cell, wrapped_cell, label_cell, wrapped_cell, label_cell]                                
@@ -33,7 +33,7 @@ wb.styles do |s|
     sheet.add_row ["",                                   "",                                       "Number of challenges:",  @report_data[:num_challenges], ""],    :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
     sheet.add_row ["",                                   "",                                       "Number of tours:",  @report_data[:num_challenges], ""],    :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
     sheet.add_row ["",                                   "",                                       "",                  "", ""],                                    :style => [label_cell, basic_cell, label_cell, label_cell, label_cell]
-    sheet.add_row ["Location Challenges",                "# Users attempted",                      "# User correct",    "Question", ""],                            :style => [header_cell, header_cell, header_cell, header_center_cell, header_cell], :height => 32
+    sheet.add_row ["Stop Challenges",                    "# Users attempted",                      "# User correct",    "Question", ""],                            :style => [header_cell, header_cell, header_cell, header_center_cell, header_cell], :height => 32
     @location_challenges.each do |loc_chall|
       sheet.add_row [(loc_chall.primary ? "primary" : (loc_chall.tour_id ? "tour specific" : secondary)), loc_chall.user_attempted, loc_chall.user_correct, loc_chall.challenge.question, ""],  :style => [label_cell, label_cell, label_cell, wrapped_cell, label_cell]
     end

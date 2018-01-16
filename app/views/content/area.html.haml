@@ -28,7 +28,7 @@
                   
       - if @tours.count > 0
         .list.tours
-          .label Join a Tour
+          .label Take a Tour
           %ul
             - @tours.each do |tour|
               %li
@@ -41,7 +41,7 @@
       
       - if @locations.count > 0
         .list.locations
-          .label View Locations
+          .label View Stops
           %ul
             - @locations.each do |location|
               - if location.id

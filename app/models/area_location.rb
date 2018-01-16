@@ -15,6 +15,7 @@ class AreaLocation < ApplicationRecord
       .joins(sanitize_sql(['LEFT JOIN answers AS correct ON correct.challenge_id=location_challenges.challenge_id AND correct.correct = true AND correct.updated_at >= ? AND correct.updated_at <= ?',start_date,end_date]))
       .where('area_locations.area_id=?', id)
       .group('area_locations.id, locations.id')
+      .order('locations.name ASC')
   end
   
   private

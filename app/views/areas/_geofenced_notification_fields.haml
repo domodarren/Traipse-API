@@ -2,7 +2,7 @@
   .row
     .col-md-6
       = f.label :location
-      = f.collection_select :location_id, @area.locations.order(name: :asc), :id, :name, {prompt: 'Please select a location'}, {class: 'form-control, auto_select'}
+      = f.collection_select :location_id, @area.locations.order(name: :asc), :id, :name, {prompt: 'Please select a stop'}, {class: 'form-control, auto_select'}
     .col-md-2
       = f.label "radius_(metres)"
       = f.number_field :geofence, class: "form-control"

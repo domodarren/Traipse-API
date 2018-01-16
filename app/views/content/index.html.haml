@@ -12,7 +12,10 @@
         .label Your Personal
         %h1.page_title{role: "text"} Traipse Account
         
-      %p Learn more paragraph Lore dionsectet, velit num nit prat verosto eu facin ullan ex ex ero enis at. Duisismod lesequamet eum delisim nisl exeriureet acing ercilla alissed tat. Lor ad te mincillan hendre feugiat praestio ea amet ip estrud dit in hendignis enim delenim ver sit velisi bla feugue delesequipit ulluptat alis nostrud doluptat.
+      %p
+        Want to build your own Traipse Stop or Traipse Tour? This is the platform for submitting user- and client-generated content for the Traipse app. This area is currently accessible by invitation only. All submissions are reviewed by Traipse staff before appearing in the app; the review process may take up to two weeks. 
+        
+
       
       .links
         - if current_user
@@ -20,7 +23,7 @@
           %a.btn_outline.btn_large{href: "/tours/new", role: "button"} Create a Tour
         - else
           %a.btn_outline.btn_large{href: "/user/sign_in", role: "button"} Login now
-          %a.btn_outline.btn_large{href: "/user/sign_up", role: "button"} Sign up
+          -#%a.btn_outline.btn_large{href: "/user/sign_up", role: "button"} Sign up
         
       %h4{role: "text"} If you’re looking for leaderboards, you can access those here.
       .padded
@@ -32,7 +35,7 @@
         .row
           .col.span_11
             .list.locations
-              .label Your Locations
+              .label Your Stops
               %ul
                 - if @locations && @locations.size > 0
                   - @locations.each do |loc|
@@ -73,7 +76,7 @@
         %h2
           We’re here to help
           %span{"aria-label": "."}
-        %h4 Feel free to use the platform for FREE&mdash;but if you need assistance in generating content for your tours, we offer professional content creation.
+        %h4 Creating great Traipse stops and tours is more art than science, which is why we’re here as partners for building an engaging way for users to explore your destination or event. Use of this Content Creation Platform is FREE, but if you want to work with us on a comprehensive package that involves locally-owned businesses, get in touch!
         
       .padded
         %a.btn_outline.btn_padded{href: "https://www.traipse.co/getintouch", target: "_blank", role: "button"}

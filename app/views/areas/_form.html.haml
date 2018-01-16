@@ -112,10 +112,12 @@
                 = f.label :Intro_picture, style: "margin-bottom:10px"
                 %br
                 - if @area.intro_image?
-                  = image_tag @area.intro_image.url(:thumb)
-                %br
-                = f.file_field :intro_image
-                
+                  = image_tag @area.intro_image.url(:medium), class: "form-image"
+                  .form-group
+                    = f.label :remove_intro_image
+                    = f.check_box :remove_intro_image
+                - else
+                  = f.file_field :intro_image
       
           
       - if @area.lat && @area.lng
@@ -130,7 +132,7 @@
                 .col-md-6
                   = f.label :tour, class: 'col-form-label'                  
                 .col-md-1
-                  = f.label :num_locations, class: 'col-form-label'
+                  = f.label :num_stops, class: 'col-form-label'
                 .col-md-1
                   = f.label :duration, class: 'col-form-label'
                 .col-md-1
@@ -143,14 +145,14 @@
 
         #area_locations_container.table-container
           %h4.table-header
-            %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#area_locations_container", "href" => "#area_locations_collapse"} Locations (#{f.object.area_locations.size})
+            %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#area_locations_container", "href" => "#area_locations_collapse"} Stops (#{f.object.area_locations.size})
             = link_to "#", class: "edit-link", onclick: "$('#" + f.options[:html][:id] + "').submit()" do
               %i.glyphicon.glyphicon-floppy-save
           #area_locations_collapse.table-body.collapse.in
             #area-locations
               .row
                 .col-md-4
-                  = f.label :location, class: 'col-form-label'
+                  = f.label :stop, class: 'col-form-label'
                 .col-md-4
                   = f.label :address, class: 'col-form-label'
                 .col-md-1

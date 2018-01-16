@@ -31,7 +31,7 @@
         = f.email_field :email, class: "form-control"
     .col-md-6    
       .table-container
-        %h4.table-header Locations
+        %h4.table-header Stops
         %table
           .table-body
             #locations
@@ -107,7 +107,7 @@
                 .row
                   .col-md-4.small= ans.updated_at
                   - if !ans.location_name.blank?
-                    .col-md-6.small= "Location: " + ans.location_name
+                    .col-md-6.small= "Stop: " + ans.location_name
                   - else
                     .col-md-6.small= "Tour: " + ans.tour_name
                   - if ans.correct

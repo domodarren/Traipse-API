@@ -24,7 +24,7 @@
           %li
             = link_to "Tours", tours_path
           %li
-            = link_to "Locations", locations_path
+            = link_to "Stops", locations_path
         - elsif user_signed_in?
           %li
             = link_to "Submit a Stop", new_location_path
@@ -38,10 +38,7 @@
           %li
             = link_to "Sign In", new_user_session_path
           %li
-            = link_to 'Contact Us', 'mailto:go.traipse@gmail.com'
-          %li#contact
-            .btn.btn-red.btn-go{"data-target" => "#launchModal", "data-toggle" => "modal", :type => "button"}
-              Are you a business?
+            = link_to 'Contact Us', 'http://www.traipse.co/getintouch'
         %li.dropdown
           %a.dropdown-toggle{"aria-expanded" => "false", "aria-haspopup" => "true", "data-toggle" => "dropdown", :href => "#", :role => "button"}
             Leaderboards

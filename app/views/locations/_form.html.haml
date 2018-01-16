@@ -29,14 +29,14 @@
       - if @location.errors.any?
         .col-md-4.col-md-offset-4
           #error_explanation
-            %h2= "#{pluralize(@location.errors.count, "error")} prohibited this location from being saved:"
+            %h2= "#{pluralize(@location.errors.count, "error")} prohibited this stop from being saved:"
             %ul
               - @location.errors.full_messages.each do |msg|
                 %li= msg
 
       #location_details_container.table-container
         %h4.table-header
-          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#location_details_container", "href" => "#location_details_collapse"} Location Details
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#location_details_container", "href" => "#location_details_collapse"} Stop Details
           = link_to "#", class: "edit-link", onclick: "$('#" + f.options[:html][:id] + "').submit()" do
             %i.glyphicon.glyphicon-floppy-save
         #location_details_collapse.table-body.collapse.in
@@ -167,7 +167,7 @@
 
       #avail_container.table-container{ id: "avail_form"}
         %h4.table-header
-          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#avail_container", "href" => "#avail_collapse"} Location Availability
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#avail_container", "href" => "#avail_collapse"} Stop Availability
           = link_to "#", class: "edit-link", onclick: "$('#" + f.options[:html][:id] + "').submit()" do
             %i.glyphicon.glyphicon-floppy-save
         #avail_collapse.table-body.collapse.in
@@ -202,7 +202,7 @@
 
       #challenge_container.table-container
         %h4.table-header
-          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#challenge_container", "href" => "#challenge_collapse"} Location Challenges
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#challenge_container", "href" => "#challenge_collapse"} Stop Challenges
           = link_to "#", class: "edit-link", onclick: "$('#" + f.options[:html][:id] + "').submit()" do
             %i.glyphicon.glyphicon-floppy-save
         #challenge_collapse.table-body.collapse.in

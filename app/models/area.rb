@@ -20,6 +20,10 @@ class Area < ApplicationRecord
   
   has_attached_file :intro_image, :styles => { :medium => "400x300>", :large => "1024x768>", :thumb => "70x94>" }, :default_url => ":style/missing.png"
   validates_attachment_content_type :intro_image, :content_type => /\Aimage\/.*\Z/
+  attr_accessor :remove_intro_image
+  def remove_intro_image=(remove)
+    self.intro_image = nil if remove == '1'
+  end
   
   reverse_geocoded_by :lat, :lng
   
@@ -28,7 +32,7 @@ class Area < ApplicationRecord
   validates :lng, presence: true
   
   before_save :updateAreaTimestamp
-      
+     
 
   def self.update_points
     Area.all.each do |area|
@@ -81,5 +85,4 @@ class Area < ApplicationRecord
     def updateAreaTimestamp
       self.last_edit = Time.now.getutc.to_i
     end
-
 end

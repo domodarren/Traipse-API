@@ -58,7 +58,7 @@
               .col-md-6
           .row
             .col-md-12
-              %p= "All tours belong to a single area, from which all their locations are drawn. Please select an appropriate area from the list above."
+              %p= "All tours belong to a single area, from which all their stops are drawn. Please select an appropriate area from the list above."
 
       #tour_details_container.table-container
         %h4.table-header
@@ -196,7 +196,7 @@
 
       #tour_locations_container.table-container
         %h4.table-header
-          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#tour_locations_container", "href" => "#tour_locations_collapse"} Tour Locations
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#tour_locations_container", "href" => "#tour_locations_collapse"} Tour Stops
           = link_to "#", class: "edit-link", onclick: "$('#" + f.options[:html][:id] + "').submit()" do
             %i.glyphicon.glyphicon-floppy-save
         #tour_locations_collapse.table-body.collapse.in
@@ -209,19 +209,19 @@
                 .col-md-2
                   = f.label :order, class: 'col-form-label'
                 .col-md-6
-                  = f.label :location, class: 'col-form-label'
+                  = f.label :stop, class: 'col-form-label'
                 .col-md-1
                   = f.label :disabled, class: 'col-form-label'
                 .col-md-3
               = f.fields_for :tour_locations do |tl|
                 = render 'tour_location_fields', f: tl
               .links
-                = link_to_add_association 'Add Existing Location', f, :tour_locations, force_non_association_create: true, class: "btn btn-primary"
-                = link_to_add_association 'Add New Location', f, :tour_locations, force_non_association_create: true, wrap_object: Proc.new {|tour_location| tour_location.build_location; tour_location }, render_options: {locals: { form_tour_id: @tour.id} }, partial: 'tour_location_full_fields', class: "btn btn-primary"
+                = link_to_add_association 'Add Existing Stop', f, :tour_locations, force_non_association_create: true, class: "btn btn-primary"
+                = link_to_add_association 'Add New Stop', f, :tour_locations, force_non_association_create: true, wrap_object: Proc.new {|tour_location| tour_location.build_location; tour_location }, render_options: {locals: { form_tour_id: @tour.id} }, partial: 'tour_location_full_fields', class: "btn btn-primary"
           - else
             .row
               .col-md-12
-                %p= "To add locations to this tour, please select an area and save the record first."
+                %p= "To add stops to this tour, please select an area and save the record first."
               
 
       .row
