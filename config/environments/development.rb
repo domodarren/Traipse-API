@@ -67,7 +67,7 @@ Rails.application.configure do
   
   config.file_watcher = ActiveSupport::EventedFileUpdateChecker
   
-  config.fcm = [serverkey: "AAAApHCy8wA:APA91bHWuagQ7ZjVwRSE3NuYjdV7dstUs5ggsvOy036n71CxgTuNpnBPDNTeTXGCUqMU0eliRvCo1cgkf2g8mbOd2xjbTZemXcDZvx4b1OJkGKbJw0icSj4v3pacphuDVQHGzNgoKIas",
+  config.fcm = [serverkey: "AAAAhTW3IaU:APA91bGj3DHYhGZYzEfuQyAcJrSwTC9glHzNQwz8eE3iWqLVdCZIhiFRPiOVOjAJ9zOZOXC1ERFVgcl0Mr2L3_UCenO4Ipf9cqbeE_paIbOeRtKwt2pUiiZQdjuRejHvHmFR6BirYtVV",
                 notification_url:"https://fcm.googleapis.com/fcm/send"]
   
   config.appstore_itunes = "https://itunes.apple.com/us/app/traipse/id976039827?mt=8"
