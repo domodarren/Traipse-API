@@ -13,39 +13,39 @@ module FcmHelper
   end
     
   def send_notification(device_token, message_id, title, body, fcm_token)
-	data = {}
-	data[:id] = message_id.to_s
+    data = {}
+    data[:id] = message_id.to_s
 
-	android = {}
-	android[:priority] = "normal"
-	android[:restricted_package_name] = Rails.application.config.fcm[:app_id]
+    android = {}
+    android[:priority] = "normal"
+    android[:restricted_package_name] = Rails.application.config.fcm[:app_id]
 
-	apns = {}
-	apns_headers = {}
-	apns_headers["apns-priority"] = 10
-	apns_headers["apns-topic"] = Rails.application.config.fcm[:app_id]
-	apns_headers["apns-collapse-id"] = message_id.to_s
-	apns[:headers] = apns_headers
+    apns = {}
+    apns_headers = {}
+    apns_headers["apns-priority"] = "10"
+    apns_headers["apns-topic"] = Rails.application.config.fcm[:app_id]
+    apns_headers["apns-collapse-id"] = message_id.to_s
+    apns[:headers] = apns_headers
 
-	notification = {}
-	notification[:title] = title
-	notification[:body] = body
+    notification = {}
+    notification[:title] = title
+    notification[:body] = body
 
     message = {}
     message[:token] = device_token
     message[:name] = message_id.to_s
-	message[:data] = data
+    message[:data] = data
     message[:notification] = notification
     message[:android] = android
     message[:apns] = apns
     
-	params = {}
-	params[:validate_only] = false
-	params[:message] = message
+    params = {}
+    params[:validate_only] = false
+    params[:message] = message
 
     json_body = JSON.generate(params)
 
-	pp json_body
+    pp json_body
     
     opts = {
       headers: {
