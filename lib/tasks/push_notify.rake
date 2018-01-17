@@ -1,4 +1,5 @@
 require 'task_helpers/fcm_helper'
+include FcmHelper
 
 namespace :push_notify do
   desc "Sends all due push notifications"
@@ -20,7 +21,7 @@ namespace :push_notify do
         else
           instance = PushNotificationInstance.new({push_notification_id: notification.id, user_id: aUser.id, read: false})
           instance.save
-          FcmHelper.send_notification(aUser.device_token, instance.id, notification.title, notification.body)
+          send_notification(aUser.device_token, instance.id, notification.title, notification.body)
           instance.save
           notified += 1
         end
