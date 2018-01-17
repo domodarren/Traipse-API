@@ -13,13 +13,17 @@ module FcmHelper
   end
     
   def send_notification(device_token, message_id, title, body, fcm_token)
-    params = {}
-    params[:token] = device_token
-    params[:name] = message_id
-    params[:notification] = [title: title, body: body]
-    params[:android] = [priority: "normal", restricted_package_name: Rails.application.config.fcm[:app_id]]
-    params[:apns] = {:headers => ["apns-priority": 5, "apns-topic": Rails.application.config.fcm[:app_id]] }
+    message = {}
+    message[:token] = device_token
+    message[:name] = message_id
+    message[:notification] = [title: title, body: body]
+    message[:android] = [priority: "normal", restricted_package_name: Rails.application.config.fcm[:app_id]]
+    message[:apns] = {:headers => ["apns-priority": 5, "apns-topic": Rails.application.config.fcm[:app_id]] }
     
+	params = {}
+	params[:validate_only] = false
+	params[:message] = message
+
     json_body = JSON.generate(params)
     
     opts = {
