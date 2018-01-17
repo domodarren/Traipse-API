@@ -29,7 +29,7 @@ module FcmHelper
       :body => body,
       :headers => headers)
     
-    puts response.success, response.body, response.code, response.message, response.headers.inspect
+    puts response.body, response.code, response.message, response.headers.inspect
     response
     #if response.success?
     #  response
