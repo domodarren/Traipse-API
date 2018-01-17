@@ -25,13 +25,12 @@ module FcmHelper
     json_body = JSON.generate(params)
     
     fcm_token = fcm_access_token
-    puts 'FCM token: '
-    pp fcm_token
+
     
     opts = {
       headers: {
-        'Authorization' => "key=#{fcm_access_token}",
-        'Content-Type' => 'application/json'
+        'Authorization' => "Bearer #{fcm_access_token.access_token}",
+        'Content-Type' => 'application/json; UTF-8'
       }, 
       body: json_body
     }
