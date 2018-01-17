@@ -22,6 +22,9 @@ module FcmHelper
     
     json_body = JSON.generate(params)
     
+    fcm_token = fcm_access_token
+    puts 'FCM token: ' + fcm_token
+    
     opts = {
       headers: {
         'Authorization' => "key=#{fcm_access_token}",
