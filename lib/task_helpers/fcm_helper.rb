@@ -3,7 +3,7 @@ module FcmHelper
       scope = 'https://www.googleapis.com/auth/firebase.messaging'
 
       authorizer = Google::Auth::ServiceAccountCredentials.make_creds(
-        json_key_io: File.open(config.fcm.cred_file_path),
+        json_key_io: File.open(Rails.application.config.fcm.cred_file_path),
         scope: scope)
           
       authorizer.fetch_access_token!
@@ -24,7 +24,7 @@ module FcmHelper
     
     body = JSON.generate(params)
     
-    HTTParty.post(config.fcm.notification_url,
+    HTTParty.post(Rails.application.config.fcm.notification_url,
       :body => body,
       :headers => headers)
   end
