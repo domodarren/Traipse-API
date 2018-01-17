@@ -23,7 +23,7 @@ namespace :push_notify do
           instance = PushNotificationInstance.new({push_notification_id: notification.id, user_id: aUser.id, read: false})
           instance.save
           resp = send_notification(aUser.device_token, instance.id, notification.title, notification.body)
-          if resp.success
+          if resp.code == 200
             notified += 1
           else
             failed += 1
