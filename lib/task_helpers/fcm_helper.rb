@@ -10,7 +10,10 @@ module FcmHelper
   end
     
   def send_notification(device_token, message_id, title, body)
-    headers.merge!({"Authorization" => "key=#{fcm_access_token}", "Content-Type" => "application/json"})
+    headers = {
+      "Authorization" => "key=#{fcm_access_token}",
+      "Content-Type" => "application/json"
+    }
 
     params = {}
     params[:token] = device_token
