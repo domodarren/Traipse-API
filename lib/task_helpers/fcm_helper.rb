@@ -12,7 +12,7 @@ module FcmHelper
       #Rails.application.config.fcm[:serverkey]
   end
     
-  def send_notification(device_token, message_id, title, body)
+  def send_notification(device_token, message_id, title, body, fcm_token)
     
 
     params = {}
@@ -23,9 +23,6 @@ module FcmHelper
     params[:apns] = {:headers => ["apns-priority": 5, "apns-topic": Rails.application.config.fcm[:app_id]] }
     
     json_body = JSON.generate(params)
-    
-    fcm_token = fcm_access_token
-
     
     opts = {
       headers: {

@@ -16,13 +16,16 @@ namespace :push_notify do
       notified = 0
       skipped = 0
       failed = 0
+      
+      fcm_token = fcm_access_token
+      
       active_users.each do |aUser|
         if aUser.device_token.blank?
           skipped += 1
         else
           instance = PushNotificationInstance.new({push_notification_id: notification.id, user_id: aUser.id, read: false})
           instance.save
-          resp = send_notification(aUser.device_token, instance.id, notification.title, notification.body)
+          resp = send_notification(aUser.device_token, instance.id, notification.title, notification.body, fcm_token)
           if resp.code == 200
             notified += 1
           else
