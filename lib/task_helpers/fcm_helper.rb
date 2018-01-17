@@ -19,8 +19,8 @@ module FcmHelper
     params[:token] = device_token
     params[:name] = message_id
     params[:notification] = [title: title, body: body]
-    params[:android] = [priority: "normal", restricted_package_name: config.fcm[:app_id]]
-    params[:apns] = {:headers => ["apns-priority": 5, "apns-topic": config.fcm[:app_id]] }
+    params[:android] = [priority: "normal", restricted_package_name: Rails.application.config.fcm[:app_id]]
+    params[:apns] = {:headers => ["apns-priority": 5, "apns-topic": Rails.application.config.fcm[:app_id]] }
     
     body = JSON.generate(params)
     
