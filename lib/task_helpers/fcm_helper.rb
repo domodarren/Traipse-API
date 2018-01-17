@@ -13,8 +13,6 @@ module FcmHelper
   end
     
   def send_notification(device_token, message_id, title, body, fcm_token)
-    
-
     params = {}
     params[:token] = device_token
     params[:name] = message_id
@@ -26,7 +24,7 @@ module FcmHelper
     
     opts = {
       headers: {
-        'Authorization' => "Bearer #{fcm_access_token.access_token}",
+        'Authorization' => "Bearer #{fcm_token.access_token}",
         'Content-Type' => 'application/json; UTF-8'
       }, 
       body: json_body
