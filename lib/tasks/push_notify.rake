@@ -27,7 +27,7 @@ namespace :push_notify do
         end
       end    
         
-      puts "Sent notification id: " + notification.id + ", title: " + notification.title + ", to " + notified + " users, skipped " + skipped + " users with no device token"
+      puts "Sent notification id: " + notification.id.to_s + ", title: " + notification.title + ", to " + notified.to_s + " users, skipped " + skipped.to_s + " users with no device token"
       
       notification.pushedat = now
       notification.save   
