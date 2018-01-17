@@ -45,8 +45,6 @@ module FcmHelper
 
     json_body = JSON.generate(params)
 
-    pp json_body
-    
     opts = {
       headers: {
         'Authorization' => "Bearer #{fcm_token}",
