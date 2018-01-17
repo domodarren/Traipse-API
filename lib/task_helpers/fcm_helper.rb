@@ -1,4 +1,6 @@
 module FcmHelper
+  require 'pp'
+  
   def fcm_access_token
       scope = 'https://www.googleapis.com/auth/firebase.messaging'
       
@@ -23,7 +25,8 @@ module FcmHelper
     json_body = JSON.generate(params)
     
     fcm_token = fcm_access_token
-    puts 'FCM token: ' + fcm_token
+    puts 'FCM token: '
+    pp fcm_token
     
     opts = {
       headers: {
