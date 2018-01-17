@@ -15,19 +15,23 @@ namespace :push_notify do
       
       notified = 0
       skipped = 0
+      failed = 0
       active_users.each do |aUser|
         if aUser.device_token.blank?
           skipped += 1
         else
           instance = PushNotificationInstance.new({push_notification_id: notification.id, user_id: aUser.id, read: false})
           instance.save
-          send_notification(aUser.device_token, instance.id, notification.title, notification.body)
-          instance.save
-          notified += 1
+          resp = send_notification(aUser.device_token, instance.id, notification.title, notification.body)
+          if resp.success
+            notified += 1
+          else
+            failed += 1
+          end
         end
       end    
         
-      puts "Sent notification id: " + notification.id.to_s + ", title: " + notification.title + ", to " + notified.to_s + " users, skipped " + skipped.to_s + " users with no device token"
+      puts "Sent notification id: " + notification.id.to_s + ", title: " + notification.title + ", to " + notified.to_s + " users, skipped " + skipped.to_s + " users with no device token, failed " + failed.to_s
       
       notification.pushedat = now
       notification.save   

@@ -1,12 +1,13 @@
 module FcmHelper
   def fcm_access_token
-      scope = 'https://www.googleapis.com/auth/firebase.messaging'
-
-      authorizer = Google::Auth::ServiceAccountCredentials.make_creds(
-        json_key_io: File.open(Rails.application.config.fcm[:cred_file_path]),
-        scope: scope)
-          
-      authorizer.fetch_access_token!
+      #scope = 'https://www.googleapis.com/auth/firebase.messaging'
+      #
+      #authorizer = Google::Auth::ServiceAccountCredentials.make_creds(
+      #  json_key_io: File.open(Rails.application.config.fcm[:cred_file_path]),
+      #  scope: scope)
+      #    
+      #authorizer.fetch_access_token!
+      Rails.application.config.fcm[:serverkey]
   end
     
   def send_notification(device_token, message_id, title, body)
@@ -28,7 +29,8 @@ module FcmHelper
       :body => body,
       :headers => headers)
     
-    puts response.body, response.code, response.message, response.headers.inspect
+    puts response.success, response.body, response.code, response.message, response.headers.inspect
+    response
     #if response.success?
     #  response
     #else
