@@ -1,12 +1,17 @@
 require 'task_helpers/fcm_helper'
 include FcmHelper
-
+require 'pp'
+  
 namespace :push_notify do
   desc "Sends all due push notifications"
   task :send => :environment do 
     to_send = PushNotification.all.where("sendat <= ? AND pushedat is NULL AND disabled = false", DateTime.now).order(:sendat)
 
     now = DateTime.now
+    
+    tok_obj = fcm_access_token
+    pp tok_obj
+    fcm_token = tok_obj.access_token
     
     #TODO: need to be setting a flag marking this as sent...
     to_send.each do |notification|
@@ -16,8 +21,6 @@ namespace :push_notify do
       notified = 0
       skipped = 0
       failed = 0
-      
-      fcm_token = fcm_access_token.access_token
       
       active_users.each do |aUser|
         if aUser.device_token.blank?

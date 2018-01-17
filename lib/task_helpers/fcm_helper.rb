@@ -1,5 +1,5 @@
 module FcmHelper
-  require 'pp'
+
   
   def fcm_access_token
       scope = 'https://www.googleapis.com/auth/firebase.messaging'
