@@ -27,7 +27,7 @@ namespace :push_notify do
         end
       end    
         
-      logger.info "Sent notification id: " + notification.id + ", title: " + notification.title + ", to " + notified + " users, skipped " + skipped + " users with no device token"
+      puts "Sent notification id: " + notification.id + ", title: " + notification.title + ", to " + notified + " users, skipped " + skipped + " users with no device token"
       
       notification.pushedat = now
       notification.save   
