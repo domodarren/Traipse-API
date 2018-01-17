@@ -106,7 +106,9 @@ Rails.application.configure do
   }
   
   config.fcm = [serverkey: "AAAApHCy8wA:APA91bHWuagQ7ZjVwRSE3NuYjdV7dstUs5ggsvOy036n71CxgTuNpnBPDNTeTXGCUqMU0eliRvCo1cgkf2g8mbOd2xjbTZemXcDZvx4b1OJkGKbJw0icSj4v3pacphuDVQHGzNgoKIas",
-                notification_url:"https://fcm.googleapis.com/fcm/send"]
+                notification_url:"https://fcm.googleapis.com/fcm/send",
+                cred_file_path:"config/traipse-production-firebase-adminsdk-gk0gv-0cdc1fb8ad.json",
+                app_id:"co.traipse.app"]
   
   config.appstore_itunes = "https://itunes.apple.com/us/app/traipse/id976039827?mt=8"
   config.appstore_play = "https://play.google.com/store/apps/details?id=co.traipse.app&hl=en"
