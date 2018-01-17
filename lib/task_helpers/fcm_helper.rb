@@ -24,9 +24,15 @@ module FcmHelper
     
     body = JSON.generate(params)
     
-    HTTParty.post(Rails.application.config.fcm[:notification_url],
+    response = HTTParty.post(Rails.application.config.fcm[:notification_url],
       :body => body,
       :headers => headers)
+    
+    if response.success?
+      response
+    else
+      raise response.response
+    end
   end
 
 end
