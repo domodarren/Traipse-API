@@ -28,11 +28,12 @@ module FcmHelper
       :body => body,
       :headers => headers)
     
-    if response.success?
-      response
-    else
-      raise response.response
-    end
+    puts response.body, response.code, response.message, response.headers.inspect
+    #if response.success?
+    #  response
+    #else
+    #  raise response.response
+    #end
   end
 
 end
