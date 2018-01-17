@@ -17,7 +17,7 @@ namespace :push_notify do
       skipped = 0
       failed = 0
       
-      fcm_token = fcm_access_token
+      fcm_token = fcm_access_token.access_token
       
       active_users.each do |aUser|
         if aUser.device_token.blank?

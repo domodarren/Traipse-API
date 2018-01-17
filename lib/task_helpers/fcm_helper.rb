@@ -24,7 +24,7 @@ module FcmHelper
     
     opts = {
       headers: {
-        'Authorization' => "Bearer #{fcm_token.access_token}",
+        'Authorization' => "Bearer #{fcm_token}",
         'Content-Type' => 'application/json; UTF-8'
       }, 
       body: json_body
