@@ -11,7 +11,7 @@ namespace :push_notify do
     
     tok_obj = fcm_access_token
     pp tok_obj
-    fcm_token = tok_obj.access_token
+    fcm_token = tok_obj[access_token]
     
     #TODO: need to be setting a flag marking this as sent...
     to_send.each do |notification|
