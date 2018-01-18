@@ -31,6 +31,13 @@ module FcmHelper
     notification[:title] = title
     notification[:body] = body
 
+    android_notification = {}
+    android_notification[:title] = title
+    android_notification[:body] = body
+    android_notification[:icon] = "ic_notification"
+    android_notification[:color] = "#46b58a"
+    android[:notification] = android_notification  #this overrides/adds fields specific to Android devs
+
     message = {}
     message[:token] = device_token
     message[:name] = message_id.to_s
