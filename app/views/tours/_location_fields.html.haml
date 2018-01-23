@@ -86,6 +86,55 @@
     .form-group
       = f.label 'Narration Youtube ID'
       = f.text_field :youtube, class: "form-control"
+
+
+.row{style: "margin:0 10px"}
+  #location-gallery
+    .card{style: "margin-bottom: 6px;"}
+      .card-header.solution
+        %h4 Gallery images
+      .card-body
+      
+        = f.fields_for :gallery_images do |gimage|
+          = render 'gallery_image_fields', f: gimage
+        .links
+          = link_to_add_association 'Add Gallery Image', f, :gallery_images, class: "btn btn-primary", style: "margin-left:-20px"
+
+
+.row{style: "margin:0 10px"}
+  #location-availability
+    .card{style: "margin-bottom: 6px;"}
+      .card-header.solution
+        %h4 Availabilities
+      .card-body
+        
+        = f.fields_for :availabilities, f.object.availabilities.order(:week_day, :start_time) do |availability|
+          = render 'availability_fields', f: availability
+        .links
+          = link_to_add_association 'Add Availability', f, :availabilities, class: "btn btn-primary", style: "margin-left:-20px"
+
+  :javascript
+    //JS hack to simplify availability time entry
+    $('#avail_form').on('cocoon:after-insert', function(e, insertedItem) {
+      console.log("hacking availabilities");
+      //find last element in list, copy times and increment day
+      var days = ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+
+      var prev = $("#location-availability div.row:eq(-2)");
+      var prev_day = prev.find(".form-group:first select").val();
+      var prev_start = prev.find(".form-group:eq(1) input").val();
+      var prev_end = prev.find(".form-group:eq(2) input").val();
+      
+      var dayIdx = days.indexOf(prev_day);
+      var nextDayIdx = dayIdx<6 ? dayIdx+1 : 0;
+      
+      var curr = $("#location-availability div.row:last");
+      curr.find(".form-group:first select").val(days[nextDayIdx]);
+      curr.find(".form-group:eq(1) input").val(prev_start);
+      curr.find(".form-group:eq(2) input").val(prev_end);
+    });
+
+
 .row{style: "margin:0 10px"}
   #location-challenges
     = f.fields_for :challenges do |challenge|

@@ -211,6 +211,8 @@ class ToursController < ApplicationController
               :_destroy, :id, :lat, :lng, :address, :name, :description, :notes, :picture, :remove_picture, :position, :twitter, :completed_picture, :remove_completed_picture, :disabled, :geofence, :audio, :remove_audio, :youtube,
               availabilities_attributes:
                 [:id, :week_day, :start_time, :end_time, :_destroy],
+              gallery_images_attributes:
+                [:id, :image, :location_id, :_destroy],
               location_challenges_attributes:
                 [:id, :primary, :tour_id, :_destroy,
                   challenge_attributes:  [
