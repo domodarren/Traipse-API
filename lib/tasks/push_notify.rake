@@ -10,10 +10,9 @@ namespace :push_notify do
     now = DateTime.now
     
     tok_obj = fcm_access_token
-    pp tok_obj
     fcm_token = tok_obj["access_token"]
-    
-    pp fcm_token
+	#pp tok_obj
+    #pp "token #{fcm_token}"
     
     #TODO: need to be setting a flag marking this as sent...
     to_send.each do |notification|
