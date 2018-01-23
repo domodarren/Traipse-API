@@ -4,6 +4,12 @@
       .form-group
         = f.label :type
         = f.select :challenge_type, Challenge.challenge_types.keys, {}, {class: "form-control"}
+    .col-md-2
+    .col-md-2
+      .form-group
+        = f.label :disabled
+        %br
+        = f.check_box :disabled
   .row
     .col-md-8
       .form-group
@@ -17,7 +23,7 @@
       .form-group
         = f.label :challenge_image, style: "margin-bottom:10px"
         - if f.object.image?
-          = image_tag f.object.image.url(:thumb)
+          = image_tag f.object.image.url(:thumb), class: "form-image"
           .form-group
             = f.label :remove_image
             = f.check_box :remove_image
@@ -43,9 +49,9 @@
         = f.number_field :difficulty, class: "form-control"
     .col-md-2
       .form-group
-        = f.label :disabled
+        = f.label :interior
         %br
-        = f.check_box :disabled
+        = f.check_box :interior
   .row
     .col-md-8
       .form-group
@@ -54,6 +60,7 @@
           = render 'challenge_category_fields', f: cc
         .links
           = link_to_add_association 'Add Category', f, :challenge_categories, class: "btn btn-primary"
+
   .row
     .col-md-12
       .card
@@ -111,3 +118,4 @@
               = render 'hint_fields', f: hint
             .links
               = link_to_add_association 'Add Hint', f, :hints, class: "btn btn-primary"
+            
