@@ -1,6 +1,4 @@
 class Location < ApplicationRecord
-  after_save :updateAreaAssociationsAndTimestamp
-  
   has_many :ratings, as: :rateable
   has_many :tour_locations
   has_many :tours, through: :tour_locations
@@ -21,8 +19,11 @@ class Location < ApplicationRecord
   accepts_nested_attributes_for :tours
   accepts_nested_attributes_for :gallery_images, allow_destroy: true
 
+  after_save :updateAreaAssociationsAndTimestamp
 
   acts_as_list scope: :tour
+
+  attr_accessor :skip_callbacks
 
   # TODO: put missing pngs in place
   has_attached_file :picture, :styles => { :medium => "400x300>", :large => "1024x768>", :thumb => "70x94>" }, :default_url => ":style/missing.png"
@@ -74,39 +75,42 @@ class Location < ApplicationRecord
       .find(id)
   end
   
-
   private
-  
     def updateAreaAssociationsAndTimestamp
-      valid = []
-      #add location to all relevant areas
-      @near_areas = Area.near([self.lat, self.lng], 100)
-      @near_areas.each do |a|
-        if a.radius_miles >= a.distance
-          valid.push(a.id);
-          if !a.locations.exists?(self.id)
-            a.locations << self
-            a.save
+      if :skip_callbacks == nil
+        valid = []
+        Area.suppress do
+          #add location to all relevant areas
+          @near_areas = Area.near([self.lat, self.lng], 100)
+          @near_areas.each do |a|
+            if a.radius_miles >= a.distance
+              valid.push(a.id);
+              if !a.locations.exists?(self.id)
+                a.skip_callbacks = true
+                a.locations << self
+                a.save
+                a.skip_callbacks = false
+              end
+            end
+          end
+          
+          #remove location from irrelevant areas
+          #reduced_area_ids = self.area_ids.delete_if { |x| !valid.include? x }
+          #if (self.area_ids-reduced_area_ids).any?
+          #  self.area_ids(reduced_area_ids)
+          #end
+          
+          area_locations = AreaLocation.where(location_id: self.id)
+          area_locations.each do |al|
+            if !valid.include? al.area_id
+              al.destroy
+            end
+          end
+          
+          if areas && areas.length > 0
+            Area.where(:id => areas).update_all(last_edit: Time.now.getutc.to_i)
           end
         end
       end
-      
-      #remove location from irrelevant areas
-      #reduced_area_ids = self.area_ids.delete_if { |x| !valid.include? x }
-      #if (self.area_ids-reduced_area_ids).any?
-      #  self.area_ids(reduced_area_ids)
-      #end
-      
-      area_locations = AreaLocation.where(location_id: self.id)
-      area_locations.each do |al|
-        if !valid.include? al.area_id
-          al.destroy
-        end
-      end
-      
-      if areas && areas.length > 0
-        Area.where(:id => areas).update_all(last_edit: Time.now.getutc.to_i)
-      end
     end
-
 end

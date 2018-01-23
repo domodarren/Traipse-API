@@ -31,8 +31,9 @@ class Area < ApplicationRecord
   validates :lat, presence: true
   validates :lng, presence: true
   
-  before_save :updateAreaTimestamp
-     
+  before_save :updateAreaTimestampAndReassociateLocations
+
+  attr_accessor :skip_callbacks
 
   def self.update_points
     Area.all.each do |area|
@@ -82,7 +83,43 @@ class Area < ApplicationRecord
   end
   
   private
-    def updateAreaTimestamp
+    def updateAreaTimestampAndReassociateLocations
       self.last_edit = Time.now.getutc.to_i
+
+      if self.skip_callbacks == nil || :lat_changed? || :lng_changed? || :radius_miles_changed?
+        valid = []
+        self.skip_callbacks = true
+        #add all relevant locations to the area
+        Location.suppress do
+          Area.suppress do
+            @near_locations = Location.near([self.lat, self.lng], self.radius_miles)
+            @near_locations.each do |nl|
+              if self.radius_miles >= nl.distance
+                valid.push(nl.id);
+                if !nl.areas.exists?(self.id)
+                  nl.skip_callbacks = true
+                  nl.areas << self
+                  nl.save
+                  nl.skip_callbacks = false
+                end
+              end
+            end
+            
+            #remove irrelevant locations
+            #reduced_area_ids = self.area_ids.delete_if { |x| !valid.include? x }
+            #if (self.area_ids-reduced_area_ids).any?
+            #  self.area_ids(reduced_area_ids)
+            #end
+            
+            area_locations = AreaLocation.where(area_id: self.id)
+            area_locations.each do |al|
+              if !valid.include? al.location_id
+                al.destroy
+              end
+            end
+          end
+        end
+        self.skip_callbacks = nil
+      end
     end
 end
