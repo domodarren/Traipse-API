@@ -41,7 +41,7 @@ end
 
 if location.gallery_images.loaded? && location.gallery_images.length > 0
   tmp = []
-  location.gallery_images.each{ |gimage| tmp.push(mobile_url(gimage.url(:large))) }
+  location.gallery_images.each{ |gimage| tmp.push(mobile_url(gimage.image.url(:large))) }
   
   json.gallery_images do
     json.array! tmp
