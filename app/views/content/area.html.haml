@@ -4,7 +4,7 @@
     .content
       - if @area.intro_image? 
         .primary_photo
-          .photo{style: "background-image:url('#{ image_url(@area.intro_image.url(:medium)) }'"}
+          .photo{style: "background-image:url('#{ image_url(@area.intro_image.url(:large)) }'"}
           
       .logo
         = image_tag 'logo_traipse_mark.png', alt: "Traipse"

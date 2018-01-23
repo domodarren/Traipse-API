@@ -2,15 +2,10 @@
   = render 'layouts/content_header'
   .container
     .content
-      - if @location.picture? || @location.gallery_images.count > 0
-        .photos
-          %ul
-            - if @location.picture?
-              %li{style: "background-image:url(#{ @location.picture.url(:thumb) })", "data-photo": "#{@location.picture.url(:medium)}"}
-            - if @location.gallery_images.count > 0
-              - @location.gallery_images.each do |gimage|
-                %li{style: "background-image:url(#{ @gimage.url(:thumb) })", "data-photo": "#{@gimage.url(:medium)}"}
-  
+      - if @location.picture?
+        .primary_photo
+          .photo{style: "background-image:url(#{ @location.picture.url(:large) })"}
+      
       .logo
         = image_tag 'logo_traipse_mark.png', alt: "Traipse"
       .label Stop

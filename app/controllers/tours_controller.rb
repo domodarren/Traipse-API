@@ -275,6 +275,8 @@ class ToursController < ApplicationController
                 [:id, :approved, :_destroy],
               availabilities_attributes:
                 [:id, :week_day, :start_time, :end_time, :_destroy],
+              gallery_images_attributes:
+                [:id, :image, :location_id, :_destroy],
               location_challenges_attributes:
                 [:id, :primary, :tour_id, :_destroy,
                   challenge_attributes:  [

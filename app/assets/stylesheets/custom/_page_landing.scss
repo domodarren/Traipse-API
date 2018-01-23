@@ -349,7 +349,9 @@
 
 	.primary_photo {
 		margin: {
-//			top: $padding * .75;
+			top: $padding * 2;
+			right: -($landing_padding_right / 2);
+			left: -($padding);
 		}
 
 		.photo {
