@@ -87,7 +87,8 @@ Rails.application.routes.draw do
   get 'pages/index' => 'content#index'
   root to: 'content#index'
   
-  get 'pages/privacy_policy'
+  # get 'pages/privacy_policy'
+  # get 'pages/t_and_c'
 
   get 'leaderboards' => 'users#leaderboards'
   
