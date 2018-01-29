@@ -1,0 +1,35 @@
+.row
+  .nested-fields
+    .col-md-2
+      .form-group
+        = f.label :day_of_the_week
+        = f.select :week_day, Availability.week_days.keys, {}, {class: "form-control"}
+    .col-md-4
+      .form-group
+        = f.label :open_at
+        .input-group.datetimepicker
+          = f.text_field :start_time, class: "form-control datetimepicker input-small", value: f.object.start_time ? f.object.start_time.strftime('%H:%M') : ""#, data: { provide: "timepicker" }, ignore_date: true
+          %span.input-group-addon
+            %i.glyphicon.glyphicon-time
+    .col-md-4
+      .form-group
+        = f.label :close_at
+        .input-group.datetimepicker
+          = f.text_field :end_time, class: "form-control datetimepicker input-small", value: f.object.end_time ? f.object.end_time.strftime('%H:%M') : ""
+          %span.input-group-addon
+            %i.glyphicon.glyphicon-time
+    .col-md-2
+      .form-group
+        %label &nbsp;
+        %br
+        = link_to_remove_association f, class: "btn btn-danger" do
+          %i.glyphicon.glyphicon-trash
+          Delete
+
+:javascript
+  $('.datetimepicker').datetimepicker({
+      format: 'LT'
+  });
+  //$('.timepicker').timepicker({
+  //  'minuteStep': 30
+  //});

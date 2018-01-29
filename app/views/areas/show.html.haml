@@ -42,17 +42,24 @@
   .container
 
     .row
-      .table-container
-        %h4.table-header Area Map
-        .table-body
+      #area_map_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#area_map_container", "href" => "#area_map_collapse"} Area Map
+          %a{:class => "edit-link", "href" => "/areas/"+@area.id.to_s+"/edit#area_details"}
+            %i.glyphicon.glyphicon-pencil
+        #area_map_collapse.table-body.collapse.in
           %div#area_map
+          
+          
+          
 
-    %br
-    %br
     .row
-      .table-container
-        %h4.table-header Area Introduction
-        .table-body
+      #area_intro_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#area_intro_container", "href" => "#area_intro_collapse"} Introduction
+          %a{:class => "edit-link", "href" => "/areas/"+@area.id.to_s+"/edit#area_details"}
+            %i.glyphicon.glyphicon-pencil
+        #area_intro_collapse.table-body.collapse.in
           %table.table
             %thead
               %tr
@@ -74,68 +81,311 @@
                 - else
                   %td= "<none set>"
                   
-    - if @tours.count > 0
-      %br
-      %br
-      .row
-        .table-container
-          %h4.table-header Area Tours
-          .table-body
-            %table.table
-              %thead
-                %tr
-                  %th Name
-                  %th Description
-                  %th Has Challenge?
-                  %th Duration
-                  %th Active
-                  %th
-                  %th
-              %tbody
-                - @tours.each do |tour|
-                  %tr
-                    %td= tour.name
-                    %td= tour.description
-                    - if tour.challenge == 0
-                      %td No
-                    - else
-                      %td Yes
-                    %td= tour.duration
-                    %td= tour.active
-                    %td= link_to 'Show', tour
-                    %td= link_to 'Edit', edit_tour_path(tour)
+    .row
+      #area_activity_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#area_activity_container", "href" => "#area_activity_collapse"} Active users
+        #area_activity_collapse.table-body.collapse.in
+          %table.table
+            %thead
+              %tr
+                %th today
+                %th this week
+                %th this month
+                %th this year
+            %tbody
+              %tr
+                %td= @area.count_today
+                %td= @area.count_this_week
+                %td= @area.count_this_month
+                %td= @area.count_this_year
+                  
+          %hr
+          %table.table
+            %thead
+              %tr
+                %th
+                  Generate Activity Report
+            %tbody
+              %td
+                .col-md-4
+                  .form-group
+                    %label
+                      = "Report start date"
+                    #datetimepicker_start.input-group.date.datetimepicker
+                      %input.form-control.datetimepicker.input-small{type: :text}
+                      %span.input-group-addon
+                        %i.glyphicon.glyphicon-calendar
+                .col-md-4
+                  .form-group
+                    %label
+                      = "Report end date"
+                    #datetimepicker_end.input-group.date.datetimepicker
+                      %input.form-control.datetimepicker.input-small{type: :text}
+                      %span.input-group-addon
+                        %i.glyphicon.glyphicon-calendar
+                .col-md-2
+                  .form-group
+                    %br
+                    %a#generate_button.btn.btn-primary
+                      Generate Report
 
-    - if @locations.count > 0
-      %br
-      %br
+    .row
+      #area_tours_container.table-container
+        %h4.table-header 
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#area_tours_container", "href" => "#area_tours_collapse"} Tours (#{@tours.length})
+          %a{:class => "edit-link", "href" => "/areas/"+@area.id.to_s+"/edit#area_tours_container"}
+            %i.glyphicon.glyphicon-pencil
+        #area_tours_collapse.table-body.collapse
+          %table.table
+            %thead
+              %tr
+                %th Name
+                %th Description
+                %th Has Challenge?
+                %th Duration
+                %th Approved
+                %th Disabled
+                %th active 24hrs
+                %th active week
+                %th active month
+                %th active year
+                %th
+                %th
+            %tbody
+              - @tours.each do |tour|
+                %tr
+                  %td= tour.name
+                  %td= tour.description
+                  - if tour.challenge == 0
+                    %td No
+                  - else
+                    %td Yes
+                  %td= tour.duration
+                  %td
+                    - if tour.approved
+                      %i.glyphicon.glyphicon-ok
+                    - else
+                      %i.glyphicon.glyphicon-remove
+                  %td
+                    - if tour.disabled
+                      %i.glyphicon.glyphicon-remove
+                  
+                  %td= tour.count_today
+                  %td= tour.count_this_week
+                  %td= tour.count_this_month
+                  %td= tour.count_this_year
+                  %td= link_to 'Show', tour
+                  %td= link_to 'Edit', edit_tour_path(tour)
+
+
+
+    - if @locations.size > 0
       .row
-        .table-container
-          %h4.table-header Area Locations
-          .table-body
+        #area_locations_container.table-container
+          %h4.table-header
+            %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#area_locations_container", "href" => "#area_locations_collapse"}Stops  (#{@locations.size})
+            %a{:class => "edit-link", "href" => "/areas/"+@area.id.to_s+"/edit#area_locations_container"}
+              %i.glyphicon.glyphicon-pencil
+          #area_locations_collapse.table-body.collapse
             %table.table
               %thead
                 %tr
                   %th Name
-                  %th Description
                   %th Address
-                  %th Difficulty
                   %th Approved?
+                  %th Disabled?
                   %th Notes
+                  %th active 24hrs
+                  %th active week
+                  %th active month
+                  %th active year
                   %th
                   %th
               %tbody
                 - @locations.each do |location|
                   %tr
                     %td= location.name
-                    %td= location.description
                     %td= location.address
-                    %td= "#{location.difficulty}/5"
-                    - if location.approved
+                    - if location.area_locations[0].approved
                       %td
                         %i.glyphicon.glyphicon-ok
                     - else
                       %td
                         %i.glyphicon.glyphicon-remove
+                    %td
+                      - if location.disabled
+                        %i.glyphicon.glyphicon-remove
                     %td= location.notes
+                    %td= location.count_today
+                    %td= location.count_this_week
+                    %td= location.count_this_month
+                    %td= location.count_this_year
                     %td= link_to 'Show', location
                     %td= link_to 'Edit', edit_location_path(location)
+    
+    .row
+      #challenges_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#challenges_container", "href" => "#challenges_collapse"}Custom Traipse Challenges (#{@challenges.size})
+          %a{:class => "edit-link", "href" => "/areas/"+@area.id.to_s+"/edit#challenges_container"}
+            %i.glyphicon.glyphicon-pencil
+        #challenges_collapse.table-body.collapse
+          %table.table
+            %thead
+              %tr
+                %th Type
+                %th Question
+                %th Image
+                %th Difficulty
+                %th # hints
+                %th Categories
+                %th Success Text
+            - @challenges.each do |challenge|
+              %tbody
+                %td= challenge.challenge_type
+                %td= challenge.question
+                %td= image_tag challenge.image.url(:thumb)
+                %td= "#{challenge.difficulty}/5"
+                %td= challenge.hints.size
+                %td
+                  - challenge.categories.each do |cat|
+                    %span.badge.badge-secondary= cat.name
+                %td= challenge.success_text
+        
+    .row
+      #geofenced_notifications_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#geofenced_notifications_container", "href" => "#geofenced_notifications_collapse"} Geofenced Notifications  (#{@geofenced_notifications.size})
+          %a{:class => "edit-link", "href" => "/areas/"+@area.id.to_s+"/edit#area_geo_notifications_container"}
+            %i.glyphicon.glyphicon-pencil
+        #geofenced_notifications_collapse.table-body.collapse
+          %table.table
+            %thead
+              %tr
+                %th Stop
+                %th Radius
+                %th Title
+                %th Body
+                %th URL
+                %th Has image?
+                %th Start date
+                %th End date
+                %th Disabled?
+            %tbody
+              - @geofenced_notifications.each do |gn|
+                %tr
+                  %td= gn.location.name
+                  %td= gn.geofence.to_s + "m"
+                  %td= gn.title
+                  %td= gn.body
+                  %td= gn.url
+                  - if gn.image?
+                    %td
+                      %i.glyphicon.glyphicon-ok
+                  - else
+                    %td
+                      %i.glyphicon.glyphicon-remove
+                  %td= gn.start
+                  %td= gn.end
+                  %td
+                    - if gn.disabled
+                      %i.glyphicon.glyphicon-remove
+                    
+    .row
+      #push_notifications_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#push_notifications_container", "href" => "#push_notifications_collapse"} Push Notifications  (#{@push_notifications.size})
+          %a{:class => "edit-link", "href" => "/areas/"+@area.id.to_s+"/edit#area_push_notifications_container"}
+            %i.glyphicon.glyphicon-pencil
+        #push_notifications_collapse.table-body.collapse
+          %table.table
+            %thead
+              %tr
+                %th Title
+                %th Body
+                %th URL
+                %th Has image?
+                %th Send at
+                %th Days since active
+                %th Disabled?
+                %th Times Sent
+            %tbody
+              - @push_notifications.each do |pn|
+                %tr
+                  %td= pn.title
+                  %td= pn.body
+                  %td= pn.url
+                  - if pn.image?
+                    %td
+                      %i.glyphicon.glyphicon-ok
+                  - else
+                    %td
+                      %i.glyphicon.glyphicon-remove
+                  %td= pn.sendat
+                  %td= pn.activity_threshold_days
+                  %td
+                    - if pn.disabled
+                      %i.glyphicon.glyphicon-remove
+                  %td #{pn.push_notification_instances.size}
+                        
+
+    .row
+      #area_admins_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#area_admins_container", "href" => "#area_admins_collapse"}Admins (#{@area.admins.size})
+          %a{:class => "edit-link", "href" => "/areas/"+@area.id.to_s+"/edit#area_admins_container"}
+            %i.glyphicon.glyphicon-pencil
+        #area_admins_collapse.table-body.collapse
+          %table.table
+            %thead
+              %tr
+                %th ID
+                %th Name
+                %th Email
+            %tbody
+              - if @area.admins.size > 0
+                - @area.admins.each do |admin|
+                  %tr
+                    %td= admin.id
+                    %td= admin.name
+                    %td= mail_to admin.email
+              - else
+                %tr
+                  %td= "<none set>" 
+                  %td 
+                  %td
+                
+    :javascript
+      $(document).ready( function() {
+          $('#datetimepicker_start').datetimepicker({
+            format: "YYYY-MM-DD"
+          });
+          $('#datetimepicker_end').datetimepicker({
+            useCurrent: false,
+            format: "YYYY-MM-DD"
+          });
+          $("#generate_button").addClass("disabled");
+          $("#datetimepicker_start").on("dp.change", function (e) {
+            $('#datetimepicker_end').data("DateTimePicker").minDate(e.date);
+            if( $("#datetimepicker_start input").val() &&  $("#datetimepicker_end input").val()){
+              $("#generate_button").removeClass("disabled");
+            } else {
+              $("#generate_button").addClass("disabled");
+            }
+          });
+          $("#datetimepicker_end").on("dp.change", function (e) {
+            $('#datetimepicker_start').data("DateTimePicker").maxDate(e.date);
+            if( $("#datetimepicker_start input").val() &&  $("#datetimepicker_end input").val()){
+              $("#generate_button").removeClass("disabled");
+            } else {
+              $("#generate_button").addClass("disabled");
+            }
+          });
+          $("#generate_button").on("click", function (e) {
+            var url = "/areas/" + #{@area.id} + "/report.xlsx?start_date=" + $("#datetimepicker_start input").val() + "&end_date=" + $("#datetimepicker_end input").val()
+            window.open(url, 'Area report', '');
+            return false;
+          });
+      });
+         

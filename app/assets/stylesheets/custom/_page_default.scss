@@ -1,0 +1,198 @@
+/**************** page_default ******************/
+
+.page_default {
+	background: get_color(background) image-url('background_texture.png') repeat 0px 0px;
+
+	.container {
+		margin: {
+			top: -$padding; //position at the top of the screen so photos can drop down
+		}
+	}
+
+	.content {
+	}
+
+	.logo {
+		position: relative;
+
+		img {
+			max: {
+				width: 230px * .75;
+			}
+		}
+	}
+
+	h1 {
+		position: relative;
+
+		font: {
+			size: 340%;
+		}
+
+		.icon {
+			width: $icon_size * 3;
+			height: $icon_size * 3;
+		}
+	}
+
+	h2,
+	h3,
+	h4 {
+		line: {
+			height: 120%;
+		}
+	}
+
+	.button {
+		margin: {
+			top: $padding / 4;
+		}
+
+		a {
+			display: inline-block;
+
+			margin: {
+				top: 6px;
+				right: $padding / 5;
+			}
+		}
+
+		@include on_mobile() {
+			text: {
+				align: center;
+			}
+
+			a {
+				display: block;
+
+				text: {
+					align: center;
+				}
+			}
+		}
+	}
+
+	.links {
+		margin: {
+			top: $padding;
+		}
+
+		@include on_mobile() {
+			a {
+				display: block;
+
+				margin: {
+					bottom: $padding / 2;
+				}
+				padding: {
+					right: $padding / 2;
+					left: $padding / 2;
+				}
+
+				text: {
+					align: center;
+				}
+			}
+		}
+
+		@include not_mobile() {
+			a {
+				margin: {
+					right: $padding / 2;
+				}
+			}
+		}
+	}
+
+	@include on_desktop() {
+		.content {
+			padding: {
+				right: $landing_padding_right;
+				left: $landing_padding_left;
+			}
+		}
+
+		.logo {
+			float: left;
+
+			width: 0px; //ignore this in the main flow for wrapping purposes, since it's hanging to the left
+			height: 0px;
+
+			left: -((230px * .75) + ($padding * 1.5));
+
+			margin: {
+				top: $padding * 1.5;
+			}
+		}
+
+		h1 {
+			min: {
+				height: 80px; //make sure we have room for the logo on the left
+			}
+			margin: {
+				right: -($landing_padding_right / 2);
+			}
+
+			.icon {
+				position: absolute;
+				left: -(($icon_size * 3) + 8px);
+				top: $padding;
+				z-index: 100;
+
+				margin: {
+					top: -(($icon_size * 3) / 2);
+				}
+			}
+		}
+
+		hr {
+			margin: {
+				right: -($landing_padding_right / 2);
+				left: -($padding);
+			}
+		}
+	}
+
+	@include not_desktop() {
+		h1 {
+			font: {
+				size: 240%;
+			}
+
+			.icon {
+				float: none;
+				display: block;
+
+				margin: 0px;
+				margin: {
+					left: -($padding / 2);
+				}
+			}
+		}
+
+		.logo {
+			display: none;
+
+			margin: {
+				top: $padding;
+			}
+
+			text: {
+				align: center;
+			}
+
+			img {
+				max: {
+					width: 50%;
+				}
+			}
+		}
+
+		hr {
+			margin: {
+				right: -($padding / 2);
+				left: -($padding / 2);
+			}
+		}
+	}
+}

@@ -2,7 +2,7 @@
   .container
     .row
       .col-md-8.col-md-offset-2
-        %h5 All
+        %h5 Custom Traipse
         %h3 Challenges
       .col-md-2
         = link_to new_challenge_path do
@@ -25,10 +25,9 @@
             %th Hint?
             %th Success Text
             %th Difficulty
+            %th Categories
             %th Disabled
-            %th
-            %th
-            %th
+            %th Actions
         %tbody
           - @challenges.each do |challenge|
             %tr
@@ -41,11 +40,15 @@
                 %td Yes
               %td= challenge.success_text
               %td= "#{challenge.difficulty}/5"
+              %td 
+                - challenge.categories.each do |cat|
+                  %span.badge.badge-secondary= cat.name
               - if challenge.disabled
                 %td
                   %i.glyphicon.glyphicon-remove
               - else
                 %td
-              %td= link_to 'Show', challenge
-              %td= link_to 'Edit', edit_challenge_path(challenge)
-              %td= link_to 'Destroy', challenge, :method => :delete, :data => { :confirm => 'Are you sure?' }
+              %td
+                = link_to 'Show', challenge
+                = link_to 'Edit', edit_challenge_path(challenge)
+                = link_to 'Destroy', challenge, :method => :delete, :data => { :confirm => 'Are you sure?' }

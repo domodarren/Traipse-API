@@ -4,6 +4,12 @@
       .form-group
         = f.label :type
         = f.select :challenge_type, Challenge.challenge_types.keys, {}, {class: "form-control"}
+    .col-md-2
+    .col-md-2
+      .form-group
+        = f.label :disabled 
+        %br
+        = f.check_box :disabled
   .row
     .col-md-8
       .form-group
@@ -18,26 +24,42 @@
         = f.label :challenge_image, style: "margin-bottom:10px"
         - if f.object.image?
           = image_tag f.object.image.url(:thumb)
-        = f.file_field :image
+          .form-group
+            = f.label :remove_image
+            = f.check_box :remove_image
+        - else
+          = f.file_field :image
     .col-md-3
       .form-group
         = f.label :Narration_audio, style: "margin-bottom:10px"
         - if f.object.audio?
-          = audio_tag f.object.audio.url()
-        = f.file_field :audio
+          = audio_tag(f.object.audio.url(), autoplay: false, controls: true, class: "audio_player")
+          .form-group
+            = f.label :remove_audio
+            = f.check_box :remove_audio
+        - else
+          = f.file_field :audio
     .col-md-2
       .form-group
-        = f.label 'Narration Vimeo ID'
-        = f.text_field :vimeo, class: "form-control"
+        = f.label 'Narration Youtube ID'
+        = f.text_field :youtube, class: "form-control"
     .col-md-2
       .form-group
         = f.label :Difficulty
         = f.number_field :difficulty, class: "form-control"
     .col-md-2
       .form-group
-        = f.label :disabled
+        = f.label :interior
         %br
-        = f.check_box :disabled
+        = f.check_box :interior
+  .row
+    .col-md-8
+      .form-group
+        = f.label 'Challenge categories'
+        = f.fields_for :challenge_categories do |cc|
+          = render 'challenge_category_fields', f: cc
+        .links
+          = link_to_add_association 'Add Category', f, :challenge_categories, class: "btn btn-primary"
     
   .row
     .col-md-12
@@ -47,13 +69,13 @@
         .card-body
           #challenge-solutions{style: "margin:0 20px"}
             .row
-              .col-md-2
+              .col-md-1
                 .form-group
                   = f.label :order
               .col-md-1
                 .form-group
                   = f.label :correct
-              .col-md-4
+              .col-md-5
                 .form-group
                   = f.label :text
               .col-md-4
@@ -74,15 +96,21 @@
         .card-body
           #challenge-hints{style: "margin:0 20px"}
             .row
-              .col-md-2
+              .col-md-1
                 .form-group
                   = f.label :order
-              .col-md-5
-                .form-group
-                  = f.label :text
               .col-md-4
                 .form-group
+                  = f.label :text
+              .col-md-2
+                .form-group
                   = f.label :image, style: "margin-bottom:10px"
+              .col-md-2
+                .form-group
+                  = f.label :audio, style: "margin-bottom:10px"
+              .col-md-2
+                .form-group
+                  = f.label :youtube, style: "margin-bottom:10px"
               .col-md-1
                 .form-group
                   = f.label :delete

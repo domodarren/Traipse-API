@@ -19,29 +19,27 @@
         %tr
           %th= sortable "name", "Name"
           %th= sortable "email", "Email"
-          %th # of Completed Stops
+          %th # of Challenges completed
           %th= sortable "created_at", "Sign-up date"
           %th= sortable "updated_at", "Last activity"
-          %th= sortable "admin", "Admin?"
           %th= sortable "traipse_admin", "Traipse Admin?"
+          %th Areas administrated
           %th Actions
       %tbody
         - @users.each do |user|
           %tr
             %td= user.name
             %td= user.email
-            %td= user.locations.where(approved: true).count
+            %td= user.answers.count
             %td= user.created_at.strftime('%F')
             %td= user.updated_at.strftime('%F')
             %td
-              - if user.admin
-                %i.glyphicon.glyphicon-ok
-            %td
               - if user.traipse_admin
                 %i.glyphicon.glyphicon-ok
+            %td= user.areas_administrated_names
             %td
               - if current_user.traipse_admin
-                = link_to 'Edit', edit_user_path(user)
+                = link_to 'View/Edit', edit_user_path(user)
                 = link_to 'Delete', user_path(user), :method => :delete, :data => { :confirm => 'Are you sure?' }
 
               -# %td= link_to 'Show', user_path(user)

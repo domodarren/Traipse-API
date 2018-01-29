@@ -11,7 +11,7 @@ module MapMarkerHelper
     def tour_map_markers(locations)
         if locations
             array = (0...locations.length).to_a
-            array.map{ |i| "{ lat: #{@tour.locations[i].lat}, lng: #{locations[i].lng}, marker_title: \"#{escape_javascript(locations[i].name)}\"}" }.join(', ').html_safe
+            array.map{ |i| "{ lat: #{locations[i].lat}, lng: #{locations[i].lng}, marker_title: \"#{escape_javascript(locations[i].name)}\"}" }.join(', ').html_safe
         else
             ""
         end

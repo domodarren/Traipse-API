@@ -12,6 +12,9 @@
           %div
             Currently waiting confirmation for: #{resource.unconfirmed_email}
         .field
+          = f.label :name
+          = f.text_field :name, class: "form-control"
+        .field
           = f.label :password
           %i (leave blank if you don't want to change it)
           = f.password_field :password, autocomplete: "off", class: "form-control"

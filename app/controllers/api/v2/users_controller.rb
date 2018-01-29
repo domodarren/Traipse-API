@@ -2,6 +2,7 @@ class Api::V2::UsersController < ApplicationController
   skip_before_action :authenticate_user!, only: [:register, :log_in, :reset_password, :facebook, :google_oauth2, :facebook_access_token, :google_id_token, :failure]
 
   def facebook_access_token
+    params.permit!
     if !params[:access_token].nil?
       #access-token auth
       
@@ -35,6 +36,7 @@ class Api::V2::UsersController < ApplicationController
   end
   
   def google_id_token
+    params.permit!
     if params[:platform].nil?
       custom_error(['No platform specified in input'])
     elsif params[:id_token].nil?
@@ -93,6 +95,7 @@ class Api::V2::UsersController < ApplicationController
   end
   
   def register
+    params.permit!
     user = User.create(name: params[:name], email: params[:email], password: params[:password], password_confirmation: params[:password])
     if user.valid?
       sign_in user
@@ -103,6 +106,7 @@ class Api::V2::UsersController < ApplicationController
   end
 
   def log_in
+    params.permit!
     user = User.where(email: params[:email]).first
     if user && user.valid_password?(params[:password])
       sign_in user
@@ -113,9 +117,43 @@ class Api::V2::UsersController < ApplicationController
   end
 
   def change_password
-    if current_user?
-      curent_user.password = params[:password]
-      curent_user.confirm_password = params[:password] 
+    params.permit!
+    if !current_user.nil?
+      current_user.password = params[:password]
+      if params.has_key? :confirm_password
+        current_user.password_confirmation = params[:confirm_password]
+      else
+        current_user.password_confirmation = params[:password] 
+      end
+      
+      if current_user.save
+        ok
+      else
+        failed_transaction
+      end
+    else
+      unauthorized
+    end
+  end
+  
+  def change_name
+    params.permit!
+    if !current_user.nil?
+      current_user.name = params[:name]
+      if current_user.save
+        ok
+      else
+        failed_transaction
+      end
+    else
+      unauthorized
+    end
+  end
+  
+  def change_email
+    params.permit!
+    if !current_user.nil?
+      current_user.email = params[:new_email]
       if current_user.save
         ok
       else
@@ -127,6 +165,7 @@ class Api::V2::UsersController < ApplicationController
   end
 
   def reset_password
+    params.permit!
     user = User.find_by(email: params[:email])
 
     if user
@@ -143,6 +182,8 @@ class Api::V2::UsersController < ApplicationController
 
   def log_out
     if current_user
+      current_user.authentication_token = nil
+      current_user.save
       sign_out current_user
       ok
     else

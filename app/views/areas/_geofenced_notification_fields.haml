@@ -1,0 +1,52 @@
+.nested-fields
+  .row
+    .col-md-6
+      = f.label :location
+      = f.collection_select :location_id, @area.locations.order(name: :asc), :id, :name, {prompt: 'Please select a stop'}, {class: 'form-control, auto_select'}
+    .col-md-2
+      = f.label "radius_(metres)"
+      = f.number_field :geofence, class: "form-control"
+    .col-md-2
+      = f.label :start_date
+      .input-group.datetimepicker
+        = f.text_field :start, class: "form-control datetimepicker input-small", value: f.object.start ? f.object.start.strftime('%Y-%m-%d %H:%M:%S') : ""#, data: { provide: "timepicker" }, ignore_date: true
+        %span.input-group-addon
+          %i.glyphicon.glyphicon-time
+    .col-md-2
+      = f.label :end_date
+      .input-group.datetimepicker
+        = f.text_field :end, class: "form-control datetimepicker input-small", value: f.object.end ? f.object.end.strftime('%Y-%m-%d %H:%M:%S') : ""#, data: { provide: "timepicker" }, ignore_date: true
+        %span.input-group-addon
+          %i.glyphicon.glyphicon-time
+    
+    
+
+  .row
+    .col-md-6
+      = f.label :title
+      = f.text_field :title, class: "form-control"
+    .col-md-6
+      = f.label :url
+      = f.text_field :url, class: "form-control"
+  .row    
+    .col-md-6
+      = f.label :body
+      = f.text_area :body, class: "form-control textarea", rows: 4
+    .col-md-4
+      = f.label :image
+      %br
+      - if f.object.image?
+        = image_tag f.object.image.url(:medium), class: "form-image"
+      %br
+      = f.file_field :image
+    .col-md-1
+      = f.label :disabled
+      = f.check_box :disabled
+    .col-md-1
+      = f.label :delete
+      = link_to_remove_association f, class: "btn btn-danger" do
+        %i.glyphicon.glyphicon-trash
+  %hr
+  
+:javascript
+  $('.datetimepicker').datetimepicker({format: 'YYYY-MM-DD HH:mm'});

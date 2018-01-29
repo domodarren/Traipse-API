@@ -1,98 +1,140 @@
 .row
-  .nested-fields
-    .col-md-6
+  .col-md-6
+    .form-group
+      = f.label :name
+      = f.text_field :name, class: "form-control"
+  .col-md-2
+    .form-group
+      = f.label :lat
+      = f.number_field :lat, class: "form-control", step: 'any'
+  .col-md-2
+    .form-group
+      = f.label :lng
+      = f.number_field :lng, class: "form-control", step: 'any'
+  .col-md-2
+    .form-group
+      = f.label :disabled
+      %br
+      = f.check_box :disabled
+.row
+  .col-md-6
+    .form-group
+      = f.label :address
+      = f.text_field :address, class: "form-control"
+  .col-md-2
+    .form-group
+      = f.label :geofence_meters
+      = f.number_field :geofence, class: "form-control"
+  .col-md-2
+    - if @admin_rights == "traipse_admin" || @admin_rights == "area_admin" 
       .form-group
-        = f.label :name
-        = f.text_field :name, class: "form-control"
-    .col-md-2
-      .form-group
-        = f.label :lat
-        = f.number_field :lat, class: "form-control", step: 'any'
-    .col-md-2
-      .form-group
-        = f.label :lng
-        = f.number_field :lng, class: "form-control", step: 'any'
-    - if current_user.admin && current_user.traipse_admin
-      .col-md-1
-        .form-group
-          = f.label :approved
-          %br
-          = f.check_box :approved
-      .col-md-1
-        .form-group
-          = f.label :disabled
-          %br
-          = f.check_box :disabled
-    - else
-      .col-md-1
-        .form-group
-          = f.label :approved
-          %br
-          = f.check_box :approved, :disabled => true
-      .col-md-1
-        .form-group
-          = f.label :disabled
-          %br
-          = f.check_box :disabled, :disabled => true
-
-    .col-md-6
-      .form-group
-        = f.label :address
-        = f.text_field :address, class: "form-control"
-    .col-md-2
-      .form-group
-        = f.label :geofence_meters
-        = f.number_field :geofence, class: "form-control"
-    .col-md-2
-      .form-group
-        = f.label :difficulty
-        = f.number_field :difficulty, class: "form-control"
-    .col-md-2
-      .form-group
-        = f.label :Reward_points
+        = f.label :reward_points
         = f.number_field :reward_points, class: "form-control", step: 1
-
-    .col-md-6
+    - else
       .form-group
-        = f.label :description
-        = f.text_area :description, class: "form-control textarea", rows: 4
-    .col-md-6
-      .form-group
-        = f.label :notes
-        = f.text_area :notes, class: "form-control textarea", rows: 4
- 
-    .col-md-2
-      .form-group
-        = f.label :picture, style: "margin-bottom:10px"
-        %br
-        - if f.object.picture?
-          = image_tag f.object.picture.url(:thumb)
-        %br
+        = f.label :reward_points
+        = f.number_field :reward_points, class: "form-control", step: 1, disabled: true
+  
+.row
+  .col-md-6
+    .form-group
+      = f.label :description
+      = f.text_area :description, class: "form-control textarea", rows: 5
+    .form-group
+      = f.label :tweet
+      = f.text_field :twitter, class: "form-control"
+  .col-md-3
+    .form-group
+      = f.label :picture, style: "margin-bottom:10px"
+      %br
+      - if f.object.picture?
+        = image_tag f.object.picture.url(:medium), class: "form-image"
+        .form-group
+          = f.label :remove_picture
+          = f.check_box :remove_picture
+      - else
         = f.file_field :picture
-    .col-md-2
-      .form-group
-        = f.label :completed_picture, style: "margin-bottom:10px"
-        %br
-        - if f.object.completed_picture?
-          = image_tag f.object.completed_picture.url(:thumb)
-        %br
+  .col-md-3
+    .form-group
+      = f.label :completed_picture, style: "margin-bottom:10px"
+      %br
+      - if f.object.completed_picture?
+        = image_tag f.object.completed_picture.url(:medium), class: "form-image"
+        .form-group
+          = f.label :remove_completed_picture
+          = f.check_box :remove_completed_picture
+      - else
         = f.file_field :completed_picture
-    .col-md-2
-      .form-group
-        = f.label :Narration_audio, style: "margin-bottom:10px"
-        %br
-        - if f.object.audio?
-          = audio_tag f.object.audio.url()
-        %br
+.row  
+  .col-md-6
+    .form-group
+      = f.label :notes
+      = f.text_area :notes, class: "form-control textarea", rows: 4
+  
+  .col-md-3
+    .form-group
+      = f.label :Narration_audio, style: "margin-bottom:10px"
+      %br
+      - if f.object.audio?
+        = audio_tag(f.object.audio.url(), autoplay: false, controls: true, class: "audio_player")
+        .form-group
+          = f.label :remove_audio
+          = f.check_box :remove_audio
+      - else
         = f.file_field :audio
-    .col-md-2
-      .form-group
-        = f.label 'Narration Vimeo ID'
-        = f.text_field :vimeo, class: "form-control"
-    .col-md-4
-      .form-group
-        = f.label :tweet
-        = f.text_field :twitter, class: "form-control"
+  .col-md-3
+    .form-group
+      = f.label 'Narration Youtube ID'
+      = f.text_field :youtube, class: "form-control"
+
+
+.row{style: "margin:0 10px"}
+  #location-gallery
+    .card{style: "margin-bottom: 6px;"}
+      .card-header.solution
+        %h4 Gallery images
+      .card-body
+      
+        = f.fields_for :gallery_images do |gimage|
+          = render 'gallery_image_fields', f: gimage
+        .links
+          = link_to_add_association 'Add Gallery Image', f, :gallery_images, class: "btn btn-primary", style: "margin-left:-20px"
+
+
+.row{style: "margin:0 10px"}
+  #location-availability
+    .card{style: "margin-bottom: 6px;"}
+      .card-header.solution
+        %h4 Availabilities
+      .card-body
+        
+        = f.fields_for :availabilities, f.object.availabilities.order(:week_day, :start_time) do |availability|
+          = render 'availability_fields', f: availability
+        .links
+          = link_to_add_association 'Add Availability', f, :availabilities, class: "btn btn-primary", style: "margin-left:-20px"
+
+  :javascript
+    //JS hack to simplify availability time entry
+    $('#avail_form').on('cocoon:after-insert', function(e, insertedItem) {
+      console.log("hacking availabilities");
+      //find last element in list, copy times and increment day
+      var days = ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+
+      var prev = $("#location-availability div.row:eq(-2)");
+      var prev_day = prev.find(".form-group:first select").val();
+      var prev_start = prev.find(".form-group:eq(1) input").val();
+      var prev_end = prev.find(".form-group:eq(2) input").val();
+      
+      var dayIdx = days.indexOf(prev_day);
+      var nextDayIdx = dayIdx<6 ? dayIdx+1 : 0;
+      
+      var curr = $("#location-availability div.row:last");
+      curr.find(".form-group:first select").val(days[nextDayIdx]);
+      curr.find(".form-group:eq(1) input").val(prev_start);
+      curr.find(".form-group:eq(2) input").val(prev_end);
+    });
+
+
 .row{style: "margin:0 10px"}
   #location-challenges
     = f.fields_for :challenges do |challenge|

@@ -1,0 +1,252 @@
+/**************** body ******************/
+
+body {
+	color: get_color(text);
+	background: {
+		color: get_color(background);
+	}
+
+	padding: $padding;
+
+	font: {
+		size: .9em;
+		family: $font_family;
+	}
+	line: {
+		height: 130%;
+	}
+}
+
+a {
+	color: get_color(primary);
+
+	text: {
+		decoration: none;
+	}
+
+	@include transition(#{color .3s ease-in-out, background-color .3s ease-in-out});
+
+	@include on_desktop() {
+		&:hover {
+			color: lighten(get_color(primary), 20%);
+			@include transition(none);
+		}
+	}
+}
+
+h1 {
+	@include header(220%);
+}
+
+h2 {
+	@include header(180%);
+}
+
+h3 {
+	@include header(130%);
+}
+
+h4 {
+	@include header(110%);
+}
+
+h5 {
+	@include header(100%);
+}
+
+h6 {
+	@include header(85%);
+
+	font: {
+		weight: normal;
+	}
+}
+
+p {
+	margin: {
+		top: $padding;
+	}
+}
+
+ul {
+	margin: {
+		top: $padding;
+	}
+
+	&.disc {
+		margin: {
+			top: $padding !important;
+		}
+	
+		> li {
+			margin: {
+				left: $padding;
+			}
+
+			list: {
+				style: disc;
+			}
+
+			& + li {
+				margin: {
+					top: $padding / 2;
+				}
+			}
+		}
+	}
+}
+
+ol {
+	margin: {
+		top: $padding;
+	}
+
+	&.decimal {
+		margin: {
+			top: $padding !important;
+		}
+
+		> li {
+			margin: {
+				left: $padding;
+			}
+
+			list: {
+				style: decimal;
+			}
+
+			& + li {
+				margin: {
+					top: $padding / 2;
+				}
+			}
+		}
+	}
+
+	&.alpha {
+		margin: {
+			top: $padding !important;
+		}
+
+		> li {
+			margin: {
+				left: $padding;
+			}
+
+			list: {
+				style: lower-alpha;
+			}
+
+			& + li {
+				margin: {
+					top: $padding / 2;
+				}
+			}
+		}
+	}
+}
+
+blockquote {
+	margin: {
+		top: $padding;
+		left: $padding;
+	}
+}
+
+hr {
+	border: 0px;
+	border: {
+		top: 8px solid get_color(hr);
+	}
+
+	margin: 0px;
+	margin: {
+		top: $padding;
+		right: -($padding / 2);
+		left: -($padding / 2);
+
+	}
+}
+
+strong {
+	font: {
+		weight: bold;
+	}
+	text: {
+		transform: uppercase;
+	}
+}
+
+.nowrap {
+	white-space: nowrap;
+}
+
+.clip {
+	@include hide_overflow();
+}
+
+.clip_desktop {
+	@include on_desktop() {
+		@include hide_overflow();
+	}
+}
+
+.padded {
+	margin: {
+		top: $padding;
+	}
+}
+
+.left {
+	text: {
+		align: left;
+	}
+}
+
+.center {
+	text: {
+		align: center;
+	}
+}
+
+.right {
+	text: {
+		align: right;
+	}
+}
+
+.hide {
+	display: none !important;
+}
+
+.hide_desktop {
+	@include on_desktop() {
+		display: none !important;
+	}
+}
+
+.page_title {
+	@include header(180%);
+
+	font: {
+		weight: normal;
+	}
+
+	@include clearfix();
+
+	p {
+		margin: 0px;
+	}
+
+	strong {
+		color: get_color(primary);
+	}
+}
+
+#is_mobile {
+	display: none;
+
+	@include not_desktop() {
+		display: block;
+	}
+}

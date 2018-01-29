@@ -66,4 +66,14 @@ Rails.application.configure do
   }
   
   config.file_watcher = ActiveSupport::EventedFileUpdateChecker
+  
+  config.fcm = {
+    :serverkey => "AAAAhTW3IaU:APA91bGj3DHYhGZYzEfuQyAcJrSwTC9glHzNQwz8eE3iWqLVdCZIhiFRPiOVOjAJ9zOZOXC1ERFVgcl0Mr2L3_UCenO4Ipf9cqbeE_paIbOeRtKwt2pUiiZQdjuRejHvHmFR6BirYtVV",
+    :notification_url => "https://fcm.googleapis.com/v1/projects/traipse-staging/messages:send",
+    :cred_file_path => "config/traipse-staging-firebase-adminsdk-q8vpv-78406039dc.json",
+    :app_id => "co.traipse.appstaging"
+  }
+  
+  config.appstore_itunes = "https://itunes.apple.com/us/app/traipse/id976039827?mt=8"
+  config.appstore_play = "https://play.google.com/store/apps/details?id=co.traipse.app&hl=en"
 end

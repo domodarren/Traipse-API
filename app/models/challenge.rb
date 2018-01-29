@@ -16,8 +16,13 @@ class Challenge < ApplicationRecord
   #belongs_to :tour, optional: true
   #belongs_to :location, optional: true
   
+  belongs_to :area, optional: true
+  
   has_many :location_challenges
   has_many :locations, through: :location_challenges
+  
+  has_many :challenge_categories, dependent: :destroy
+  has_many :categories, through: :challenge_categories
   
   has_many :tour_challenges
   has_many :tours, through: :tour_challenges
@@ -25,8 +30,10 @@ class Challenge < ApplicationRecord
   has_many :hints, -> { order('hints.order ASC') }, dependent: :destroy
   has_many :answers
   has_many :solutions, -> { order('solutions.order ASC') }, dependent: :destroy
+  
   accepts_nested_attributes_for :hints, allow_destroy: true
   accepts_nested_attributes_for :solutions, allow_destroy: true
+  accepts_nested_attributes_for :challenge_categories, allow_destroy: true
 
   after_save :updateAreaTimestamp
 
@@ -34,11 +41,18 @@ class Challenge < ApplicationRecord
   
   has_attached_file :image, :styles => { :medium => "400x300>", :large => "1024x768>", :thumb => "70x94>" }, :default_url => ":style/missing.png"
   validates_attachment_content_type :image, :content_type => /\Aimage\/.*\Z/
+  attr_accessor :remove_image
+  def remove_image=(remove)
+    self.image = nil if remove == '1'
+  end
 
   has_attached_file :audio
   validates_attachment_content_type :audio, :content_type => ['audio/mpeg', 'audio/x-mpeg', 'audio/mp3', 'audio/x-mp3', 'audio/mpeg3', 'audio/x-mpeg3', 'audio/mpg', 'audio/x-mpg', 'audio/x-mpegaudio']
-
-
+  attr_accessor :remove_audio
+  def remove_audio=(remove)
+    self.audio = nil if remove == '1'
+  end
+  
   #CREATE INDEX challenge_txt_idx ON challenges USING GIN (to_tsvector('english', (question || ' ' || success_text)));
   #SELECT * FROM challenges WHERE to_tsvector('english', (question || ' ' || success_text)) @@ plainto_tsquery('city baltimore');
 
@@ -47,6 +61,14 @@ class Challenge < ApplicationRecord
   end
 
   private
+  
+    def delete_image
+      self.image = nil
+    end
+  
+    def delete_audio
+      self.audio = nil
+    end
   
     def updateAreaTimestamp
       if !(self.tours.nil? || self.tours.empty?)

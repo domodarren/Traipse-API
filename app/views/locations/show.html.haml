@@ -21,7 +21,7 @@
   .container
     .row
       .col-md-8.col-md-offset-2
-        %h5 Location
+        %h5 Stop
         %h3= @location.name
       .col-md-2
         = link_to edit_location_path(@location) do
@@ -30,28 +30,37 @@
 .main-content
   .container
     .row
-      .table-container
-        %h4.table-header Location Map
-        .table-body
+      #location_map_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#location_map_container", "href" => "#location_map_collapse"} Stop Map
+        #location_map_collapse.table-body.collapse.in
+          %p
+            %strong= "Traipse Areas: "
+            - if @location.area_location_ids.length > 0
+              - @location.area_locations.each do |al|
+                = (al.area_id ? al.area.name : "<null>") + " (" + (al.approved ? "approved),  " : "not-approved),  ") 
+            - else
+              = "<none found>"
           #location_map
-    %br
-    %br
+
+
     .row
-      .table-container
-        %h4.table-header Location Details
-        .table-body
+      #location_details_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#location_details_container", "href" => "#location_details_collapse"} Stop Details
+          %a{:class => "edit-link", "href" => "/locations/"+@location.id.to_s+"/edit#location_details_container"}
+            %i.glyphicon.glyphicon-pencil
+        #location_details_collapse.table-body.collapse.in
           %table.table
             %thead
               %tr
                 %th Description
-                %th Difficulty
                 %th Notes
                 %th Tweet
                 %th Reward points
                 %th Disabled
             %tbody
               %td= raw(@location.description)
-              %td= "#{@location.difficulty}/5"
               %td= raw(@location.notes)
               %td= raw(@location.twitter)
               %td= @location.reward_points
@@ -61,12 +70,61 @@
               - else
                 %td
 
-    %br
-    %br
     .row
-      .table-container
-        %h4.table-header Address Details
-        .table-body
+      #user_activity_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#user_activity_container", "href" => "#user_activity_collapse"} User Activity
+        #user_activity_collapse.table-body.collapse.in
+          %table.table
+            %thead
+              %tr
+                %th Active 24hrs
+                %th Active week
+                %th Active month
+                %th Active year
+            %tbody
+              %td= @location.count_today
+              %td= @location.count_this_week
+              %td= @location.count_this_month
+              %td= @location.count_this_year
+              
+          %hr
+          %table.table
+            %thead
+              %tr
+                %th
+                  Generate Activity Report
+            %tbody
+              %td
+                .col-md-4
+                  .form-group
+                    %label
+                      = "Report start date"
+                    #datetimepicker_start.input-group.date.datetimepicker
+                      %input.form-control.datetimepicker.input-small{type: :text}
+                      %span.input-group-addon
+                        %i.glyphicon.glyphicon-calendar
+                .col-md-4
+                  .form-group
+                    %label
+                      = "Report end date"
+                    #datetimepicker_end.input-group.date.datetimepicker
+                      %input.form-control.datetimepicker.input-small{type: :text}
+                      %span.input-group-addon
+                        %i.glyphicon.glyphicon-calendar
+                .col-md-2
+                  .form-group
+                    %br
+                    %a#generate_button.btn.btn-primary
+                      Generate Report
+              
+    .row
+      #address_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#address_container", "href" => "#address_collapse"} Address Details
+          %a{:class => "edit-link", "href" => "/locations/"+@location.id.to_s+"/edit#location_details_container"}
+            %i.glyphicon.glyphicon-pencil
+        #address_collapse.table-body.collapse
           %table.table
             %thead
               %tr
@@ -78,12 +136,13 @@
               %td= @location.lat
               %td= @location.lng
     
-    %br
-    %br
     .row
-      .table-container
-        %h4.table-header Location Images
-        .table-body
+      #location_images_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#location_images_container", "href" => "#location_images_collapse"} Stop Images
+          %a{:class => "edit-link", "href" => "/locations/"+@location.id.to_s+"/edit#location_details_container"}
+            %i.glyphicon.glyphicon-pencil
+        #location_images_collapse.table-body.collapse
           %table.table
             %thead
               %tr  
@@ -98,8 +157,14 @@
                 %td= image_tag @location.completed_picture.url(:medium)
               - else
                 %td= "<none set>"
-        %h5.table-header Additional gallery images
-        .table-body
+        
+    .row
+      #add_images_container.table-container  
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#add_images_container", "href" => "#add_images_collapse"} Additional gallery images
+          %a{:class => "edit-link", "href" => "/locations/"+@location.id.to_s+"/edit#add_images_container_gallery_form"}
+            %i.glyphicon.glyphicon-pencil
+        #add_images_collapse.table-body.collapse
           %table.table
             %tbody
               - if @location.gallery_images.count > 0
@@ -107,81 +172,118 @@
                   %td= image_tag gimage.image.url(:medium)
               - else
                 %td= "<none set>"
-        %h5.table-header Narration
-        .table-body
+                
+    .row
+      #narration_container.table-container      
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#narration_container", "href" => "#narration_collapse"} Narration
+          %a{:class => "edit-link", "href" => "/locations/"+@location.id.to_s+"/edit#location_details_container"}
+            %i.glyphicon.glyphicon-pencil
+        #narration_collapse.table-body.collapse
           %table.table
             %thead
               %tr  
                 %th Audio
-                %th Vimeo
+                %th Youtube
             %tbody
               - if @location.audio?
                 %td 
-                  audio_tag location.audio.url()
+                  = audio_tag(@location.audio.url(), autoplay: false, controls: true, class: "audio_player")
               - else
                 %td= "<none set>"
-              - if  @location.vimeo?
-                %td= @location.vimeo
+              - if  @location.youtube?
+                %td= link_to "view on youtube", ("https://www.youtube.com/watch?v=" + @location.youtube), target: "_blank"
               - else
                 %td= "<none set>"
                 
-    - if @location.availabilities.count > 0
-      %br
-      %br
-      .row
-        .table-container
-          %h4.table-header Location Availability
-          .table-body
-            %table.table
-              %thead
-                %tr
-                  %th Day
-                  %th Open
-                  %th Close
-              - @location.availabilities.order(:week_day, :start_time).each do |availability|
-                %tbody
-                  %td= availability.week_day
-                  %td= format_time(availability.start_time)
-                  %td= format_time(availability.end_time)
+
+    .row
+      #avail_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#avail_container", "href" => "#avail_collapse"} Stop Availability
+          %a{:class => "edit-link", "href" => "/locations/"+@location.id.to_s+"/edit#avail_container_avail_form"}
+            %i.glyphicon.glyphicon-pencil
+        #avail_collapse.table-body.collapse
+          %table.table
+            %thead
+              %tr
+                %th Day
+                %th Open
+                %th Close
+            - @location.availabilities.order(:week_day, :start_time).each do |availability|
+              %tbody
+                %td= availability.week_day
+                %td= format_time(availability.start_time)
+                %td= format_time(availability.end_time)
 
 
-    - if @location.location_challenges.count > 0
-      %br
-      %br
-      .row
-        .table-container
-          %h4.table-header Location Challenges
-          .table-body
-            %table.table
-              %thead
-                %tr
-                  %th Type
-                  %th Question
-                  %th Image
-                  %th Difficulty
-                  %th Success Text
-                  %th Primary
-                  %th Tour
-                  %th
-                  %th
-              - @location.location_challenges.each do |location_challenge|
-                %tbody
-                  %td= location_challenge.challenge.challenge_type
-                  %td= location_challenge.challenge.question
-                  %td= image_tag location_challenge.challenge.image.url(:thumb)
-                  %td= "#{location_challenge.challenge.difficulty}/5"
-                  %td= location_challenge.challenge.success_text
-                  - if location_challenge.primary
-                    %td
-                      %i.glyphicon.glyphicon-ok
-                  - else
-                    %td
-                      %i.glyphicon.glyphicon-remove
-                  - if location_challenge.tour_id
-                    %td= location_challenge.tour_id
-                  - else
-                    %td
-                      %i.glyphicon.glyphicon-remove
-                  %td= link_to 'Show', location_challenge.challenge
-                  %td= link_to 'Edit', edit_challenge_path(location_challenge.challenge)
 
+    .row
+      #challenge_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#challenge_container", "href" => "#challenge_collapse"} Stop Challenges
+          %a{:class => "edit-link", "href" => "/locations/"+@location.id.to_s+"/edit#challenge_container"}
+            %i.glyphicon.glyphicon-pencil
+        #challenge_collapse.table-body.collapse
+          %table.table
+            %thead
+              %tr
+                %th Type
+                %th Question
+                %th Image
+                %th Difficulty
+                %th Success Text
+                %th Primary
+                %th Tour specific
+            - @location.location_challenges.each do |location_challenge|
+              %tbody
+                %td= location_challenge.challenge.challenge_type
+                %td= location_challenge.challenge.question
+                %td= image_tag location_challenge.challenge.image.url(:thumb)
+                %td= "#{location_challenge.challenge.difficulty}/5"
+                %td= location_challenge.challenge.success_text
+                - if location_challenge.primary
+                  %td
+                    %i.glyphicon.glyphicon-ok
+                - else
+                  %td
+                    %i.glyphicon.glyphicon-remove
+                - if location_challenge.tour_id
+                  %td= location_challenge.tour_id
+                - else
+                  %td
+                    %i.glyphicon.glyphicon-remove
+
+    :javascript
+      $(document).ready( function() {
+          $('#datetimepicker_start').datetimepicker({
+            format: "YYYY-MM-DD"
+          });
+          $('#datetimepicker_end').datetimepicker({
+            useCurrent: false,
+            format: "YYYY-MM-DD"
+          });
+          $("#generate_button").addClass("disabled");
+          $("#datetimepicker_start").on("dp.change", function (e) {
+            $('#datetimepicker_end').data("DateTimePicker").minDate(e.date);
+            if( $("#datetimepicker_start input").val() &&  $("#datetimepicker_end input").val()){
+              $("#generate_button").removeClass("disabled");
+            } else {
+              $("#generate_button").addClass("disabled");
+            }
+          });
+          $("#datetimepicker_end").on("dp.change", function (e) {
+            $('#datetimepicker_start').data("DateTimePicker").maxDate(e.date);
+            if( $("#datetimepicker_start input").val() &&  $("#datetimepicker_end input").val()){
+              $("#generate_button").removeClass("disabled");
+            } else {
+              $("#generate_button").addClass("disabled");
+            }
+          });
+          $("#generate_button").on("click", function (e) {
+            var url = "/locations/" + #{@location.id} + "/report.xlsx?start_date=" + $("#datetimepicker_start input").val() + "&end_date=" + $("#datetimepicker_end input").val()
+            window.open(url, 'Location report', '');
+            return false;
+          });
+      });
+         

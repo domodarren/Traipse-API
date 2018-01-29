@@ -38,22 +38,37 @@
   .container
 
     .row
-      .table-container
-        %h4.table-header Tour Map
-        .table-body
+      #tour_map_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#tour_map_container", "href" => "#tour_map_collapse"} Tour Map
+          %a{:class => "edit-link", "href" => "/tours/"+@tour.id.to_s+"/edit"}
+            %i.glyphicon.glyphicon-pencil
+        #tour_map_collapse.table-body.collapse.in
+          - if @tour.area
+            %p
+              %strong= "Area: "
+              = @tour.area.name
+          - else
+            %p
+              %strong= "Area: "
+              = "<no area set>"
           %div#tour_map
-    %br
-    %br      
+
+    
     .row
-      .table-container
-        %h4.table-header Tour Details
-        .table-body
+      #tour_details_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#tour_details_container", "href" => "#tour_details_collapse"} Tour Details
+          %a{:class => "edit-link", "href" => "/tours/"+@tour.id.to_s+"/edit#tour_details_container"}
+            %i.glyphicon.glyphicon-pencil
+        #tour_details_collapse.table-body.collapse.in
           %table.table
             %thead
               %tr
                 %th Description
                 %th Duration
-                %th Active
+                %th Approved
+                %th Disabled
                 %th Reward Points
                 - if @tour.picture?
                   %th Picture
@@ -61,107 +76,207 @@
               %tr
                 %td= raw(@tour.description)
                 %td= @tour.duration
-                %td= @tour.active
+                - if @tour.approved?
+                  %td
+                    %i.glyphicon.glyphicon-ok
+                - else
+                  %td
+                    %i.glyphicon.glyphicon-remove
+                - if @tour.disabled?
+                  %td
+                    %i.glyphicon.glyphicon-remove
+                - else
+                  %td
+                    
                 %td= @tour.reward_points
                 - if @tour.picture?
                   %td= image_tag @tour.picture.url(:medium)
     
-    - if @tour.sponsor_text && (@tour.sponsor_text != "")
-      %br
-      %br
-      .row
-        .table-container
-          %h4.table-header Tour Sponsor
-          .table-body
-            %table.table
-              %thead
-                %tr
-                  %th Sponsor name
-                  %th Sponsor text
-                  %th Sponsor url
-                  %th Colors
-                  %th Splash image
-                  %th Sponsor image
-              %tbody
-                %tr
-                  %td= @tour.sponsor_name
-                  %td= @tour.sponsor_text
-                  %td= link_to @tour.sponsor_url, @tour.sponsor_url
-                  %td.image_bg
-                    - if @tour.sponsor_text_color?
-                      %span{ :style => "color: "+@tour.sponsor_text_color+";" }
-                        Text color
-                  %td.image_bg= image_tag @tour.sponsor_splash_picture.url(:thumb)
-                  %td.image_bg= image_tag @tour.sponsor_picture.url(:thumb)
+    .row
+      #user_activity_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#user_activity_container", "href" => "#user_activity_collapse"} User Activity
+        #user_activity_collapse.table-body.collapse.in
+          %table.table
+            %thead
+              %tr
+                %th Active 24hrs
+                %th Active week
+                %th Active month
+                %th Active year
+            %tbody
+              %td= @tour.count_today
+              %td= @tour.count_this_week
+              %td= @tour.count_this_month
+              %td= @tour.count_this_year
+          %hr
+          %table.table
+            %thead
+              %tr
+                %th
+                  Generate Activity Report
+            %tbody
+              %td
+                .col-md-4
+                  .form-group
+                    %label
+                      = "Report start date"
+                    #datetimepicker_start.input-group.date.datetimepicker
+                      %input.form-control.datetimepicker.input-small{type: :text}
+                      %span.input-group-addon
+                        %i.glyphicon.glyphicon-calendar
+                .col-md-4
+                  .form-group
+                    %label
+                      = "Report end date"
+                    #datetimepicker_end.input-group.date.datetimepicker
+                      %input.form-control.datetimepicker.input-small{type: :text}
+                      %span.input-group-addon
+                        %i.glyphicon.glyphicon-calendar
+                .col-md-2
+                  .form-group
+                    %br
+                    %a#generate_button.btn.btn-primary
+                      Generate Report
+          
+          
 
-    - if @tour.challenge
-      %br
-      %br
-      .row
-        .table-container
-          %h4.table-header Tour Challenge
-          .table-body
-            %table.table
-              %thead
-                %tr
-                  %th Question
-                  %th Image
-                  %th Difficulty
-                  %th Success Text
-                  %th
-                  %th
-              %tbody
-                %tr
-                  %td= @tour.challenge.question
-                  %td= image_tag @tour.challenge.image.url(:thumb)
-                  %td= "#{@tour.challenge.difficulty}/5"
-                  %td= @tour.challenge.success_text
-                  %td= link_to 'Show', @tour.challenge
-                  %td= link_to 'Edit', edit_challenge_path(@tour.challenge)
+    .row
+      #tour_sponsor_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#tour_sponsor_container", "href" => "#tour_sponsor_collapse"} Tour Sponsor
+          %a{:class => "edit-link", "href" => "/tours/"+@tour.id.to_s+"/edit#tour_sponsor_container"}
+            %i.glyphicon.glyphicon-pencil
+        #tour_sponsor_collapse.table-body.collapse
+          %table.table
+            %thead
+              %tr
+                %th Sponsor name
+                %th Sponsor text
+                %th Sponsor url
+                %th Colors
+                %th Splash image
+                %th Sponsor image
+            %tbody
+              %tr
+                %td= @tour.sponsor_name
+                %td= @tour.sponsor_text
+                %td= link_to @tour.sponsor_url, @tour.sponsor_url
+                %td.image_bg
+                  - if @tour.sponsor_text_color?
+                    %span{ :style => "color: "+@tour.sponsor_text_color+";" }
+                      Text color
+                %td.image_bg= image_tag @tour.sponsor_splash_picture.url(:thumb)
+                %td.image_bg= image_tag @tour.sponsor_picture.url(:thumb)
 
-    - if @tour.locations.count > 0
-      %br
-      %br
-      .row
-        .table-container
-          %h4.table-header Tour Locations
-          .table-body
-            %table.table
-              %thead
-                %tr
-                  %th Name
-                  %th Address
-                  %th Difficulty
-                  %th Latitude
-                  %th Longitude
-                  %th Disabled
-                  %th Notes
-                  %th Order
-                  %th
-                  %th
-              %tbody
-                - @tour.tour_locations.each do |tour_location|
-                  %tr
-                    %td= tour_location.location.name
-                    %td= tour_location.location.address
-                    %td= "#{tour_location.location.difficulty}/5"
-                    %td= tour_location.location.lat
-                    %td= tour_location.location.lng
-                    - if tour_location.location.disabled
-                      %td
-                        %i.glyphicon.glyphicon-remove
-                    - else
-                      %td
-                    %td= tour_location.location.notes
-                    %td= tour_location.order
-                    %td= link_to 'Show', tour_location.location
-                    %td= link_to 'Edit', edit_location_path(tour_location.location)
+    
 
-:javascript
-  
-  var change_bg_color = function(color) {
-    $('.image_bg').css('background-color', color);
-  };
-  
-  $(document).ready( function() {change_bg_color('#{@tour.sponsor_bg_color}');} );
-  
+    .row
+      #tour_challenge_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#tour_challenge_container", "href" => "#tour_challenge_collapse"} Tour Challenge
+          %a{:class => "edit-link", "href" => "/tours/"+@tour.id.to_s+"/edit#tour_challenge_container"}
+            %i.glyphicon.glyphicon-pencil
+        #tour_challenge_collapse.table-body.collapse
+          %table.table
+            %thead
+              %tr
+                %th Question
+                %th Image
+                %th Difficulty
+                %th Success Text
+            %tbody
+              %tr
+                %td= @tour.challenge.question
+                %td= image_tag @tour.challenge.image.url(:thumb)
+                %td= "#{@tour.challenge.difficulty}/5"
+                %td= @tour.challenge.success_text
+
+
+    .row
+      #tour_locations_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle collapsed", "data-toggle" => "collapse", "data-parent" => "#tour_locations_container", "href" => "#tour_locations_collapse"} Tour Stops
+          %a{:class => "edit-link", "href" => "/tours/"+@tour.id.to_s+"/edit#tour_locations_container"}
+            %i.glyphicon.glyphicon-pencil
+        #tour_locations_collapse.table-body.collapse
+          %table.table
+            %thead
+              %tr
+                %th Name
+                %th Address
+                %th Latitude
+                %th Longitude
+                %th Disabled
+                %th Notes
+                %th Active 24hrs
+                %th Active week
+                %th Active month
+                %th Active year
+                %th order
+                %th
+                %th
+            %tbody
+              - @tour_locations.each do |tour_location|
+                %tr
+                  %td= tour_location.location.name
+                  %td= tour_location.location.address
+                  %td= tour_location.location.lat
+                  %td= tour_location.location.lng
+                  - if tour_location.location.disabled
+                    %td
+                      %i.glyphicon.glyphicon-remove
+                  - else
+                    %td
+                  %td= tour_location.location.notes
+                  %td= tour_location.count_today
+                  %td= tour_location.count_this_week
+                  %td= tour_location.count_this_month
+                  %td= tour_location.count_this_year
+                  %td= tour_location.order
+                  %td= link_to 'Show', tour_location.location
+                  %td= link_to 'Edit', edit_location_path(tour_location.location)
+
+                                 
+                 
+                 
+    :javascript
+       
+      var change_bg_color = function(color) {
+       $('.image_bg').css('background-color', color);
+      };
+       
+      $(document).ready( function() {
+          change_bg_color('#{@tour.sponsor_bg_color}');
+          $('#datetimepicker_start').datetimepicker({
+            format: "YYYY-MM-DD"
+          });
+          $('#datetimepicker_end').datetimepicker({
+            useCurrent: false,
+            format: "YYYY-MM-DD"
+          });
+          $("#generate_button").addClass("disabled");
+          $("#datetimepicker_start").on("dp.change", function (e) {
+            $('#datetimepicker_end').data("DateTimePicker").minDate(e.date);
+            if( $("#datetimepicker_start input").val() &&  $("#datetimepicker_end input").val()){
+              $("#generate_button").removeClass("disabled");
+            } else {
+              $("#generate_button").addClass("disabled");
+            }
+          });
+          $("#datetimepicker_end").on("dp.change", function (e) {
+            $('#datetimepicker_start').data("DateTimePicker").maxDate(e.date);
+            if( $("#datetimepicker_start input").val() &&  $("#datetimepicker_end input").val()){
+              $("#generate_button").removeClass("disabled");
+            } else {
+              $("#generate_button").addClass("disabled");
+            }
+          });
+          $("#generate_button").on("click", function (e) {
+            var url = "/tours/" + #{@tour.id} + "/report.xlsx?start_date=" + $("#datetimepicker_start input").val() + "&end_date=" + $("#datetimepicker_end input").val()
+            window.open(url, 'Tour report', '');
+            return false;
+          });
+      });
+         
+        

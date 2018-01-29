@@ -1,0 +1,498 @@
+/**************** page_landing ******************/
+
+.page_landing {
+	background: get_color(background) image-url('background_texture.png') repeat 0px 0px;
+
+	.container {
+		margin: {
+			top: -$padding; //position at the top of the screen so photos can drop down
+		}
+	}
+
+	.content {
+	}
+
+	.logo {
+		position: relative;
+
+		img {
+			max: {
+				width: 230px * .75;
+			}
+		}
+	}
+
+	h1 {
+		position: relative;
+
+		font: {
+			size: 340%;
+		}
+
+		.icon {
+			width: $icon_size * 3;
+			height: $icon_size * 3;
+		}
+	}
+
+	.map {
+		height: 200px;
+
+		background: {
+			color: #dfdfdf; //google map grey
+		}
+
+		margin: {
+			top: $padding * .75;
+		}
+
+		&.map_large {
+			height: 350px;
+			margin: {
+//				left: 0px;
+			}
+		}
+	}
+
+	.description {
+		margin: {
+			top: $padding * 2;
+		}
+
+		font: {
+			family: $font_family_header;
+		}
+		line: {
+			height: 180%;
+		}
+	}
+
+	.hours {
+		ul {
+			margin: {
+				top: $padding / 2;
+			}
+		}
+
+		font: {
+			family: $font_family_header;
+		}
+		line: {
+			height: 180%;
+		}
+
+		.hours_label {
+			display: inline;
+
+			text: {
+//				transform: uppercase;
+			}
+		}
+
+		.hours_time {
+			display: inline;
+
+			margin: {
+				left: $padding / 2;
+			}
+
+			font: {
+				family: $font_family_header;
+				style: italic;
+			}
+		}
+	}
+
+	.button {
+		margin: {
+			top: $padding / 4;
+		}
+
+		a {
+			display: inline-block;
+
+			margin: {
+				top: 6px;
+				right: $padding / 5;
+			}
+		}
+
+		@include on_mobile() {
+			text: {
+				align: center;
+			}
+
+			a {
+				display: block;
+
+				text: {
+					align: center;
+				}
+			}
+		}
+	}
+
+	.tagline {
+		font: {
+			family: $font_family_header;
+			style: italic;
+		}
+	}
+
+	.area {
+		margin: {
+			top: $padding / 2;
+		}
+
+		font: {
+			family: $font_family_header;
+		}
+		line: {
+			height: 180%;
+		}
+
+		a {
+			color: get_color(text);
+
+			&:hover {
+				color: get_color(primary);
+			}
+		}
+	}
+
+	.leaderboard {
+		margin: {
+			top: $padding;
+			bottom: $padding * 2;
+		}
+
+		font: {
+			family: $font_family_header;
+			size: 120%;
+		}
+
+		@include clearfix();
+
+		.row {
+			margin: {
+				right: -($padding);
+				left: -($padding);
+			}
+			padding: {
+				right: $padding;
+				left: $padding;
+			}
+		}
+
+		.highlight {
+			background: {
+				color: get_color(primary);
+			}
+
+			padding: {
+				top: ($padding);
+				bottom: ($padding);
+			}
+
+			.rank {
+				.badge {
+					color: get_color(primary);
+				}
+			}
+
+			@include on_desktop() {
+				@include border-radius($border_radius);
+			}
+		}
+
+		.rank {
+			text: {
+				align: right;
+			}
+
+			.badge {
+				display: inline-block;
+
+				height: 20px;
+				width: 20px;
+
+				color: get_color(background);
+				background: {
+					color: get_color(text);
+				}
+
+				margin: {
+					top: -1px;
+				}
+				padding: {
+					top: 1px;
+					left: 1px;
+				}
+
+				text: {
+					align: center;
+				}
+
+				@include border-radius(20px / 2);
+			}
+
+			@include not_desktop() {
+				float: left;
+			}
+		}
+
+		.points {
+			text: {
+				align: right;
+			}
+		}
+
+		@include not_desktop() {
+			.col {
+				display: inline-block;
+
+				margin: {
+					right: $padding / 2;
+				}
+			}
+
+			.leaderboard_header {
+				display: none;
+			}
+		}
+	}
+
+	.duration2 {
+		width: 120px;
+		height: 120px;
+
+		color: get_color(background);
+		background: {
+			color: get_color(primary);
+		}
+
+		margin: {
+			top: $padding / 2;
+		}
+
+		font: {
+			size: 150%;
+		}
+		text: {
+			align: center;
+		}
+
+		@include border-radius(120px / 2);
+	}
+
+	.divider {
+		display: inline-block;
+		position: relative;
+
+		color: get_color(background);
+		background: {
+			color: get_color(primary);
+		}
+
+		margin: {
+			top: 0px;
+			left: -($padding);
+			bottom: $padding;
+		}
+		padding: {
+			top: ($padding / 4);
+			bottom: ($padding / 4);
+			left: $padding;
+		}
+
+		text: {
+			transform: none;
+		}
+
+		white-space: nowrap;
+
+		&.large {
+			padding: {
+				top: ($padding / 2);
+				bottom: ($padding / 2);
+			}
+		}
+
+		&:after {
+			content: '';
+			position: absolute;
+			right: -(80px - 1); //overlap to avoid gaps in render engine
+			top: 0px;
+			bottom: 0px;
+			z-index: 100;
+
+			width: 80px; //can be wider if more height is needed (currently supports 2 lines)
+
+			//https://forum.ionicframework.com/t/anyway-to-custom-the-tabbars-icon-with-my-own-svg-file/46131/47
+			background: {
+				color: get_color(primary); //currentColor;
+			}
+
+			mask: {
+				size: cover; //contain;
+				position: left bottom;
+//				repeat: no-repeat;
+//				image: inline-svg($svg_divider); // url("data:image/svg+xml;charset=utf-8,#{$divider_url}")
+			}
+
+			@include mask-repeat(no-repeat);
+			@include mask-image(inline-svg($svg_divider));
+
+//			background: transparent url('#{$site_path}images/icon_divider.svg') no-repeat 0px 0px;
+		}
+	}
+
+	.primary_photo {
+		margin: {
+			top: $padding * 2;
+			right: -($landing_padding_right / 2);
+			left: -($padding);
+		}
+
+		.photo {
+			height: 0px;
+
+			padding: {
+				bottom: 50%; //100% * ($photos_height / $photos_width);
+			}
+
+			background: {
+				color: darken(get_color(background), 5%);
+				repeat: no-repeat;
+				position: center;
+			}
+
+			-webkit-background-size: cover;
+			-moz-background-size: cover;
+			-o-background-size: cover;
+			background-size: cover;
+		}
+	}
+
+	@include on_desktop() {
+		.content {
+			padding: {
+				right: $landing_padding_right;
+				left: $landing_padding_left;
+			}
+		}
+
+		.logo {
+			float: left;
+
+			width: 0px; //ignore this in the main flow for wrapping purposes, since it's hanging to the left
+			height: 0px;
+
+			left: -((230px * .75) + ($padding * 1.5));
+
+			margin: {
+				top: $padding * 1.5;
+			}
+		}
+
+		h1 {
+			min: {
+				height: 80px; //make sure we have room for the logo on the left
+			}
+			margin: {
+				right: -($landing_padding_right / 2);
+			}
+
+			.icon {
+				position: absolute;
+				left: -(($icon_size * 3) + 8px);
+				top: $padding;
+				z-index: 100;
+
+				margin: {
+					top: -(($icon_size * 3) / 2);
+				}
+			}
+		}
+
+		.map {
+			margin: {
+				right: -($landing_padding_right);
+				left: -($landing_padding_left / 3);
+			}
+
+			&.map_large {
+				margin: {
+					right: -($landing_padding_right / 2);
+					left: -($padding);
+				}
+			}
+		}
+
+		.primary_photo {
+			margin: {
+				right: -($landing_padding_right / 2);
+				left: -($padding);
+			}
+		}
+	}
+
+	@include not_desktop() {
+		h1 {
+			font: {
+				size: 240%;
+			}
+
+			.icon {
+				float: none;
+				display: block;
+
+				margin: 0px;
+				margin: {
+					left: -($padding / 2);
+				}
+			}
+		}
+
+		.logo {
+			display: none;
+
+			margin: {
+				top: $padding;
+			}
+
+			text: {
+				align: center;
+			}
+
+			img {
+				max: {
+					width: 50%;
+				}
+			}
+		}
+
+		.map {
+			margin: {
+				right: -$padding;
+				left: -$padding;
+			}
+		}
+
+		.primary_photo {
+			margin: {
+				right: -($padding);
+				left: -($padding);
+			}
+		}
+
+		.icon {
+			float: left;
+
+			margin: {
+				top: -3px;
+				right: 4px;
+			}
+		}
+	}
+}

@@ -1,0 +1,260 @@
+/**************** btn ******************/
+
+@mixin button($btn_color:get_color(primary), $is_solid:false) {
+	position: relative;
+	display: inline-block;
+	cursor: pointer;
+
+	min: {
+		height: $base_height - ($padding / 2);
+	}
+
+	margin: 0px;
+	padding: ($padding / 4) (15px);
+
+	font: {
+		family: $font_family_header;
+		weight: bold;
+		size: 80%;
+	}
+	text: {
+		transform: uppercase;
+		align: center;
+	}
+	vertical: {
+		align: middle;
+	}
+
+	@if $is_solid == true {
+		color: #fff !important; //important to override <a> tag
+		background: {
+			color: $btn_color;
+		}
+
+		text: {
+			align: left;
+		}
+
+		padding: {
+			right: ($padding / 2); // !important;
+			left: ($padding / 2); // !important;
+		}
+
+		//solid gets border to it matches non-solid versions
+		border: 1px solid $btn_color !important;
+
+		@include transition(#{background-color .3s ease-in-out});
+	} @else {
+		color: $btn_color;
+		background: {
+//			color: rgba(#000, .1);
+		}
+
+//		border: 1px solid rgba($btn_color, .5);
+		border: 1px solid $btn_color;
+
+		@include transition(#{border .3s ease-in-out});
+	}
+
+	& + .btn,
+	& + .btn_solid,
+	& + .btn_secondary {
+		margin: {
+			left: $padding_small;
+		}
+	}
+
+	&:hover {
+		@if $is_solid == true {
+			color: #fff;
+			background: {
+				color: lighten($btn_color, 10%);
+			}
+
+			border: 1px solid lighten($btn_color, 10%) !important;
+
+			@include transition(none);
+		} @else {
+			color: lighten($btn_color, 10%);
+			border: 1px solid rgba($btn_color, .6);
+
+			@include transition(none);
+		}
+	}
+
+	&:focus {
+		@include tab-focus();
+	}
+
+	// Disabled state
+	&.disabled,
+	&[disabled] {
+		cursor: default;
+
+		@if $is_solid == true {
+			background: {
+				color: darken($btn_color, 10%);
+			}
+
+			border: 1px solid darken($btn_color, 10%);
+		} @else {
+			color: $btn_color;
+			border: 1px solid rgba($btn_color, .4);
+		}
+
+		&:before {
+			content: '';
+			position: absolute;
+			z-index: 100;
+
+			//adjust for border
+			left: -1px;
+			right: -1px;
+			top: -1px;
+			bottom: -1px;
+
+			background: {
+				color: rgba(get_color(background), .8);
+			}
+		}
+	}
+}
+
+.btn {
+	@include button(get_color(secondary), true);
+}
+
+.btn_outline {
+	@include button(#fff, false);
+}
+
+.btn_large {
+	padding: ($padding * .75) ($padding * 2);
+
+	font: {
+		size: 130%;
+	}
+}
+
+.btn_padded {
+	padding: 12px ($padding * 2);
+}
+
+.btn_thin {
+	padding: {
+		top: 8px !important;
+		bottom: 8px !important;
+	}
+}
+
+
+/**************** app store buttons ******************/
+
+$btn_app_store_height: 54px;
+$btn_app_store_height_mobile: 60px;
+$btn_app_store_border: 2px;
+$btn_app_store_image_height: 32px;
+$btn_app_store_image_height_mobile: 36px;
+
+.btn_facebook,
+.btn_app_store,
+.btn_google_play {
+	min: {
+		width: 206px; //to get all of facebook
+	}
+
+	text: {
+		align: center;
+	}
+
+	vertical-align: top;
+
+	border: 2px solid #000;
+
+	@include box-sizing(border-box);
+	@include background-clip(padding-box);
+
+	@include border-radius($border_radius * 2);
+
+	@include on_mobile() {
+		height: $btn_app_store_height_mobile;
+
+		img {
+			width: auto;
+			height: $btn_app_store_image_height_mobile;
+
+			margin: {
+				top: (($btn_app_store_height_mobile - $btn_app_store_image_height_mobile) / 2) - $btn_app_store_border; //adjust for border
+			}
+		}
+	}
+
+	@include not_mobile() {
+		height: $btn_app_store_height;
+
+		img {
+			width: auto;
+			height: $btn_app_store_image_height;
+
+			margin: {
+				top: (($btn_app_store_height - $btn_app_store_image_height) / 2) - $btn_app_store_border;
+			}
+		}
+	}
+
+	@include on_desktop() {
+		@include transition(#{border-color .3s ease-in-out});
+
+		&:hover {
+			border: {
+				color: #fff;
+			}
+
+			@include transition(none);
+		}
+	}
+}
+
+.btn_facebook {
+//	@include button(get_color(facebook), true);
+	color: #fff !important;
+	background: {
+		color: get_color(facebook);
+	}
+
+	padding: {
+		right: $padding;
+		left: $padding;
+	}
+
+	border: {
+		color: get_color(facebook);
+	}
+
+	@include border-radius($border_radius);
+
+	@include on_mobile() {
+		padding: {
+			top: ($btn_app_store_height_mobile / 2) - (22px / 2); //estimated height of text because of icon
+		}
+	}
+
+	@include not_mobile() {
+		padding: {
+			top: ($btn_app_store_height / 2) - (22px / 2); //estimated height of text because of icon
+		}
+	}
+}
+
+.btn_app_store,
+.btn_google_play {
+	background: {
+		color: #000;
+	}
+
+	padding: {
+//		top: 10px;
+		right: ($padding * 1.5);
+		left: ($padding * 1.5);
+	}
+}

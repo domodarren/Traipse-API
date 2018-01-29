@@ -17,6 +17,33 @@
     font-size: 1.4em
     line-height: 72px
 
+//collapsible tables
+.table-header .collapse-toggle:before 
+    /* symbol for "opening" panels */
+    font-family: 'Glyphicons Halflings'  /* essential for enabling glyphicon */
+    content: "\e114"   
+    float: left        
+    color: white      
+    padding-right: 9px
+    padding-top: 4px
+    font-size: 16px
+
+.table-header .collapse-toggle.collapsed:before 
+    /* symbol for "collapsed" panels */
+    content: "\e080"    /* adjust as needed, taken from bootstrap.css */
+
+.table-header a.collapse-toggle, a.collapse-toggle:focus, a.collapse-toggle:active, a.edit-link
+    text-decoration: none
+    color: white
+    
+.table-header a.collapse-toggle:hover, a.edit-link:hover
+    text-decoration: none
+    color: #4cb48a
+    
+.table-header a.edit-link
+    float: right
+    font-size: 20px
+    
 // Page content sections
 .main-content
   @include padding
@@ -25,7 +52,7 @@
     .table-header, .table-body
       padding: 10px 20px
     .table-header
-      background-color: #CCE8FF
+      background-color: #cccccc
       margin: 0
       border-bottom: 1px solid #eee
     .table-body
@@ -125,17 +152,33 @@ input[type='checkbox']
 .form-group
   margin-bottom: 6px
   
+//height used to be 26px
 .form-control
-  height: 26px
-  padding: 2px 8px
+  height: auto
+  padding: 8px 8px
   margin-bottom: 2px
   
+.form-control-inline
+  height: 14px !important
+
+input[type='checkbox'].form-control-inline
+  width: 20px
+  height: 14px
+  
+.form-image
+  width: 100%
+
 .label
   margin-bottom: 0px
   
 .main-content .table-container .table-header, .main-content .table-container .table-body .card-header
   padding: 4px 8px
-  
+
+.main-content
+  .table
+    thead
+      background-color: #cccccc
+
 // Buttons
 .btn
   padding: 2px 8px
@@ -151,5 +194,6 @@ input[type='checkbox']
   .row
     margin-bottom: 8px
     
-    
+.audio_player
+  width: 250px
     

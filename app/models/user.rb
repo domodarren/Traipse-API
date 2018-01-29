@@ -7,10 +7,18 @@ class User < ApplicationRecord
   has_and_belongs_to_many :locations
   has_and_belongs_to_many :hints
   has_many :answers
+  has_many :challenges, through: :answers
   has_many :user_areas
   has_many :areas, through: :user_areas
+  has_many :area_admins
+  has_many :administrated_areas, :through => :area_admins, :source => :area
+  has_many :custom_traipses, dependent: :destroy
+  has_many :tours, dependent: :nullify
+  
+  accepts_nested_attributes_for :area_admins, :reject_if => :all_blank, :allow_destroy => true
+  accepts_nested_attributes_for :administrated_areas
 
-  has_many :challenges, through: :answers
+  
 
   before_save :ensure_authentication_token
 
@@ -54,10 +62,11 @@ class User < ApplicationRecord
     user
   end
 
+
   # TODO: use caching for this
   def challenges_completed
     Challenge.joins(:answers).where(answers: { user_id: self.id, correct: true }).distinct
-  end
+  end                                             
 
   def challenges_attempted
     Challenge.joins(:answers).where(answers: { user_id: self.id, correct: false }).distinct
@@ -69,7 +78,7 @@ class User < ApplicationRecord
 
     correct_solutions = 0
     self.answers.joins(challenge: {location_challenges: :location}).where(correct: true).each do |answer|
-      correct_solutions += (answer.challenge.locations[0].difficulty || 0) * 2
+      correct_solutions += (answer.challenge.difficulty || 0) * 2
     end
 
     bonuses_completed = 0
@@ -80,18 +89,26 @@ class User < ApplicationRecord
 
     hints_unlocked + correct_solutions + bonuses_completed
   end
+  
+  def leaderboard_positions
+    positions = {"overall" => (User.where("total_points > ?",self.total_points).count + 1)}
+    UserArea.where(user_id: self.id).each do |user_area|
+      positions[user_area.area_id] = UserArea.where("points > ?", user_area.points).count + 1
+    end
+    positions
+  end
 
   def points_by_area(area_id)
     area = Area.find(area_id)
-    area_locations = area.locations
-    area_tours = area.tours
+    area_locations = area.location_ids
+    area_tours = area.tour_ids
 
     # deduct 2 points for each hint used
     hints_penalty = 0
     self.hints.where(bonus: false).each do |hint|
       hint_challenge = Challenge.find(hint.challenge_id)
 
-      if area_locations.include?(hint_challenge.location)
+      if (area_locations & hint_challenge.locations.pluck(:id)).any?
         hints_penalty += -2
       end
     end
@@ -101,8 +118,8 @@ class User < ApplicationRecord
     self.answers.where(correct: true).joins(challenge: {location_challenges: :location}).each do |answer|
       solution_challenge = Challenge.find(answer.challenge_id)
 
-      if area_locations.include?(solution_challenge.location)
-        correct_solutions += (answer.challenge.location.difficulty || 0) * 2
+      if (area_locations & solution_challenge.locations).any?
+        correct_solutions += (answer.challenge.difficulty || 0) * 2
       end
     end
 
@@ -111,17 +128,15 @@ class User < ApplicationRecord
     self.answers.where(correct: true).joins({challenge: {tour_challenges: :tour}}).each do |bonus|
 
       bonus_challenge = Challenge.find(bonus.challenge_id)
-      bonus_tour = bonus_challenge.tour
+      bonus_tours = bonus_challenge.tours
 
-      if area_tours.include?(bonus_tour)
+      if (area_tours & bonus_tours.pluck(:id)).any?
         bonus_tour_points = 25#bonus_tour.locations.size * 5
         bonus_completed += bonus_tour_points
       end
     end
 
     points = hints_penalty + correct_solutions + bonus_completed
-
-    return points
   end
 
 

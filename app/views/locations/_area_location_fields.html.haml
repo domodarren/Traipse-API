@@ -1,0 +1,20 @@
+.row
+  .nested-fields
+    .col-md-3
+      = f.label "Area:"
+      - if f.object.area_id
+        = f.object.area.name
+      - else
+        = "<null>"
+    .col-md-3
+      .form-group
+        = "approved: "
+        - if @admin_rights == "traipse_admin" || @admin_rights == "area_admin" 
+          = f.check_box :approved, class: "form-control-inline"
+        - elsif f.object.approved
+          %i.glyphicon.glyphicon-ok
+        - else
+          %i.glyphicon.glyphicon-remove
+      
+    
+

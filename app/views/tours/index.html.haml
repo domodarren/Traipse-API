@@ -19,18 +19,24 @@
         %thead
           %tr
             %th= sortable "name", "Name"
+            %th= sortable "areas.name", "Area"
             %th Description
             %th Challenge?
-            %th # Of Locations
+            %th # Of Stops
             %th= sortable "duration", "Duration"
             %th= sortable "reward_points", "Reward points"
-            %th= sortable "active", "Active"
+            %th= sortable "approved", "Approved"
+            %th= sortable "disabled", "Disabled"
             %th Sponsored
             %th Actions
         %tbody
           - @tours.each do |tour|
             %tr
               %td= tour.name
+              - if tour.area
+                %td= tour.area.name
+              - else
+                %td= "<not set>"
               %td= raw(tour.description)
               - if tour.challenge == 0
                 %td
@@ -41,12 +47,19 @@
               %td= tour.locations.size
               %td= tour.duration
               %td= tour.reward_points
-              - if tour.active?
+              - if tour.approved?
                 %td
                   %i.glyphicon.glyphicon-ok
               - else
                 %td
                   %i.glyphicon.glyphicon-remove
+                  
+              - if tour.disabled?
+                %td
+                  %i.glyphicon.glyphicon-remove
+              - else
+                %td
+                  
               - if tour.sponsor_text?
                 %td
                   %i.glyphicon.glyphicon-ok

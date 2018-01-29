@@ -5,22 +5,31 @@
 :javascript
   $( document ).ready(function() {
     var handler = Gmaps.build('Google');
-    handler.buildMap({ internal: {id: 'tour_map'}}, function(){
+    handler.buildMap({
+        internal: {id: 'tour_map'},
+        provider: {zoom: #{@tour.locations.blank? ? 6 : 12 }}
+    
+    }, function(){
+      var someData = false;
       
-      var markers = handler.addMarkers([
-        #{ tour_map_markers(@tour.locations) }
-      ]);
-      handler.bounds.extendWith(markers);
-      
-      var polylines = handler.addPolylines(
-        [[
-          #{ tour_map_polylines(@tour.locations) }
-        ]],
-        { strokeColor: '#FF0000'}
-      ); 
-      handler.bounds.extendWith(polylines);
-
-      handler.fitMapToBounds();
+      if (#{!@tour.locations.blank?}) {
+        var markers = handler.addMarkers([
+          #{ tour_map_markers(@tour.locations) }
+        ]);
+        handler.bounds.extendWith(markers);
+        
+        var polylines = handler.addPolylines(
+          [[
+            #{ tour_map_polylines(@tour.locations) }
+          ]],
+          { strokeColor: '#FF0000'}
+        ); 
+        handler.bounds.extendWith(polylines);
+  
+        handler.fitMapToBounds();
+      } else {
+        handler.map.centerOn({ lat: 38.14852469, lng: -79.0724707 });
+      }
     });
   });
 
@@ -35,18 +44,33 @@
             - @tour.errors.full_messages.each do |msg|
               %li= msg
 
-      .table-container
-        %h4.table-header Tour Details
-        .table-body
+      #area_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#area_container", "href" => "#area_collapse"} Traipse Area
+          = link_to "#", class: "edit-link", onclick: "$('#" + f.options[:html][:id] + "').submit()" do
+            %i.glyphicon.glyphicon-floppy-save
+        #area_collapse.table-body.collapse.in
           .row
-            .col-md-3
+            .col-md-6
+              .form-group
+                = f.label :Area
+                = f.collection_select :area_id, Area.all.order(name: :asc), :id, :name, {prompt: 'Please select an area for the tour'}, {class: 'form-control, auto_select'}
+              .col-md-6
+          .row
+            .col-md-12
+              %p= "All tours belong to a single area, from which all their stops are drawn. Please select an appropriate area from the list above."
+
+      #tour_details_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#tour_details_container", "href" => "#tour_details_collapse"} Tour Details
+          = link_to "#", class: "edit-link", onclick: "$('#" + f.options[:html][:id] + "').submit()" do
+            %i.glyphicon.glyphicon-floppy-save
+        #tour_details_collapse.table-body.collapse.in
+          .row
+            .col-md-6
               .form-group
                 = f.label :tour_name
                 = f.text_field :name, class: "form-control"
-            .col-md-3
-              .form-group
-                = f.label :starting_location
-                = collection_select :tour, :start, @tour.locations, :id, :name, {}, {class: "form-control"}
             .col-md-2
               .form-group
                 = f.label :tour_duration
@@ -55,12 +79,21 @@
               .form-group
                 = f.label :reward_points
                 = f.number_field :reward_points, class: "form-control", step: 1
-            .col-md-2
+            .col-md-1
               .form-group
-                = f.label :tour_active
-                = f.check_box :active, class: "form-control"
+                = f.label :approved
+                - if @admin_rights == "traipse_admin" || @admin_rights == "area_admin"
+                  = f.check_box :approved, class: "form-control"
+                - elsif f.object.approved
+                  %i.glyphicon.glyphicon-ok
+                - else
+                  %i.glyphicon.glyphicon-remove
+            .col-md-1
+              .form-group
+                = f.label :disabled
+                = f.check_box :disabled, class: "form-control"
           .row
-            .col-md-8
+            .col-md-6
               .form-group
                 .form-group
                   = f.label :tour_description
@@ -68,99 +101,92 @@
                 .form-group
                   = f.label :tweet
                   = f.text_field :twitter, class: "form-control"  
-            .col-md-4
+            .col-md-6
               .form-group
                 = f.label :picture, style: "margin-bottom:10px"
                 %br
                 - if @tour.picture?
-                  = image_tag @tour.picture.url(:medium)
-                = f.file_field :picture
-              
-      %br
-
-      .table-container
-        %h4.table-header Tour Sponsor
-        .table-body
-          .row
-            .col-md-6
-              .form-group
-                = f.label :sponsor_name
-                = f.text_field :sponsor_name, class: "form-control"
-            .col-md-3
-              .form-group
-                = f.label :background_color
-                .input-group.colorpicker.color#bg_color_picker{data: { color: if @tour.sponsor_bg_color then @tour.sponsor_bg_color else "" end, color_format: "rgba" }}
-                  = f.text_field :sponsor_bg_color, class: "form-control input-small"
-                  %span.input-group-addon.add-on
-                    %i{ :style => "background-color: rgb(255, 146, 180)" }
-            .col-md-3
-              .form-group
-                = f.label :text_color
-                .input-group.colorpicker.color#text_color_picker{data: { color: if @tour.sponsor_text_color then @tour.sponsor_text_color else "" end, color_format: "rgba" }}
-                  = f.text_field :sponsor_text_color, class: "form-control input-small"
-                  %span.input-group-addon.add-on
-                    %i{ :style => "background-color: rgb(255, 146, 180)" }
-          .row 
-            .col-md-6
-              .form-group
-                = f.label :text
-                = f.text_area :sponsor_text, class: "form-control", rows: 2
-            .col-md-3
-              .form-group
-                = f.label :sponsor_picture, style: "margin-bottom:10px"
-                %br
-                - if @tour.sponsor_picture?
-                  = image_tag @tour.sponsor_picture.url(:thumb), class:"image_bg"
-                = f.file_field :sponsor_picture
-            .col-md-3
-              .form-group
-                = f.label :splash_picture, style: "margin-bottom:10px"
-                %br
-                - if @tour.sponsor_splash_picture?
-                  = image_tag @tour.sponsor_splash_picture.url(:thumb), class:"image_bg"
-                = f.file_field :sponsor_splash_picture
-          .row
-            .col-md-6
-              .form-group
-                = f.label :sponsor_url
-                = f.text_field :sponsor_url, class: "form-control"
-            .col-md-5
-            .col-md-1
-              .form-group
-                = f.label :clear, style: "margin-bottom:10px"
-                %br
-                %button#clear_sponsor_button.btn.btn-danger
-                  %i.glyphicon.glyphicon-trash
-                
-
-      %br
-
-      .table-container
-        %h4.table-header Tour Locations
-        .table-body
-          #tour_map
-          %br
-          %br
-          #tour-locations
+                  = image_tag @tour.picture.url(:medium), class: "form-image"
+                  .form-group
+                    = f.label :remove_picture
+                    = f.check_box :remove_picture
+                - else
+                  = f.file_field :picture
+       
+      - if @admin_rights == "traipse_admin" || @admin_rights == "area_admin"
+        #tour_sponsor_container.table-container
+          %h4.table-header
+            %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#tour_sponsor_container", "href" => "#tour_sponsor_collapse"} Tour Sponsor
+            = link_to "#", class: "edit-link", onclick: "$('#" + f.options[:html][:id] + "').submit()" do
+              %i.glyphicon.glyphicon-floppy-save
+          #tour_sponsor_collapse.table-body.collapse.in
             .row
-              .col-md-2
-                = f.label :order, class: 'col-form-label'
               .col-md-6
-                = f.label :location, class: 'col-form-label'
-              .col-md-1
-                = f.label :disabled, class: 'col-form-label'
+                .form-group
+                  = f.label :sponsor_name
+                  = f.text_field :sponsor_name, class: "form-control"
               .col-md-3
-            = f.fields_for :tour_locations do |tl|
-              = render 'tour_location_fields', f: tl
-            .links
-              = link_to_add_association 'Add Existing Location', f, :tour_locations, force_non_association_create: true, class: "btn btn-primary"
-              = link_to_add_association 'Add New Location', f, :tour_locations, force_non_association_create: true, wrap_object: Proc.new {|tour_location| tour_location.build_location; tour_location }, render_options: {locals: { form_tour_id: @tour.id} }, partial: 'tour_location_full_fields', class: "btn btn-primary"
+                .form-group
+                  = f.label :background_color
+                  .input-group.colorpicker.color#bg_color_picker{data: { color: if @tour.sponsor_bg_color then @tour.sponsor_bg_color else "" end, color_format: "rgba" }}
+                    = f.text_field :sponsor_bg_color, class: "form-control input-small"
+                    %span.input-group-addon.add-on
+                      %i{ :style => "background-color: rgb(255, 146, 180)" }
+              .col-md-3
+                .form-group
+                  = f.label :text_color
+                  .input-group.colorpicker.color#text_color_picker{data: { color: if @tour.sponsor_text_color then @tour.sponsor_text_color else "" end, color_format: "rgba" }}
+                    = f.text_field :sponsor_text_color, class: "form-control input-small"
+                    %span.input-group-addon.add-on
+                      %i{ :style => "background-color: rgb(255, 146, 180)" }
+            .row 
+              .col-md-6
+                .form-group
+                  = f.label :text
+                  = f.text_area :sponsor_text, class: "form-control", rows: 2
+              .col-md-3
+                .form-group
+                  = f.label :sponsor_picture, style: "margin-bottom:10px"
+                  %br
+                  - if @tour.sponsor_picture?
+                    = image_tag @tour.sponsor_picture.url(:thumb), class:"image_bg"
+                    .form-group
+                      = f.label :remove_sponsor_picture
+                      = f.check_box :remove_sponsor_picture
+                  - else
+                    = f.file_field :sponsor_picture
+              .col-md-3
+                .form-group
+                  = f.label :splash_picture, style: "margin-bottom:10px"
+                  %br
+                  - if @tour.sponsor_splash_picture?
+                    = image_tag @tour.sponsor_splash_picture.url(:thumb), class:"image_bg"
+                    .form-group
+                      = f.label :remove_sponsor_splash_picture
+                      = f.check_box :remove_sponsor_splash_picture
+                  - else
+                    = f.file_field :sponsor_splash_picture
+            .row
+              .col-md-6
+                .form-group
+                  = f.label :sponsor_url
+                  = f.text_field :sponsor_url, class: "form-control"
+              .col-md-5
+              .col-md-1
+                .form-group
+                  = f.label :clear, style: "margin-bottom:10px"
+                  %br
+                  %button#clear_sponsor_button.btn.btn-danger
+                    %i.glyphicon.glyphicon-trash
+                  
 
-      %br
-
-      .table-container
-        %h4.table-header Tour Challenges
-        .table-body
+      
+      #tour_challenge_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#tour_challenge_container", "href" => "#tour_challenge_collapse"} Tour Challenge
+          = link_to "#", class: "edit-link", onclick: "$('#" + f.options[:html][:id] + "').submit()" do
+            %i.glyphicon.glyphicon-floppy-save
+        #tour_challenge_collapse.table-body.collapse.in
           #tour-challenges
             = f.fields_for :tour_challenge do |tour_challenge|
               = render 'tour_challenge_fields', f: tour_challenge
@@ -168,7 +194,35 @@
             .links
               = link_to_add_association 'Add Challenge', f, :tour_challenge, force_non_association_create: true, class: "btn btn-primary"
 
-      %br
+      #tour_locations_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#tour_locations_container", "href" => "#tour_locations_collapse"} Tour Stops
+          = link_to "#", class: "edit-link", onclick: "$('#" + f.options[:html][:id] + "').submit()" do
+            %i.glyphicon.glyphicon-floppy-save
+        #tour_locations_collapse.table-body.collapse.in
+          - if @tour.area_id
+            #tour_map
+            %br
+            %br
+            #tour-locations
+              .row
+                .col-md-2
+                  = f.label :order, class: 'col-form-label'
+                .col-md-6
+                  = f.label :stop, class: 'col-form-label'
+                .col-md-1
+                  = f.label :disabled, class: 'col-form-label'
+                .col-md-3
+              = f.fields_for :tour_locations do |tl|
+                = render 'tour_location_fields', f: tl
+              .links
+                = link_to_add_association 'Add Existing Stop', f, :tour_locations, force_non_association_create: true, class: "btn btn-primary"
+                = link_to_add_association 'Add New Stop', f, :tour_locations, force_non_association_create: true, wrap_object: Proc.new {|tour_location| tour_location.build_location; tour_location }, render_options: {locals: { form_tour_id: @tour.id} }, partial: 'tour_location_full_fields', class: "btn btn-primary"
+          - else
+            .row
+              .col-md-12
+                %p= "To add stops to this tour, please select an area and save the record first."
+              
 
       .row
         .col-md-12

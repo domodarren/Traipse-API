@@ -1,0 +1,105 @@
+/**************** page_error ******************/
+
+$page_error_height: 374px; //estimated height of error content
+$page_error_min_height: $page_error_height + $logo_height + ($padding * 4); //plus body padding
+
+.page_error {
+	color: get_color(text);
+
+	background: get_color(primary) image-url('background_lighter.png') repeat 0px 0px;
+
+	.content {
+		text: {
+			align: center;
+		}
+	}
+
+	h1 {
+		font: {
+			size: 300%;
+		}
+		text: {
+			transform: uppercase;
+		}
+
+		& + h2,
+		& + h3,
+		& + h4,
+		& + h5 {
+			margin: {
+				top: $padding / 5;
+			}
+		}
+
+		@include on_mobile() {
+			font: {
+				size: 220%;
+			}
+		}
+	}
+
+	.logo {
+		img {
+			max: {
+				width: 230px;
+			}
+
+			width: 100%;
+			height: auto;
+		}
+	}
+
+	.button {
+		margin: {
+			top: $padding * 1.5;
+		}
+	}
+
+	//tablet
+	@media (min-width: $tablet) and (min-height: $page_error_min_height) {
+		.container {
+			position: absolute; //make full screen
+			left: 0px;
+			right: 0px;
+			top: 0px;
+			bottom: 0px;
+			z-index: 100;
+		}
+
+		.content {
+			position: absolute;
+			left: $padding;
+			right: $padding;
+			top: 50%;
+			z-index: 100;
+
+			margin: {
+				top: -($page_error_height / 2); //estimated height of error content
+			}
+		}
+
+		.footer_logo {
+			position: absolute;
+			left: 50%;
+			bottom: $padding;
+			z-index: 100;
+
+			margin: {
+				left: -($logo_width / 2); //logo width
+			}
+		}
+	}
+
+	//not tablet height
+	@media (max-width: $tablet - 1), (max-height: $page_error_min_height - 1) {
+		.footer_logo {
+			margin: {
+				top: $padding * 3;
+			}
+
+			text: {
+				align: center;
+			}
+		}
+	}
+}

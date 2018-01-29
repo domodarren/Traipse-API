@@ -1,0 +1,119 @@
+/**************** list ******************/
+
+.list {
+	ul {
+		margin: {
+			top: $padding / 2;
+		}
+
+		li {
+			position: relative;
+
+			& + li {
+				margin: {
+					top: $padding / 2;
+				}
+			}
+		}
+	}
+
+	a {
+		display: block;
+		color: get_color(text);
+		font-size: 90%;
+
+		@include on_desktop() {
+			&:hover {
+				color: get_color(primary);
+			}
+		}
+	}
+
+	.list_title {
+		font: {
+			family: $font_family_header;
+			size: 130%;
+		}
+		line: {
+			height: 120%;
+		}
+	}
+
+	.list_info {
+		line: {
+			height: 120%;
+		}
+
+		@include opacity(50);
+	}
+
+	&.locations {
+		.icon {
+			margin: {
+				top: 2px !important; //offset location icon just a bit
+			}
+		}
+	}
+
+	&.leaderboards {
+		.icon {
+			margin: {
+				top: -4px !important;
+			}
+		}
+	}
+
+	@include on_desktop() {
+		.icon {
+			position: absolute;
+			left: -($icon_size + 8px);
+			top: 50%;
+			z-index: 100;
+
+			margin: {
+				top: -($icon_size / 2);
+			}
+		}
+
+		&.leaderboards,
+		&.locations,
+		&.tours {
+			.icon {
+				top: 0px;
+
+				margin: {
+					top: 0px;
+				}
+			}
+		}
+	}
+
+	@include not_desktop() {
+		ul {
+			li {
+				margin: {
+					top: ($padding * .75) !important;
+				}
+			}
+		}
+
+		&.leaderboards,
+		&.locations,
+		&.tours { //only these since they have icons
+			.list_title,
+			.list_info {
+				padding: {
+					left: 30px;
+				}
+
+				.icon {
+					position: absolute;
+					left: 0px;
+					top: -2px;
+					z-index: 100;
+
+				}
+			}
+		}
+	}
+}

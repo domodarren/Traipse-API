@@ -1,0 +1,106 @@
+/**************** slideshow ******************/
+
+$slideshow_width: 1200px;
+$slideshow_height: 800px;
+
+.slideshow {
+	position: fixed;
+	left: 0px;
+	right: 0px;
+	top: 0px;
+	bottom: 0px;
+	z-index: 5000;
+
+	background: {
+		color: rgba(get_color(primary), .85);
+	}
+
+	ul {
+		position: relative;
+
+		margin: 0px;
+		padding: {
+			bottom: 100% * ($slideshow_height / $slideshow_width);
+		}
+
+		li {
+			position: absolute;
+			left: 0px;
+			right: 0px;
+			top: 0px;
+			bottom: 0px;
+			z-index: 50;
+
+			background: {
+				color: transparent;
+				repeat: no-repeat;
+				position: center;
+			}
+
+			-webkit-background-size: cover;
+			-moz-background-size: cover;
+			-o-background-size: cover;
+			background-size: cover;
+		}
+	}
+
+/*
+	position: relative;
+
+	background: {
+		color: darken(get_color(background), 5%);
+	}
+
+	margin: {
+		right: -($padding);
+		left: -($padding);
+	}
+
+	ul {
+		position: relative;
+
+		margin: 0px;
+		padding: {
+			bottom: 100% * ($slideshow_height / $slideshow_width);
+		}
+
+		&:after {
+			content: '';
+			position: absolute;
+			left: $padding * .75;
+			bottom: $padding * .75;
+			z-index: 1000; //over all of the slides
+
+			width: 230px;
+			height: 195px;
+
+			background: transparent url('#{$site_path}images/logo_traipse_mark.png') no-repeat left bottom;
+			background: {
+				size: 50% 50%;
+			}
+
+			@include opacity(30);
+		}
+
+		li {
+			position: absolute;
+			left: 0px;
+			right: 0px;
+			top: 0px;
+			bottom: 0px;
+			z-index: 50;
+
+			background: {
+				color: transparent;
+				repeat: no-repeat;
+				position: center;
+			}
+
+			-webkit-background-size: cover;
+			-moz-background-size: cover;
+			-o-background-size: cover;
+			background-size: cover;
+		}
+	}
+*/
+}

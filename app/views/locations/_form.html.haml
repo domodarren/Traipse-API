@@ -7,14 +7,18 @@
     var handler = Gmaps.build('Google');
     handler.buildMap({
       internal: {id: 'location_map'},
-      provider: {zoom:  17, center: { lat: #{@location.lat}, lng: #{@location.lng }}}},
-      function(){
-        var markers = handler.addMarkers([
-          #{ location_map_marker(@location) }
-        ]);
-  
-        handler.bounds.extendWith(markers);
-      });
+      provider: {zoom: #{@location.lat ? 17 : 6 }, center: { lat: #{@location.lat ? @location.lat : 38.14852469}, lng: #{@location.lng ? @location.lng : -79.0724707}}},
+      function() {
+        if ( #{!@location.lat.blank?} ) {
+          var markers = handler.addMarkers([
+            #{ location_map_marker(@location) }
+          ]);
+    
+          handler.bounds.extendWith(markers);
+        }
+      }
+      
+    });
   });
   
 
@@ -25,140 +29,153 @@
       - if @location.errors.any?
         .col-md-4.col-md-offset-4
           #error_explanation
-            %h2= "#{pluralize(@location.errors.count, "error")} prohibited this location from being saved:"
+            %h2= "#{pluralize(@location.errors.count, "error")} prohibited this stop from being saved:"
             %ul
               - @location.errors.full_messages.each do |msg|
                 %li= msg
 
-      .table-container
-        %h4.table-header Location Details
-        %table.table
-          .table-body
-            .row
-              .col-md-6
+      #location_details_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#location_details_container", "href" => "#location_details_collapse"} Stop Details
+          = link_to "#", class: "edit-link", onclick: "$('#" + f.options[:html][:id] + "').submit()" do
+            %i.glyphicon.glyphicon-floppy-save
+        #location_details_collapse.table-body.collapse.in
+          .row
+            .col-md-6
+              .form-group
+                = f.label :name
+                = f.text_field :name, class: "form-control"
+            .col-md-2
+              .form-group
+                = f.label :lat
+                = f.number_field :lat, class: "form-control", step: 'any'
+            .col-md-2
+              .form-group
+                = f.label :lng
+                = f.number_field :lng, class: "form-control", step: 'any'
+            .col-md-2
+              .form-group
+                = f.label :disabled
+                %br
+                = f.check_box :disabled
+          .row
+            .col-md-6
+              .form-group
+                = f.label :address
+                = f.text_field :address, class: "form-control"
+            .col-md-2
+              .form-group
+                = f.label :geofence_meters
+                = f.number_field :geofence, class: "form-control"
+            .col-md-2
+              - if @admin_rights == "traipse_admin" || @admin_rights == "area_admin" 
                 .form-group
-                  = f.label :name
-                  = f.text_field :name, class: "form-control"
-              .col-md-2
-                .form-group
-                  = f.label :lat
-                  = f.number_field :lat, class: "form-control", step: 'any'
-              .col-md-2
-                .form-group
-                  = f.label :lng
-                  = f.number_field :lng, class: "form-control", step: 'any'
-              - if current_user.admin && current_user.traipse_admin
-                .col-md-1
-                  .form-group
-                    = f.label :approved
-                    %br
-                    = f.check_box :approved
-                .col-md-1
-                  .form-group
-                    = f.label :disabled
-                    %br
-                    = f.check_box :disabled
-              - else
-                .col-md-1
-                  .form-group
-                    = f.label :approved
-                    %br
-                    = f.check_box :approved, :disabled => true
-                .col-md-1
-                  .form-group
-                    = f.label :disabled
-                    %br
-                    = f.check_box :disabled, :disabled => true
-
-            .row
-              .col-md-6
-                .form-group
-                  = f.label :address
-                  = f.text_field :address, class: "form-control"
-              .col-md-2
-                .form-group
-                  = f.label :geofence_meters
-                  = f.number_field :geofence, class: "form-control"
-              .col-md-2
-                .form-group
-                  = f.label :difficulty
-                  = f.number_field :difficulty, class: "form-control"
-              .col-md-2
-                .form-group
-                  = f.label :Reward_points
+                  = f.label :reward_points
                   = f.number_field :reward_points, class: "form-control", step: 1
-            .row
-              .col-md-6
+              - else
                 .form-group
-                  = f.label :description
-                  = f.text_area :description, class: "form-control textarea", rows: 4
-              .col-md-6
-                .form-group
-                  = f.label :notes
-                  = f.text_area :notes, class: "form-control textarea", rows: 4
-            .row  
-              .col-md-2
-                .form-group
-                  = f.label :picture, style: "margin-bottom:10px"
-                  %br
-                  - if @location.picture?
-                    = image_tag @location.picture.url(:thumb)
-                  %br
-                  = f.file_field :picture
-              .col-md-2
-                .form-group
-                  = f.label :completed_picture, style: "margin-bottom:10px"
-                  %br
-                  - if @location.completed_picture?
-                    = image_tag @location.completed_picture.url(:thumb)
-                  %br
-                  = f.file_field :completed_picture
-              .col-md-2
-                .form-group
-                  = f.label :Narration_audio, style: "margin-bottom:10px"
-                  %br
-                  - if @location.audio?
-                    = audio_tag @location.audio.url()
-                  %br
-                  = f.file_field :audio
-              .col-md-2
-                .form-group
-                  = f.label 'Narration Vimeo ID'
-                  = f.text_field :vimeo, class: "form-control"
-              .col-md-4
-                .form-group
-                  = f.label :tweet
-                  = f.text_field :twitter, class: "form-control"
+                  = f.label :reward_points
+                  = f.number_field :reward_points, class: "form-control", step: 1, disabled: true
             
+          .row
+            .col-md-6
+              .form-group
+                = f.label :description
+                = f.text_area :description, class: "form-control textarea", rows: 5
+              .form-group
+                = f.label :tweet
+                = f.text_field :twitter, class: "form-control"
+            .col-md-3
+              .form-group
+                = f.label :picture, style: "margin-bottom:10px"
+                - if @location.picture?
+                  = image_tag @location.picture.url(:medium), class: "form-image"
+                  .form-group
+                    = f.label :remove_picture
+                    = f.check_box :remove_picture
+                - else
+                  = f.file_field :picture
+            .col-md-3
+              .form-group
+                = f.label :completed_picture, style: "margin-bottom:10px"
+                %br
+                - if @location.completed_picture?
+                  = image_tag @location.completed_picture.url(:medium), class: "form-image"
+                  .form-group
+                    = f.label :remove_completed_picture
+                    = f.check_box :remove_completed_picture
+                - else
+                  = f.file_field :completed_picture
+          .row  
+            .col-md-6
+              .form-group
+                = f.label :notes
+                = f.text_area :notes, class: "form-control textarea", rows: 4
+            
+            .col-md-3
+              .form-group
+                = f.label :Narration_audio, style: "margin-bottom:10px"
+                %br
+                - if @location.audio?
+                  = audio_tag(@location.audio.url(), autoplay: false, controls: true, class: "audio_player")
+                  .form-group
+                    = f.label :remove_audio
+                    = f.check_box :remove_audio
+                - else
+                  = f.file_field :audio
+            .col-md-3
+              .form-group
+                = f.label 'Narration Youtube ID'
+                = f.text_field :youtube, class: "form-control"
+            
+          - if f.object.lat && f.object.lng
+            %br
             .row
               .col-md-12
-                %br
                 #location_map
 
-      
-      %br
-      %br
-      .table-container{ id: "gallery_form"}
-        %h4.table-header Location Image Gallery
-        %table.table
-          .table-body
-            #location-gallery
-              = f.fields_for :gallery_images, f.object.gallery_images do |gimage|
-                = render 'gallery_image_fields', f: gimage
-              .links
-                = link_to_add_association 'Add Gallery Image', f, :gallery_images, class: "btn btn-primary"
 
-      %br
-      %br
-      .table-container{ id: "avail_form"}
-        %h4.table-header Location Availability
-        %table.table
-          .table-body
-            #location-availability
-              = f.fields_for :availabilities, f.object.availabilities.order(:week_day, :start_time) do |availability|
-                = render 'availability_fields', f: availability
-              .links
-                = link_to_add_association 'Add Availability', f, :availabilities, class: "btn btn-primary"
+      #areas_copntainer.table-container{ id: "traipse_areas"}      
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#areas_copntainer", "href" => "#areas_collapse"} Traipse Areas
+          = link_to "#", class: "edit-link", onclick: "$('#" + f.options[:html][:id] + "').submit()" do
+            %i.glyphicon.glyphicon-floppy-save
+        #areas_collapse.table-body.collapse.in
+          #traipse-areas
+            - if @location.area_ids.length > 0
+              = f.fields_for :area_locations, f.object.area_locations do |aloc|
+                = render 'area_location_fields', f: aloc
+            - else
+              .row
+                .nested-fields
+                  .col-md-10
+                    = "<none found>"
+  
+
+      #add_images_container.table-container{ id: "gallery_form"}
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#add_images_container", "href" => "#add_images_collapse"} Additional gallery images
+          = link_to "#", class: "edit-link", onclick: "$('#" + f.options[:html][:id] + "').submit()" do
+            %i.glyphicon.glyphicon-floppy-save
+        #add_images_collapse.table-body.collapse.in
+          #location-gallery
+            = f.fields_for :gallery_images, f.object.gallery_images do |gimage|
+              = render 'gallery_image_fields', f: gimage
+            .links
+              = link_to_add_association 'Add Gallery Image', f, :gallery_images, class: "btn btn-primary"
+
+
+      #avail_container.table-container{ id: "avail_form"}
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#avail_container", "href" => "#avail_collapse"} Stop Availability
+          = link_to "#", class: "edit-link", onclick: "$('#" + f.options[:html][:id] + "').submit()" do
+            %i.glyphicon.glyphicon-floppy-save
+        #avail_collapse.table-body.collapse.in
+          #location-availability
+            = f.fields_for :availabilities, f.object.availabilities.order(:week_day, :start_time) do |availability|
+              = render 'availability_fields', f: availability
+            .links
+              = link_to_add_association 'Add Availability', f, :availabilities, class: "btn btn-primary"
 
 
       :javascript
@@ -182,21 +199,21 @@
           curr.find(".form-group:eq(2) input").val(prev_end);
         });
 
-      %br
-      %br
-      .table-container
-        %h4.table-header Location Challenges
-        %table.table
-          .table-body
-            #location-challenges
-              = f.fields_for :location_challenges do |challenge|
-                = render 'location_challenge_fields', f: challenge
-              .links
-                = link_to_add_association 'Add Challenge', f, :location_challenges, class: "btn btn-primary"
+
+      #challenge_container.table-container
+        %h4.table-header
+          %a{:class => "collapse-toggle", "data-toggle" => "collapse", "data-parent" => "#challenge_container", "href" => "#challenge_collapse"} Stop Challenges
+          = link_to "#", class: "edit-link", onclick: "$('#" + f.options[:html][:id] + "').submit()" do
+            %i.glyphicon.glyphicon-floppy-save
+        #challenge_collapse.table-body.collapse.in
+          #location-challenges
+            = f.fields_for :location_challenges do |challenge|
+              = render 'location_challenge_fields', f: challenge
+            .links
+              = link_to_add_association 'Add Challenge', f, :location_challenges, class: "btn btn-primary"
 
 
-      %br
-      %br
+
       .row
         .col-md-12
           .actions

@@ -1,10 +1,10 @@
-- if user_signed_in? && !current_user.admin
+- if user_signed_in? && !current_user.traipse_admin
   .main-header
     .container
       .row
         .col-md-8.col-md-offset-2
           %h5 Your
-          %h3 Locations
+          %h3 Stops
         .col-md-2
           = link_to new_location_path do
             %i.glyphicon.glyphicon-plus
@@ -19,8 +19,6 @@
               %th Description
               %th Has Challenge?
               %th Address
-              %th Difficulty
-              %th Approved?
               %th Disabled
               %th Notes
           %tbody
@@ -33,13 +31,6 @@
                 - else
                   %td Yes
                 %td= location.address
-                %td= "#{location.difficulty}/5"
-                - if location.approved
-                  %td
-                    %i.glyphicon.glyphicon-ok
-                - else
-                  %td
-                    %i.glyphicon.glyphicon-remove
                 - if location.disabled
                   %td
                     %i.glyphicon.glyphicon-remove
@@ -51,13 +42,13 @@
 
 
 
-- if user_signed_in? && current_user.admin
+- if user_signed_in? && current_user.traipse_admin
   .main-header
     .container
       .row
         .col-md-8.col-md-offset-2
           %h5 All
-          %h3 Locations
+          %h3 Stops
         .col-md-2
           = link_to new_location_path do
             %i.glyphicon.glyphicon-plus
@@ -78,8 +69,6 @@
               %th Description
               %th Has Challenge?
               %th Address
-              %th= sortable "difficulty", "Difficulty"
-              %th= sortable "approved", "Approved"
               %th= sortable "reward_points", "Reward Points"
               %th= sortable "disabled", "Disabled"
               %th Notes
@@ -98,13 +87,6 @@
                   %td
                     %i.glyphicon.glyphicon-ok
                 %td= location.address
-                %td= "#{location.difficulty}/5"
-                - if location.approved
-                  %td
-                    %i.glyphicon.glyphicon-ok
-                - else
-                  %td
-                    %i.glyphicon.glyphicon-remove
                 %td= location.reward_points
                 - if location.disabled
                   %td

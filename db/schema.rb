@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20171018224800) do
+ActiveRecord::Schema.define(version: 20171222161513) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -25,8 +25,17 @@ ActiveRecord::Schema.define(version: 20171018224800) do
     t.integer "solution_id"
     t.index ["challenge_id"], name: "index_answers_on_challenge_id"
     t.index ["correct"], name: "index_answers_on_correct"
+    t.index ["created_at"], name: "index_answers_on_created_at"
     t.index ["solution_id"], name: "index_answers_on_solution_id"
+    t.index ["updated_at"], name: "index_answers_on_updated_at"
     t.index ["user_id"], name: "index_answers_on_user_id"
+  end
+
+  create_table "area_admins", force: :cascade do |t|
+    t.bigint "user_id"
+    t.bigint "area_id"
+    t.index ["area_id"], name: "index_area_admins_on_area_id"
+    t.index ["user_id"], name: "index_area_admins_on_user_id"
   end
 
   create_table "area_locations", id: :serial, force: :cascade do |t|
@@ -34,6 +43,8 @@ ActiveRecord::Schema.define(version: 20171018224800) do
     t.integer "location_id"
     t.datetime "created_at"
     t.datetime "updated_at"
+    t.boolean "approved", default: false
+    t.boolean "included", default: true
     t.index ["area_id"], name: "index_area_locations_on_area_id"
     t.index ["location_id"], name: "index_area_locations_on_location_id"
   end
@@ -64,12 +75,27 @@ ActiveRecord::Schema.define(version: 20171018224800) do
     t.index ["location_id"], name: "index_availabilities_on_location_id"
   end
 
+  create_table "categories", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "challenge_categories", force: :cascade do |t|
+    t.bigint "challenge_id"
+    t.bigint "category_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["category_id"], name: "index_challenge_categories_on_category_id"
+    t.index ["challenge_id"], name: "index_challenge_categories_on_challenge_id"
+  end
+
   create_table "challenges", id: :serial, force: :cascade do |t|
     t.text "question"
     t.datetime "created_at"
     t.datetime "updated_at"
     t.text "success_text"
-    t.integer "difficulty"
+    t.integer "difficulty", default: 1, null: false
     t.boolean "disabled", default: false, null: false
     t.string "challenge_type", default: "text", null: false
     t.string "image_file_name"
@@ -79,8 +105,38 @@ ActiveRecord::Schema.define(version: 20171018224800) do
     t.string "audio_content_type"
     t.integer "audio_file_size"
     t.datetime "audio_updated_at"
-    t.string "vimeo"
+    t.string "youtube"
+    t.boolean "custom", default: false
+    t.boolean "interior"
+    t.bigint "area_id"
+    t.index ["area_id"], name: "index_challenges_on_area_id"
+    t.index ["custom"], name: "index_challenges_on_custom"
     t.index ["disabled"], name: "index_challenges_on_disabled"
+    t.index ["interior"], name: "index_challenges_on_interior"
+  end
+
+  create_table "custom_traipse_locations", force: :cascade do |t|
+    t.bigint "custom_traipse_id"
+    t.bigint "location_id"
+    t.integer "order"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["custom_traipse_id"], name: "index_custom_traipse_locations_on_custom_traipse_id"
+    t.index ["location_id"], name: "index_custom_traipse_locations_on_location_id"
+  end
+
+  create_table "custom_traipses", force: :cascade do |t|
+    t.string "name"
+    t.string "description"
+    t.bigint "area_id"
+    t.bigint "user_id"
+    t.boolean "shared"
+    t.bigint "challenge_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["area_id"], name: "index_custom_traipses_on_area_id"
+    t.index ["challenge_id"], name: "index_custom_traipses_on_challenge_id"
+    t.index ["user_id"], name: "index_custom_traipses_on_user_id"
   end
 
   create_table "gallery_images", id: :serial, force: :cascade do |t|
@@ -93,6 +149,26 @@ ActiveRecord::Schema.define(version: 20171018224800) do
     t.index ["location_id"], name: "index_gallery_images_on_location_id"
   end
 
+  create_table "geofenced_notifications", force: :cascade do |t|
+    t.bigint "area_id"
+    t.bigint "location_id"
+    t.string "title"
+    t.string "body"
+    t.string "url"
+    t.integer "geofence", default: 75, null: false
+    t.boolean "disabled", default: false
+    t.datetime "start"
+    t.datetime "end"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "image_file_name"
+    t.string "image_content_type"
+    t.integer "image_file_size"
+    t.datetime "image_updated_at"
+    t.index ["area_id"], name: "index_geofenced_notifications_on_area_id"
+    t.index ["location_id"], name: "index_geofenced_notifications_on_location_id"
+  end
+
   create_table "hints", id: :serial, force: :cascade do |t|
     t.integer "challenge_id"
     t.text "body"
@@ -103,6 +179,11 @@ ActiveRecord::Schema.define(version: 20171018224800) do
     t.string "image_content_type"
     t.integer "image_file_size"
     t.integer "order", default: 99999
+    t.string "audio_file_name"
+    t.string "audio_content_type"
+    t.integer "audio_file_size"
+    t.datetime "audio_updated_at"
+    t.string "youtube"
     t.index ["bonus"], name: "index_hints_on_bonus"
     t.index ["challenge_id"], name: "index_hints_on_challenge_id"
   end
@@ -133,7 +214,6 @@ ActiveRecord::Schema.define(version: 20171018224800) do
     t.string "name", limit: 255
     t.text "description"
     t.text "notes"
-    t.integer "difficulty"
     t.integer "tour_id"
     t.datetime "created_at"
     t.datetime "updated_at"
@@ -141,7 +221,6 @@ ActiveRecord::Schema.define(version: 20171018224800) do
     t.string "picture_content_type", limit: 255
     t.integer "picture_file_size"
     t.datetime "picture_updated_at"
-    t.boolean "start", default: false
     t.integer "position"
     t.string "twitter", limit: 255
     t.string "completed_picture_file_name", limit: 255
@@ -149,7 +228,6 @@ ActiveRecord::Schema.define(version: 20171018224800) do
     t.integer "completed_picture_file_size"
     t.datetime "completed_picture_updated_at"
     t.integer "user_id"
-    t.boolean "approved", default: false
     t.boolean "disabled", default: false, null: false
     t.integer "reward_points", default: 0
     t.integer "geofence", default: 0
@@ -157,12 +235,11 @@ ActiveRecord::Schema.define(version: 20171018224800) do
     t.string "audio_content_type"
     t.integer "audio_file_size"
     t.datetime "audio_updated_at"
-    t.string "vimeo"
-    t.index ["approved"], name: "index_locations_on_approved"
+    t.string "youtube"
+    t.boolean "user_created", default: false, null: false
     t.index ["disabled"], name: "index_locations_on_disabled"
     t.index ["lat"], name: "index_locations_on_lat"
     t.index ["lng"], name: "index_locations_on_lng"
-    t.index ["start"], name: "index_locations_on_start"
     t.index ["tour_id"], name: "index_locations_on_tour_id"
     t.index ["user_id"], name: "index_locations_on_user_id"
   end
@@ -174,6 +251,34 @@ ActiveRecord::Schema.define(version: 20171018224800) do
     t.index ["user_id"], name: "index_locations_users_on_user_id"
   end
 
+  create_table "push_notification_instances", force: :cascade do |t|
+    t.bigint "push_notification_id"
+    t.bigint "user_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "read"
+    t.index ["push_notification_id"], name: "index_push_notification_instances_on_push_notification_id"
+    t.index ["user_id"], name: "index_push_notification_instances_on_user_id"
+  end
+
+  create_table "push_notifications", force: :cascade do |t|
+    t.bigint "area_id"
+    t.string "title"
+    t.string "body"
+    t.string "url"
+    t.integer "activity_threshold_days"
+    t.boolean "disabled"
+    t.datetime "sendat"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "image_file_name"
+    t.string "image_content_type"
+    t.integer "image_file_size"
+    t.datetime "image_updated_at"
+    t.datetime "pushedat"
+    t.index ["area_id"], name: "index_push_notifications_on_area_id"
+  end
+
   create_table "ratings", id: :serial, force: :cascade do |t|
     t.integer "rateable_id"
     t.string "rateable_type", limit: 255
@@ -183,6 +288,23 @@ ActiveRecord::Schema.define(version: 20171018224800) do
     t.datetime "updated_at"
     t.index ["rateable_id", "rateable_type"], name: "index_ratings_on_rateable_id_and_rateable_type"
     t.index ["user_id"], name: "index_ratings_on_user_id"
+  end
+
+  create_table "social_shares", force: :cascade do |t|
+    t.bigint "area_id"
+    t.bigint "location_id"
+    t.bigint "user_id"
+    t.bigint "tour_id"
+    t.integer "reward_points"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "custom_traipse_id"
+    t.string "share_type"
+    t.index ["area_id"], name: "index_social_shares_on_area_id"
+    t.index ["custom_traipse_id"], name: "index_social_shares_on_custom_traipse_id"
+    t.index ["location_id"], name: "index_social_shares_on_location_id"
+    t.index ["tour_id"], name: "index_social_shares_on_tour_id"
+    t.index ["user_id"], name: "index_social_shares_on_user_id"
   end
 
   create_table "solutions", id: :serial, force: :cascade do |t|
@@ -227,8 +349,6 @@ ActiveRecord::Schema.define(version: 20171018224800) do
     t.string "picture_content_type", limit: 255
     t.integer "picture_file_size"
     t.datetime "picture_updated_at"
-    t.boolean "active", default: true
-    t.integer "start"
     t.integer "area_id"
     t.string "twitter", limit: 255
     t.string "sponsor_splash_picture_file_name", limit: 255
@@ -245,7 +365,11 @@ ActiveRecord::Schema.define(version: 20171018224800) do
     t.string "sponsor_text_color", limit: 255
     t.integer "reward_points", default: 0
     t.string "sponsor_url"
-    t.index ["active"], name: "index_tours_on_active"
+    t.bigint "user_id"
+    t.boolean "approved", default: false
+    t.boolean "disabled", default: false
+    t.boolean "user_created", default: false, null: false
+    t.index ["user_id"], name: "index_tours_on_user_id"
   end
 
   create_table "tours_users", id: :serial, force: :cascade do |t|
@@ -296,8 +420,28 @@ ActiveRecord::Schema.define(version: 20171018224800) do
     t.integer "total_points", default: 0
     t.string "provider", limit: 255
     t.string "uid", limit: 255
+    t.string "device_token"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "challenge_categories", "categories"
+  add_foreign_key "challenge_categories", "challenges"
+  add_foreign_key "challenges", "areas"
+  add_foreign_key "custom_traipse_locations", "custom_traipses"
+  add_foreign_key "custom_traipse_locations", "locations"
+  add_foreign_key "custom_traipses", "areas"
+  add_foreign_key "custom_traipses", "challenges"
+  add_foreign_key "custom_traipses", "users"
+  add_foreign_key "geofenced_notifications", "areas"
+  add_foreign_key "geofenced_notifications", "locations"
+  add_foreign_key "push_notification_instances", "push_notifications"
+  add_foreign_key "push_notification_instances", "users"
+  add_foreign_key "push_notifications", "areas"
+  add_foreign_key "social_shares", "areas"
+  add_foreign_key "social_shares", "custom_traipses"
+  add_foreign_key "social_shares", "locations"
+  add_foreign_key "social_shares", "tours"
+  add_foreign_key "social_shares", "users"
+  add_foreign_key "tours", "users"
 end

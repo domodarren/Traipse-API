@@ -1,0 +1,44 @@
+.footer
+  .container
+    .content
+      .footer_logo
+        = image_tag 'logo_traipse.png', :alt => 'Traipse'
+      %p
+        Explore streetscapes, historic landmarks, and locally owned businesses while challenging your brain with fun puzzles and clues. Get more info at
+        %a{href: "http://www.traipse.co/", target: "_blank"} www.traipse.co
+        or
+        %a{href: "https://www.traipse.co/getintouch", target: "_blank"} 
+          contact us by email
+        
+:javascript
+  setTimeout(function(){var a=document.createElement("script");
+  var b=document.getElementsByTagName("script")[0];
+  a.src=document.location.protocol+"//script.crazyegg.com/pages/scripts/0034/4483.js?"+Math.floor(new Date().getTime()/3600000);
+  a.async=true;a.type="text/javascript";b.parentNode.insertBefore(a,b)}, 1);
+  
+:javascript
+  window.fbAsyncInit = function() {
+    FB.init({
+      appId            : '295114874186367',
+      autoLogAppEvents : true,
+      xfbml            : true,
+      version          : 'v2.11'
+    });
+  };
+
+  (function(d, s, id){
+     var js, fjs = d.getElementsByTagName(s)[0];
+     if (d.getElementById(id)) {return;}
+     js = d.createElement(s); js.id = id;
+     js.src = "https://connect.facebook.net/en_US/sdk.js";
+     fjs.parentNode.insertBefore(js, fjs);
+   }(document, 'script', 'facebook-jssdk'));
+   
+:javascript
+  document.getElementById('shareBtn').onclick = function() {
+    FB.ui({
+      method: 'share',
+      display: 'popup',
+      href: window.location.href,
+    }, function(response){});
+  }

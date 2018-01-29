@@ -1,0 +1,33 @@
+.main-header
+  .container
+    .row
+      .col-md-8.col-md-offset-2
+        %h5 All
+        %h3 Traipse Challenge Categories
+      .col-md-2
+        = link_to new_category_path do
+          %i.glyphicon.glyphicon-plus
+
+
+.main-content
+  .container
+    .row
+      %table.table
+        %thead
+          %tr
+            %th ID
+            %th Name
+            %th Number of challenges
+            %th
+        %tbody
+          - @categories.each do |category|
+            %tr
+              %td= category.id
+              %td= category.name
+              %td= category.challenges.size
+              %td
+                = link_to 'View', category
+                = link_to 'Edit', edit_category_path(category)
+                = link_to 'Delete', category, :method => :delete, :data => { :confirm => 'Are you sure?' }
+      .text-center
+        = will_paginate @categories

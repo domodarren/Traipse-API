@@ -32,6 +32,8 @@ gem 'gmaps4rails'
 gem 'underscore-rails'
 ## Dynamic nested forms
 gem "cocoon"
+## client-side autocomplete
+gem "select2-rails"
 
 # wysihtml5 for rich text editor
 gem "bootstrap-wysihtml5-rails"
@@ -42,12 +44,17 @@ gem 'bootstrap3-datetimepicker-rails'
 gem 'bootstrap-timepicker-rails-addon'
 
 gem "bootstrap-colorpicker-rails"
-
+gem "httparty"
+gem "googleauth"
+gem "non-stupid-digest-assets"
 
 # rails update
 gem 'responders'
 
 gem 'aws-sdk', '~> 2'
+
+gem 'axlsx', '2.1.0.pre'
+gem 'axlsx_rails'
 
 group :development do
   gem 'listen'

@@ -1,0 +1,11 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  custom_traipse: one
+  location: one
+  order: 1
+
+two:
+  custom_traipse: two
+  location: two
+  order: 1

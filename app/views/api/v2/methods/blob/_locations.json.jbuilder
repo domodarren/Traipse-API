@@ -1,15 +1,13 @@
-json.(location, :id, :name, :description, :address, :lat, :lng, :difficulty, :start, :twitter, :position, :reward_points, :geofence, :disabled)
+json.(location, :id, :name, :description, :address, :lat, :lng, :twitter, :position, :reward_points, :geofence, :user_created, :disabled)
+json.approved location.area_locations[0].approved?
 json.image mobile_url(location.picture.url(:large))
 json.completed_image mobile_url(location.completed_picture.url(:large))
-json.approved location.approved?
-json.(location, :id, :name, :description, :address, :lat, :lng, :difficulty, :start, :twitter, :position, :reward_points, :geofence, :disabled)
-json.image mobile_url(location.picture.url(:large))
 
 if location.audio?
-  json.audio = mobile_url(location.audio.url())
+  json.audio mobile_url(location.audio.url())
 end
-if location.vimeo?
-  json.vimeo location.vimeo
+if location.youtube?
+  json.youtube location.youtube
 end
 
 tmp = location.tour_locations.map(&:tour_id)
@@ -22,8 +20,7 @@ json.areas do
   json.array! tmp2
 end
 
-
-#if location.user_id && !User.find(location.user_id).admin
+#if location.user_id && !User.find(location.user_id).traipse_admin
 #  json.user_created true
 #else
 #  json.user_created false
@@ -44,13 +41,10 @@ end
 
 if location.gallery_images.loaded? && location.gallery_images.length > 0
   tmp = []
-  location.gallery_images.each{ |gimage| tmp.push(mobile_url(gimage.url(:large))) }
+  location.gallery_images.each{ |gimage| tmp.push(mobile_url(gimage.image.url(:large))) }
   
   json.gallery_images do
     json.array! tmp
   end
 end
 
-if !location.approved
-  json.approved location.approved?
-end

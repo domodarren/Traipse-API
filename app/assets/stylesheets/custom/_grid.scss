@@ -1,0 +1,232 @@
+/**************** grid ******************/
+
+$grid_columns: 24;
+$grid_padding: 0px; //$padding_small 1.5%;
+
+$grid_gutter_percentage: 0%;
+$grid_gutter_px: 20px;
+
+//always based on percentage as gutter_px is handled by border-left-width
+$grid_span_size: (100% - ($grid_gutter_percentage * ($grid_columns - 1))) / $grid_columns;
+
+
+/**************** mixins ******************/
+
+@mixin row($column_name:col) {
+	position: relative;
+
+	margin: {
+//		top: $padding;
+		bottom: $padding;
+	}
+
+	@include clearfix();
+
+	.#{$column_name}:first-child {
+		@include span_first();
+	}
+
+	@include on_desktop() {
+		//float: left;
+		//width: 100%;
+	}
+}
+
+@mixin column() {
+	position: relative;
+	float: left;
+
+	//prevent column from collapsing when empty
+	min: {
+		height: 1px;
+	}
+
+	margin: {
+		left: 2%;
+	}
+	padding: $grid_padding;
+
+	border: 0px solid rgba(0,0,0,0);
+
+	vertical-align: top;
+
+	strong {
+		color: lighten(get_color(text), 40%);
+
+		text: {
+			transform: none;
+		}
+	}
+
+	@include box-sizing(border-box);
+	@include background-clip(padding-box);
+}
+
+@mixin span($num) {
+	@if $num == 24 {
+		@include span_first();
+		width: 100%;
+	} @else {
+		width: ($grid_span_size * $num) + ($grid_gutter_percentage * ($num - 1));
+
+		margin: {
+			left: $grid_gutter_percentage;
+		}
+
+		@if $num == 1 {
+			font: {
+				size: 80%;
+			}
+		}
+
+		//no longer adding space between columns, if that is needed, apply that to the content inside
+		border-left-width: $grid_gutter_px;
+	}
+
+	@include not_desktop() {
+		clear: left;
+		float: none;
+		width: auto;
+
+		margin: {
+			left: 0px;
+		}
+		padding: 0px;
+
+		border-left-width: 0px;
+
+		&.center,
+		&.right {
+			text: {
+				align: left;
+			}
+		}
+	}
+}
+
+//first column
+@mixin span_first() {
+	margin: {
+		left: 0px;
+	}
+
+	border-left-width: 0px;
+}
+
+
+/**************** commonly used row/column classes ******************/
+
+.row {
+	@include row();
+}
+
+.col {
+	@include column();
+}
+
+@for $i from 1 through $grid_columns {
+	.span_#{$i} {
+		@include span($i);
+	}
+}
+
+
+/**************** grid ******************/
+
+.grid {
+	margin: 0px;
+	padding: 0px;
+
+	font: {
+		size: 90%;
+	}
+
+	@include clearfix();
+
+	> li {
+		@include row();
+
+		color: lighten(get_color(text), 30%);
+
+		margin: 0px;
+
+		.col {
+			padding: ($padding / 5) ($padding / 4);
+			border-left-width: 0px !important;
+		}
+
+		&:nth-child(even) {
+			background: {
+				color: darken(get_color(background), 2%);
+			}
+		}
+
+		&.active {
+			background: {
+				color: darken(get_color(background), 10%);
+			}
+		}
+
+		&.header {
+			color: darken(get_color(text), 20%);
+			background: {
+				color: get_color(dark_grey);
+			}
+
+			margin: {
+				bottom: $padding / 5;
+			}
+			padding: {
+				top: $padding_small;
+			}
+
+			font: {
+				size: 90%;
+			}
+			text: {
+				transform: uppercase;
+			}
+
+			border: {
+				bottom: 2px solid darken(get_color(dark_grey), 2%);
+			}
+
+			.active {
+				color: lighten(get_color(text), 30%);
+
+				a {
+					color: lighten(get_color(text), 30%);
+//					background-color: darken(get_color(dark_grey), 2%);
+				}
+			}
+
+			a {
+				display: block;
+				height: 100%;
+
+				color: darken(get_color(text), 20%);
+
+				margin: ($padding / -5) ($padding / -4);
+				padding: ($padding / 5) ($padding / 4);
+
+				&:hover {
+					color: lighten(get_color(text), 30%);
+				}
+			}
+		}
+	}
+
+	@include not_desktop() {
+		li {
+			.col {
+				padding: 0px;
+			}
+
+			&.header {
+				.col {
+					display: none;
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,19 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  area: one
+  title: MyString
+  body: MyString
+  url: MyString
+  disabled: false
+  sendat: 2017-11-06 17:56:20
+  sent: false
+
+two:
+  area: two
+  title: MyString
+  body: MyString
+  url: MyString
+  disabled: false
+  sendat: 2017-11-06 17:56:20
+  sent: false

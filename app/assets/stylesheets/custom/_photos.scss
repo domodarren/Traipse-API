@@ -1,0 +1,64 @@
+/**************** photos ******************/
+
+$photos_width: 90px;
+$photos_height: 60px;
+
+.photos {
+	@include not_desktop() {
+		text: {
+			align: center;
+		}
+	}
+
+	ul {
+		margin: 0px;
+
+		min: {
+			height: $photos_height + ($padding / 2); //height + padding
+		}
+
+		@include clearfix();
+
+		@include not_desktop() {
+			display: inline-block;
+		}
+
+		li {
+			float: left;
+			cursor: pointer;
+
+			width: $photos_width;
+			height: $photos_height;
+
+			background: {
+				color: darken(get_color(background), 5%);
+				repeat: no-repeat;
+				position: center;
+			}
+
+			-webkit-background-size: cover;
+			-moz-background-size: cover;
+			-o-background-size: cover;
+			background-size: cover;
+
+			margin: {
+				right: $padding / 5;
+				bottom: $padding / 5;
+			}
+
+			@include on_desktop() {
+				margin: {
+					top: -($padding);
+				}
+
+				@include transition(#{margin-top .2s ease-in-out});
+
+				&:hover {
+					margin: {
+						top: 0px;
+					}
+				}
+			}
+		}
+	}
+}

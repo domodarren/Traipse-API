@@ -2,7 +2,7 @@
   .container
     .row
       .col-md-8.col-md-offset-2
-        %h5 All
+        %h5 Custom Traipse
         %h3 Challenges
       .col-md-2
         = link_to new_challenge_path do
@@ -25,6 +25,7 @@
             %th Hint?
             %th Success Text
             %th Difficulty
+            %th Categories
             %th Disabled
             %th Actions
         %tbody
@@ -41,6 +42,9 @@
                   %i.glyphicon.glyphicon-remove
               %td= raw(challenge.success_text)
               %td= "#{challenge.difficulty}/5"
+              %td 
+                - challenge.categories.each do |cat|
+                  %span.badge.badge-secondary= cat.name
               - if challenge.disabled
                 %td
                   %i.glyphicon.glyphicon-remove

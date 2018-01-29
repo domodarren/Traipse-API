@@ -1,0 +1,18 @@
+.row
+  .nested-fields
+    .col-md-6
+      = f.collection_select :area_id, Area.all.order(name: :asc), :id, :name, {prompt: 'Please select an area'}, {class: 'form-control'}
+    .col-md-3
+    .col-md-1
+      - if !(f.object.nil? || f.object.area.nil? || f.object.area.id.nil?)
+        .text-center
+          = link_to 'Show', f.object.area, :target => "_blank"
+    .col-md-1
+      - if !(f.object.nil? || f.object.area.nil? || f.object.area.id.nil?)
+        .text-center
+          = link_to 'Edit', edit_area_path(f.object.area.id), :target => "_blank"
+    .col-md-1
+      .text-center
+        = link_to_remove_association f, class: "btn btn-danger" do
+          %i.glyphicon.glyphicon-trash
+

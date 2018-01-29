@@ -1,0 +1,94 @@
+%body.page_default
+  = render 'layouts/content_header'
+  .container
+    .content
+      .logo= image_tag 'logo_traipse_mark.png', alt: "Traipse"
+      
+      - if user_signed_in?
+        .navbar
+          = link_to "Log out", destroy_user_session_path, :method => :delete
+          
+      %div{role: "text"}
+        .label Your Personal
+        %h1.page_title{role: "text"} Traipse Account
+        
+      %p
+        Want to build your own Traipse Stop or Traipse Tour? 
+        This is the platform for submitting user- and client-generated content for the Traipse app. 
+        This area is currently accessible by invitation only. 
+        All submissions are reviewed by Traipse staff before appearing in the app; 
+        the review process may take up to two weeks. 
+        Before creating your own Stops or Tours, please read our Traipse Content Creation Guide, 
+        and agree to the 
+        %a{href: "https://www.traipse.co/terms"} terms and conditions
+        and
+        %a{href: "https://www.traipse.co/privacy-policy"} privacy policy
+  
+        
+
+      
+      .links
+        - if current_user
+          %a.btn_outline.btn_large{href: "/locations/new", role: "button"} Submit a Stop
+          %a.btn_outline.btn_large{href: "/tours/new", role: "button"} Create a Tour
+        - else
+          %a.btn_outline.btn_large{href: "/user/sign_in", role: "button"} Login now
+          -#%a.btn_outline.btn_large{href: "/user/sign_up", role: "button"} Sign up
+        
+      %h4{role: "text"} If you’re looking for leaderboards, you can access those here.
+      .padded
+        %a.btn_outline.btn_padded{href: "/content/leaderboard", role: "button"} View Leaderboards
+        
+      %hr{"aria-hidden": true}
+      
+      - if current_user
+        .row
+          .col.span_11
+            .list.locations
+              .label Your Stops
+              %ul
+                - if @locations && @locations.size > 0
+                  - @locations.each do |loc|
+                    %li
+                      %a{href: "#{'/locations/' + loc.id.to_s}"}
+                        .list_title
+                          %i.icon.icon-location
+                          = loc.name
+                        .list_info
+                          %address= loc.address
+                - else
+                  %li
+                    None yet!
+                    %a{href: "/locations/new"} Submit a stop
+          .col.span_2
+          .col.span_11
+            .list.tours
+              .label Your Tours
+              %ul
+                - if @tours && @tours.size > 0
+                  - @tours.each do |tou|
+                    %li
+                      %a{href: "#{'/tours/' + tou.id.to_s}"}
+                        .list_title
+                          %i.icon.icon-tour
+                          = tou.name
+                        .list_info.clip
+                          = tou.description
+                - else
+                  %li
+                    None yet!
+                    %a{href: "/tours/new"} Create a tour
+                      
+                        
+        %hr{"aria-hidden": true}
+          
+      %div{role: "text"}
+        %h2
+          We’re here to help
+          %span{"aria-label": "."}
+        %h4 Creating great Traipse stops and tours is more art than science, which is why we’re here as partners for building an engaging way for users to explore your destination or event. Use of this Content Creation Platform is FREE, but if you want to work with us on a comprehensive package that involves locally-owned businesses, get in touch!
+        
+      .padded
+        %a.btn_outline.btn_padded{href: "https://www.traipse.co/getintouch", target: "_blank", role: "button"}
+          Contact us for
+          %span.nowrap more details

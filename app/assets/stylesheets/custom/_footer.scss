@@ -1,0 +1,79 @@
+/**************** footer ******************/
+
+$footer_color: mix(get_color(text), get_color(footer), 50%);
+
+.footer {
+	color: $footer_color;
+	background: {
+//		color: get_color(footer);
+	}
+
+	margin: {
+		top: $padding * 3;
+//		right: -($padding);
+		bottom: -$padding;
+//		left: -($padding);
+	}
+	padding: {
+//		left: $padding;
+//		right: $padding;
+	}
+
+	font: {
+		size: 90%;
+	}
+/*
+	.container {
+		@include not_mobile() {
+			padding: {
+				top: ($padding * 2);
+				bottom: ($padding * 2);
+			}
+		}
+
+		@include on_mobile() {
+			padding: {
+				top: $padding;
+				bottom: $padding;
+			}
+		}
+	}
+*/
+	.container {
+		padding: {
+			top: $padding;
+			bottom: $padding;
+		}
+	}
+
+	@include on_desktop() {
+		.content {
+			padding: {
+				right: $landing_padding_right;
+				left: $landing_padding_left;
+			}
+		}
+	}
+
+	a {
+		color: get_color(primary);
+
+		@include on_desktop() {
+			&:hover {
+				color: get_color(text);
+			}
+		}
+	}
+
+	p {
+		margin: {
+			top: 0px;
+		}
+
+		& + p {
+			margin: {
+				top: $padding;
+			}
+		}
+	}
+}
