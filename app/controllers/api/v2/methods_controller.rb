@@ -453,7 +453,8 @@ class Api::V2::MethodsController < ApplicationController
               base_scope = Challenge.joins(:solutions)
                 .joins('LEFT OUTER JOIN "hints" ON "hints"."challenge_id" = "challenges"."id"') 
                 .joins('LEFT OUTER JOIN "answers" ON "answers"."challenge_id" = "challenges"."id" AND "answers"."user_id" = ' + current_user.id.to_s) 
-                .joins('LEFT OUTER JOIN "challenge_categories" ON "challenge_categories"."challenge_id" = "challenges"."id" ).where(area_id: params[:area_id])') 
+                .joins('LEFT OUTER JOIN "challenge_categories" ON "challenge_categories"."challenge_id" = "challenges"."id"')
+                .where(area_id: params[:area_id]) 
               
               #base_scope = Challenge.joins(:solutions).left_joins(:hints, :answers, :challenge_categories).where(area_id: params[:area_id])
               #area_challenges_scope = base_scope.where('answers.user_id': current_user.id).or(base_scope.where('answers.user_id': nil)).group('challenges.id')
