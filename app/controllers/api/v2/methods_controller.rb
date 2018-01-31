@@ -482,8 +482,8 @@ class Api::V2::MethodsController < ApplicationController
               end
               if @the_challenge.nil?
                 begin
-                  long_enough_scope = base_scope.where('answers.user_id': current_user.id).or(base_scope.where('answers.user_id': nil)).group('challenges.id').having('count(DISTINCT hints.id) <= ?', num_locations)
-                  @the_challenge = long_enough_scope.first
+                  long_enough_scope = base_scope.group('challenges.id').having('count(DISTINCT hints.id) <= ?', num_locations)
+                  @the_challenge = long_enough_scope.order("RANDOM()").first
                 rescue ActiveRecord::RecordNotFound
                   @the_challenge = nil
                 end
