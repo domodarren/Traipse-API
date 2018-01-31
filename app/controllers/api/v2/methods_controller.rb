@@ -580,7 +580,7 @@ class Api::V2::MethodsController < ApplicationController
       if(!@custom_traipse.nil?)
         if @custom_traipse.user_id == current_user.id
           if @custom_traipse.destroy
-            render json: {success: false, message: 'Custom traipse id ' + params[:custom_traipse_id] + " deleted."}
+            render json: {success: true, message: 'Custom traipse id ' + params[:custom_traipse_id] + " deleted."}
           else
             failed_transaction
           end
