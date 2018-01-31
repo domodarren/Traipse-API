@@ -1,5 +1,5 @@
 json.prettify! if %w(1 yes true).include?(params["pretty"])
-
+json.success true
 json.custom_traipse do
   json.(@custom_traipse, :id, :name, :description, :area_id, :user_id, :shared)
   json.challenge do
