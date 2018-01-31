@@ -450,7 +450,12 @@ class Api::V2::MethodsController < ApplicationController
             @locations = Location.joins(:area_locations).where("locations.id IN (?) AND area_locations.area_id = ?", params[:location_ids], params[:area_id])
             num_locations_found = @locations.size
             if num_locations_found == num_locations
-              base_scope = Challenge.joins(:solutions).left_joins(:hints, :answers, :challenge_categories).where(area_id: params[:area_id])
+              base_scope = Challenge.joins(:solutions)
+                .joins('LEFT OUTER JOIN "hints" ON "hints"."challenge_id" = "challenges"."id"') 
+                .joins('LEFT OUTER JOIN "answers" ON "answers"."challenge_id" = "challenges"."id" AND "answers"."user_id" = ' + current_user.id.to_s) 
+                .joins('LEFT OUTER JOIN "challenge_categories" ON "challenge_categories"."challenge_id" = "challenges"."id" ).where(area_id: params[:area_id])') 
+              
+              #base_scope = Challenge.joins(:solutions).left_joins(:hints, :answers, :challenge_categories).where(area_id: params[:area_id])
               #area_challenges_scope = base_scope.where('answers.user_id': current_user.id).or(base_scope.where('answers.user_id': nil)).group('challenges.id')
               #long_enough_scope = area_challenges_scope.having('count(DISTINCT hints.id) <= ?', num_locations)
               #not_done_it_scope = long_enough_scope.having('count(DISTINCT answers.id) = ?', 0)
@@ -462,7 +467,7 @@ class Api::V2::MethodsController < ApplicationController
               
               if params[:category_ids] && params[:category_ids].size > 0
                 begin
-                  chosen_categories_scope = base_scope.where('answers.user_id': current_user.id).or(base_scope.where('answers.user_id': nil)).where('challenge_categories.id IN (?)', params[:category_ids]).group('challenges.id').having('count(DISTINCT hints.id) <= ?', num_locations).having('count(DISTINCT answers.id) = ?', 0)
+                  chosen_categories_scope = base_scope.where('challenge_categories.id IN (?)', params[:category_ids]).group('challenges.id').having('count(DISTINCT hints.id) <= ?', num_locations).having('count(DISTINCT answers.id) = ?', 0)
                   
                   #chosen_categories_scope = not_done_it_scope.where('challenge_categories.id IN (?)', params[:category_ids])
                   @the_challenge = chosen_categories_scope.order("RANDOM()").first
@@ -473,7 +478,7 @@ class Api::V2::MethodsController < ApplicationController
               
               if @the_challenge.nil?
                 begin
-                  not_done_it_scope = base_scope.where('answers.user_id': current_user.id).or(base_scope.where('answers.user_id': nil)).group('challenges.id').having('count(DISTINCT hints.id) <= ?', num_locations).having('count(DISTINCT answers.id) = ?', 0)
+                  not_done_it_scope = base_scope.group('challenges.id').having('count(DISTINCT hints.id) <= ?', num_locations).having('count(DISTINCT answers.id) = ?', 0)
                   
                   @the_challenge = not_done_it_scope.order("RANDOM()").first
                 rescue ActiveRecord::RecordNotFound
