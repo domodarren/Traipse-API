@@ -35,10 +35,13 @@
    }(document, 'script', 'facebook-jssdk'));
    
 :javascript
-  document.getElementById('shareBtn').onclick = function() {
-    FB.ui({
-      method: 'share',
-      display: 'popup',
-      href: window.location.href,
-    }, function(response){});
+  var shares = document.getElementById('shareBtn');
+  if (shares) {
+    shares.onclick = function() {
+      FB.ui({
+        method: 'share',
+        display: 'popup',
+        href: window.location.href,
+      }, function(response){});
+    }
   }
