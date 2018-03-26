@@ -2,7 +2,10 @@ class Api::V2::MethodsController < ApplicationController
   skip_before_action :authenticate_user!, only: [:blob, :areas]
   before_action :handle_different_param_encodings, only: [:tours, :locations, :hints, :areas]
 
-  
+  # what radius in miles is considered "near" for getting the list of areas
+  NEAR_DISTANCE = 5
+  # radius to use in "big" distance query - which is just used for forcing the sort order to distance
+  FAR_DISTANCE = 1500
 
   def areas
     if params[:lat] && params[:lng]
@@ -10,7 +13,7 @@ class Api::V2::MethodsController < ApplicationController
       .joins('JOIN tours ON tours.area_id=areas.id AND tours.approved=true AND tours.disabled=false')
       .joins('LEFT OUTER JOIN (SELECT area_id, challenges.id AS challenges_id, count(DISTINCT hints.id) AS hint_count FROM challenges JOIN hints ON hints.challenge_id = challenges.id GROUP BY challenges.id) AS tmp ON tmp.area_id=areas.id')
       .group('areas.id')
-      .near([params[:lat], params[:lng]], 75)
+      .near([params[:lat], params[:lng]], NEAR_DISTANCE)
     end
     if(params[:id])
       @requested = Array(Area.select('areas.*, count(DISTINCT tours.id) AS num_tours, count(DISTINCT tmp.challenges_id) AS num_custom_challenges, min(tmp.hint_count) AS min_custom_traipse_locations')
@@ -25,11 +28,19 @@ class Api::V2::MethodsController < ApplicationController
                          .group('areas.id')
                          .find(params[:ids].split(',')))
     else
-      @all_areas = Array(Area.all.select('areas.*, count(DISTINCT tours.id) AS num_tours, count(DISTINCT tmp.challenges_id) AS num_custom_challenges, min(tmp.hint_count) AS min_custom_traipse_locations')
+      if params[:lat] && params[:lng]
+        @all_areas = Array(Area.all.select('areas.*, count(DISTINCT tours.id) AS num_tours, count(DISTINCT tmp.challenges_id) AS num_custom_challenges, min(tmp.hint_count) AS min_custom_traipse_locations')
                          .joins('JOIN tours ON tours.area_id=areas.id AND tours.approved=true AND tours.disabled=false')
                          .joins('LEFT OUTER JOIN (SELECT area_id, challenges.id AS challenges_id, count(DISTINCT hints.id) AS hint_count FROM challenges JOIN hints ON hints.challenge_id = challenges.id GROUP BY challenges.id) AS tmp ON tmp.area_id=areas.id')
                          .group('areas.id')
-                         .order('areas.id ASC'))
+                         .near([params[:lat], params[:lng]], FAR_DISTANCE)) #forces sort by distance from requested point
+      else
+        @all_areas = Array(Area.all.select('areas.*, count(DISTINCT tours.id) AS num_tours, count(DISTINCT tmp.challenges_id) AS num_custom_challenges, min(tmp.hint_count) AS min_custom_traipse_locations')
+                         .joins('JOIN tours ON tours.area_id=areas.id AND tours.approved=true AND tours.disabled=false')
+                         .joins('LEFT OUTER JOIN (SELECT area_id, challenges.id AS challenges_id, count(DISTINCT hints.id) AS hint_count FROM challenges JOIN hints ON hints.challenge_id = challenges.id GROUP BY challenges.id) AS tmp ON tmp.area_id=areas.id')
+                         .group('areas.id')
+                         .order('areas.name ASC')) #alpha sort as a default
+	  end
     end
   end
 
@@ -57,17 +68,30 @@ class Api::V2::MethodsController < ApplicationController
   
   #primarily releases the requirment that tours must exist in the area and be approved for it to show up
   def admin_areas
-    area_scope = Area.select('areas.*, count(DISTINCT tours.id) AS num_tours, count(DISTINCT active_tours.id) AS num_active_tours, count(DISTINCT user_tours.id) AS num_user_tours, count(DISTINCT user_locations.id) AS num_user_locations, count(DISTINCT tmp.challenges_id) AS num_custom_challenges, min(tmp.hint_count) AS min_custom_traipse_locations')
-      .joins('LEFT OUTER JOIN tours ON tours.area_id=areas.id')
-      .joins('LEFT OUTER JOIN tours AS user_tours ON user_tours.area_id=areas.id AND user_tours.user_id=' + current_user.id.to_s)
-      .joins('LEFT OUTER JOIN tours AS active_tours ON active_tours.area_id=areas.id AND active_tours.approved=true AND active_tours.disabled=false')
-      .joins('LEFT OUTER JOIN area_locations ON area_locations.area_id=areas.id')
-      .joins('LEFT OUTER JOIN locations AS user_locations ON area_locations.location_id=user_locations.id AND user_locations.user_id=' + current_user.id.to_s)
-      .joins('LEFT OUTER JOIN (SELECT area_id, challenges.id AS challenges_id, count(DISTINCT hints.id) AS hint_count FROM challenges JOIN hints ON hints.challenge_id = challenges.id GROUP BY challenges.id) AS tmp ON tmp.area_id=areas.id')
-      .group('areas.id')
+    if params[:lat] && params[:lng]
+		area_scope = Area.select('areas.*, count(DISTINCT tours.id) AS num_tours, count(DISTINCT active_tours.id) AS num_active_tours, count(DISTINCT user_tours.id) AS num_user_tours, count(DISTINCT user_locations.id) AS num_user_locations, count(DISTINCT tmp.challenges_id) AS num_custom_challenges, min(tmp.hint_count) AS min_custom_traipse_locations')
+		.joins('LEFT OUTER JOIN tours ON tours.area_id=areas.id')
+		.joins('LEFT OUTER JOIN tours AS user_tours ON user_tours.area_id=areas.id AND user_tours.user_id=' + current_user.id.to_s)
+		.joins('LEFT OUTER JOIN tours AS active_tours ON active_tours.area_id=areas.id AND active_tours.approved=true AND active_tours.disabled=false')
+		.joins('LEFT OUTER JOIN area_locations ON area_locations.area_id=areas.id')
+		.joins('LEFT OUTER JOIN locations AS user_locations ON area_locations.location_id=user_locations.id AND user_locations.user_id=' + current_user.id.to_s)
+		.joins('LEFT OUTER JOIN (SELECT area_id, challenges.id AS challenges_id, count(DISTINCT hints.id) AS hint_count FROM challenges JOIN hints ON hints.challenge_id = challenges.id GROUP BY challenges.id) AS tmp ON tmp.area_id=areas.id')
+		.group('areas.id')
+        .near([params[:lat], params[:lng]], FAR_DISTANCE) #forces sort by distance from requested point
+	else 
+		area_scope = Area.select('areas.*, count(DISTINCT tours.id) AS num_tours, count(DISTINCT active_tours.id) AS num_active_tours, count(DISTINCT user_tours.id) AS num_user_tours, count(DISTINCT user_locations.id) AS num_user_locations, count(DISTINCT tmp.challenges_id) AS num_custom_challenges, min(tmp.hint_count) AS min_custom_traipse_locations')
+		.joins('LEFT OUTER JOIN tours ON tours.area_id=areas.id')
+		.joins('LEFT OUTER JOIN tours AS user_tours ON user_tours.area_id=areas.id AND user_tours.user_id=' + current_user.id.to_s)
+		.joins('LEFT OUTER JOIN tours AS active_tours ON active_tours.area_id=areas.id AND active_tours.approved=true AND active_tours.disabled=false')
+		.joins('LEFT OUTER JOIN area_locations ON area_locations.area_id=areas.id')
+		.joins('LEFT OUTER JOIN locations AS user_locations ON area_locations.location_id=user_locations.id AND user_locations.user_id=' + current_user.id.to_s)
+		.joins('LEFT OUTER JOIN (SELECT area_id, challenges.id AS challenges_id, count(DISTINCT hints.id) AS hint_count FROM challenges JOIN hints ON hints.challenge_id = challenges.id GROUP BY challenges.id) AS tmp ON tmp.area_id=areas.id')
+		.group('areas.id')
+        .order('areas.name ASC')
+	end
       
     if params[:lat] && params[:lng]
-      @near_areas = filter_areas(Array(area_scope.near([params[:lat], params[:lng]], 75)))
+      @near_areas = filter_areas(Array(area_scope.near([params[:lat], params[:lng]], NEAR_DISTANCE)))
     end
     if(params[:id])
       @requested = filter_areas(Array(area_scope.find(params[:id])))
