@@ -97,7 +97,7 @@ class AreasController < ApplicationController
     #@locations = Location.where(id: ids.uniq).order(name: :asc)
     #@tours = Tour.joins(:tour_locations).where(tour_locations: {location_id: ids}).distinct.order(name: :asc)
     #@area = Area.includes({:area_locations => :location}, :tours, :challenges).where(id: @area.id).order('tours.name ASC, locations.name ASC').find(params[:id])
-    @area = Area.includes({:area_locations => :location}).where(id: @area.id).order('tours.name ASC, locations.name ASC').find(params[:id])
+    @area = Area.includes({:area_locations => :location}).where(id: @area.id).order('locations.name ASC').find(params[:id])
     #@area_locations = AreaLocation.include(:location).where(area_id: @area.id, included: true)
     #@tours = Tour.where(area_id: @area.id).order(name: :asc)
     
