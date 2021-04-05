@@ -98,6 +98,9 @@ Rails.application.configure do
     :enable_starttls_auto => true
   }
 
+  puts "SG USER: #{ENV['SENDGRID_USERNAME']}"
+  puts "SG PASS: #{ENV['SENDGRID_PASSWORD']}"
+
   config.paperclip_defaults = {
     :storage => :s3,
     :s3_credentials => {
