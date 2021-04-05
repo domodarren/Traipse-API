@@ -11,7 +11,8 @@ gem 'coffee-rails'
 gem 'jquery-rails'
 gem 'sdoc', '~> 0.4.0',          group: :doc
 gem 'spring',        group: :development
-gem 'devise'
+# Specific devise version to fix a problem with Omniauth; should be undone in the future
+gem 'devise', github: 'heartcombo/devise'
 gem 'cancancan', '~> 1.9'
 gem 'rails_12factor', group: :production
 gem 'rails_serve_static_assets'
