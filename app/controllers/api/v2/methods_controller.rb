@@ -48,7 +48,7 @@ class Api::V2::MethodsController < ApplicationController
     if params[:id]
       @area = Area.find(params[:id])
       @locations = Location.includes(:availabilities, :gallery_images, :area_locations, :tour_locations, location_challenges: {challenge: [:hints, :solutions, :categories]}).where(area_locations: {area_id: params[:id], approved: true}, disabled: false).order('hints.order ASC', 'solutions.order ASC') #.order(position: :asc)
-      @tours = Tour.includes({tour_locations: {location: :area_locations}}, :area, {tour_challenge: {challenge: [:hints, :solutions, :categories]}}).where(tours: {area_id: params[:id], disabled: false, approved: true}, area_locations: {area_id: params[:id], approved: true}, locations: {disabled: false}).order('tour_locations.order ASC', 'hints.order ASC', 'solutions.order ASC')
+      @tours = Tour.includes({tour_locations: {location: :area_locations}}, :area, {tour_challenge: {challenge: [:hints, :solutions, :categories]}}).where(tours: {area_id: params[:id], disabled: false, approved: true}, area_locations: {area_id: params[:id], approved: true}, locations: {disabled: false}).order('tours.name ASC', 'tour_locations.order ASC', 'hints.order ASC', 'solutions.order ASC')
       @geofenced_notifications = GeofencedNotification.includes(:location).where(area_id: params[:id], disabled: false)
       @categories = Category.all.order('name ASC')
     else
