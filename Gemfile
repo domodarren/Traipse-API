@@ -52,7 +52,7 @@ gem "non-stupid-digest-assets"
 # rails update
 gem 'responders'
 
-gem 'aws-sdk', '~> 2'
+gem 'aws-sdk', '~> 3'
 
 gem 'axlsx', '2.1.0.pre'
 gem 'axlsx_rails'
@@ -69,3 +69,5 @@ group :development do
   gem 'thin'
   gem 'web-console'
 end
+
+gem "aws-sdk-s3", "~> 1.93"
