@@ -2,7 +2,7 @@ class Location < ApplicationRecord
   has_many :ratings, as: :rateable
   has_many :tour_locations
   has_many :tours, through: :tour_locations
-  has_many :area_locations
+  has_many :area_locations, dependent: :destroy
   has_many :areas, through: :area_locations
   has_many :availabilities, dependent: :destroy
   has_many :location_challenges, dependent: :destroy
