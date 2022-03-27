@@ -10,7 +10,7 @@ gem 'uglifier', '>= 1.3.0'
 gem 'coffee-rails'
 gem 'jquery-rails'
 gem 'sdoc', '~> 0.4.0',          group: :doc
-gem 'spring',        group: :development
+gem 'spring'
 # Specific devise version to fix a problem with Omniauth; should be undone in the future
 gem 'devise'  #, github: 'heartcombo/devise'
 gem 'cancancan', '~> 1.9'
