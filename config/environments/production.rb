@@ -94,7 +94,7 @@ Rails.application.configure do
     :authentication => :plain,
     :user_name      => 'apikey',
     :password       => ENV['SENDGRID_APIKEY'],
-    :domain         => 'heroku.com',
+    :domain         => 'elasticbeanstalk.com',
     :enable_starttls_auto => true
   }
 
