@@ -60,8 +60,9 @@ gem 'axlsx_rails'
 gem 'annotate'
 gem 'thin'
 
+gem 'listen'
+
 # group :development do
-  #gem 'listen'
   #gem 'pry-byebug'
   #gem 'letter_opener'
   #gem 'quiet_assets'
