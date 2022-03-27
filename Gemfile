@@ -57,18 +57,18 @@ gem 'aws-sdk', '~> 3'
 gem 'axlsx', '2.1.0.pre'
 gem 'axlsx_rails'
 
-gem 'listen'
-gem 'pry-byebug'
-gem 'letter_opener'
-#gem 'quiet_assets'
-gem 'better_errors', '= 2.2.0'
-gem 'binding_of_caller'
-gem 'rails-erd'
 gem 'annotate'
 gem 'thin'
 
-group :development do
-  gem 'web-console'
-end
+# group :development do
+  #gem 'listen'
+  #gem 'pry-byebug'
+  #gem 'letter_opener'
+  #gem 'quiet_assets'
+  #gem 'better_errors', '= 2.2.0'
+  #gem 'binding_of_caller'
+  #gem 'rails-erd'
+  #gem 'web-console'
+# end
 
 gem "aws-sdk-s3", "~> 1.93"
